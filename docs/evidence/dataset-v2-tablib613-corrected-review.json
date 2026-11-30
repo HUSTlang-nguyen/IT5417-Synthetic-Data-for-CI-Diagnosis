@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-30T19:58:09+07:00",
+  "records": [
+    {
+      "sample_id": "jazzband__tablib-613",
+      "run_id": "reproduce-20261130T125458115115Z",
+      "role": "train",
+      "repo": "jazzband/tablib",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        155,
+        158
+      ],
+      "patch_sha256": "86b07fe263256711495e6485fc94b2b3e1580cdeea6c2aacc5f502a6e61356f1",
+      "test_patch_sha256": "0666f0c4be3ffd4ed521aa6601fe8841a80678fc5d09e3b397551eafcff5c3ac",
+      "assessment": {
+        "run_id": "reproduce-20261130T125458115115Z",
+        "evidence_hashes": {
+          "manifest.json": "76539965432ceb892e4944fb8ceb996cf47c381f94fb63363a413977e6530b8d",
+          "license-evidence.json": "7123c052138103ea244cf676b9346b1fbb49e5ca565ead036dd3d1caa47a5359",
+          "historical-base.stdout.txt": "f5b60b59e8778601e1b016458fdb365de5913194bbf49d7dd1ee3ccea740b49b",
+          "historical-base.stderr.txt": "c15097a4650c86abe87a58308604af2b7d4c0073f75af7079cac916550ad7adf",
+          "historical-base.junit.xml": "363450c689423d21c7e467747a24711e4626feea7e24ce0d6341cf7a85f7eec7",
+          "historical-fixed.stdout.txt": "d0aa84f51c643e16da1c67e382afbb5929e48469c0397db6b660ae9ca762141c",
+          "historical-fixed.stderr.txt": "c15097a4650c86abe87a58308604af2b7d4c0073f75af7079cac916550ad7adf",
+          "historical-fixed.junit.xml": "134ddb672e6f7f9ca6120e85243a71f3d8628e96274928213ddc0490434a699f"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/tablib/formats/_ods.py",
+            "function": "ODSFormat.read_cell"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The ODS reader reaches a child node with no data and assumes its getAttribute interface accepts the value attribute. odfpy rejects that attribute for the node. The fixed reader handles the resulting ValueError and allows absent content to resolve to an empty value.",
+        "evidence_reason": "The original ODS round-trip test fails in the recursive read_cell at base line 158 with ValueError that value is not in the allowed attribute list. It passes on fixed and all 163 source P2P references pass on each side.",
+        "limitations": "The observed failure proves the attribute access problem. The other edit to child traversal is not isolated by the saved test. The plugin correction applies identically to both revisions.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}
