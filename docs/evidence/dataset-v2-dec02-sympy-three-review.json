@@ -1,0 +1,149 @@
+{
+  "checked_at": "2026-12-02T00:28:16+07:00",
+  "records": [
+    {
+      "sample_id": "sympy__sympy-24638",
+      "run_id": "reproduce-20261201T123641559486Z",
+      "role": "train",
+      "repo": "sympy/sympy",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        87
+      ],
+      "patch_sha256": "68093ed4b4790025e69a3803ee58a199d6d9f269e9d92106771f2012a00e5a3a",
+      "test_patch_sha256": "110fe50c2175f8c3dc7cdbb096fdead9802fe91248d1dbefebeb662b1f83753c",
+      "assessment": {
+        "run_id": "reproduce-20261201T123641559486Z",
+        "evidence_hashes": {
+          "manifest.json": "b28878ac66f3ace5b20679ab3e49ea3c7e2c20ea93e47a332203e6e09d577b1d",
+          "license-evidence.json": "383e107203ff3644e083c71e4d6c89f5b162079aa2e11b2bea2fd5954df365ac",
+          "historical-base.stdout.txt": "61dbcfaf0da3950a939f20d633847a1491091396b419a4150447b3f31f5648f6",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "abb7ec4c8f89dfa1b8657de1bca89e0cba8bfb7e5527a5d49a50bbaec133e7df",
+          "historical-fixed.stdout.txt": "9b5406d760a6fcc7fb0e2f24bb80416e53d22e88e366ec1aaaf7ae06610bb957",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "73bdfb4e6479249819200c6672127c35b4ad40c151863669b7beb171bcd87b17"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sympy/tensor/array/expressions/arrayexpr_derivatives.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The module-level singledispatch registry has no OneMatrix derivative handler. The fallback revisits matrix-to-array conversion and derivative dispatch until recursion overflows. The repair registers the constant derivative as a zero array.",
+        "evidence_reason": "test_one_matrix reports RecursionError through arrayexpr_derivatives. All 10 supplied regression references match in both versions.",
+        "limitations": "Local reconstruction. Gold and training approval remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "sympy__sympy-15345",
+      "run_id": "reproduce-20261201T123914466159Z",
+      "role": "train",
+      "repo": "sympy/sympy",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        33
+      ],
+      "patch_sha256": "01884b688700d11ed265c954ad158d868100ff81afd5955e7ead7ca25d5e8e35",
+      "test_patch_sha256": "6c885e803fdcb2ea8a0ac386dd06c04dd43429beec00fc91f1ed04a33122a1aa",
+      "assessment": {
+        "run_id": "reproduce-20261201T123914466159Z",
+        "evidence_hashes": {
+          "manifest.json": "e117aa935c1a59a63a48cffb2139cf554423697c2794b2db70f0fad9f8bacc5f",
+          "license-evidence.json": "9bd8bac30047332f7664aec254cd29da02960590e2d3eb332b4c6cf6e19ce70b",
+          "historical-base.stdout.txt": "81e55abc0badbabdbc93a3f9f5b68592cf1646c097694831ff9683902e8df1d5",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "6e9abe99110e1a4a3d0d75077d5d3957a589deb10c29ce446425984f5f346987",
+          "historical-fixed.stdout.txt": "1c3bf7bb845a1bea95cc704ad0166e2852e05c916d29ce52ac1115422120d646",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "4cb01b85520ddf7e7be7bc6fd329f9dde0278a0f9f3f30833153f04d181073cc"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sympy/printing/mathematica.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The Mathematica printer lacks Max/Min entries in its module-level function mapping, and its special MinMax class hierarchy does not dispatch to the normal function printer. The repair supplies both mappings and the dispatch alias.",
+        "evidence_reason": "test_Function sees ordinary parentheses on the base where Mathematica needs square brackets. All 8 supplied regression references match in both versions.",
+        "limitations": "Local reconstruction. Gold and training approval remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "sympy__sympy-20115",
+      "run_id": "reproduce-20261201T124237952362Z",
+      "role": "train",
+      "repo": "sympy/sympy",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        371
+      ],
+      "patch_sha256": "cb82a29716456adf6624efd28e7600b035928ec101cbfb388a374ff1d018deb2",
+      "test_patch_sha256": "63423b6551715c49414e56aa0a5d19405dd7f384bb0c35e276262ddf90f83e25",
+      "assessment": {
+        "run_id": "reproduce-20261201T124237952362Z",
+        "evidence_hashes": {
+          "manifest.json": "837db90788f432750b23959b039d2db2e7d5dd043866c669f7a715004bed375a",
+          "license-evidence.json": "554c0046bd66de66ddcde0a1bf5c9beb4224a884957d7395530c12444c4b264c",
+          "historical-base.stdout.txt": "c5e8bee8cdbeb1f1249935d116d42a45b825ec33d851cbf09ce9bff59c313560",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "363df9d835c9b2d290d1a8d62cba3bf617461584e89ee8df90d921633be517ba",
+          "historical-fixed.stdout.txt": "53f3ea2997baeea0cd18272bc52b5eb4e9b9119cf101bdafc59f0ce3586b8312",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "bd70f2b4c00dc838b7e6d8a1ef65543079008d860d93d587db96e7b5fcd70ea9"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sympy/printing/pycode.py",
+            "function": "PythonCodePrinter._print_frac"
+          }
+        ],
+        "missing_definitions": [
+          {
+            "file": "sympy/printing/pycode.py",
+            "function": "PythonCodePrinter._print_frac"
+          }
+        ],
+        "unparseable_definitions": [],
+        "mechanism": "NumPyPrinter inherits PythonCodePrinter, which lacks a frac handler. The fallback emits unsupported Python text instead of the required NumPy expression. The added inherited handler renders fractional part as modulo one.",
+        "evidence_reason": "test_frac sees an unsupported frac(x) emission on the base and the expected NumPy expression after repair. All 16 supplied regression references match in both versions.",
+        "limitations": "Local reconstruction. Gold and training approval remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

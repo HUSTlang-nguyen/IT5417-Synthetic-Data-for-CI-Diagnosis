@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-01T19:37:31+07:00",
+  "records": [
+    {
+      "sample_id": "sympy__sympy-24723",
+      "run_id": "reproduce-20261201T123437291608Z",
+      "role": "train",
+      "repo": "sympy/sympy",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        453
+      ],
+      "patch_sha256": "e43a50201f391bd52097730fb8e39a3343198c50a7d9dafd09a41ad9d6f70704",
+      "test_patch_sha256": "b9975e6d00786c6231bdd8524a2027fef9432c2e65ff80275a8918ce8edd1727",
+      "assessment": {
+        "run_id": "reproduce-20261201T123437291608Z",
+        "evidence_hashes": {
+          "manifest.json": "9c8b693f8d1a8b84320f482d7f94c1d437996ec0e80439b1c237266b2f73e124",
+          "license-evidence.json": "404212ad499a5a3bcb40d26ca48d63b4fa3d384047f7d41c6e6cbad52ac95cf2",
+          "historical-base.stdout.txt": "cbd93123f08eb389cd1dc6c8417bb0307b284e3d0904e3820f5ff6d9f339e6d8",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "b5c8e0c467fd7bf8d79601338858fda60f72934b05fc5a54ce6f08657f92fdca",
+          "historical-fixed.stdout.txt": "8be4263cf80cba033d4cc29ef98a7137490057b329a5f2da02832ebf376baeed",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "0d50a31fba104d9d5f22c0abc58f440e4d0b2b7fd000cbcead77c5ffa10736de"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sympy/stats/matrix_distributions.py",
+            "function": "MatrixNormalDistribution.pdf"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Exponentiation binds before division, so the two divides by two happen outside the determinant powers in the PDF denominator. The repair divides the exponents by two instead.",
+        "evidence_reason": "The original MatrixNormal test produces a different normalization factor from the reference. The original repair passes that test and preserves all four PASS_TO_PASS references.",
+        "limitations": "Local execution with pinned numerical libraries. Gold and training use remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}
