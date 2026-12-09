@@ -44,6 +44,18 @@ def safe_relative(value):
     return value
 
 
+def bootstrap_dependencies(case):
+    return ["setuptools==75.6.0", "wheel==0.45.1", "pytest==" + case.get("pytest_version", "7.4.4")]
+
+
+def check_bootstrap_pins(case):
+    bootstrap = {p.split('==')[0]: p.lower() for p in bootstrap_dependencies(case)}
+    for package in case.get('dependencies', []):
+        name = package.split('==')[0].lower()
+        if name in bootstrap and '==' in package and package.lower() != bootstrap[name]:
+            raise ValueError('Dependency conflicts with fixed bootstrap pin: ' + package)
+
+
 def validate_case(case):
     if case.get("runner_kind") != "python-source-v2" or case.get("split") != "development":
         raise ValueError("Only registered development cases are supported")
@@ -53,7 +65,20 @@ def validate_case(case):
         raise ValueError("Test working directory must be source or isolated work tmpfs")
     if case.get("system_tools", []) not in ([], ["git"]):
         raise ValueError("Only the declared git build/runtime tool is supported")
+    if 'git_test_fixture' in case and (case['git_test_fixture'] is not True
+            or case['repo_url'] != 'https://github.com/gitpython-developers/GitPython'
+            or case.get('system_tools') != ['git']):
+        raise ValueError('Pinned Git fixture requires its declared GitPython recipe/tool')
     if case.get("source_kind") not in {"aidev", "swebench"}: raise ValueError("Unknown source adapter")
+    if 'local_compilation_check' in case:
+        from .compilation import provenance
+        provenance(case)
+    if 'local_configuration_check' in case:
+        from .configuration import provenance
+        provenance(case)
+    if case.get("test_reference_policy") is not None:
+        from .upstream_tests import provenance
+        provenance(case)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,120}", case["case_id"]):
         raise ValueError("Invalid case ID")
     if not re.fullmatch(r"https://github.com/[\w.-]+/[\w.-]+", case["repo_url"]):
@@ -68,7 +93,7 @@ def validate_case(case):
     if not case.get("license") or case["license"] in ("NOASSERTION", "unknown"):
         raise ValueError("Unresolved source license")
     safe_relative(case["allowed_file"])
-    if not case["allowed_file"].endswith(".py") or is_test(case["allowed_file"]):
+    if not case.get('local_configuration_check') and (not case["allowed_file"].endswith(".py") or is_test(case["allowed_file"])):
         raise ValueError("Generator can edit only a production Python file")
     if not case.get("test_targets") or len(case["test_targets"]) > 600:
         raise ValueError("Explicit bounded test targets required")
@@ -83,8 +108,19 @@ def validate_case(case):
             raise ValueError("Runtime tmpfs must not cover source/tests")
     if case.get("generation_protocol", PROTOCOL) not in {PROTOCOL, SITE_PROTOCOL}:
         raise ValueError("Unknown generator protocol")
-    if case.get("source_id_matching", "exact") not in {"exact", "exact_or_unique_truncated_param", "exact_unique_function_name"}:
+    if case.get("source_id_matching", "exact") not in {"exact", "exact_or_unique_truncated_param", "exact_unique_function_name", "swebench_pytest_options", "swebench_pytest_whitespace"}:
         raise ValueError("Unknown source test identity matching policy")
+    if case.get('source_id_matching') == 'swebench_pytest_whitespace' and (
+            case.get('source_kind') != 'swebench' or case.get('test_reference_policy') is not None
+            or case['repo_url'] not in {'https://github.com/marshmallow-code/marshmallow',
+                'https://github.com/pvlib/pvlib-python', 'https://github.com/pydata/xarray',
+                'https://github.com/pylint-dev/astroid', 'https://github.com/pytest-dev/pytest',
+                'https://github.com/pallets/flask', 'https://github.com/pyvista/pyvista',
+                'https://github.com/sqlfluff/sqlfluff'}):
+        raise ValueError('Whitespace source identifiers require the declared SWE pytest parser/repo')
+    if case.get('source_id_matching') == 'swebench_pytest_options' and (case.get('source_kind') != 'swebench' or case['repo_url'] not in {
+            'https://github.com/psf/requests','https://github.com/pydicom/pydicom','https://github.com/pylint-dev/pylint'}):
+        raise ValueError('SWE pytest option normalization requires its declared source parser')
     if case.get("source_id_matching") == "exact_unique_function_name" and case["repo_url"] != "https://github.com/sympy/sympy":
         raise ValueError("Function-name source identifiers are specific to SymPy")
     if case.get("pytest_version", "7.4.4") not in {"6.2.5", "7.4.4", "8.3.5"}:
@@ -97,6 +133,8 @@ def validate_case(case):
     if case.get("python_image", "python:3.11-slim-bookworm") not in {
             "python:3.9-slim-bookworm", "python:3.10-slim-bookworm", "python:3.11-slim-bookworm"}:
         raise ValueError("Unsupported Python build image")
+    if not isinstance(case.get("stdlib_distutils", False), bool):
+        raise ValueError("stdlib_distutils must be a boolean recipe setting")
     if case.get("test_timeout", 300) > 300 or case.get("build_timeout", 1200) > 1200:
         raise ValueError("Stage timeout exceeds batch protocol")
     for package in case.get("dependencies", []):
@@ -175,7 +213,7 @@ def export_commit(repo, revision, destination, evidence, name, guard):
         checked(["git", "-C", repo, "fetch", "--depth=1", "origin", revision], evidence, name + "-fetch", guard=guard)
     actual = subprocess.check_output(["git", "-C", str(repo), "rev-parse", revision + "^{commit}"], text=True).strip()
     if actual != revision: raise ValueError("Fetched commit identity mismatch")
-    raw = subprocess.check_output(["git", "-C", str(repo), "archive", revision], timeout=90)
+    raw = subprocess.check_output(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf", "-C", str(repo), "archive", revision], timeout=90)
     destination.mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
         links = archive_links(archive)
@@ -227,13 +265,48 @@ def apply_patch_file(tree, path, evidence, name, guard):
     metadata = tree.parent / ".patch-git"
     if not metadata.exists():
         checked(["git", "init", "--bare", metadata], evidence, "patch-repository-init", guard=guard)
-    prefix = ["git", "--git-dir=" + str(metadata.resolve()), "--work-tree=" + str(tree.resolve()), "apply"]
+    prefix = ["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf", "--git-dir=" + str(metadata.resolve()), "--work-tree=" + str(tree.resolve()), "apply"]
     checked([*prefix, "--check", str(path.resolve())], evidence, name + "-check", cwd=tree, guard=guard)
     checked([*prefix, str(path.resolve())], evidence, name, cwd=tree, guard=guard)
 
 
+def pinned_license(base, declared):
+    candidates = [base / name for name in ("LICENSE", "LICENSE.txt", "LICENSE.rst", "LICENSE.md", "COPYING", "COPYING.txt")]
+    license_file = next((p for p in candidates if p.is_file()), None)
+    if license_file is None:
+        raise ValueError("Pinned source license missing")
+    text = license_file.read_text(encoding="utf-8", errors="replace")
+    markers = {"BSD-3-Clause": "Redistribution and use", "BSD-2-Clause": "Redistribution and use",
+               "MIT": "Permission is hereby granted", "GPL-2.0-or-later": "GNU GENERAL PUBLIC LICENSE",
+               "LGPL-2.1-or-later": "GNU LESSER GENERAL PUBLIC LICENSE", "Apache-2.0": "Apache License",
+               "Unlicense": "This is free and unencumbered software released into the public domain",
+               "GPL-3.0": "GNU GENERAL PUBLIC LICENSE"}
+    if markers.get(declared, "<unrecognized>").lower() not in text.lower():
+        raise ValueError("Pinned license does not match declared family; manual review required")
+    return {"path": license_file.relative_to(base).as_posix(), "sha256": sha256(license_file),
+            "declared_license": declared,
+            "qualification": "Pinned full license retained; family marker check, not legal review"}
+
+
+def prepare_git_fixture(case, repo, work, evidence, guard=None):
+    """GitPython's TestBase needs a real repo even for its pure utility tests."""
+    fixture = work / 'fixture.git'
+    checked(['git', '-c', 'core.longpaths=true', '-c', 'init.templateDir=', 'init', '--bare', 'fixture.git'], evidence, 'fixture-init', cwd=work, guard=guard)
+    prefix = ['git', '-c', 'core.longpaths=true', '--git-dir=fixture.git']
+    checked([*prefix, 'fetch', '--depth=1', str(repo.resolve()), case['base']], evidence, 'fixture-fetch', cwd=work, guard=guard)
+    checked([*prefix, 'update-ref', 'refs/heads/pinned-source', case['base']], evidence, 'fixture-ref', cwd=work, guard=guard)
+    checked([*prefix, 'symbolic-ref', 'HEAD', 'refs/heads/pinned-source'], evidence, 'fixture-head', cwd=work, guard=guard)
+    actual = subprocess.check_output([*prefix, 'rev-parse', 'HEAD'], cwd=work, text=True, timeout=30).strip()
+    if actual != case['base'] or (fixture / 'objects/info/alternates').exists():
+        raise ValueError('Git fixture must contain the pinned commit without host alternates')
+    metadata = {'commit': actual, 'inventory': inventory(fixture), 'runtime_path': '/fixtures/source.git'}
+    write_json(evidence / 'git-test-fixture.json', metadata)
+    return metadata
+
+
 def prepare_case(case, evidence, guard=None):
     validate_case(case)
+    check_bootstrap_pins(case)
     identity = hashlib.sha256(json.dumps(case, sort_keys=True).encode()).hexdigest()[:16]
     work = CACHE / "case-contexts" / case["case_id"] / identity / evidence.name
     work.mkdir(parents=True)
@@ -249,6 +322,9 @@ def prepare_case(case, evidence, guard=None):
         for role in ("base", "head"):
             apply_patch_file(work / role, ROOT / case["test_patch"], evidence, role + "-test-patch", guard)
         apply_patch_file(work / "head", ROOT / case["repair_patch"], evidence, "gold-repair", guard)
+        if case.get("test_reference_policy") is not None:
+            from .upstream_tests import verify_products
+            verify_products(case, work / "head")
     else:
         source_links["head"] = export_commit(repo, case["head"], work / "head", evidence, "head", guard) or {}
         # Freeze declared head tests onto the base as a reconstruction harness.
@@ -270,20 +346,17 @@ def prepare_case(case, evidence, guard=None):
     if not source.is_file(): raise ValueError("Allowlisted source file missing")
     resolved_targets = source_function_targets(case, work / "head") if case.get("source_id_matching") == "exact_unique_function_name" else case["test_targets"]
     if case.get("verify_pinned_license"):
-        candidates = [work / "base" / name for name in ("LICENSE", "LICENSE.txt", "LICENSE.rst", "COPYING", "COPYING.txt")]
-        license_file = next((p for p in candidates if p.is_file()), None)
-        if license_file is None:
-            raise ValueError("Pinned source license missing")
-        text = license_file.read_text(encoding="utf-8", errors="replace")
-        markers = {"BSD-3-Clause": "Redistribution and use", "BSD-2-Clause": "Redistribution and use",
-                   "MIT": "Permission is hereby granted", "GPL-2.0-or-later": "GNU GENERAL PUBLIC LICENSE",
-                   "LGPL-2.1-or-later": "GNU LESSER GENERAL PUBLIC LICENSE"}
-        if markers.get(case["license"], "<unrecognized>").lower() not in text.lower():
-            raise ValueError("Pinned license does not match declared family; manual review required")
-        write_json(evidence / "license-evidence.json", {"path": license_file.relative_to(work / "base").as_posix(),
-                   "sha256": sha256(license_file), "declared_license": case["license"],
-                   "qualification": "Pinned full license retained; family marker check, not legal review"})
-    dependencies = ["setuptools==75.6.0", "wheel==0.45.1", "pytest==" + case.get("pytest_version", "7.4.4"), *case.get("dependencies", [])]
+        write_json(evidence / "license-evidence.json", pinned_license(work / "base", case["license"]))
+    fixture = prepare_git_fixture(case, repo, work, evidence, guard) if case.get('git_test_fixture') else None
+    compilation_harness = None
+    if case.get('local_compilation_check'):
+        from .compilation import prepare
+        compilation_harness = prepare(case, work, evidence)
+    configuration_harness = None
+    if case.get('local_configuration_check'):
+        from .configuration import prepare
+        configuration_harness = prepare(case, work, evidence)
+    dependencies = bootstrap_dependencies(case) + case.get("dependencies", [])
     install = ["/opt/venv/bin/pip", "install", "--disable-pip-version-check", *dependencies]
     dockerfile = ("FROM " + case.get("python_image", "python:3.11-slim-bookworm") + "\n"
                   "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1\n")
@@ -293,6 +366,14 @@ def prepare_case(case, evidence, guard=None):
                   "RUN python -m venv /opt/venv\n"
                   "RUN " + json.dumps(install) + "\n"
                   "COPY base /source/base\nCOPY head /source/head\n")
+    if fixture:
+        dockerfile += ('COPY fixture.git /fixtures/source.git\n'
+                       'RUN git config --system --add safe.directory /fixtures/source.git\n'
+                       'ENV GIT_PYTHON_TEST_GIT_REPO_BASE=/fixtures/source.git\n')
+    if compilation_harness:
+        dockerfile += 'COPY compilation-harness /compilation-harness\n'
+    if configuration_harness:
+        dockerfile += 'COPY configuration-harness /configuration-harness\n'
     links = [("/source/" + role + "/" + path, target) for role in ("base", "head") for path, target in source_links[role].items()]
     if links:
         program = ("import os; links=" + repr(links) + "; "
@@ -314,6 +395,12 @@ def prepare_case(case, evidence, guard=None):
             "reproduction_run": evidence.name, "build": result, "head_passed": False}
     gate["resolved_test_targets"] = resolved_targets
     gate["source_links"] = source_links
+    if fixture:
+        gate['git_test_fixture'] = fixture
+    if compilation_harness:
+        gate['compilation_harness'] = compilation_harness
+    if configuration_harness:
+        gate['configuration_harness'] = configuration_harness
     write_json(evidence / "environment.json", gate)
     return gate
 
@@ -343,6 +430,12 @@ def execute(case, gate, evidence, name, role="head", candidate=None, guard=None)
             "--workdir", "/work" if case.get("test_workdir") == "work" else "/source/" + role]
     paths = ["/source/" + role + ("/" + p if p != "." else "") for p in case.get("python_paths", ["."])]
     args += ["--env", "PYTHONPATH=" + ":".join(paths), "--env", "HOME=/tmp", "--env", "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1"]
+    if case.get("stdlib_distutils", False):
+        args += ["--env", "SETUPTOOLS_USE_DISTUTILS=stdlib"]
+    if case.get('local_compilation_check'):
+        args += ['--env', 'CI_COMPILE_SOURCE=/source/' + role + '/' + case['allowed_file']]
+    if case.get('local_configuration_check'):
+        args += ['--env', 'CI_CONFIG_SOURCE=/source/' + role + '/' + case['allowed_file']]
     for path in case.get("writable_dirs", []):
         args += ["--tmpfs", "/source/" + role + "/" + path + ":rw,noexec,nosuid,size=16m,mode=1777"]
     if candidate:
@@ -353,11 +446,19 @@ def execute(case, gate, evidence, name, role="head", candidate=None, guard=None)
         output = Path(tmp).resolve(); output.chmod(0o777)
         if "," in str(output): raise ValueError("Invalid results mount path")
         args += ["--mount", "type=bind,src=" + str(output) + ",dst=/results", gate["image_id"],
-                 "/opt/venv/bin/python", "-m", "pytest", "-v", "-p", "no:cacheprovider",
+                 "/opt/venv/bin/python", *(['-I', '-B'] if case.get('local_compilation_check') or case.get('local_configuration_check') else []), "-m", "pytest", "-v", "-p", "no:cacheprovider",
                  "--junitxml=/results/results.xml"]
         for plugin in case.get("pytest_plugins", []): args += ["-p", plugin]
         targets = gate.get("resolved_test_targets", case["test_targets"])
-        if case.get("test_workdir") == "work":
+        if case.get('local_compilation_check'):
+            from .compilation import TARGET
+            args += ['--rootdir=/compilation-harness', '--confcutdir=/compilation-harness']
+            targets = ['/compilation-harness/' + TARGET]
+        elif case.get('local_configuration_check'):
+            from .configuration import TARGET
+            args += ['--rootdir=/configuration-harness', '--confcutdir=/configuration-harness']
+            targets = ['/configuration-harness/' + TARGET]
+        elif case.get("test_workdir") == "work":
             args += ["--rootdir=/source/" + role]
             targets = ["/source/" + role + "/" + target for target in targets]
         args += targets
@@ -410,7 +511,7 @@ def split_test_id(target):
 
 
 def resolve_targets(result, folder, targets, expected, mode="exact"):
-    """Resolve only a unique incomplete parameter ID, never fuzzy test names."""
+    """Match exact identities or declared source-parser groups, never fuzzy names."""
     outcomes = test_outcomes(result, folder); records = []
     for target in targets:
         if mode == "exact_unique_function_name":
@@ -424,6 +525,25 @@ def resolve_targets(result, folder, targets, expected, mode="exact"):
         parts = split_test_id(target); cls = parts[0].removesuffix(".py")
         if len(parts) > 2: cls += "/" + "/".join(parts[1:-1])
         name = parts[-1]; resolved = name if (cls, name) in outcomes else None; how = "exact"
+        if mode in {'swebench_pytest_options', 'swebench_pytest_whitespace'}:
+            # Pinned SWE pytest parsers split whitespace; only the options parser folds absolute paths.
+            def canonical(value):
+                tokens = value.split(maxsplit=1)
+                if not tokens: return value
+                value = tokens[0]
+                prefix, boundary, parameter = value.partition('[')
+                parameter = parameter[:-1] if value.endswith(']') else ''
+                if mode == 'swebench_pytest_options' and boundary and parameter.startswith('/') and not parameter.startswith('//') and '*' not in parameter:
+                    return prefix + '[/' + parameter.rsplit('/', 1)[-1] + ']'
+                return value
+            matches = sorted(n for c, n in outcomes if c == cls and canonical(n) == name)
+            statuses = {outcomes[(cls, n)] for n in matches}
+            observed = next(iter(statuses)) if len(statuses) == 1 else 'mixed' if statuses else None
+            records.append({'source_id': target, 'resolved_class': cls,
+                            'resolved_name': matches[0] if len(matches) == 1 else name if matches else None,
+                            'resolved_names': matches, 'resolution': 'swebench_canonical_group' if matches else 'unresolved',
+                            'expected': expected, 'observed': observed})
+            continue
         if resolved is None and mode == "exact_or_unique_truncated_param" and "[" in name and not name.endswith("]"):
             matches = [n for c, n in outcomes if c == cls and n.startswith(name)]
             if len(matches) == 1: resolved = matches[0]; how = "unique_truncated_parameter_prefix"
@@ -437,6 +557,11 @@ def reproduce_case(case, folder=None, guard=None):
     folder = folder or new_run("reproduce")
     manifest = {"schema_version": 2, "kind": "case_reproduction", "run_id": folder.name, "source": case,
                 "created_at": now(), "status": "running", "qualification": "Local reconstruction with frozen upstream tests; not historical CI logs"}
+    if case.get('local_compilation_check'):
+        manifest['qualification'] = 'Local compilation smoke with a pipeline-owned immutable harness; no upstream test or historical CI claim'
+    if case.get('local_configuration_check'):
+        from .configuration import QUALIFICATION
+        manifest['qualification'] = QUALIFICATION
     write_json(folder / "manifest.json", manifest)
     try:
         gate = prepare_case(case, folder, guard); manifest["environment"] = gate
@@ -445,18 +570,32 @@ def reproduce_case(case, folder=None, guard=None):
         base_fail = bool(runner.failure_signature(manifest["base"], folder))
         fixed_pass = test_passed(manifest["head"], folder)
         supported = base_fail and fixed_pass
-        if case["source_kind"] == "swebench":
+        if case["source_kind"] == "swebench" or case.get('local_compilation_check') or case.get('local_configuration_check'):
+            from . import upstream_tests
+            fail_to_pass, pass_to_pass, origin = upstream_tests.references(case)
+            implementation = upstream_tests
+            if case.get('local_compilation_check'):
+                from . import compilation
+                implementation = compilation
+            if case.get('local_configuration_check'):
+                from . import configuration
+                implementation = configuration
             mode = case.get("source_id_matching", "exact")
-            manifest["source_test_resolution"] = []
+            recovered = origin != 'dataset_supplied'
+            resolution_key = 'local_test_resolution' if recovered else 'source_test_resolution'
+            manifest[resolution_key] = []
+            if recovered:
+                manifest['test_reference_origin'] = origin
+                manifest['test_reference_implementation_sha256'] = sha256(implementation.__file__)
             for role, expectation in (("base", "fail"), ("head", "pass")):
-                ok, detail = resolve_targets(manifest[role], folder, case["fail_to_pass"], expectation, mode)
+                ok, detail = resolve_targets(manifest[role], folder, fail_to_pass, expectation, mode)
                 supported = supported and ok
-                manifest["source_test_resolution"].append({"role": role, "set": "FAIL_TO_PASS", "matching_mode": mode, "records": detail})
+                manifest[resolution_key].append({"role": role, "set": "LOCAL_EXPECTED_FAILURES" if recovered else "FAIL_TO_PASS", "matching_mode": mode, "records": detail})
             for role in ("base", "head"):
-                if case.get("pass_to_pass"):
-                    ok, detail = resolve_targets(manifest[role], folder, case["pass_to_pass"], "pass", mode)
+                if pass_to_pass:
+                    ok, detail = resolve_targets(manifest[role], folder, pass_to_pass, "pass", mode)
                     supported = supported and ok
-                    manifest["source_test_resolution"].append({"role": role, "set": "PASS_TO_PASS", "matching_mode": mode, "records": detail})
+                    manifest[resolution_key].append({"role": role, "set": "LOCAL_EXPECTED_PASSES" if recovered else "PASS_TO_PASS", "matching_mode": mode, "records": detail})
         manifest["historical_supported"] = bool(supported)
         gate["head_passed"] = bool(fixed_pass)
         manifest["status"] = "hypothesis_supported_locally" if supported else "hypothesis_not_confirmed"
@@ -471,12 +610,27 @@ def reproduce_case(case, folder=None, guard=None):
     return manifest
 
 
+def check_git_fixture(case, gate):
+    if case.get('git_test_fixture'):
+        fixture = gate.get('git_test_fixture') or {}
+        if (fixture.get('commit') != case['base'] or fixture.get('runtime_path') != '/fixtures/source.git'
+                or inventory(Path(gate['context']) / 'fixture.git') != fixture.get('inventory')):
+            raise ValueError('Pinned Git fixture changed or missing')
+
+
 def check_gate(case, gate):
     if not gate.get("head_passed") or gate["case_id"] != case["case_id"]: raise ValueError("No matching passing seed")
     expected = hashlib.sha256(json.dumps(case, sort_keys=True).encode()).hexdigest()[:16]
     if gate["case_hash"] != expected: raise ValueError("Case configuration changed")
     head = Path(gate["context"]) / "head"
     if inventory(head) != gate["inventories"]["head"]: raise ValueError("Pinned source/tests changed")
+    check_git_fixture(case, gate)
+    if case.get('local_compilation_check'):
+        from .compilation import check
+        check(case, gate)
+    if case.get('local_configuration_check'):
+        from .configuration import check
+        check(case, gate)
     return head
 
 
@@ -573,6 +727,10 @@ def generate_case(case, endpoint, folder=None, reproduction_run=None, guard=None
         manifest["prompt_revision"] = SITE_PROMPT_REVISION
     write_json(folder / "manifest.json", manifest)
     try:
+        if case.get('local_compilation_check'):
+            raise ValueError('Compilation-only real cases are diagnosis data, not generator seeds')
+        if case.get('local_configuration_check'):
+            raise ValueError('Configuration-only real cases are diagnosis data, not generator seeds')
         if case.get("experiment_role") in {"validation", "test"}:
             raise ValueError("Held-out validation/test cases cannot be used for generation")
         if reproduction_run is None:

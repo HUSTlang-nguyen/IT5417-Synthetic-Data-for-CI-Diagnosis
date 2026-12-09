@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime, timedelta, timezone
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch, call
 
 from ci_demo.common import read_json, write_json, sha256
 from ci_demo.dataset_experiment import freeze_plan, ordered_cases, reproduce, summary
@@ -11,6 +11,79 @@ from ci_demo.experiment import Experiment
 
 
 class DatasetExperimentTests(unittest.TestCase):
+    def test_v2_raw_success_target_does_not_replace_curated_quota(self):
+        from ci_demo.data_study import DataStudy
+        for cls, expected_calls in [(Experiment, 0), (DataStudy, 1)]:
+            with self.subTest(cls=cls), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                write_json(root / 'manifest.json', {'operations': {}})
+                study = Mock(spec=cls)
+                study.folder, study.manifest, study.lock = root, root / 'manifest.json', root / 'lock'
+                plan = {'selected': [{'case_id': 'fixture', 'source_case_id': 'source', 'role': 'train'}], 'targets': {'train': 1}}
+                with patch('ci_demo.dataset_experiment.case_config', return_value={'source_case_id': 'source'}), patch('ci_demo.dataset_experiment.summary', return_value={'by_role': {'train': {'strict_reproduced': 1}}}), patch('ci_demo.dataset_experiment.new_run', return_value=root / 'reproduce'), patch('ci_demo.dataset_experiment.multicase.reproduce_case', return_value={'status': 'software_fixture'}) as execute:
+                    reproduce(study, plan)
+                self.assertEqual(execute.call_count, expected_calls)
+                self.assertEqual(study.reserve.call_count, expected_calls)
+
+    def test_v2_aidev_head_must_match_the_frozen_source_cohort(self):
+        from ci_demo.data_study import DataStudy
+        for head in ['b'*40,'c'*40]:
+            with self.subTest(head=head),tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);folder=root/'run';folder.mkdir();write_json(folder/'manifest.json',{})
+                for name in ['repair.patch','test.patch']:(root/name).write_bytes(b'inert fixture\n')
+                case={'source_kind':'aidev','base':'a'*40,'head':head,'dataset_revision':'revision',
+                      'experiment_role':'train','repo_url':'https://github.com/example/repo','source_case_id':'source',
+                      'repair_patch':'repair.patch','test_patch':'test.patch',
+                      'repair_patch_sha256':sha256(root/'repair.patch'),'test_patch_sha256':sha256(root/'test.patch')}
+                write_json(root/'cases/fixture/case.json',case)
+                plan={'targets':{'real':1000},'repo_roles':{'example/repo':'train'},
+                      'selected':[{'case_id':'fixture','source_case_id':'source','repo':'example/repo','role':'train'}]}
+                path=root/'new-plan.json';write_json(path,plan)
+                study=Mock(spec=DataStudy);study.folder=folder;study.manifest=folder/'manifest.json'
+                expected={'source':{'base_commit':'a'*40,'upstream_head':'b'*40,'source_revision':'revision'}}
+                with patch('ci_demo.dataset_experiment.ROOT',root),patch('ci_demo.dataset_experiment.case_config',return_value=case), \
+                        patch('ci_demo.source_roles.validate_plan_sources',return_value=expected):
+                    if head=='b'*40:freeze_plan(study,path)
+                    else:
+                        with self.assertRaisesRegex(ValueError,'AIDev head'):freeze_plan(study,path)
+
+    def test_v2_refuses_unexplained_or_third_environment_profile_before_reservation(self):
+        from ci_demo.data_study import DataStudy
+        from ci_demo.batch import BudgetStop
+        for previous_count in [1,2]:
+            with self.subTest(previous_count=previous_count),tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp)
+                operations={f'real-old{i}':{'status':'finished','artifacts':{'case_id':f'old{i}'},
+                    'result':{'historical_supported':False}} for i in range(previous_count)}
+                write_json(root/'manifest.json',{'operations':operations})
+                experiment=Mock(spec=DataStudy);experiment.folder=root;experiment.lock=root/'lock';experiment.manifest=root/'manifest.json'
+                plan={'selected':[{'case_id':'new','source_case_id':'same','role':'train'}],'targets':{'train':1}}
+                with patch('ci_demo.dataset_experiment.case_config',return_value={'source_case_id':'same'}), \
+                     patch('ci_demo.dataset_experiment.summary',return_value={'by_role':{'train':{}}}):
+                    with self.assertRaises(BudgetStop if previous_count==2 else ValueError):reproduce(experiment,plan)
+                experiment.reserve.assert_not_called()
+
+    def test_v2_full_storage_checks_remain_at_each_build_and_test_boundary(self):
+        from ci_demo.data_study import DataStudy
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);write_json(root/'manifest.json',{'operations':{}})
+            experiment=Mock(spec=DataStudy)
+            experiment.folder=root;experiment.manifest=root/'manifest.json';experiment.lock=root/'lock'
+            plan={'selected':[{'case_id':'fixture','role':'train'}],'targets':{'train':1}}
+            result={'by_role':{'train':{}}}
+            def reconstruct(case,folder,guard):
+                for name in ['source-init','base-fetch','gold-repair','docker-build','historical-base','historical-head']:
+                    guard(name)
+                return {'status':'software_fixture'}
+            with patch('ci_demo.dataset_experiment.case_config',return_value={'source_case_id':'source'}), \
+                 patch('ci_demo.dataset_experiment.summary',return_value=result), \
+                 patch('ci_demo.dataset_experiment.new_run',return_value=root/'reproduce'), \
+                 patch('ci_demo.dataset_experiment.multicase.reproduce_case',side_effect=reconstruct):
+                reproduce(experiment,plan)
+            self.assertEqual(experiment.check.call_args_list,[call('real_reproduction',timeout=1200),
+                call('real_reproduction',timeout=300),call('real_reproduction',timeout=300)])
+            self.assertEqual(experiment.check_prepare_step.call_args_list,[call(timeout=180)]*3)
+
     def test_plan_lock_refuses_source_patch_mutation_and_role_mismatch(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

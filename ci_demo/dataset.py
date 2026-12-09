@@ -28,16 +28,36 @@ def real_evidence(run_id):
     for role in ("base", "head"):
         if inventory(Path(gate["context"]) / role) != gate["inventories"][role]:
             raise ValueError("Source/test inventory changed: " + role)
+    multicase.check_git_fixture(case, gate)
     if not test_passed(raw["head"], folder):
         raise ValueError("Fixed execution no longer supported by saved evidence")
     mode = case.get("source_id_matching", "exact")
+    from .upstream_tests import references
+    fail_to_pass, pass_to_pass, origin = references(case)
+    if origin != 'dataset_supplied' and raw.get('test_reference_origin') != origin:
+        raise ValueError('Local-test origin missing from execution evidence')
+    if case.get('local_compilation_check'):
+        from .compilation import check
+        check(case, gate)
+    if case.get('local_configuration_check'):
+        from .configuration import check
+        check(case, gate)
+    if origin == 'upstream_recovered_local':
+        from .upstream_tests import verify_products
+        verify_products(case, Path(gate['context']) / 'head')
     for role, expectation in (("base", "fail"), ("head", "pass")):
-        if not resolve_targets(raw[role], folder, case["fail_to_pass"], expectation, mode)[0]:
+        if not resolve_targets(raw[role], folder, fail_to_pass, expectation, mode)[0]:
             raise ValueError("FAIL_TO_PASS reference IDs not supported")
-        if case.get("pass_to_pass") and not resolve_targets(raw[role], folder, case["pass_to_pass"], "pass", mode)[0]:
+        if pass_to_pass and not resolve_targets(raw[role], folder, pass_to_pass, "pass", mode)[0]:
             raise ValueError("PASS_TO_PASS reference IDs not supported")
     artifacts = {"manifest.json": sha256(folder / "manifest.json"),
                  "license-evidence.json": sha256(folder / "license-evidence.json")}
+    if case.get('git_test_fixture'):
+        artifacts['git-test-fixture.json'] = sha256(folder / 'git-test-fixture.json')
+    if case.get('local_compilation_check'):
+        artifacts['compilation-harness.json'] = sha256(folder / 'compilation-harness.json')
+    if case.get('local_configuration_check'):
+        artifacts['configuration-harness.json'] = sha256(folder / 'configuration-harness.json')
     for role in ("base", "head"):
         result = raw[role]
         if not result.get("container_removed") or result.get("timed_out"):
@@ -66,11 +86,24 @@ def check_assessment(assessment, raw, *, source_role="base"):
         if is_test(file):
             raise ValueError("Test detection is not a production causal location")
         text = (tree / file).read_text(encoding="utf-8")
-        if function != "<module>" and function not in {name for name, _, _ in functions(text)}:
+        if function == '<module>':
+            continue
+        try:
+            present = {name for name, _, _ in functions(text)}
+            unparseable = False
+        except SyntaxError:
+            present, unparseable = set(), True
+        if function not in present:
             missing = locations(assessment.get("missing_definitions"), limit=None)
-            head = (Path(raw["environment"]["context"]) / "head" / file).read_text(encoding="utf-8") if (file, function) in missing else ""
-            if function not in {name for name, _, _ in functions(head)}:
+            syntax_locations = locations(assessment.get('unparseable_definitions'), limit=None)
+            reviewed = syntax_locations if unparseable else missing
+            head = (Path(raw["environment"]["context"]) / "head" / file).read_text(encoding="utf-8") if (file, function) in reviewed else ""
+            head_functions = {name: start for name, start, _ in functions(head)}
+            if function not in head_functions:
                 raise ValueError("Reference function absent without reviewed missing-definition evidence")
+            # An unchanged prefix anchors the same qualified header before the syntax fault.
+            if unparseable and text.splitlines()[:head_functions[function]] != head.splitlines()[:head_functions[function]]:
+                raise ValueError('Unparseable reference function lacks an unchanged qualified header')
     if assessment.get("actor", "unknown") != "unknown":
         raise ValueError("Real actor attribution requires a separately approved provenance protocol")
     return expected
@@ -143,7 +176,7 @@ def synthetic_evidence(run_id, index):
     return generated, verified, item, {str(p.relative_to(ROOT).as_posix()): sha256(p) for p in paths}
 
 
-def export_synthetic(run_id, index, assessment_path, destination):
+def export_synthetic(run_id, index, assessment_path, destination, *, retriever=None):
     generated, verified, item, hashes = synthetic_evidence(run_id, index)
     case, gate = generated["source"], generated["passing_seed"]
     assessment = read_json(assessment_path)
@@ -156,7 +189,7 @@ def export_synthetic(run_id, index, assessment_path, destination):
     candidate = run_path(generated["run_id"]) / item["directory"] / "candidate.py"
     log = (run_path(run_id) / item["directory"] / item["repetitions"][0]["stdout"]).read_text(encoding="utf-8")
     # Overlay represents the failing repository version; it adds no query terms or ranking boost.
-    retrieval = retrieve(Path(gate["context"]) / "head", log,
+    retrieval = (retriever or retrieve)(Path(gate["context"]) / "head", log,
         source_overrides={case["allowed_file"]: candidate.read_bytes().decode("utf-8")})
     model_input = {"execution_log": log, "code": retrieval["snippets"]}
     sample_id = "synthetic-" + generated["run_id"] + "-" + str(index)
@@ -184,17 +217,23 @@ def export_synthetic(run_id, index, assessment_path, destination):
     return metadata
 
 
-def export_real(run_id, assessment_path, destination):
+def export_real(run_id, assessment_path, destination, *, retriever=None, input_protocol=None):
     """Export observed input first; use the separate assessment only for target/metadata."""
     raw, evidence_hashes = real_evidence(run_id)
     case, gate = raw["source"], raw["environment"]
+    if case.get('local_configuration_check'):
+        if input_protocol is None:
+            raise ValueError('Configuration export requires a separately frozen configuration input protocol')
+        from .input_protocol_v5 import checked_retriever
+        if checked_retriever(input_protocol)[0] is not retriever:
+            raise ValueError('Configuration export requires the exact frozen retriever')
     assessment = read_json(assessment_path)
     if assessment.get("run_id") != run_id or assessment.get("evidence_hashes") != evidence_hashes:
         raise ValueError("Assessment is not bound to these exact execution artifacts")
     expected = check_assessment(assessment, raw)
     source = Path(gate["context"]) / "base"
     log = (run_path(run_id) / raw["base"]["stdout"]).read_text(encoding="utf-8")
-    retrieval = retrieve(source, log)
+    retrieval = (retriever or retrieve)(source, log)
     # No repair patch, selected edit, assessment or reference location is supplied to retrieve().
     model_input = {"execution_log": log, "code": retrieval["snippets"]}
     model_input_hash = hashlib.sha256(json.dumps(model_input, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -220,6 +259,18 @@ def export_real(run_id, assessment_path, destination):
                 "reference_sha256": sha256(destination / "reference.json"),
                 "assessment_sha256": sha256(assessment_path), "evidence_hashes": evidence_hashes,
                 "retrieval": {k: v for k, v in retrieval.items() if k != "snippets"}}
+    if case.get('test_reference_policy'):
+        metadata['source_test_reference_policy'] = case['test_reference_policy']
+        metadata['source_test_reference_qualification'] = 'Upstream recovered local expectations; source F2P/P2P absent'
+    if case.get('local_compilation_check'):
+        from .compilation import POLICY
+        metadata['source_test_reference_policy'] = POLICY
+        metadata['source_test_reference_qualification'] = 'Pipeline-owned local compilation smoke, not upstream tests or historical CI'
+    if case.get('local_configuration_check'):
+        from .configuration import POLICY, QUALIFICATION
+        metadata['source_test_reference_policy'] = POLICY
+        metadata['source_test_reference_qualification'] = QUALIFICATION
+        metadata['generator_seed_eligible'] = False
     write_json(destination / "manifest.json", metadata)
     return metadata
 

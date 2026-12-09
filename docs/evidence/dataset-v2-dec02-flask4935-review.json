@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-02T00:34:43+07:00",
+  "records": [
+    {
+      "sample_id": "pallets__flask-4935",
+      "run_id": "reproduce-20261201T173122559469Z",
+      "role": "train",
+      "repo": "pallets/flask",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        453,
+        454,
+        455
+      ],
+      "patch_sha256": "4fb3172b31e47b7f9598d0de988cfa4d6a2548af4bcfbbbbe59ebfd29bcdad99",
+      "test_patch_sha256": "772cb8c7b196cb2a87894b6726f77c0e4308eaca913a4dad39365338f3233a1b",
+      "assessment": {
+        "run_id": "reproduce-20261201T173122559469Z",
+        "evidence_hashes": {
+          "manifest.json": "ac960e5d3da444cd3008fe184eb8eb9ba9e0daea38e8ef01b010a586ec00929a",
+          "license-evidence.json": "044981a041a68818b04afd959430fa14604b0dfd3b57e0b2cab577d224890518",
+          "historical-base.stdout.txt": "2f76185659bca62b2cf48b6f3a8d0591c4b429b6cd391c4f10b676f04c64f653",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "0b7e6489ab28e8cd4cc417c9b567f1228861c43419a9c1d52cea4b65d30e99a9",
+          "historical-fixed.stdout.txt": "f7520d06120b3b32b712e203685863f89901d98e8752619fa6486b219e197d84",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "865fe4cb548379b05ec1d7cfef46a562902e5e6d80c2c8141d98d0474ed1de43"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/flask/blueprints.py",
+            "function": "Blueprint.register"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Nested blueprint registration passes child options without inheriting the parent subdomain or composing it with the child subdomain. The child route is registered for a different host, so requests to the expected nested host return 404. The repair propagates or composes subdomains before registration.",
+        "evidence_reason": "Both exact reference tests get 404 instead of 200 on base (test_blueprints.py:971 and :995) and pass after repair. All 14 reference regressions pass on both versions.",
+        "limitations": "The result describes the pinned local reconstruction. Gold and training use remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

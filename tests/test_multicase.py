@@ -19,6 +19,199 @@ def config(name="example"):
 
 
 class CaseTests(unittest.TestCase):
+    def test_stdlib_distutils_is_explicit_and_runtime_isolation_stays_enabled(self):
+        for value in ["stdlib", "true", 1, None, {"PYTHONPATH": "/host"}]:
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "stdlib_distutils"):
+                multicase.validate_case({**config(), "stdlib_distutils": value})
+        with tempfile.TemporaryDirectory() as tmp:
+            for setting in [None, False, True]:
+                case = config()
+                if setting is not None:
+                    case["stdlib_distutils"] = setting
+                multicase.validate_case(case)
+                calls = []
+                def command(args, folder, name, **kwargs):
+                    calls.append(args)
+                    return {"exit_code": 0, "timed_out": False}
+                with patch.object(multicase, "command", side_effect=command):
+                    multicase.execute(case, {"image_id": "sha256:fixture"}, Path(tmp) / str(setting), "test")
+                args = calls[0]
+                self.assertEqual(args.count("SETUPTOOLS_USE_DISTUTILS=stdlib"), int(setting is True))
+                self.assertIn("--network=none", args)
+                self.assertIn("--read-only", args)
+                self.assertIn("65534:65534", args)
+                self.assertIn("PYTEST_DISABLE_PLUGIN_AUTOLOAD=1", args)
+                self.assertEqual(calls[-1][:3], ["docker", "rm", "-f"])
+
+    def test_conflicting_bootstrap_pins_fail_before_build(self):
+        case = config()
+        case['pytest_version'] = '6.2.5'
+        multicase.check_bootstrap_pins({**case, 'dependencies': multicase.bootstrap_dependencies(case)})
+        for requirement in ['setuptools==57.5.0', 'wheel==0.37.1', 'pytest==7.4.4']:
+            with self.subTest(requirement=requirement), self.assertRaisesRegex(ValueError, 'bootstrap pin'):
+                multicase.check_bootstrap_pins({**case, 'dependencies': [requirement]})
+        multicase.check_bootstrap_pins({**case, 'dependencies': ['setuptools-scm==7.0.5']})
+        historical = {**case, 'dependencies': ['setuptools==57.5.0']}
+        multicase.validate_case(historical)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_json(root / 'cases/example/case.json', historical)
+            from ci_demo import common
+            with patch.object(common, 'ROOT', root):
+                self.assertEqual(common.case_config('example'), historical)
+            with patch.object(multicase, 'checked') as command:
+                with self.assertRaisesRegex(ValueError, 'bootstrap pin'):
+                    multicase.prepare_case(historical, root / 'evidence')
+                command.assert_not_called()
+                self.assertFalse((root / 'evidence').exists())
+
+    def test_pinned_git_fixture_is_self_contained_and_detects_tampering(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);repo=root/'repo';repo.mkdir();work=root/('long-path-'+160*'a');work.mkdir();evidence=root/'evidence';evidence.mkdir()
+            subprocess.run(['git','init',str(repo)],check=True,capture_output=True)
+            (repo/'inert.txt').write_bytes(b'fixture only\n')
+            subprocess.run(['git','-C',str(repo),'add','inert.txt'],check=True,capture_output=True)
+            subprocess.run(['git','-C',str(repo),'-c','user.name=fixture','-c','user.email=fixture@example.invalid',
+                            'commit','-m','inert fixture'],check=True,capture_output=True)
+            revision=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()
+            case={'git_test_fixture':True,'base':revision}
+            guard=Mock()
+            try:metadata=multicase.prepare_git_fixture(case,repo,work,evidence,guard)
+            except RuntimeError:
+                self.fail('\n'.join(p.read_text() for p in evidence.glob('*.stderr.txt')))
+            self.assertEqual(metadata['commit'],revision)
+            self.assertFalse((work/'fixture.git/objects/info/alternates').exists())
+            self.assertFalse((work/'fixture.git/hooks').exists())
+            gate={'context':str(work),'git_test_fixture':metadata}
+            multicase.check_git_fixture(case,gate)
+            self.assertEqual(guard.call_count,4)
+            (work/'fixture.git/config').write_text('tampered',encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'fixture changed'):multicase.check_git_fixture(case,gate)
+            with self.assertRaises(ValueError):multicase.check_git_fixture(case,{'context':str(work)})
+
+    def test_git_fixture_recipe_scope_and_docker_readonly_location(self):
+        case=config();case.update(repo_url='https://github.com/gitpython-developers/GitPython',system_tools=['git'],git_test_fixture=True,install_project=False)
+        multicase.validate_case(case)
+        for changes in [{'repo_url':'https://github.com/example/repo'},{'system_tools':[]},{'git_test_fixture':'../host.git'}]:
+            with self.subTest(changes=changes),self.assertRaises(ValueError):multicase.validate_case({**case,**changes})
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);evidence=root/'evidence';evidence.mkdir()
+            def export(repo,revision,destination,*args):
+                for name in ['package/api.py','tests/test_api.py']:
+                    p=destination/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('# inert\n')
+                return {}
+            def checked(args,folder,name,**kwargs):
+                if name=='image-inspect':
+                    identity=args[-1].split(':')[-1]
+                    write_json(folder/'image.json',[{'Id':'sha256:fixture','Config':{'Labels':{'it5417.case':identity}}}])
+                return {'stdout':'image.json'}
+            metadata={'commit':case['base'],'inventory':{},'runtime_path':'/fixtures/source.git'}
+            with patch.object(multicase,'CACHE',root/'cache'),patch.object(multicase,'export_commit',side_effect=export), \
+                    patch.object(multicase,'checked',side_effect=checked),patch.object(multicase,'prepare_git_fixture',return_value=metadata):
+                gate=multicase.prepare_case(case,evidence)
+            dockerfile=(Path(gate['context'])/'Dockerfile').read_text()
+            self.assertIn('COPY fixture.git /fixtures/source.git',dockerfile)
+            self.assertIn('safe.directory /fixtures/source.git',dockerfile)
+            self.assertNotIn('safe.directory *',dockerfile)
+            self.assertIn('GIT_PYTHON_TEST_GIT_REPO_BASE=/fixtures/source.git',dockerfile)
+            self.assertIn('USER 65534:65534',dockerfile)
+            self.assertEqual(gate['git_test_fixture'],metadata)
+
+    def test_swe_option_mapping_checks_every_member_of_an_official_canonical_group(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp);file=folder/'report.xml'
+            result={'junit':file.name,'timed_out':False}
+            file.write_text('<testsuite><testcase classname="tests.test_utils.TestPaths" name="test_path[/source/base/tests/example.py]"/></testsuite>')
+            target='tests/test_utils.py::TestPaths::test_path[/example.py]'
+            self.assertFalse(multicase.resolve_targets(result,folder,[target],'pass')[0])
+            ok,rows=multicase.resolve_targets(result,folder,[target],'pass','swebench_pytest_options')
+            self.assertTrue(ok);self.assertEqual(rows[0]['resolved_name'],'test_path[/source/base/tests/example.py]')
+            file.write_text('<testsuite><testcase classname="tests.test_utils.TestPaths" name="test_path[/source/a/example.py]"/><testcase classname="tests.test_utils.TestPaths" name="test_path[/source/b/example.py]"/></testsuite>')
+            ok,rows=multicase.resolve_targets(result,folder,[target],'pass','swebench_pytest_options')
+            self.assertTrue(ok);self.assertEqual(len(rows[0]['resolved_names']),2)
+            file.write_text('<testsuite><testcase classname="tests.test_utils.TestPaths" name="test_path[/source/a/example.py]"/><testcase classname="tests.test_utils.TestPaths" name="test_path[/source/b/example.py]"><failure>fixture</failure></testcase></testsuite>')
+            self.assertFalse(multicase.resolve_targets(result,folder,[target],'pass','swebench_pytest_options')[0])
+            file.write_text('<testsuite><testcase classname="tests.test_utils.TestPaths" name="test_path[a space one]"/><testcase classname="tests.test_utils.TestPaths" name="test_path[a space two]"/></testsuite>')
+            truncated='tests/test_utils.py::TestPaths::test_path[a'
+            self.assertTrue(multicase.resolve_targets(result,folder,[truncated],'pass','swebench_pytest_options')[0])
+            for value in ['//server/example.py','/source/*.py','relative/example.py','https://host/example.py']:
+                file.write_text('<testsuite><testcase classname="tests.test_utils.TestPaths" name="test_path['+value+']"/></testsuite>')
+                self.assertFalse(multicase.resolve_targets(result,folder,[target],'pass','swebench_pytest_options')[0])
+
+    def test_swe_whitespace_group_is_strict_and_does_not_fold_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp);file=folder/'report.xml';result={'junit':file.name,'timed_out':False}
+            target='tests/test_api.py::TestAPI::test_url[http://'
+            file.write_text('<testsuite><testcase classname="tests.test_api.TestAPI" name="test_url[http:// bad one]"/><testcase classname="tests.test_api.TestAPI" name="test_url[http:// bad two]"/></testsuite>')
+            self.assertFalse(multicase.resolve_targets(result,folder,[target],'pass')[0])
+            ok,rows=multicase.resolve_targets(result,folder,[target],'pass','swebench_pytest_whitespace')
+            self.assertTrue(ok);self.assertEqual(len(rows[0]['resolved_names']),2)
+            file.write_text('<testsuite><testcase classname="tests.test_api.TestAPI" name="test_url[http:// bad one]"/><testcase classname="tests.test_api.TestAPI" name="test_url[http:// bad two]"><failure>fixture</failure></testcase></testsuite>')
+            self.assertFalse(multicase.resolve_targets(result,folder,[target],'pass','swebench_pytest_whitespace')[0])
+            file.write_text('<testsuite><testcase classname="tests.test_api.TestAPI" name="test_path[/source/base/example.py]"/></testsuite>')
+            shortened='tests/test_api.py::TestAPI::test_path[/example.py]'
+            self.assertFalse(multicase.resolve_targets(result,folder,[shortened],'pass','swebench_pytest_whitespace')[0])
+            self.assertTrue(multicase.resolve_targets(result,folder,[shortened],'pass','swebench_pytest_options')[0])
+
+    def test_swe_whitespace_recipe_requires_original_references_and_known_parser(self):
+        case={**config(),'source_kind':'swebench','source_id_matching':'swebench_pytest_whitespace',
+              'repo_url':'https://github.com/marshmallow-code/marshmallow'}
+        multicase.validate_case(case)
+        for change in [{'source_kind':'aidev'}, {'repo_url':'https://github.com/example/project'},
+                       {'test_reference_policy':'upstream_pr_recovered_v1'}]:
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                multicase.validate_case({**case,**change})
+
+    def test_pinned_license_markdown_and_apache_still_reject_missing_or_wrong_family(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "missing"):
+                multicase.pinned_license(base, "Apache-2.0")
+            license_file = base / "LICENSE.md"
+            license_file.write_text("Apache License\nVersion 2.0", encoding="utf-8")
+            result = multicase.pinned_license(base, "Apache-2.0")
+            self.assertEqual(result["path"], "LICENSE.md")
+            self.assertEqual(result["sha256"], multicase.sha256(license_file))
+            for declared in ("MIT", "unknown"):
+                with self.assertRaisesRegex(ValueError, "does not match"):
+                    multicase.pinned_license(base, declared)
+            license_file.write_text("Redistribution and use in source and binary forms", encoding="utf-8")
+            self.assertEqual(multicase.pinned_license(base, "BSD-3-Clause")["declared_license"], "BSD-3-Clause")
+            license_file.write_text("This is free and unencumbered software released into the public domain.", encoding="utf-8")
+            self.assertEqual(multicase.pinned_license(base, "Unlicense")["declared_license"], "Unlicense")
+
+    def test_recovered_local_regression_uses_explicit_nodes_and_retains_dataset_reference_format(self):
+        for recovered in [False,True]:
+            with self.subTest(recovered=recovered),tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);folder=root/'run';folder.mkdir()
+                for role,failure in [('base','<failure type="AssertionError">fixture</failure>'),('head','')]:
+                    (folder/(role+'.xml')).write_text('<testsuite><testcase classname="tests.test_api.TestAPI" name="test_regression">'+failure+'</testcase><testcase classname="tests.test_api.TestAPI" name="test_control"/></testsuite>')
+                fail=['tests/test_api.py::TestAPI::test_regression'];passed=['tests/test_api.py::TestAPI::test_control']
+                case={**config(),'source_kind':'swebench','fail_to_pass':fail,'pass_to_pass':passed}
+                if recovered:
+                    case.update(test_reference_policy='upstream_pr_recovered_v1',fail_to_pass=[],pass_to_pass=[],
+                                local_expected_failures=fail,local_expected_passes=passed)
+                outcomes=[{'exit_code':1,'timed_out':False,'container_removed':True,'junit':'base.xml'},
+                          {'exit_code':0,'timed_out':False,'container_removed':True,'junit':'head.xml'}]
+                with patch.object(multicase,'CACHE',root/'cache'), \
+                     patch.object(multicase,'prepare_case',return_value={'case_hash':'fixture'}), \
+                     patch.object(multicase,'execute',side_effect=outcomes), \
+                     patch('ci_demo.upstream_tests.provenance',return_value={}):
+                    result=multicase.reproduce_case(case,folder)
+                self.assertTrue(result['historical_supported'])
+                key='local_test_resolution' if recovered else 'source_test_resolution'
+                self.assertEqual(len(result[key]),4)
+                if recovered:self.assertNotIn('source_test_resolution',result)
+                # An unrelated failure cannot substitute for the selected regression.
+                (folder/'base.xml').write_text('<testsuite><testcase classname="tests.test_api.TestAPI" name="test_regression"/><testcase classname="tests.test_api.TestAPI" name="test_control"><failure type="AssertionError">unrelated</failure></testcase></testsuite>')
+                with patch.object(multicase,'CACHE',root/'cache'), \
+                     patch.object(multicase,'prepare_case',return_value={'case_hash':'fixture'}), \
+                     patch.object(multicase,'execute',side_effect=outcomes), \
+                     patch('ci_demo.upstream_tests.provenance',return_value={}):
+                    result=multicase.reproduce_case(case,folder)
+                self.assertFalse(result['historical_supported'])
+
     def test_parameter_node_separators_are_literal_parameter_content(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -239,11 +432,32 @@ class CaseTests(unittest.TestCase):
     def test_patch_applies_to_export_not_outer_repository(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); tree = root / "export"; tree.mkdir(); evidence = root / "evidence"; evidence.mkdir()
-            (tree / "fixture.txt").write_text("before\n")
+            (tree / "fixture.txt").write_bytes(b"before\n")
             patch_file = root / "fix.patch"
-            patch_file.write_text("--- a/fixture.txt\n+++ b/fixture.txt\n@@ -1 +1 @@\n-before\n+after\n")
-            multicase.apply_patch_file(tree, patch_file, evidence, "fixture-patch", None)
-            self.assertEqual((tree / "fixture.txt").read_text(), "after\n")
+            patch_file.write_bytes(b"--- a/fixture.txt\n+++ b/fixture.txt\n@@ -1 +1 @@\n-before\n+after\n")
+            with patch.dict('os.environ',{'GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'core.autocrlf','GIT_CONFIG_VALUE_0':'true'}):
+                multicase.apply_patch_file(tree, patch_file, evidence, "fixture-patch", None)
+            self.assertEqual((tree / "fixture.txt").read_bytes(), b"after\n")
+
+    def test_archive_and_patch_preserve_blob_bytes_under_host_crlf_configuration(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);repo=root/'repo';repo.mkdir();evidence=root/'evidence';evidence.mkdir()
+            subprocess.run(['git','init',str(repo)],check=True,capture_output=True)
+            subprocess.run(['git','-C',str(repo),'config','core.autocrlf','false'],check=True,capture_output=True)
+            (repo/'fixture.txt').write_bytes(b'before\n')
+            subprocess.run(['git','-C',str(repo),'add','fixture.txt'],check=True,capture_output=True)
+            subprocess.run(['git','-C',str(repo),'-c','user.name=fixture','-c','user.email=fixture@example.invalid',
+                            'commit','-m','inert software fixture'],check=True,capture_output=True)
+            revision=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()
+            subprocess.run(['git','-C',str(repo),'config','core.autocrlf','true'],check=True,capture_output=True)
+            tree=root/'export'
+            multicase.export_commit(repo,revision,tree,evidence,'fixture-base',None)
+            self.assertEqual((tree/'fixture.txt').read_bytes(),b'before\n')
+            patch_file=root/'fix.patch';patch_file.write_bytes(b'--- a/fixture.txt\n+++ b/fixture.txt\n@@ -1 +1 @@\n-before\n+after\n')
+            with patch.dict('os.environ',{'GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'core.autocrlf','GIT_CONFIG_VALUE_0':'true'}):
+                multicase.apply_patch_file(tree,patch_file,evidence,'fixture-fix',None)
+            self.assertEqual((tree/'fixture.txt').read_bytes(),b'after\n')
 
     def test_validation_rejects_unsafe_or_unapproved_cases(self):
         multicase.validate_case(config())

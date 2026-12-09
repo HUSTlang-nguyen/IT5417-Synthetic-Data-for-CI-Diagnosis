@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-02T00:31:12+07:00",
+  "records": [
+    {
+      "sample_id": "psf__requests-5087",
+      "run_id": "reproduce-20261201T172858283399Z",
+      "role": "test",
+      "repo": "psf/requests",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        828,
+        830
+      ],
+      "patch_sha256": "7141ba699611d84daa0d55f68e4ff34f4ac671648df520ca7d88ed9bfa2902d2",
+      "test_patch_sha256": "5afda3f819068965ad146bbff4c8b30550d626fe21ea797f6a5e202858c91d5f",
+      "assessment": {
+        "run_id": "reproduce-20261201T172858283399Z",
+        "evidence_hashes": {
+          "manifest.json": "9f8029ccee44f7354553d0320814d7bc3dbbbdc9c6295a10e43155d0d1e9e94c",
+          "license-evidence.json": "d0ea769aa926c43853126c1745c182807ade91e45be5fbec1a6b770054c6dd18",
+          "historical-base.stdout.txt": "519b4a5007bd4e9ca88e05142c8c7c646a3c3d3ff549e70c4ac8c562f216aa42",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "2eef99ee9ce9a9dfee21c40c0de19d6f194432b2d764bbedca161409a929ea3a",
+          "historical-fixed.stdout.txt": "c4341faeae61b35b591767dde4290affe38bc0138b095be5d157de4f6c1c3672",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "49d5794e2128d5fe25fc93377bf64f480a4ed35505e07b987b5547ec557d2bac"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "requests/models.py",
+            "function": "Response.content"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The first stream error is raised but not stored on Response. A second property access reads the already exhausted stream and caches empty bytes, hiding the earlier read error. The repair retains the error and raises it again.",
+        "evidence_reason": "The exact loopback-only source test catches a second content read returning empty bytes on base and observes the expected error after repair. All seven regression references match in both versions.",
+        "limitations": "The local reconstruction covers the supplied repeated content-read behavior. Gold and training use remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

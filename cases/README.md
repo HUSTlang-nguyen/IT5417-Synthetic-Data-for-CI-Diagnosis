@@ -1,10 +1,20 @@
 # Danh mục case và profile
 
+[Plan86 first-trial hiện hành](../data-manifests/dataset-v2-provided-reference-final86-plan.json) thay86recipe chưa chạy của plan93;7lượt đã chạy giữ nguyên. [Receipt đối chiếu hash/source/test](../docs/evidence/dataset-v2-provided-rest86-preparation-supersession.json). Các folder `provided-rest` chưa chạy là metadata lịch sử, không cộng vào số thử. [Marshmallow1524-r1](../data-manifests/dataset-v2-marshmallow1524-whitespace-r1-plan.json) là đúng một lượt hiệu chỉnh đối chiếu ID theo parser nguồn, không phải case nguồn mới.
+
+[Lô AIDev cú pháp5case](../data-manifests/dataset-v2-aidev-syntax-licensed-plan.json): role ghim trước chạy, compile-only trong Docker; [5đạt/4chưađạt bước giấy phép](../docs/evidence/dataset-v2-aidev-syntax-licensed-preparation.json). Trạng thái thực thi không suy ra từ số folder.
+
+V2 mới: [lô100 có test tham chiếu nguồn](../data-manifests/dataset-v2-provided-reference100-plan.json), [audit kết quả](../docs/evidence/dataset-v2-provided100-execution-summary.json), và [case backend cấu hình](aidev-3985713186-ds2-backend/case.json). Case cấu hình chỉ kiểm tra nạp backend local trong Docker; không phải seed sinh hoặc kiểm thử chức năng. Số liệu hiện hành xem [snapshot](../data-manifests/dataset-v2-status.json).
+
 Mỗi thư mục con chứa `case.json`; source checkout, weights và raw runs ở cache/runtime bị ignore. `-r1` là profile hiệu chỉnh của cùng case nguồn, không phải PR mới.
+
+Dataset v2: [wave train114](../data-manifests/dataset-v2-wave2-interleaved.json), [heldout5](../data-manifests/dataset-v2-heldout-wave2.json) và [heldout23 đã chuẩn bị](../data-manifests/dataset-v2-heldout-wave3.json). Case/profile là recipe, không phải số mẫu đạt. [Snapshot hiện tại](../data-manifests/dataset-v2-status.json) tách unique source, profiles, strict reproduction và curation; không cộng số folder để báo dữ liệu train.
+
+Các lô bổ sung: [GitPython2](../data-manifests/dataset-v2-gitpython-two-plan.json), [profile sửa plugin](../data-manifests/dataset-v2-gitpython-two-r1-plan.json), [pip4 first-trial](../data-manifests/dataset-v2-pip-four-first-trial-plan.json) và [pip9050 sửa môi trường](../data-manifests/dataset-v2-pip9050-r1-plan.json). Bốn recipe pip `-ds2-upstream` chỉ là bản chuẩn bị chưa chạy, đã được thay bởi `-ds2-unit` trước thí nghiệm; [truy vết](../docs/evidence/dataset-v2-pip-four-first-trial-lineage.json) giữ hash và lý do, không tính thành profile đã thử. Review tập trung ở [dữ liệu v2](../docs/dataset-v2-new-data-review.md).
 
 Dataset v1 thêm 443 ứng viên `-ds1` trong [manifest ghim](../data-manifests/dataset-v1-plan.json), cùng các profile `-env2` trong [recipe correction](../data-manifests/dataset-v1-plan-env2.json). Đây là cấu hình ứng viên, không phải mọi case đã chạy hoặc đạt. Profile hiệu chỉnh giữ cùng `source_case_id`; không cộng chúng thành case lỗi độc lập. Xem [dataset card](../docs/dataset-card.md) và checkpoint experiment để biết trạng thái thật. Bảng dưới chỉ liệt kê các cohort lịch sử W1/expansion.
 
-Pool hiện hành có **525 source identities** trong [manifest SCM-ready](../data-manifests/dataset-v1-plan-scm-ready.json): 300 train/100 validation/125 test. Manifest env-ready468 là checkpoint lịch sử. File `-extra`, `-env2`, `-deps`, `-r1` biểu diễn lựa chọn/profile/version recipe khác nhau; `source_case_id` mới là khóa nguồn để tránh cộng trùng. Manifest cũ và profile lỗi vẫn giữ nguyên. Số ứng viên khác số tái hiện được hoặc được chọn vào dataset; xem checkpoint đầu [dataset card](../docs/dataset-card.md).
+Pool v1 có **525 source identities** trong [manifest SCM-ready](../data-manifests/dataset-v1-plan-scm-ready.json): 300 train/100 validation/125 test. Manifest env-ready468 là checkpoint lịch sử. File `-extra`, `-env2`, `-deps`, `-r1` biểu diễn lựa chọn/profile/version recipe khác nhau; `source_case_id` mới là khóa nguồn để tránh cộng trùng. Manifest cũ và profile lỗi vẫn giữ nguyên. Số ứng viên khác số tái hiện được hoặc được chọn vào dataset; xem checkpoint đầu [dataset card](../docs/dataset-card.md).
 
 | Profile | Case nguồn | Cohort | Trạng thái thật |
 |---|---|---|---|

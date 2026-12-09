@@ -14,8 +14,13 @@ def freeze_plan(experiment, path):
     destination = experiment.folder / ("source-plan-lock.json" if path.name == "dataset-v1-plan.json" else "source-plan-lock-" + path.stem + ".json")
     plan = read_json(path)
     identities = [row["case_id"] for row in plan["selected"]]
-    if len(identities) != len(set(identities)) or plan["targets"]["real"] != 250:
+    from .data_study import DataStudy
+    target = 1000 if isinstance(experiment, DataStudy) else 250
+    if len(identities) != len(set(identities)) or plan["targets"]["real"] != target:
         raise ValueError("Duplicate profile or changed real-data target")
+    if isinstance(experiment, DataStudy):
+        from .source_roles import validate_plan_sources
+        expected_sources = validate_plan_sources(read_json(experiment.manifest), plan)
     if destination.exists():
         locked = read_json(destination)
         if locked["plan_sha256"] != sha256(path):
@@ -25,6 +30,8 @@ def freeze_plan(experiment, path):
         for row in plan["selected"]:
             identity = row["case_id"]
             case = case_config(identity)
+            if row.get('case_sha256') and row['case_sha256'] != sha256(ROOT / 'cases' / identity / 'case.json'):
+                raise ValueError('Prepared recipe changed before source lock')
             if (case["experiment_role"] != row["role"] or plan["repo_roles"].get(row["repo"]) != row["role"]
                     or case["repo_url"] != "https://github.com/" + row["repo"]
                     or case["source_case_id"] != row["source_case_id"]):
@@ -35,6 +42,12 @@ def freeze_plan(experiment, path):
     for row in plan["selected"]:
         identity = row["case_id"]
         case = case_config(identity)
+        if isinstance(experiment, DataStudy):
+            expected = expected_sources[row['source_case_id']]
+            if case['base'] != expected['base_commit'] or case['dataset_revision'] != expected['source_revision']:
+                raise ValueError('Case commit/revision differs from frozen source cohort')
+            if case.get('source_kind') == 'aidev' and case['head'] != expected.get('upstream_head'):
+                raise ValueError('AIDev head differs from frozen upstream commit')
         hashes = locked["cases"][identity]
         if sha256(ROOT / "cases" / identity / "case.json") != hashes["case_sha256"]:
             raise ValueError("Frozen case changed: " + identity)
@@ -83,6 +96,7 @@ def summary(experiment, plan):
 
 
 def reproduce(experiment, plan, *, limit=None):
+    from .data_study import DataStudy
     processed = 0
     with batch_lock(experiment.folder / "reproduction-worker.lock"):
         uncertain = [name for name, record in read_json(experiment.manifest).get("operations", {}).items()
@@ -97,23 +111,43 @@ def reproduce(experiment, plan, *, limit=None):
                     raise RuntimeError("Uncertain interrupted operation; inspect artifacts, do not replay: " + operation)
                 continue
             counts = summary(experiment, plan)["by_role"][row["role"]]
-            if counts.get("strict_reproduced", 0) >= plan["targets"][row["role"]]:
+            # V2 still needs fault curation, deduplication and class/repository quotas.
+            if not isinstance(experiment, DataStudy) and counts.get("strict_reproduced", 0) >= plan["targets"][row["role"]]:
                 continue
             state = read_json(experiment.manifest)
             if any((r.get("result") or {}).get("historical_supported") and
                    case_config(r["artifacts"]["case_id"])["source_case_id"] == row["source_case_id"]
                    for name, r in state.get("operations", {}).items() if name.startswith("real-")):
                 continue
+            if isinstance(experiment, DataStudy):
+                profiles = [r for name, r in state.get('operations', {}).items() if name.startswith('real-')
+                            and case_config(r['artifacts']['case_id'])['source_case_id'] == row['source_case_id']]
+                if len(profiles) >= 2:
+                    raise BudgetStop('Only one environment correction is allowed per source case')
+                if profiles:
+                    correction = case_config(row['case_id'])
+                    reason = correction.get('environment_correction')
+                    if (correction.get('profile_parent_case_id') != profiles[0]['artifacts']['case_id']
+                            or not isinstance(reason, str) or not reason.strip()):
+                        raise ValueError('Environment correction needs its exact parent and recorded reason')
             if limit is not None and processed >= limit:
                 break
             experiment.reserve(operation, "real_reproduction", timeout=1200)
             folder = new_run("reproduce")
             experiment.attach(operation, run_id=folder.name, case_id=row["case_id"], role=row["role"])
             experiment.attach(operation, implementation_sha256=sha256(multicase.__file__))
+            if isinstance(experiment, DataStudy):
+                from . import data_study, source_roles
+                experiment.attach(operation, budget_guard_sha256=sha256(data_study.__file__),
+                                  orchestration_sha256=sha256(__file__),
+                                  source_role_policy_sha256=sha256(source_roles.__file__))
 
             def guard(name):
                 timeout = 1200 if name == "docker-build" else 300 if name.startswith("historical-") else 180
-                experiment.check("real_reproduction", timeout=timeout)
+                if isinstance(experiment, DataStudy) and name != 'docker-build' and not name.startswith('historical-'):
+                    experiment.check_prepare_step(timeout=timeout)
+                else:
+                    experiment.check("real_reproduction", timeout=timeout)
 
             print(row["role"], row["case_id"], folder.name, "started", flush=True)
             try:
@@ -135,11 +169,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, help="Maximum new cases this invocation; completed cases are skipped")
     parser.add_argument("--plan", default="data-manifests/dataset-v1-plan.json", help="Explicit immutable source/profile plan")
+    parser.add_argument('--study-v2', action='store_true', help='Use the separate dataset-v2 study and limits')
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
-    experiment = active_experiment()
-    with batch_lock(experiment.lock, wait_seconds=30):
+    if args.study_v2:
+        from .data_study import DataStudy
+        from .common import CACHE
+        experiment = DataStudy(read_json(CACHE / 'dataset-v2-active.json')['run_id'])
+    else:
+        experiment = active_experiment()
+    with batch_lock(experiment.lock, wait_seconds=experiment.metadata_lock_wait_seconds):
         plan = freeze_plan(experiment, ROOT / args.plan)
     plan["_locked_plan_sha256"] = sha256(ROOT / args.plan)
     try:

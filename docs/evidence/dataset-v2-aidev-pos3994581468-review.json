@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-11-30T20:13:58+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3994581468",
+      "run_id": "reproduce-20261130T131203284684Z",
+      "role": "train",
+      "repo": "rovinlr/POS_factura_electronica",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        1095
+      ],
+      "patch_sha256": "b233865090b061a490db71fed92e31fdcbc960fecd6b3a56f9dc8552d999ec97",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T131203284684Z",
+        "evidence_hashes": {
+          "manifest.json": "37a43f81e7c59f2e9634258cb98c1e516c70cd23482c2c48a30f347809d9c4ca",
+          "license-evidence.json": "0e50870e8136c0537ef7ef31d3598470654646e053563bfdf5951f8b74322fc0",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "88433362fa6eece7f23c379f85579f13a587baec3cc0157e4b34dd7cebb1e31c",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "c78193c79fb6b06f44585e14e773aaef0230fae408d9dd7d78ea0773ef98d91e",
+          "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "e326e628b41538cf278794baad486fff9c70ab085a4f7beca7e3a9633f98f813"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "cr_pos_einvoice/models/pos_order.py",
+            "function": "PosOrder._cr_build_virtual_move"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "cr_pos_einvoice/models/pos_order.py",
+            "function": "PosOrder._cr_build_virtual_move"
+          }
+        ],
+        "mechanism": "The refund conditional is indented by seven spaces inside a method body whose outer indentation requires eight. The parser cannot match its indentation to a previous level. The repair adds one leading space.",
+        "evidence_reason": "The base harness reports IndentationError on production line 1095, and the repaired file passes the same Docker compile test. The qualified method definition precedes the faulty line and its prefix is unchanged.",
+        "limitations": "Local Python 3.11 compilation only. Odoo behavior and the identity of whoever authored the faulty line were not tested.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

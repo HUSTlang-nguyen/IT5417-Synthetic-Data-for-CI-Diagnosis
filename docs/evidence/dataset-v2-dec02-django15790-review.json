@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-02T08:34:08+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-15790",
+      "run_id": "reproduce-20261202T012110505543Z",
+      "role": "validation",
+      "repo": "django/django",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        53,
+        58,
+        61,
+        64
+      ],
+      "patch_sha256": "a65603185800ad90c357cc17c5e6c9f9f03cb9d6cb82dd1830139721b8cdc33c",
+      "test_patch_sha256": "965e61ca051d3b6e3bc525006120006081c29842796f9ad32bb5b2ad6b4cae46",
+      "assessment": {
+        "run_id": "reproduce-20261202T012110505543Z",
+        "evidence_hashes": {
+          "manifest.json": "014001a25c0343bf556441a193af9f661e67f48c815a471af1af5d46359a37e7",
+          "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+          "historical-base.stdout.txt": "935267d371b7495e70576642a5e9c99ec10b4499ae5b24150df2da050ef15e27",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "296664c8b8b6875b7347eb68d6daf11a244df5155717f5062c9ee0913f8aeef9",
+          "historical-fixed.stdout.txt": "68a43b8356f74e1b3486c9e09044f773e1ed1c671ca6cd2830e643d1a20e63d7",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "1275db8477f125b853c66f4a5ee8e7861e9bfe0213955f47c690ba26eb178688"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/core/checks/templates.py",
+            "function": "check_for_template_tags_with_the_same_name"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The check counts configured and discovered paths in a list. The same path is listed twice when explicitly configured and also discoverable, which triggers the duplicate-name error even though both entries are the same library. Deduplicating paths with a set preserves actual conflicts.",
+        "evidence_reason": "The exact test reports templates.E003 on base for two copies of the same path and expects an empty list. It passes on the repair, and all twelve regressions pass on both revisions.",
+        "limitations": "The original references were exercised in the pinned local SQLite/Pytest reproduction. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

@@ -1,0 +1,157 @@
+{
+  "checked_at": "2026-12-01T02:02:28+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3913700952",
+      "run_id": "reproduce-20261130T185744995062Z",
+      "role": "train",
+      "repo": "TheDrack/Jarvis_Xerife",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        394
+      ],
+      "patch_sha256": "3d744ef837718452064b9dd0020f0aae4dee8a72ebd91a859f9bc4e280d97a91",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T185744995062Z",
+        "evidence_hashes": {
+          "manifest.json": "2c363c7401d283c641488a1cebe82114e18d3144a4694614c1424f7c7b28eab5",
+          "license-evidence.json": "0817091f443226bfae2be5eedadc6385a08b0e926b8c160f0ae10c579e91277d",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "92f46ad556be8363383f288bc2b30497681718e283b03e3db5ddc5110a4fa1fb",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "bdf68b3abc7e9e4565b4b8e45f49dd7b5e69320542391dd8d851431df3a6d0a2",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "b6a5697ae97cf798334b00fe984bddb822ec7a93941e15fa32fc847bab095ffb"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "scripts/auto_fixer_logic.py",
+            "function": "AutoFixer.commit_changes"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "scripts/auto_fixer_logic.py",
+            "function": "AutoFixer.commit_changes"
+          }
+        ],
+        "mechanism": "Python 3.11 rejects the backslash in the f-string replacement field that tries to extract the first line. The repair computes the first line in a separate statement before formatting.",
+        "evidence_reason": "The original file fails the pinned Docker compilation test at line 394. The fixed file passes the same test.",
+        "limitations": "This local check verifies parsing. It does not verify the logging or commit workflow.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3919870927",
+      "run_id": "reproduce-20261130T185912841920Z",
+      "role": "train",
+      "repo": "qq173681019/JericoNewStockSystem",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        16
+      ],
+      "patch_sha256": "60abcb9d0559c165fe4e2d991846d953afa660ae0600af1b3df039ac5a74a35e",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T185912841920Z",
+        "evidence_hashes": {
+          "manifest.json": "90fd889944655f5a9ff23ba356b4f345ae0cb90689dcc61fedcf3e31e3288a9a",
+          "license-evidence.json": "5c2a49698af2a4943cd5ecc233513e936e251d6148e79bc5e1d4bd9afa22970a",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "27bf6b0b5d1df7517f32b798c986d14ce0e31aeec7b516def7869e06f09deb57",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "76d509017d18994b5bb46f0728cbdb85d0979baeb7f33ee081230704c9c69a67",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "95f7a1f70489e65bb3018f2d25238b17f78d4c77a0e52c023a324aa90c7753e2"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "app.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The entry point contains duplicated staging text and code. The later triple-quote opens an unterminated literal, so Python cannot compile the module. The repair consolidates the import and docstring into one entry point.",
+        "evidence_reason": "The original file fails the pinned Docker compilation test at line 16. The fixed file passes the same test.",
+        "limitations": "This local check verifies parsing. It does not verify Flask deployment or application startup.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-4061200189",
+      "run_id": "reproduce-20261130T190102825825Z",
+      "role": "train",
+      "repo": "DO1FFE/meshcore-network-monitor",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        325
+      ],
+      "patch_sha256": "505b897cb360f1b9e3a9e748f47d165e64c2bb5fd329850f60d3f041bbfe8363",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T190102825825Z",
+        "evidence_hashes": {
+          "manifest.json": "b476e4f72b829501cdfbafae4925c7f0a7df17cfeb53d4ff1f813944bed58bd3",
+          "license-evidence.json": "770ae5fcfe219228268acb923000fdd66dd7b9d1b7948951306a773538dcdd6a",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "9ca106822dd3f7fe912797c5553cdf43ef5801429212222dd3fb2e0313c52bf7",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "e52bd5a254667625bede7e41a02cd45e44c72752311b28fb6e2a6c91654b1d52",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "e27795e89e722e03ead0ba068211ae66d2ab0c653aa84a24841d75dcf5a7f3c9"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "scripts/meshcore_advert_server.py",
+            "function": "Datenbank._event_schluessel"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "scripts/meshcore_advert_server.py",
+            "function": "Datenbank._event_schluessel"
+          }
+        ],
+        "mechanism": "The f-string reuses its surrounding double quote for empty-string literals inside the replacement fields. The pinned Python 3.11 parser rejects the expression. The repair uses single quotes for the two inner literals.",
+        "evidence_reason": "The original file fails the pinned Docker compilation test at line 325. The fixed file passes the same test.",
+        "limitations": "This local check verifies parsing. It does not verify the event handling or network behavior.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}
