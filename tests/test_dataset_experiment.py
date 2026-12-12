@@ -11,6 +11,33 @@ from ci_demo.experiment import Experiment
 
 
 class DatasetExperimentTests(unittest.TestCase):
+    def test_parallel_trial_drains_both_slots_before_repeated_failure_stop(self):
+        from threading import Barrier
+        from ci_demo.batch import BudgetStop
+        from ci_demo.data_study import DataStudy
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            experiment = Mock(spec=DataStudy)
+            experiment.folder = root
+            experiment.manifest = root / "manifest.json"
+            write_json(experiment.manifest, {"operations": {}})
+            plan = {"selected": [{"case_id": f"case-{i}", "source_case_id": f"source-{i}", "role": "train"}
+                                 for i in range(3)]}
+            overlap = Barrier(2, timeout=4)
+
+            def reconstruct(case, folder, guard):
+                overlap.wait()
+                return {"status": "environment_error", "error": "same fixture failure"}
+
+            with patch("ci_demo.dataset_experiment.case_config", side_effect=lambda case_id: {
+                    "source_case_id":case_id,"experiment_role":"train","repo_url":"https://github.com/example/repo"}), \
+                    patch("ci_demo.dataset_experiment.new_run", side_effect=[root/"first", root/"second"]), \
+                    patch("ci_demo.dataset_experiment.multicase.reproduce_case", side_effect=reconstruct):
+                with self.assertRaisesRegex(BudgetStop, "Repeated infrastructure failure"):
+                    reproduce(experiment, plan, workers=2, checkpoint=lambda **event: None)
+            self.assertEqual(experiment.reserve.call_count, 2)
+            self.assertEqual(experiment.finish.call_count, 2)
+
     def test_v2_raw_success_target_does_not_replace_curated_quota(self):
         from ci_demo.data_study import DataStudy
         for cls, expected_calls in [(Experiment, 0), (DataStudy, 1)]:
@@ -66,12 +93,18 @@ class DatasetExperimentTests(unittest.TestCase):
     def test_v2_full_storage_checks_remain_at_each_build_and_test_boundary(self):
         from ci_demo.data_study import DataStudy
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);write_json(root/'manifest.json',{'operations':{}})
+            root = Path(tmp).resolve()
+            external = root / "runtime"
+            contexts = external / "case-contexts"
+            contexts.mkdir(parents=True)
+            write_json(root/"manifest.json", {"operations": {}, "runtime_storage_root": str(external),
+                                              "artifact_baseline": [{"path": str(external), "bytes": 0}]})
             experiment=Mock(spec=DataStudy)
             experiment.folder=root;experiment.manifest=root/'manifest.json';experiment.lock=root/'lock'
             plan={'selected':[{'case_id':'fixture','role':'train'}],'targets':{'train':1}}
             result={'by_role':{'train':{}}}
-            def reconstruct(case,folder,guard):
+            def reconstruct(case,folder,guard,*,context_root):
+                self.assertEqual(context_root, contexts)
                 for name in ['source-init','base-fetch','gold-repair','docker-build','historical-base','historical-head']:
                     guard(name)
                 return {'status':'software_fixture'}

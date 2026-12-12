@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-03T01:18:51+07:00",
+  "records": [
+    {
+      "sample_id": "pallets__flask-4074",
+      "run_id": "reproduce-20261202T181624026375Z",
+      "role": "train",
+      "repo": "pallets/flask",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        257,
+        272,
+        274
+      ],
+      "patch_sha256": "f0c7af037c3f9ab4f0d843f0dc564d2f36e5e7dd4d18c37f76bcca1657da8ad2",
+      "test_patch_sha256": "d5873c5f324cabc31722a9129cd8857d6826c52539eb7cb04a1ebd9084bdc475",
+      "assessment": {
+        "run_id": "reproduce-20261202T181624026375Z",
+        "evidence_hashes": {
+          "manifest.json": "8941d2291855a1fd6e9c9033b655c8789d7b61ee96a66691f2c5b9ace10ccf74",
+          "license-evidence.json": "044981a041a68818b04afd959430fa14604b0dfd3b57e0b2cab577d224890518",
+          "historical-base.stdout.txt": "df216ea1dd89a898137c7c5000dc9a7157a829d112708b8234d0d0e31e7116d0",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "96f6fe23fe065b9c0b6e0c8d5da94bd19290c2a713e20f71e42d3d64e53d9b05",
+          "historical-fixed.stdout.txt": "050b1082add8ac2d8bca0c494956c44a32376c2adfc12390d94140ea7e6f251a",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "510498e79a57f83eed0275eca052180ee55b771002016a21269684794eb67a00"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/flask/blueprints.py",
+            "function": "Blueprint.register"
+          },
+          {
+            "file": "src/flask/blueprints.py",
+            "function": "Blueprint.register_blueprint"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Blueprint.register silently accepts registration of the same blueprint under the same name and validates name collisions using an assertion. Blueprint.register_blueprint blindly appends the child even when it is the same object. The repair introduces explicit registration policies and a self-registration guard.",
+        "evidence_reason": "Base fails the exact duplicate-name test because no UserWarning is emitted and the self-registration test because no ValueError is raised. Both pass on fixed, and all eleven regression references pass on both sides.",
+        "limitations": "The upstream patch spans four files; the locations are limited to the observed registration faults, not the separate request and nested-blueprint changes. Flask 4935 shares the module and one function but covers different nested-subdomain routing behavior. Review semantic grouping before final selection. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

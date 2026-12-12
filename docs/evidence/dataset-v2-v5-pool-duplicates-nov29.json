@@ -1,0 +1,95 @@
+{
+  "checked_at": "2026-11-29T20:17:51+07:00",
+  "pool_audit": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/v5-pool-integrity-and-duplicate-audit-nov29.json",
+    "sha256": "0970c00453d06182711e254fafefdad9f8ad4f7e55b4c1cd4882b633ef092fa5",
+    "counts": {
+      "train": 250,
+      "validation": 10,
+      "test": 15
+    },
+    "repo_counts": {
+      "train": 19,
+      "validation": 6,
+      "test": 3
+    },
+    "label_support": {
+      "train": {
+        "syntax": 8,
+        "dependency/configuration": 2,
+        "logic/value": 178,
+        "API/type": 62
+      },
+      "validation": {
+        "syntax": 4,
+        "logic/value": 6
+      },
+      "test": {
+        "syntax": 1,
+        "logic/value": 10,
+        "API/type": 4
+      }
+    },
+    "independent_source_identities": 275,
+    "exact_duplicate_families": 0,
+    "lexical_clusters": 2,
+    "cross_split_groups": 0
+  },
+  "reviewed_families": [
+    {
+      "family_id": "pylint-dev__astroid-1959-edit-family",
+      "records": [
+        {
+          "sample_id": "pylint-dev__astroid-1959",
+          "run_id": "reproduce-20261112T041823491142Z",
+          "repair_sha256": "790f493e5a04e88feacc740058df07c6f2a95769e70b58979cc6091f86f0aee7",
+          "manifest_sha256": "7c26ca027aa05c240ac8ef86c89a58f44b7deadabf6817e96d38a63af46c2de5",
+          "f2p": [
+            "tests/unittest_raw_building.py::RawBuildingTC::test_module_object_with_broken_getattr"
+          ]
+        },
+        {
+          "sample_id": "pylint-dev__astroid-1962",
+          "run_id": "reproduce-20261124T024342378343Z",
+          "repair_sha256": "790f493e5a04e88feacc740058df07c6f2a95769e70b58979cc6091f86f0aee7",
+          "manifest_sha256": "3668d2bcf6e4479f14ccf639dcb6be8514a912a9920d51996a38fb763aa15e5c",
+          "f2p": [
+            "tests/unittest_raw_building.py::RawBuildingTC::test_module_object_with_broken_getattr"
+          ]
+        }
+      ],
+      "reason": "Identical normalized production edit in InspectBuilder.object_build and the same broken-getattr fail-to-pass node. Both save 11 pass-to-pass references. Different base revisions exercise the same failing attribute probe.",
+      "recommended_representative": "pylint-dev__astroid-1959",
+      "recommendation_rule": "Equivalent saved mechanism and reference scope; select stable lower source identity as tie-break. Neither export is removed.",
+      "status": "duplicate_recommendation_pending_final_selection"
+    },
+    {
+      "family_id": "pylint-dev__astroid-2307-edit-family",
+      "records": [
+        {
+          "sample_id": "pylint-dev__astroid-2307",
+          "run_id": "reproduce-20261124T023556816868Z",
+          "repair_sha256": "807846aa684e16bcf853326197a01a74c5dcc85b9145d548ab4e9c8d49913e00",
+          "manifest_sha256": "96a20c30cd64e09320654663376b71b4b73460b686c02a1e5b1e689cd0058092",
+          "f2p": [
+            "tests/brain/test_typing.py::test_infer_typevar"
+          ]
+        },
+        {
+          "sample_id": "pylint-dev__astroid-2309",
+          "run_id": "reproduce-20261112T040858009664Z",
+          "repair_sha256": "de038037cc5407eb1da092c6c365f5deb612012f8be6d3e023e0da4acabc9e1a",
+          "manifest_sha256": "8e9db2241f18bde036be4a360636cb16f81f418eb09341272c73ab8bfc7029b5",
+          "f2p": [
+            "tests/brain/test_typing.py::test_infer_typevar"
+          ]
+        }
+      ],
+      "reason": "Identical normalized edit in infer_typing_typevar_or_newtype and same TypeVar fail-to-pass node. The invalid dotted class-name inference is the same mechanism across two base revisions.",
+      "recommended_representative": "pylint-dev__astroid-2307",
+      "recommendation_rule": "Equivalent saved mechanism and reference scope; select stable lower source identity as tie-break. Neither export is removed.",
+      "status": "duplicate_recommendation_pending_final_selection"
+    }
+  ],
+  "qualification": "Two confirmed same-mechanism lexical clusters among 275 prototypes. Other semantic-family checks and selection remain pending."
+}

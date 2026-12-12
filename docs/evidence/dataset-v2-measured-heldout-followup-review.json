@@ -1,0 +1,146 @@
+{
+  "checked_at": "2026-11-30T05:43:58+07:00",
+  "records": [
+    {
+      "sample_id": "mwaskom__seaborn-2946",
+      "run_id": "reproduce-20261129T223336789362Z",
+      "role": "validation",
+      "repo": "mwaskom/seaborn",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        481
+      ],
+      "patch_sha256": "0f55b3b8b8aabb27e1e603964b52ef13f949b5c7b2d42298cff216119aa6b0d0",
+      "test_patch_sha256": "361a6c2fe23edc921c07b2b29df85a450e680385ebe24018b11f1313f427a891",
+      "assessment": {
+        "run_id": "reproduce-20261129T223336789362Z",
+        "evidence_hashes": {
+          "manifest.json": "c3ae146893238e15483a7e39248616db4caba2209373e829adde93ecbc4c0963",
+          "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+          "historical-base.stdout.txt": "858c779ecebed26eaf4a3951a92d76b0cd4284768e86726224730d8cfac5e42e",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "b51bcbf4648f36bbf2940f8b66cfb19a4e2eac5958b3a31aff877e200d03ea3c",
+          "historical-fixed.stdout.txt": "e82d077c82f65e9aa98df0b4864d43b9fb02985a18bd6e8790ad04326a56a6c6",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "c0a72966d47545305e8f7f3b9486906e229d3cbaf0435fcf71dd1be127db59a8"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "seaborn/_statistics.py",
+            "function": "EstimateAggregator.__call__"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Delegating the callable estimator to Series.agg permits elementwise handling instead of a single scalar estimate over the whole Series. The repair calls a callable once with the full vector and retains agg for named estimators.",
+        "evidence_reason": "test_custom_func_estimator compares against a scalar minimum, but equality produces a Series and raises its ambiguous-truth ValueError. Base: 1 failed, 58 passed, 1 skipped. Fixed: 59 passed, 1 skipped.",
+        "limitations": "The saved local test exercises this estimator and dependency combination. It does not establish original CI history.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "pydata__xarray-7229",
+      "run_id": "reproduce-20261129T223524274574Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        1863,
+        1866
+      ],
+      "patch_sha256": "325a43d8995a3ee5fea4add7d01122f87b41ea33938ab458402e1e07e492197b",
+      "test_patch_sha256": "052d1964b51fbbf3aa4869b22bf97f6c2fc4afd6b7d14255fad74e4f46480977",
+      "assessment": {
+        "run_id": "reproduce-20261129T223524274574Z",
+        "evidence_hashes": {
+          "manifest.json": "4ff489c8bb67201c29a1e0e28f59c37da6630c4c00f9b5f63679f45def17291c",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "cec17c2b2c0a7e3183d26973cc018e63de138ff5703ed8d166f4d739e63a9f40",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "3e97384fd22c88a82f8186ff6059c8b2263d0d4029993bc91fe6684b3a5bcdfe",
+          "historical-fixed.stdout.txt": "f97fdd4225f7b309565a623685ae047a4294908cfb7df29717a4e95288c6fdbe",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "ed5d7724c9306c95f0034956a7710447ce386ef89464a7e67c38c1f6b6c1d5e1"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/computation.py",
+            "function": "where"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "With keep_attrs=True, where supplies the top-level attributes of x as a single merge callback, so the coordinate receives x's top-level value instead of its own attributes. The repair copies metadata from x separately for the result, variables and coordinates.",
+        "evidence_reason": "test_where_attrs compares expected then actual: coordinate a kept the correct values but its actual attr was x_da instead of x_coord. Base: 1 failed, 280 passed, 1 skipped. Fixed: 281 passed, 1 skipped.",
+        "limitations": "The first base assertion directly establishes the coordinate mismatch; the repair also covers variable and dataset metadata.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "mwaskom__seaborn-3190",
+      "run_id": "reproduce-20261129T223851149474Z",
+      "role": "validation",
+      "repo": "mwaskom/seaborn",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        349,
+        351
+      ],
+      "patch_sha256": "e014761e43e1a1d3eb8879a4ac67aadc810db3aab87701a8f499ba7c4571fe77",
+      "test_patch_sha256": "01e17193a78a28dd4f466984444568127713dc21a3f1fc6a75a30ddec5aacefe",
+      "assessment": {
+        "run_id": "reproduce-20261129T223851149474Z",
+        "evidence_hashes": {
+          "manifest.json": "7fb631f58f8d1e9afb285e38edfacceb659a7bdfb8c58eea4c47b872c48b5b1c",
+          "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+          "historical-base.stdout.txt": "72adaa092694c69b3e76a3838ceee55c233ffd9ed3b764c27f8a3ee74414d4a8",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "2bfe6a65fb6529b0ae6ea4824d0bbe85e780d9a8153520c7ebc620f537469a6e",
+          "historical-fixed.stdout.txt": "f09ec913012280b43899dfc461ec9adac2704fff07be84c51060ccd9004728f0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "43c228ffd68486d0284c84813a5ac4f7a3c2f198c454509c8af1f89503b6bc29"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "seaborn/_core/scales.py",
+            "function": "ContinuousBase._setup"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Unit conversion leaves boolean endpoints as NumPy booleans. The identity scale transform passes them through and the span computation tries to subtract booleans. The repair casts converted endpoints to floats before computing the span.",
+        "evidence_reason": "test_interval_with_bools raises TypeError at forward(vmax) - forward(vmin), with NumPy reporting unsupported boolean subtraction. Base: 1 failed, 84 passed, 1 xfailed. Fixed: 85 passed, 1 xfailed.",
+        "limitations": "The saved evidence covers the continuous-scale boolean interval on the pinned dependencies.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

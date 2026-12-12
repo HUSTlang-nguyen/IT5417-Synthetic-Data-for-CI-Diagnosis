@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-09T17:27:10+07:00",
+  "records": [
+    {
+      "run_id": "reproduce-20261209T102303891860Z",
+      "source_case_id": "aidev-3126899461",
+      "role": "test",
+      "evidence_hashes": {
+        "manifest.json": "566c60c8c947b84090d97c230e611e3971ed87d5c6b7caf071832b55db044584",
+        "license-evidence.json": "927764c3323b50484a9add225ed33e79d77a41bed86a66fd0c8da95f1c39a360",
+        "configuration-harness.json": "b3f73be55ad0a2f13d87801673571af40ca8a28349c52cbd1a3f683d39459e54",
+        "historical-base.stdout.txt": "eb0839ef01e23e72a618f54119ed5c57d7796574df53593817005b513323e36c",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "0e66e00020750c46c3c23c9d774c86ef5ac4cac88b03116c99e6667231414cab",
+        "historical-fixed.stdout.txt": "17b77eb307d4fb1de1754c98de6ff366c873b35269e873cce585e44a5acec171",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "7eb367a984a6a90b9859a2e28089e99c0c1a3c1009bed7f7f03295349577ce58"
+      },
+      "disposition": "hold_explicit_causal_file_in_owned_harness_log",
+      "proposed_cause_type": "dependency/configuration",
+      "proposed_location": {
+        "file": "pyproject.toml",
+        "function": "<module>"
+      },
+      "observed": "Separate Linux Python 3.10 environments produce ModuleNotFoundError on base and a passing FastAPI import on fixed.",
+      "rationale": "The owned harness added a message naming the proposed causal configuration file. Frozen V5 includes the full base stdout, so this artificial locator would enter the held-out input. Keep the original evidence and exclude the record from the V5 pool.",
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    }
+  ]
+}

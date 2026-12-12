@@ -1,4 +1,5 @@
 """Persistent v2 collection guards, reusing the existing reservation/finish protocol."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 import math
 import os
@@ -11,7 +12,7 @@ from .common import CACHE, ROOT, now, read_json, sha256
 from .experiment import Experiment
 
 
-def tree_bytes(path):
+def tree_bytes(path, *, workers=1):
     path = Path(path)
     if not path.exists():
         return 0
@@ -19,10 +20,14 @@ def tree_bytes(path):
         raise ValueError('Artifact root must not be a symlink')
     if path.is_file():
         return path.stat().st_size
-    total, pending = 0, [path]
+    total, pending, subtrees = 0, [(path, 0)], []
     while pending:
+        directory, depth = pending.pop()
+        if workers > 1 and depth == 2:
+            subtrees.append(directory)
+            continue
         try:
-            entries = os.scandir(pending.pop())
+            entries = os.scandir(directory)
         except FileNotFoundError:
             continue
         with entries:
@@ -34,9 +39,12 @@ def tree_bytes(path):
                 if stat.S_ISLNK(info.st_mode) or getattr(info,'st_file_attributes',0) & 0x400:
                     continue
                 if stat.S_ISDIR(info.st_mode):
-                    pending.append(entry.path)
+                    pending.append((entry.path, depth + 1))
                 else:
                     total += info.st_size
+    if subtrees:
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            total += sum(executor.map(tree_bytes, subtrees))
     return total
 
 
@@ -52,6 +60,20 @@ def elapsed(state, timestamp):
         used += max(0, (right-left).total_seconds())
         end = max(end, right) if end else right
     return used
+
+
+def runtime_storage_path(state, name):
+    """Return a pre-created runtime directory on a volume included in the study guard."""
+    configured = state.get("runtime_storage_root")
+    if configured is None:
+        return None
+    root = Path(configured)
+    if not root.is_absolute() or not any(Path(item["path"]) == root for item in state["artifact_baseline"]):
+        raise ValueError("Runtime storage root is outside the study baseline")
+    path = root / name
+    if not path.is_dir() or path.resolve(strict=True) != path:
+        raise ValueError("Runtime storage directory is missing or redirected: " + name)
+    return path
 
 
 class DataStudy(Experiment):
@@ -107,6 +129,9 @@ class DataStudy(Experiment):
         storage = state.get('artifact_baseline')
         if not storage:
             raise BudgetStop('Artifact storage baseline missing')
+        workers = state.get('storage_scan_workers', 1)
+        if workers not in (1, 4):
+            raise ValueError('Unsupported storage scan worker count')
         growth = 0
         for entry in storage:
             path = Path(entry['path'])
@@ -114,7 +139,8 @@ class DataStudy(Experiment):
             if shutil.disk_usage(volume).free < limits['minimum_free_bytes']:
                 raise BudgetStop('Artifact/Docker volume free-space gate')
             if scan_artifacts:
-                growth += max(0,tree_bytes(path)-entry['bytes'])
+                scanned = tree_bytes(path, workers=workers) if workers > 1 else tree_bytes(path)
+                growth += max(0,scanned-entry['bytes'])
         if growth >= limits['maximum_artifact_growth_bytes']:
             raise BudgetStop('Artifact growth limit reached')
         return timestamp,remaining

@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-01T02:17:04+07:00",
+  "cases": [
+    {
+      "parent_profile": "pydata__xarray-7147-ds2-heldout-measured-r0",
+      "run_id": "reproduce-20261130T191109224472Z",
+      "manifest_sha256": "1deb3d53f0e2586f7e701bd018389c777135237740ce24d3a891dbe9e1b60004",
+      "sides": {
+        "base": {
+          "checked_skips": [
+            {
+              "source_id": "xarray/tests/test_conventions.py::TestCFEncodedDataStore::test_coordinate_variables_after_iris_roundtrip",
+              "reason": "requires iris"
+            }
+          ],
+          "junit_sha256": "cc69d4730461cb280826617f0092e2c0e05398484b469dc3e98cf429b05a821c"
+        },
+        "fixed": {
+          "checked_skips": [
+            {
+              "source_id": "xarray/tests/test_conventions.py::TestCFEncodedDataStore::test_coordinate_variables_after_iris_roundtrip",
+              "reason": "requires iris"
+            }
+          ],
+          "junit_sha256": "bd9bf38e79022a836e97ba4561f8fb5e077a631485bbcc3781a9786dec8a156f"
+        }
+      }
+    }
+  ],
+  "parent_plan_sha256": "90ad99fb4833e321bd611447092af8268e0441575e5fd961da8d1a328d0f2040",
+  "reason": "The target test matches, and the only reference mismatch on either side is the Iris roundtrip skipped with requires iris. The pinned upstream test environment declares iris. Add compatible Iris dependencies while preserving Python, NumPy, every source reference and both patch hashes.",
+  "pins": [
+    "scitools-iris==3.3.1",
+    "cf-units==3.2.0",
+    "cartopy==0.22.0",
+    "shapely==1.8.5.post1",
+    "pyproj==3.5.0",
+    "xxhash==3.2.0",
+    "matplotlib==3.6.3",
+    "pyshp==2.3.1"
+  ],
+  "upstream_environment_sha256": "db0aafadda0e4e7fa2964b90e026ffd7ea64c48bd2e87855b84ae111ad3ab6b6",
+  "references": {
+    "upstream": "https://github.com/pydata/xarray/blob/9f390f50718ee94237084cbc1badb66f9a8083d6/ci/requirements/environment.yml",
+    "iris": "https://pypi.org/project/scitools-iris/3.3.1/",
+    "cf_units": "https://pypi.org/project/cf-units/3.2.0/",
+    "cartopy": "https://pypi.org/project/Cartopy/0.22.0/"
+  }
+}

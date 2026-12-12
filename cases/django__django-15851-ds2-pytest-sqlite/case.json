@@ -1,0 +1,88 @@
+{
+  "case_id": "django__django-15851-ds2-pytest-sqlite",
+  "source_case_id": "django__django-15851",
+  "record_id": "django__django-15851",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "b4817d20b9e55df30be0b1b2ca8c8bb6d61aab07",
+  "head": "base+repair:d23e1d4544ee70e3e7e9773d80632826d9bd3da37f5e23a2b9570826fa7023c5",
+  "allowed_file": "django/db/backends/postgresql/client.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "test_targets": [
+    "tests/dbshell/test_postgresql.py::PostgreSqlDbshellCommandTestCase::test_accent",
+    "tests/dbshell/test_postgresql.py::PostgreSqlDbshellCommandTestCase::test_basic",
+    "tests/dbshell/test_postgresql.py::PostgreSqlDbshellCommandTestCase::test_column",
+    "tests/dbshell/test_postgresql.py::PostgreSqlDbshellCommandTestCase::test_crash_password_does_not_leak",
+    "tests/dbshell/test_postgresql.py::PostgreSqlDbshellCommandTestCase::test_nopass",
+    "tests/dbshell/test_postgresql.py::PostgreSqlDbshellCommandTestCase::test_parameters",
+    "tests/dbshell/test_postgresql.py::PostgreSqlDbshellCommandTestCase::test_passfile",
+    "tests/dbshell/test_postgresql.py::PostgreSqlDbshellCommandTestCase::test_service",
+    "tests/dbshell/test_postgresql.py::PostgreSqlDbshellCommandTestCase::test_ssl_certificate"
+  ],
+  "frozen_test_files": [
+    "tests/dbshell/test_postgresql.py"
+  ],
+  "fail_to_pass": [
+    "test_parameters (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)"
+  ],
+  "pass_to_pass": [
+    "test_accent (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+    "test_basic (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+    "test_column (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+    "test_crash_password_does_not_leak (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+    "test_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+    "test_passfile (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+    "test_service (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+    "test_ssl_certificate (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "django_sqlite": true,
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-15851-ds2-pytest-sqlite/repair.patch",
+  "repair_patch_sha256": "d23e1d4544ee70e3e7e9773d80632826d9bd3da37f5e23a2b9570826fa7023c5",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-15851-ds2-pytest-sqlite/test.patch",
+  "test_patch_sha256": "95470180dc5529e89656dd0394338e8ed4aeb0a48a5613c4522dc15abdfd1293",
+  "source_record_sha256": "8ad84a1e0a0c5816d99d30b7a84f1e6df0384878c89fd2fcd83c0792495905dc",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "test_workdir": "work",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "The supplied DB shell argument-order test observes options only after the database name on the base.",
+  "actor": "unknown",
+  "recipe_basis": {
+    "source_receipt": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-django-pyvista-validation-source-proof/checkpoint.json",
+      "sha256": "b2e5642ab0ab714fb7c8f8d31ac91a2f6233129f31472cf9aebcd821f4521ac1",
+      "proved": 2
+    },
+    "template_run_id": "reproduce-20261124T064323069077Z",
+    "template_manifest_sha256": "63ea0b5e717dddad8348e1f46e1e2e71fe1cbf3b387efc521923cb72e24baaef",
+    "qualification": "The selected methods work with argument lists. The crash test launches the pinned local fake client, and the PostgreSQL-connection-dependent test is absent from the source references."
+  }
+}

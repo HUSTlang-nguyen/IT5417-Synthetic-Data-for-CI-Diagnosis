@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-02T00:39:49+07:00",
+  "source_case_id": "pyvista__pyvista-3710",
+  "role": "validation",
+  "base_commit": "846f1834f7428acff9395ef4b8a3bd39b42c99e6",
+  "git_blobs": {
+    "LICENSE": "01d32e66aacbd7d44588286e31b059266df38adf",
+    "tests/test_geometric_objects.py": "12b5ff68294c0c0ba77f03d3387676dc41a5508f",
+    "pyvista/_vtk.py": "93a94928bed4df038d5e70d838aa88ab6dacad34",
+    ".github/workflows/testing-and-deployment.yml": "dcb22ec8f7747bc131e34bfd3e240f025a52e34d",
+    "docker/jupyter.Dockerfile": "02f8766d41ff100ffe8c1305c7f2d64ca9f88674",
+    "requirements_test.txt": "dcaba0d25a10aea902ce765a42ba9ee1594502af"
+  },
+  "evidence": [
+    "Commit object is readable from the existing local Git cache despite the prior metadata timeout.",
+    "tests/test_geometric_objects.py:270 checks Circle mesh points and diameter without rendering.",
+    "The top-level VTK wrapper imports OpenGL2 modules. Upstream workflows separate plotting and non-plotting test runs. The upstream Jupyter image uses a custom OSMesa wheel and additional OS libraries."
+  ],
+  "status": "source_proved_runtime_not_yet_admitted",
+  "next_test": "After the active Flask worker ends, verify imports and shared-library needs using a pinned CPython 3.9 and VTK 9.1 runtime before freezing the source profile. Retain exact source references."
+}

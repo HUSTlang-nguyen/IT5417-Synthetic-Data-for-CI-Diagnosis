@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-03T00:56:44+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-16002",
+      "run_id": "reproduce-20261202T175335915851Z",
+      "role": "validation",
+      "repo": "django/django",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        1706,
+        1707,
+        1713,
+        1715
+      ],
+      "patch_sha256": "909f8b4e799079fa29733f2d6a98a34efc89bb181df3bf739a527df1e6b9df61",
+      "test_patch_sha256": "cd76cc8890ba42077af6b1e5224f0dc138db6c8bc46c7fecef61586efccb5092",
+      "assessment": {
+        "run_id": "reproduce-20261202T175335915851Z",
+        "evidence_hashes": {
+          "manifest.json": "a2451a3c5942b8129cf5329a71705293fe5daf970415ec1141bf8f625c1e874e",
+          "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+          "historical-base.stdout.txt": "f65b6338590a7fb014814735f69cd25f793e254a5273cdf1c7f96449a531e2bb",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "5c4d6d2580fd443374358f77776d488d0d62a606e28637bad24fe0922385af24",
+          "historical-fixed.stdout.txt": "69bc0987ea491ab75e7923882133175464b92de2be658496cbe22705e997bdf2",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "7c2236849acb225a0eb6de770abec92ca17047a0450e03ef745eef61a71f4948"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/models/fields/__init__.py",
+            "function": "DecimalField.to_python"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "DecimalField.to_python only checked for float NaN and otherwise returned the converted value without a finite-value check. Infinity and non-finite Decimal values from strings could reach database preparation instead of raising the field-level ValidationError. The repair checks is_finite after both conversion paths.",
+        "evidence_reason": "Both exact non-finite save tests fail on base. The Infinity test reaches decimal quantization and raises decimal.InvalidOperation. The NaN save test reports a broken atomic transaction, which is an observed downstream symptom. Both pass on fixed, along with eleven regression tests that pass on both revisions.",
+        "limitations": "Local SQLite reconstruction with the pinned upstream model_fields bootstrap. The log does not isolate which NaN subcase first marked the transaction for rollback. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

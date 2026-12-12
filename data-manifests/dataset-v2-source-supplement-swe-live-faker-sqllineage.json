@@ -1,0 +1,74 @@
+{
+  "schema": "v2-source-role-supplement-v1",
+  "created_at": "2026-11-29T20:24:10+07:00",
+  "source_revision": "3da151be953883d3cd4e1ea0dc7a042ff2abf8f4",
+  "repo_roles": {
+    "joke2k/faker": "train",
+    "reata/sqllineage": "validation"
+  },
+  "selected": [
+    {
+      "source_case_id": "joke2k__faker-2018",
+      "repo": "joke2k/faker",
+      "role": "train",
+      "base_commit": "591cffeb14e2d92747f1f49639fcbbe1ed4a80a9",
+      "upstream_head": "9e8f38d49cb0ec86b979d8153f56ff1439a7a8c1",
+      "case_id": "joke2k__faker-2018-ds2-swe-live-r0",
+      "case_sha256": "d184f4412aa3cdbb59e9d31091e2fd0172c6d61c045c85a913ea42da2274f89a",
+      "source_version": "pinned-commit-local-runner",
+      "product_files": [
+        "faker/providers/currency/ru_RU/__init__.py"
+      ],
+      "test_files": [
+        "tests/providers/test_currency.py"
+      ]
+    },
+    {
+      "source_case_id": "joke2k__faker-2007",
+      "repo": "joke2k/faker",
+      "role": "train",
+      "base_commit": "250fa19baf01aa2289afe44b07225f785cf536c5",
+      "upstream_head": "232470ac80622e275147c079f7fc24751777dd25",
+      "case_id": "joke2k__faker-2007-ds2-swe-live-r0",
+      "case_sha256": "70526d01ed3c1c0abe122e8ba3fd27f35d96e95d13ce475ccfbe8788bac1c5e5",
+      "source_version": "pinned-commit-local-runner",
+      "product_files": [
+        "faker/providers/address/hu_HU/__init__.py"
+      ],
+      "test_files": [
+        "tests/providers/test_address.py"
+      ]
+    },
+    {
+      "source_case_id": "reata__sqllineage-572",
+      "repo": "reata/sqllineage",
+      "role": "validation",
+      "base_commit": "e0fbf32abaf1eb51db27c2b0995a7b3e9cdc3ed0",
+      "upstream_head": "7c0193f467a9d8d6ec52c563519c6884d76b8fd7",
+      "case_id": "reata__sqllineage-572-ds2-swe-live-r0",
+      "case_sha256": "faa29f84d866520a5134e0b8c22d393fd6852b97c5f7df74e99e4e821f4a9e98",
+      "source_version": "pinned-commit-local-runner",
+      "product_files": [
+        "sqllineage/core/parser/sqlfluff/extractors/select.py"
+      ],
+      "test_files": [
+        "tests/sql/table/test_select_dialect_specific.py"
+      ]
+    }
+  ],
+  "repo_provenance": {
+    "joke2k/faker": {
+      "pr_metadata": ".cache/swe-bench-live-train-cohort9-provenance-v1/joke2k__faker-2007/pr.json",
+      "pr_metadata_sha256": "b1c220c75ac5392a274d02b57d589d071c823002e2198815e7d0e0b3a71ba79a"
+    },
+    "reata/sqllineage": {
+      "pr_metadata": ".cache/swe-bench-live-heldout-first4-provenance-v1/reata__sqllineage-572/pr.json",
+      "pr_metadata_sha256": "46e9d5d5f6cc23366fc59b45aa60a33b0b2f09f8dd40f285b6a49207321fe48b"
+    }
+  },
+  "source_receipt": {
+    "path": "docs/evidence/dataset-v2-swe-bench-live-discovery.json",
+    "sha256": "64752f6dfeae55355749d865ebaa8e569a67af7bb5ec18dc87d08ebee67a8179"
+  },
+  "qualification": "Append-only roles. Existing validation/test roles and order preserved."
+}

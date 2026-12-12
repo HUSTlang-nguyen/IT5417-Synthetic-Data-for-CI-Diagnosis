@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-09T02:58:29+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-15744",
+      "run_id": "reproduce-20261208T195610099242Z",
+      "role": "validation",
+      "repo": "django/django",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        175,
+        180
+      ],
+      "patch_sha256": "b130b254b7466393c38055f4c0674d67da08eb0f7ed448d787a46b69fd02ed71",
+      "test_patch_sha256": "12d8e945de08f1ae437ffc2e29304082cd71856e53c7325c2c47b901f15b2cd5",
+      "assessment": {
+        "run_id": "reproduce-20261208T195610099242Z",
+        "evidence_hashes": {
+          "manifest.json": "6c474c606f59d26dac296202eecbf77d85bd88ae7faa06a3dbf616471280b8f5",
+          "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+          "historical-base.stdout.txt": "36e0acb7d6e76407fb0b8f84293ff095b5cd543b273d240917bab830093f7fa7",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "8ebc201e351af24d765788faef48240290988cad9fa57070879000e7bd9e720e",
+          "historical-fixed.stdout.txt": "194d11c4934f06419b27dece3baee4efcc2ff5740b8b2d63a7d0492dd7219ac6",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "053907e42369da9b8ba5658192a2a950767868b8d2eab75165e28fe3de617531"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/core/handlers/asgi.py",
+            "function": "ASGIHandler.handle"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "ASGIHandler.handle closes the spooled request body in the finally block before invoking the view. A view that reads the request body then attempts to read a closed file. The repair keeps the response lookup inside the try block so the body stays open until the view has returned.",
+        "evidence_reason": "With the same upstream ASGI bootstrap on both sides, base fails test_post_body with a closed-file ValueError and HTTP 500. Fixed passes that test and all ten controls. The original local profile lacked CommonMiddleware and failed two controls on both revisions; the correction changes only test environment initialization.",
+        "limitations": "Local reconstruction. The cause location is the premature cleanup in ASGIHandler.handle, not the view or the control assertions. Human gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

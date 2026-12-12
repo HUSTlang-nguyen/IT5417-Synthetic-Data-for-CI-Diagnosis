@@ -19,6 +19,42 @@ def config(name="example"):
 
 
 class CaseTests(unittest.TestCase):
+    def test_pyvista_opengl_packages_are_scoped_to_pinned_recipe(self):
+        case = {**config(), "repo_url": "https://github.com/pyvista/pyvista",
+                "source_kind": "swebench", "dataset_protocol": "dataset-v2",
+                "system_tools": ["libx11-6", "libgl1", "libxrender1"],
+                "python_image": "python:3.9-slim-bookworm", "dependencies": ["vtk==9.1.0"]}
+        multicase.validate_case(case)
+        for change in ({"repo_url": config()["repo_url"]}, {"dataset_protocol": "other"},
+                       {"dependencies": ["vtk==9.2.6"]}, {"system_tools": ["libx11-6", "curl"]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                multicase.validate_case({**case, **change})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+                multicase, "command", return_value={"exit_code": 0, "timed_out": False}) as command:
+            multicase.execute(case, {"image_id": "sha256:fixture"}, Path(tmp), "test")
+            args = command.call_args_list[0].args[0]
+            self.assertIn("--network=none", args)
+            self.assertIn("--read-only", args)
+
+    def test_dynaconf_dotenv_is_pinned_and_scoped_to_the_test_container(self):
+        case = {**config(), "repo_url": "https://github.com/dynaconf/dynaconf",
+                "source_kind": "swebench", "dataset_protocol": "dataset-v2",
+                "dynaconf_test_dotenv_sha256": "a" * 64}
+        multicase.validate_case(case)
+        for change in ({"repo_url": config()["repo_url"]}, {"source_kind": "aidev"},
+                       {"dynaconf_test_dotenv_sha256": "/tmp/.env"}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "pinned v2 source fixture"):
+                multicase.validate_case({**case, **change})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+                multicase, "command", return_value={"exit_code": 0, "timed_out": False}) as command:
+            for role in ("base", "head"):
+                multicase.execute(case, {"image_id": "sha256:fixture"}, Path(tmp) / role, "test", role=role)
+                args = command.call_args_list[-2].args[0]
+                self.assertIn("LOAD_DOTENV_FOR_DYNACONF=true", args)
+                self.assertIn("DOTENV_PATH_FOR_DYNACONF=/source/" + role + "/tests/.env", args)
+                self.assertIn("--network=none", args)
+                self.assertIn("--read-only", args)
+
     def test_stdlib_distutils_is_explicit_and_runtime_isolation_stays_enabled(self):
         for value in ["stdlib", "true", 1, None, {"PYTHONPATH": "/host"}]:
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "stdlib_distutils"):
@@ -162,6 +198,28 @@ class CaseTests(unittest.TestCase):
                        {'test_reference_policy':'upstream_pr_recovered_v1'}]:
             with self.subTest(change=change),self.assertRaises(ValueError):
                 multicase.validate_case({**case,**change})
+        twine = {**case, 'repo_url':'https://github.com/pypa/twine',
+                 'dataset':'SWE-bench-Live/SWE-bench-Live',
+                 'dataset_revision':'3da151be953883d3cd4e1ea0dc7a042ff2abf8f4'}
+        multicase.validate_case(twine)
+        for repo in ('joke2k/faker', 'reata/sqllineage', 'python-attrs/attrs'):
+            multicase.validate_case({**twine, 'repo_url':'https://github.com/'+repo})
+        with self.assertRaisesRegex(ValueError, 'declared SWE pytest parser/repo'):
+            multicase.validate_case({**twine, 'dataset_revision':'main'})
+
+    def test_swe_whitespace_mypy_yaml_resolves_its_own_junit_class(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            junit = folder / 'report.xml'
+            junit.write_text('<testsuite><testcase classname="tests.test_mypy.yml" name="typing[val=a value]"/>'
+                             '<testcase classname="tests.test_mypy" name="typing[val=a decoy]"><failure/>'
+                             '</testcase></testsuite>')
+            result = {'junit': junit.name, 'timed_out': False}
+            target = 'tests/test_mypy.yml::typing[val=a'
+            ok, rows = multicase.resolve_targets(result, folder, [target], 'pass', 'swebench_pytest_whitespace')
+            self.assertTrue(ok)
+            self.assertEqual(rows[0]['resolved_names'], ['typing[val=a value]'])
+            self.assertFalse(multicase.resolve_targets(result, folder, [target], 'pass')[0])
 
     def test_pinned_license_markdown_and_apache_still_reject_missing_or_wrong_family(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -416,6 +474,48 @@ class CaseTests(unittest.TestCase):
         case["allowed_file"] = "test_logs/api.py"
         with self.assertRaises(ValueError): multicase.validate_case(case)
 
+    def test_kubernetes_scratch_stays_scoped_to_pinned_cases_and_tmpfs(self):
+        case = {**config(), "repo_url": "https://github.com/kubernetes-client/python",
+                "source_kind": "swebench", "dataset_protocol": "dataset-v2",
+                "dataset": "SWE-bench-Live/SWE-bench-Live",
+                "dataset_revision": "3da151be953883d3cd4e1ea0dc7a042ff2abf8f4",
+                "source_case_id": "kubernetes-client__python-2187",
+                "writable_dirs": sorted(multicase.KUBE_CONFIG_SCRATCH)}
+        multicase.validate_case(case)
+        for change in ({"source_case_id": "unrelated"}, {"dataset_revision": "a" * 40},
+                       {"writable_dirs": ["kubernetes/base"]}):
+            with self.assertRaisesRegex(ValueError, "isolated declared runtime"):
+                multicase.validate_case({**case, **change})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+                multicase, "command", return_value={"exit_code": 0, "timed_out": False}) as command:
+            for role in ("base", "head"):
+                multicase.execute(case, {"image_id": "sha256:fixture"}, Path(tmp) / role, "test", role=role)
+                args = command.call_args_list[-2].args[0]
+                for directory in case["writable_dirs"]:
+                    self.assertIn(f"/source/{role}/{directory}:rw,noexec,nosuid,size=16m,mode=1777", args)
+                self.assertIn("--network=none", args)
+                self.assertIn("--read-only", args)
+
+    def test_icloud_scratch_requires_the_pinned_source_and_stays_inside_container(self):
+        case = {**config(), "repo_url": "https://github.com/icloud-photos-downloader/icloud_photos_downloader",
+                "source_kind": "swebench", "dataset_protocol": "dataset-v2",
+                "dataset": "SWE-bench-Live/SWE-bench-Live",
+                "dataset_revision": "3da151be953883d3cd4e1ea0dc7a042ff2abf8f4",
+                "source_case_id": "icloud-photos-downloader__icloud_photos_downloader-1060",
+                "base": "337ea77aefb5c1189681a2971c037caeeec43f51",
+                "writable_dirs": ["tests/fixtures"]}
+        multicase.validate_case(case)
+        for change in ({"source_case_id": "unrelated"}, {"base": "b"*40}, {"writable_dirs": ["tests"]}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "isolated declared runtime"):
+                multicase.validate_case({**case, **change})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+                multicase, "command", return_value={"exit_code": 0, "timed_out": False}) as command:
+            multicase.execute(case, {"image_id": "sha256:fixture"}, Path(tmp), "test", role="base")
+            args = command.call_args_list[0].args[0]
+            self.assertIn("/source/base/tests/fixtures:rw,noexec,nosuid,size=16m,mode=1777", args)
+            self.assertIn("--network=none", args)
+            self.assertIn("--read-only", args)
+
     def test_case_loader_prefers_canonical_directory_and_keeps_legacy_fallback(self):
         from ci_demo import common
         with tempfile.TemporaryDirectory() as tmp:
@@ -454,6 +554,17 @@ class CaseTests(unittest.TestCase):
             tree=root/'export'
             multicase.export_commit(repo,revision,tree,evidence,'fixture-base',None)
             self.assertEqual((tree/'fixture.txt').read_bytes(),b'before\n')
+            subprocess.run(['git','-C',str(repo),'config','core.autocrlf','false'],check=True,capture_output=True)
+            (repo/'.gitattributes').write_bytes(b'fixture.txt filter=lfs\n')
+            subprocess.run(['git','-C',str(repo),'add','.gitattributes'],check=True,capture_output=True)
+            subprocess.run(['git','-C',str(repo),'-c','user.name=fixture','-c','user.email=fixture@example.invalid',
+                            'commit','-m','inert filter fixture'],check=True,capture_output=True)
+            filtered_revision=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()
+            subprocess.run(['git','-C',str(repo),'config','filter.lfs.process','missing-filter-fixture'],check=True,capture_output=True)
+            subprocess.run(['git','-C',str(repo),'config','filter.lfs.required','true'],check=True,capture_output=True)
+            multicase.export_commit(repo,filtered_revision,root/'pointers',evidence,'pointer-fixture',None,
+                                    preserve_lfs_pointers=True)
+            self.assertEqual((root/'pointers/fixture.txt').read_bytes(),b'before\n')
             patch_file=root/'fix.patch';patch_file.write_bytes(b'--- a/fixture.txt\n+++ b/fixture.txt\n@@ -1 +1 @@\n-before\n+after\n')
             with patch.dict('os.environ',{'GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'core.autocrlf','GIT_CONFIG_VALUE_0':'true'}):
                 multicase.apply_patch_file(tree,patch_file,evidence,'fixture-fix',None)

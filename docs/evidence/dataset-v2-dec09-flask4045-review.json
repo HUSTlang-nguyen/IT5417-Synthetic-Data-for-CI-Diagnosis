@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-09T17:44:27+07:00",
+  "summary": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/55b80b03a7004815b33c27f33416ead7-summary.json",
+    "sha256": "8c36acc95b935a3e906f270d96fb26679036d17a9eb2d23311df1eadb3d54233"
+  },
+  "records": [
+    {
+      "sample_id": "pallets__flask-4045",
+      "role": "train",
+      "run_id": "reproduce-20261209T104230418451Z",
+      "disposition": "held_contract_change",
+      "strict": true,
+      "evidence": {
+        "manifest.json": "00168c0a3ff3b5ea87263c0732d90c2085a6c551b75da608aa238349f3bf0596",
+        "historical-base.stdout.txt": "bd8d6c8e383ae161f21c46befd5ce63c24738cb8ace974317d9af71d9f71966a",
+        "historical-base.junit.xml": "7e05d5cc3dd6edbc71d2046f3916ff22acd30ba0bb8ba49925cd0895f6b8310a",
+        "historical-fixed.stdout.txt": "20375e07fe83a9fbbb50c79c01fc713d3ebd10e9b0c500be497e60018911c550",
+        "historical-fixed.junit.xml": "20a5b984af4a6cc1409d2fbed1c845a3d00e9bc5d77e51805b2c408a2506246a"
+      },
+      "repair_patch_sha256": "6c4055e1cb35cf9c5d50bbba639af1787d6f5d5146f9539cedc364a43d01c687",
+      "test_patch_sha256": "def1da53a3857f67b571f108abde6fcdac61da5c7820c0749fa7c487fe87a62a",
+      "observed": "Base: constructor accepts app.ui, endpoint assertion emits AssertionError. Fixed: both F2P pass and all 50 P2P remain pass.",
+      "disposition_reason": "The source test formerly verified working dotted blueprint names. The reference patch replaces it with a rejection requirement and changes the existing endpoint exception from AssertionError to ValueError. No reference test demonstrates failed lookup or routing with nested names under the previous contract.",
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    }
+  ]
+}

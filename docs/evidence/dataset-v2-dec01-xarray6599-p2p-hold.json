@@ -1,0 +1,26 @@
+{
+  "reviewed_at": "2026-12-01T02:08:27+07:00",
+  "run_id": "reproduce-20261130T190505383843Z",
+  "raw_manifest_sha256": "54efb12e4ab5f7ad984a64674e0fdbaee74085159e195ebed0437a741cb309f3",
+  "observed_mismatches": [
+    {
+      "role": "base",
+      "set": "PASS_TO_PASS",
+      "source_id": "xarray/tests/test_computation.py::test_polyval[timedelta-True]",
+      "resolved_class": "xarray/tests/test_computation",
+      "resolved_name": "test_polyval[timedelta-True]",
+      "resolved_names": [
+        "test_polyval[timedelta-True]"
+      ],
+      "resolution": "swebench_canonical_group",
+      "expected": "pass",
+      "observed": "fail"
+    }
+  ],
+  "repair_patch_sha256": "e0e07b260b2c110dee0e67d86f9009906cdf21a2dbbd6e2b8871052881695464",
+  "test_patch_sha256": "2a9adc7eb29d7432df899110022760f59276cb71ee66a0bc6781ec243c10416d",
+  "reason": "The upstream regression test for non-Dask timedelta fails then passes, but the Dask timedelta case marked PASS_TO_PASS also fails on the base in datetime_to_numeric. The cause of the reference mismatch across environments is unresolved.",
+  "disposition": "hold_without_export",
+  "gold": "pending",
+  "training_eligibility": "pending"
+}

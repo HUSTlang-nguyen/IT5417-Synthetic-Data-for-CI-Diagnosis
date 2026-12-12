@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-11-30T05:33:59+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-7233",
+      "run_id": "reproduce-20261129T223127137554Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_line": 976,
+      "reason": "Coarsen.construct restores only original coordinates whose names match the window dimensions. Other existing coordinates, such as day, remain ordinary data variables in the reshaped dataset. The repair includes all original coordinates in the set restored by set_coords.",
+      "patch_sha256": "11c8be55c64eca1e57e450dd2850c0a331806b2e6f0cfa5f7c345047cc41d9b0",
+      "test_patch_sha256": "96450f3e612129889ac2d7b9526082f78224896415ecf5f32c42675268199ea8",
+      "assessment": {
+        "run_id": "reproduce-20261129T223127137554Z",
+        "evidence_hashes": {
+          "manifest.json": "7355bc28c3bbe05823461a097da772214c89b3f3f98d86742b50535ccb372b31",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "5035f1105b7ced40fb7c8532c49edb5c2bf3010dafbdba3318806cbdc08a8975",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "abfa5a3149e78cae34dcd5d6d6454d4066dc7b785c26f283798791e39311c919",
+          "historical-fixed.stdout.txt": "b875194d6a7d7048ea9fa17f8a8de7055619a2374818827d81294aeb5052b059",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "f77bce3954d262c183e9f90ccaecee9fb59c024f31a2dd1a94c5880cd9d80b4f"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/rolling.py",
+            "function": "Coarsen.construct"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Coarsen.construct restores only original coordinates whose names match the window dimensions. Other existing coordinates, such as day, remain ordinary data variables in the reshaped dataset. The repair includes all original coordinates in the set restored by set_coords.",
+        "evidence_reason": "The base demotes day to a data variable and the supplied regression fails. The fixed tree passes it. All 189 supplied P2P pass on both sides.",
+        "limitations": "Local reconstruction with the original benchmark references. Additional non-reference tests were skipped by the upstream suite in both trees.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Test prototype. Gold and training eligibility remain pending."
+}

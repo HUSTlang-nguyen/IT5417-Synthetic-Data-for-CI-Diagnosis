@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-08T05:23:49+07:00",
+  "scope": "local-retention-pilot",
+  "archive": "D:\\it5417-v2\\archive-retention-20261208-pilot",
+  "checkout_revision": "ab82c981d5872b514962ee764b597d55522be839",
+  "pilot_records": 3,
+  "roles": {
+    "validation/real_local_reconstruction": 2,
+    "test/real_local_reconstruction": 1
+  },
+  "portable_check": {
+    "records": 3,
+    "prompts": [
+      {
+        "role": "validation",
+        "prompt_sha256": "47fdf51e39ec6055678c6bdee96a0e8caf7574f168cc23f91e7dad0295847346"
+      },
+      {
+        "role": "test",
+        "prompt_sha256": "2f9582c20f932694cc08145302e3b11b47e1e046571f2a25de8392c4a52ea1d9"
+      },
+      {
+        "role": "validation",
+        "prompt_sha256": "b1f8028b6bbf7ed09684af38ab6dbd8f784a52fc2ed4a1636da7837febd7eecc"
+      }
+    ],
+    "package_sha256": "f12b3f1f3311b5c4a7edc01ea60449095f04ee8966621f39bad9af891772517b",
+    "loader": "portable.verify + ml.prepare_input",
+    "scorer": "diagnosis.evaluate denominator only, no predictions"
+  },
+  "evidence_files": {
+    "receipt.json": "12bd2649e34457b6ff52007786289e2015f88be778fe9dd1d737d78ec80d4392",
+    "restore-check.json": "3331da47c12f83f4ddae7cb3ae07dacd6ca18d68508fcf57c2c04e6f7eae9634",
+    "portable-check.json": "c44985527bed473646476dfd82c6fc549482b488cfc50d92d9db8de49201e90a"
+  },
+  "case_contexts": [
+    {
+      "sample_id": "django__django-16046",
+      "role": "validation",
+      "run_id": "reproduce-20261124T064323069077Z",
+      "context_bytes": 83058596,
+      "image_status": "removed_in_previous_approved_cleanup"
+    },
+    {
+      "sample_id": "pydata__xarray-3151",
+      "role": "test",
+      "run_id": "reproduce-20261124T010512586757Z",
+      "context_bytes": 11583037,
+      "image_status": "removed_in_previous_approved_cleanup"
+    },
+    {
+      "sample_id": "mwaskom__seaborn-3394",
+      "role": "validation",
+      "run_id": "reproduce-20261123T114852579484Z",
+      "context_bytes": 10992266,
+      "image_status": "removed_in_previous_approved_cleanup"
+    }
+  ],
+  "ledger_sha256": "515e19438782e4021417e283046c6d2f639907e74628e703f414afaa6a337a0c",
+  "context_bytes_relocated": 105633899,
+  "windows_free_before_removal_bytes": {
+    "C": 20385468416,
+    "D": 93391597568
+  },
+  "windows_free_after_bytes": {
+    "C": 20513652736,
+    "D": 93451284480
+  },
+  "windows_free_delta_c_bytes": 128184320,
+  "goal": "paused",
+  "publication": "local_pilot_unpublished",
+  "removed_images_this_pilot": 0,
+  "qualification": "Tested portable validator, tokenizer input preparation and scorer denominator from a clean checkout, using no model inference. Legacy train lock remains separate. The original evidence paths resolve to D through junctions."
+}

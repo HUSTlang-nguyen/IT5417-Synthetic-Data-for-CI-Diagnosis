@@ -6,12 +6,152 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from ci_demo import configuration, dataset, multicase, ollama, upstream_tests
+from ci_demo import configuration, dataset, input_protocol_v5, multicase, ollama, upstream_tests
 from ci_demo.common import read_json, sha256, write_json
 from tests import test_compilation
 
 
 class ConfigurationTests(unittest.TestCase):
+    def test_twodo_import_recipe_is_bound_to_train_and_preserves_source_import(self):
+        case = {'configuration_recipe': 'role_isolated_croniter_import', 'source_case_id': 'aidev-3291576766',
+                'repo_url': 'https://github.com/STAFE-GROUP-AB/2do-developer', 'experiment_role': 'train',
+                'base': '773ba8081b16b83d0dbfa2f9f87791391f7e526c', 'head': 'e48faed1bd98a08e3ac08b716c8ae3675747a139'}
+        policy, target, qualification, harness = configuration.recipe(case)
+        self.assertEqual((policy, target), (configuration.TWODO_IMPORT_POLICY, configuration.TWODO_IMPORT_TARGET))
+        self.assertIn('import croniter', harness)
+        self.assertIn('setup.py and requirements.txt already declare', qualification)
+        self.assertIn('croniter==7.0.0', configuration.isolated_fixed_dependencies(case))
+        for override in ({'experiment_role': 'test'}, {'head': '1'*40}):
+            with self.subTest(override=override), self.assertRaises(ValueError):
+                configuration.recipe({**case, **override})
+
+    def test_nomadcast_probe_is_bound_to_the_production_method(self):
+        case = dict(configuration_recipe='missing_parent_probe', source_case_id='aidev-3854985534',
+                    repo_url='https://github.com/jamesdwilson/nomadcast', experiment_role='train',
+                    base='1b84990af7c98ebc94262b0d36bb4a29adfbaed9', head='293e1957f60b67186f759c88ca756c96e50b5c90')
+        policy, _, _, harness = configuration.recipe(case)
+        self.assertEqual(policy, configuration.NOMADCAST_POLICY)
+        self.assertIn('probe._populate_rns_module(optional)', harness)
+        with self.assertRaises(ValueError):
+            configuration.recipe({**case, 'experiment_role': 'test'})
+
+    def test_dsa_import_recipe_is_train_only_and_preserves_the_import(self):
+        case = {'configuration_recipe': 'role_isolated_prettytable_import', 'source_case_id': 'aidev-3908146518',
+                'repo_url': 'https://github.com/mitchellostrow/DSA', 'experiment_role': 'train',
+                'base': '67516a915a8db34786367029161201ec97f2e303', 'head': '34ef07057a9a9745450309658481cdaab2f4e85c'}
+        policy, target, _, harness = configuration.recipe(case)
+        self.assertEqual((policy, target), (configuration.DSA_IMPORT_POLICY, configuration.DSA_IMPORT_TARGET))
+        self.assertIn('from prettytable import PrettyTable', harness)
+        self.assertEqual(configuration.isolated_fixed_dependencies(case),
+                         ('prettytable==3.19.0', 'wcwidth==0.9.6'))
+        for override in ({'experiment_role': 'test'}, {'head': '1'*40}):
+            with self.subTest(override=override), self.assertRaises(ValueError):
+                configuration.recipe({**case, **override})
+
+    def test_formatter_recipe_is_bound_to_the_pinned_validation_profile(self):
+        case = {'configuration_recipe': 'pyproject_format_check', 'source_case_id': 'aidev-4168644557',
+                'repo_url': 'https://github.com/adamtheturtle/openapi-mock', 'experiment_role': 'validation',
+                'base': '80a817ddc75f963432e86acbbedf18ef2e4f0468',
+                'head': 'b7408f98497179bbacb85223e6a3df6135eb5c42'}
+        policy, target, _, harness = configuration.recipe(case)
+        self.assertEqual((policy, target), (configuration.OPENAPI_FORMAT_POLICY, configuration.OPENAPI_FORMAT_TARGET))
+        self.assertIn('--no-print-diff', harness)
+        self.assertFalse(configuration.isolated_fixed_dependencies(case))
+        for override in ({'experiment_role': 'train'}, {'head': '1'*40}):
+            with self.subTest(override=override), self.assertRaises(ValueError):
+                configuration.recipe({**case, **override})
+
+    def test_parser_recipe_is_bound_to_validation_and_keeps_native_import_errors(self):
+        case = {'configuration_recipe': 'role_isolated_parser_import', 'source_case_id': 'aidev-3120908793',
+                'repo_url': 'https://github.com/tsilva/parsehealthlog', 'experiment_role': 'validation',
+                'base': '72731e78c89347b19427a566936758b5925a5c8c',
+                'head': 'c2e36e4a70324916c6923bfc0e84e3a9ce65662b'}
+        policy, _, _, harness = configuration.recipe(case)
+        self.assertEqual(policy, configuration.PARSEHEALTHLOG_POLICY)
+        self.assertIn('from tqdm import tqdm', harness)
+        self.assertNotIn('requirements.txt', harness)
+        self.assertEqual(configuration.isolated_fixed_dependencies(case), configuration.PARSEHEALTHLOG_FIXED_DEPENDENCIES)
+        with self.assertRaises(ValueError):
+            configuration.recipe({**case, 'experiment_role': 'test'})
+
+    def test_capsule_import_uses_a_separate_fixed_environment(self):
+        case = {'configuration_recipe': 'role_isolated_fastapi_import', 'source_case_id': 'aidev-3126899461',
+                'repo_url': 'https://github.com/fuzzylabs/capsule-mcp', 'experiment_role': 'test',
+                'base': '734a123a7ce8995fae881497d574f694f5c2683d',
+                'head': '2323b63308ced456350a164ef7a173586c4ac4cd', 'local_configuration_check': True,
+                'allowed_file': 'pyproject.toml', 'resources': {'cpus': 1, 'memory_mb': 1024},
+                'test_targets': ['pyproject.toml'], 'case_id': 'aidev-3126899461', 'test_workdir': 'work'}
+        self.assertEqual(configuration.recipe(case)[0], configuration.CAPSULE_POLICY)
+        with self.assertRaises(ValueError):
+            configuration.recipe({**case, 'experiment_role': 'train'})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+                multicase, 'command', return_value={'exit_code': 0, 'timed_out': False}) as command:
+            for role, interpreter in [('base', '/opt/venv/bin/python'), ('head', '/opt/venv-fixed/bin/python')]:
+                command.reset_mock()
+                multicase.execute(case, {'image_id': 'sha256:fixture'}, Path(tmp), 'test', role)
+                args = command.call_args_list[0].args[0]
+                self.assertIn(interpreter, args)
+                self.assertIn('--network=none', args)
+                self.assertIn('/configuration-harness/' + configuration.CAPSULE_TARGET, args)
+
+    def test_offline_dependency_recipe_pins_source_role_and_wheel_bytes(self):
+        case = {'configuration_recipe': 'offline_pip_requirement', 'source_case_id': 'aidev-4014994683',
+                'repo_url': 'https://github.com/chanubc/Alfredo-Hybrid-RAG', 'experiment_role': 'validation',
+                'base': '635374008cee64d993aa228177fb0cfffe503886',
+                'head': 'f3b6d606deda2c0523ee02c1920e5774d6b3b93c', 'local_configuration_check': True}
+        self.assertEqual(configuration.recipe(case)[:2],
+                         (configuration.DEPENDENCY_POLICY, configuration.DEPENDENCY_TARGET))
+        with self.assertRaises(ValueError):
+            configuration.recipe({**case, 'experiment_role': 'train'})
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            root = Path(tmp)
+            wheel = root / configuration.DEPENDENCY_WHEEL
+            wheel.write_bytes(b'inert wheel fixture')
+            stack.enter_context(patch.object(configuration, 'DEPENDENCY_WHEEL_SHA256', sha256(wheel)))
+            stack.enter_context(patch.object(configuration, 'cached_file', return_value=wheel))
+            stack.enter_context(patch.object(configuration, 'provenance', return_value={'wheel': wheel.name}))
+            stack.enter_context(patch.object(configuration, 'verify_sources'))
+            (root / 'work').mkdir()
+            metadata = configuration.prepare(case, root / 'work', root / 'evidence')
+            gate = {'context': str(root / 'work'), 'configuration_harness': metadata}
+            configuration.check(case, gate)
+            copied = root / 'work/configuration-harness/wheels' / wheel.name
+            self.assertEqual(copied.read_bytes(), wheel.read_bytes())
+            copied.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'wheel changed'):
+                configuration.check(case, gate)
+
+    def test_setuptools_metadata_recipe_uses_a_separate_pinned_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = self.fixture(root)
+            case.update(configuration_recipe='setuptools_project_metadata', source_case_id='aidev-3797621902',
+                        repo_url='https://github.com/ansible/aap-rag-content',
+                        base='5fc49894b2b0961ecb62414a5b50bfd70ab4709d',
+                        head='3096e87afc849b935f24eaa02216520a787c033c')
+            self.assertEqual(configuration.recipe(case)[:2],
+                             (configuration.METADATA_POLICY, configuration.METADATA_TARGET))
+            with self.assertRaisesRegex(ValueError, 'pinned AIDev recipe'):
+                configuration.recipe({**case, 'head': 'b'*40})
+            with patch.object(multicase, 'command', return_value={'exit_code': 0, 'timed_out': False}) as command:
+                multicase.execute(case, {'image_id': 'sha256:fixture'}, root/'out', 'test', 'base')
+            args = command.call_args_list[0].args[0]
+            self.assertIn('/configuration-harness/'+configuration.METADATA_TARGET, args)
+            self.assertIn('--network=none', args)
+            self.assertIn('--read-only', args)
+            raw = {'source': case, 'test_reference_origin': configuration.METADATA_POLICY}
+            metadata = {'generator_seed_eligible': False, 'input_protocol_sha256': 'frozen'}
+            with patch.object(configuration, 'run_path', return_value=root), patch.object(
+                    input_protocol_v5, 'export_real_bound', return_value=metadata) as export:
+                write_json(root/'manifest.json', raw)
+                binding = {'sha256': 'frozen'}
+                result = configuration.export_metadata_validation('run', 'assessment', root, binding)
+                export.assert_called_once_with('run', 'assessment', root, binding)
+                self.assertEqual(read_json(root/'manifest.json'), result)
+                self.assertEqual(result['source_test_reference_policy'], configuration.METADATA_POLICY)
+                self.assertEqual(result['input_protocol_sha256'], 'frozen')
+                self.assertFalse(result['generator_seed_eligible'])
+
     def fixture(self, root):
         case, paths = test_compilation.CompilationTests().fixture(root)
         case.pop('local_compilation_check')
@@ -74,6 +214,36 @@ class ConfigurationTests(unittest.TestCase):
             with patch.object(dataset, 'real_evidence', return_value=({'source': case, 'environment': {}}, {})):
                 with self.assertRaisesRegex(ValueError, 'separately frozen'):
                     dataset.export_real('fixture', root/'missing-assessment', root/'export')
+
+    def test_hatchling_pins_are_required_for_the_exact_hiperforge_revision(self):
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            root = Path(tmp)
+            case = self.fixture(root)
+            stack.enter_context(patch.object(upstream_tests, 'ROOT', root))
+            stack.enter_context(patch.object(upstream_tests, 'CACHE', root/'.cache'))
+            repo = 'CesarManzoCode/HiperForge'
+            case.update(source_case_id='aidev-4139291568', record_id=4139291568,
+                        repo_url='https://github.com/'+repo, base='1a4de020da1e402f43d5e8a4a94d43d8fdaf0ee0',
+                        head='0c5890de327dd2d4c55ea756bf1792857c166d0c',
+                        dependencies=list(configuration.HIPERFORGE_BACKEND_PINS))
+            path = root/case['configuration_provenance']
+            info = read_json(path)
+            row_path, pr_path = (root/info[k] for k in ('source_record', 'pr_metadata'))
+            row, pr = read_json(row_path), read_json(pr_path)
+            row.update(id=case['record_id'], repo_url='https://api.github.com/repos/'+repo)
+            pr['base'].update(sha=case['base'], repo={'full_name':repo})
+            pr['head']['sha'] = case['head']
+            write_json(row_path, row)
+            write_json(pr_path, pr)
+            case['source_record_sha256'] = info['source_record_sha256'] = sha256(row_path)
+            info.update(source_case_id=case['source_case_id'], pr_metadata_sha256=sha256(pr_path))
+            write_json(path, info)
+            case['configuration_provenance_sha256'] = sha256(path)
+            multicase.validate_case(case)
+            for change in ({'base':'a'*40}, {'source_case_id':'aidev-1'}, {'dependencies':[]},
+                           {'dependencies':case['dependencies']+['arbitrary==1.0']}):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    configuration.provenance({**case, **change})
             self.assertFalse((root/'export').exists())
 
     def test_owned_harness_backend_resolution_and_rejection(self):

@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-03T01:04:36+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-15995",
+      "run_id": "reproduce-20261202T175959948192Z",
+      "role": "validation",
+      "repo": "django/django",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        653,
+        654
+      ],
+      "patch_sha256": "c11f68980546e3b8f2d72d6536675ac0409e0be64f9af21c70adda53284087a4",
+      "test_patch_sha256": "f27a04db7e54e75e5d9753be45107513255ce5d354a828c2592d4bc2630d0c56",
+      "assessment": {
+        "run_id": "reproduce-20261202T175959948192Z",
+        "evidence_hashes": {
+          "manifest.json": "fb77f10d774827c0717bdece3174b604d875e6172ede4d0afdc121cb279c12ea",
+          "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+          "historical-base.stdout.txt": "30ad6b7bb2377dc6f5af14f8428b3dcb66076192de2d17464758d178c77bf330",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "872fa28f7e2fa5e7e6c251e0da39bcf1af058dac284015fb2fc408c54cc15740",
+          "historical-fixed.stdout.txt": "59e648539b0f4e4c646aed7a5efd841f26932ed2ae3e0659983e1898cd2d377f",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "38483f249a7b383b48241b68c9134f87b5da1e495f2b492fc0cca770a01fef4b"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/models/fields/related_descriptors.py",
+            "function": "create_reverse_many_to_one_manager.RelatedManager.__init__"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The reverse relation manager constructor rejected every instance without a primary key, even when a caller only wanted manager metadata. The repair moves this check to get_queryset so construction is allowed and database access still validates the primary key.",
+        "evidence_reason": "The test deliberately queries an unsaved Third instance and expects ValueError, then reads th.child_set.model without querying. The base traceback shows a ValueError from the constructor during the metadata access; fixed passes the target and 37 regressions pass on both revisions.",
+        "limitations": "Local SQLite reconstruction using the pinned upstream many_to_one bootstrap. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

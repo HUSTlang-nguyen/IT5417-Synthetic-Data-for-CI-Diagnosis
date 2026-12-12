@@ -1,0 +1,101 @@
+{
+  "created_at": "2026-11-30T03:56:30+07:00",
+  "source_role_lock_sha256": "7da64e4b3ac941e5ab213cdfede1fdbd67d51e920fd7417a20ed88aabdf292da",
+  "repo_roles": {
+    "joke2k/faker": "train",
+    "reata/sqllineage": "validation"
+  },
+  "selected": [
+    {
+      "source_case_id": "joke2k__faker-2018",
+      "repo": "joke2k/faker",
+      "role": "train",
+      "base_commit": "591cffeb14e2d92747f1f49639fcbbe1ed4a80a9",
+      "upstream_head": "9e8f38d49cb0ec86b979d8153f56ff1439a7a8c1",
+      "case_id": "joke2k__faker-2018-ds2-swe-live-pytest-plugin-r1",
+      "case_sha256": "d12439498e5214458694397fd54e86e09d2d0a9174c694991b6c6963202e432f",
+      "source_version": "pinned-commit-local-runner",
+      "product_files": [
+        "faker/providers/currency/ru_RU/__init__.py"
+      ],
+      "test_files": [
+        "tests/providers/test_currency.py"
+      ]
+    },
+    {
+      "source_case_id": "joke2k__faker-2007",
+      "repo": "joke2k/faker",
+      "role": "train",
+      "base_commit": "250fa19baf01aa2289afe44b07225f785cf536c5",
+      "upstream_head": "232470ac80622e275147c079f7fc24751777dd25",
+      "case_id": "joke2k__faker-2007-ds2-swe-live-pytest-plugin-r1",
+      "case_sha256": "4c354204b31cf8bd2f3ec3ea68fa7c269f362e531bacdf40742ce78c09b0fdc0",
+      "source_version": "pinned-commit-local-runner",
+      "product_files": [
+        "faker/providers/address/hu_HU/__init__.py"
+      ],
+      "test_files": [
+        "tests/providers/test_address.py"
+      ]
+    },
+    {
+      "source_case_id": "reata__sqllineage-572",
+      "repo": "reata/sqllineage",
+      "role": "validation",
+      "base_commit": "e0fbf32abaf1eb51db27c2b0995a7b3e9cdc3ed0",
+      "upstream_head": "7c0193f467a9d8d6ec52c563519c6884d76b8fd7",
+      "case_id": "reata__sqllineage-572-ds2-swe-live-sqlite-workdir-r1",
+      "case_sha256": "c6c6588b79f3f7158b2d62f29c8d6618480881653ae3a1923d6fa8ddf030b8b1",
+      "source_version": "pinned-commit-local-runner",
+      "product_files": [
+        "sqllineage/core/parser/sqlfluff/extractors/select.py"
+      ],
+      "test_files": [
+        "tests/sql/table/test_select_dialect_specific.py"
+      ]
+    }
+  ],
+  "targets": {
+    "real": 1000,
+    "train": 700,
+    "validation": 150,
+    "test": 150
+  },
+  "qualification": "One environment correction per terminal parent. All source, patches, reference test identifiers and assigned roles stay pinned.",
+  "parent_plan": {
+    "path": "data-manifests/dataset-v2-swe-live-faker-sqllineage-plan.json",
+    "sha256": "a9b6c867108413510dd75c90a146e78dbf84cefe3c1a5a0b579f85b5ff2afaaf"
+  },
+  "lineage": [
+    {
+      "case_id": "joke2k__faker-2018-ds2-swe-live-r0",
+      "run_id": "reproduce-20261129T132527315672Z",
+      "manifest_sha256": "9908e1015deab34068f24b8ede75e8a0de9a33f1b0550952cdfce6cc3f198a06",
+      "output_sha256": {
+        "base": "cbf77fa448c34b82449f20b84a7cdbf98ed657df5b885fe02e022f746422a5e8",
+        "head": "2d9ae2d65c111f0004d7fff5e2d43043975d51124f35f255583f87b8077e096b"
+      },
+      "reason": "Both saved runs lack Faker pytest fixtures with plugin auto-loading disabled. Load only the upstream Faker plugin entrypoint already present in the frozen tree."
+    },
+    {
+      "case_id": "joke2k__faker-2007-ds2-swe-live-r0",
+      "run_id": "reproduce-20261129T132910780363Z",
+      "manifest_sha256": "512976015b27d68c74323c0e3d7b99ca3aeeddcf7ea84f64dda675133b67f3d2",
+      "output_sha256": {
+        "base": "6410c1b1b0f19b58503a1c18b89079149fb3bc99154f2dd2e6777e5a15c28431",
+        "head": "1fbd75eec5855356e523d77149b3bf3fd47472a02c69a70a7751703aff7c72f4"
+      },
+      "reason": "Both saved runs lack Faker pytest fixtures with plugin auto-loading disabled. Load only the upstream Faker plugin entrypoint already present in the frozen tree."
+    },
+    {
+      "case_id": "reata__sqllineage-572-ds2-swe-live-r0",
+      "run_id": "reproduce-20261129T132736931749Z",
+      "manifest_sha256": "d348a312a44144dfa58d7c68aa6d9c9decdde86a1cb5ee98792cd9b4da994170",
+      "output_sha256": {
+        "base": "36b4134605f234c2126f1d610292d8317273a169d49485d64f99c603a9ca4327",
+        "head": "36e591ed0b6fab02734fe2b9d9c7bec67eb3dd5c6ac081a04d7ff5e1f4f4e7b5"
+      },
+      "reason": "SQLite fixtures try to create test databases relative to the read-only source working directory. Collect the same modules from the existing isolated work tmpfs, leaving original source mounts read-only."
+    }
+  ]
+}

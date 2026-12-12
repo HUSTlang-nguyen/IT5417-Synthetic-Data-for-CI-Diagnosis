@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from collections import Counter, defaultdict
+from functools import cache
+from time import monotonic
 
 from . import multicase
 from .batch import BudgetStop, batch_lock
@@ -10,8 +13,21 @@ from .common import ROOT, case_config, new_run, now, read_json, sha256, write_js
 from .experiment import active_experiment
 
 
+def plan_lock_path(experiment, path):
+    return experiment.folder / ("source-plan-lock.json" if path.name == "dataset-v1-plan.json"
+                                else "source-plan-lock-" + path.stem + ".json")
+
+
+def verify_locked_case(identity, case, hashes):
+    if sha256(ROOT / "cases" / identity / "case.json") != hashes["case_sha256"]:
+        raise ValueError("Frozen case changed: " + identity)
+    for field in ("repair_patch", "test_patch"):
+        if sha256(ROOT / case[field]) != hashes[field + "_sha256"]:
+            raise ValueError("Frozen patch changed: " + identity)
+
+
 def freeze_plan(experiment, path):
-    destination = experiment.folder / ("source-plan-lock.json" if path.name == "dataset-v1-plan.json" else "source-plan-lock-" + path.stem + ".json")
+    destination = plan_lock_path(experiment, path)
     plan = read_json(path)
     identities = [row["case_id"] for row in plan["selected"]]
     from .data_study import DataStudy
@@ -48,12 +64,7 @@ def freeze_plan(experiment, path):
                 raise ValueError('Case commit/revision differs from frozen source cohort')
             if case.get('source_kind') == 'aidev' and case['head'] != expected.get('upstream_head'):
                 raise ValueError('AIDev head differs from frozen upstream commit')
-        hashes = locked["cases"][identity]
-        if sha256(ROOT / "cases" / identity / "case.json") != hashes["case_sha256"]:
-            raise ValueError("Frozen case changed: " + identity)
-        for field in ("repair_patch", "test_patch"):
-            if sha256(ROOT / case[field]) != hashes[field + "_sha256"]:
-                raise ValueError("Frozen patch changed: " + identity)
+        verify_locked_case(identity, case, locked["cases"][identity])
     return plan
 
 
@@ -66,7 +77,8 @@ def ordered_cases(plan):
                 yield pools[role][index]
 
 
-def summary(experiment, plan):
+def summary(experiment, plan, *, case_for=None):
+    case_for = case_for or case_config
     state = read_json(experiment.manifest)
     totals = {role: Counter(selected=sum(r["role"] == role for r in plan["selected"]))
               for role in ("train", "validation", "test")}
@@ -76,7 +88,7 @@ def summary(experiment, plan):
         if not operation.startswith("real-"):
             continue
         artifacts = record.get("artifacts", {})
-        case = case_config(artifacts.get("case_id", operation.removeprefix("real-")))
+        case = case_for(artifacts.get("case_id", operation.removeprefix("real-")))
         role, identity = case["experiment_role"], case["source_case_id"]
         counts = totals[role]
         counts["attempted"] += 1
@@ -95,74 +107,169 @@ def summary(experiment, plan):
     return result
 
 
-def reproduce(experiment, plan, *, limit=None):
-    from .data_study import DataStudy
+def reproduce(experiment, plan, *, limit=None, profiles=None, should_stop=None, checkpoint=None, workers=1):
+    from .data_study import DataStudy, runtime_storage_path
+    is_v2 = isinstance(experiment, DataStudy)
+    case_for = cache(case_config) if is_v2 else case_config
+    if workers not in (1, 2) or (workers == 2 and not is_v2):
+        raise ValueError("Only v2 supports the two-worker trial")
     processed = 0
-    with batch_lock(experiment.folder / "reproduction-worker.lock"):
-        uncertain = [name for name, record in read_json(experiment.manifest).get("operations", {}).items()
+    with batch_lock(experiment.folder / "reproduction-worker.lock"), ThreadPoolExecutor(max_workers=workers) as pool:
+        state = read_json(experiment.manifest)
+        operations = state.get("operations", {})
+        context_root = runtime_storage_path(state, "case-contexts") if is_v2 else None
+        context = {"context_root": context_root} if context_root is not None else {}
+        uncertain = [name for name, record in operations.items()
                      if name.startswith("real-") and record["status"] == "reserved"]
         if uncertain:
             raise RuntimeError("Uncertain interrupted reconstruction; inspect before any new profile: " + ", ".join(uncertain))
+        by_source = defaultdict(list)
+        infrastructure_failures = Counter()
+        pending = []
+        if workers == 2:
+            scope = [row for row in plan["selected"] if profiles is None or row["case_id"] in profiles]
+            if any(row["role"] != "train" for row in scope) or len({row["source_case_id"] for row in scope}) != len(scope):
+                raise ValueError("Parallel trial requires distinct train sources")
+
+        def settled(failure):
+            if failure is not None:
+                infrastructure_failures[failure] += 1
+                if infrastructure_failures[failure] >= 2:
+                    raise BudgetStop(f"Repeated infrastructure failure for {failure[0]}: {failure[1]}")
+
+        def drain():
+            for task in pending:
+                settled(task.result())
+            pending.clear()
+
+        if is_v2:
+            for name, record in operations.items():
+                if name.startswith("real-"):
+                    prior_case = case_for(record.get("artifacts", {}).get("case_id", name.removeprefix("real-")))
+                    by_source[prior_case["source_case_id"]].append(record)
         for row in ordered_cases(plan):
+            if len(pending) == workers:
+                drain()
+            if (limit is not None and processed >= limit) or (should_stop and should_stop()):
+                break
+            if profiles is not None and row["case_id"] not in profiles:
+                continue
             operation = "real-" + row["case_id"]
-            previous = read_json(experiment.manifest).get("operations", {}).get(operation)
+            if not is_v2:
+                operations = read_json(experiment.manifest).get("operations", {})
+            previous = operations.get(operation)
             if previous:
                 if previous["status"] == "reserved":
                     raise RuntimeError("Uncertain interrupted operation; inspect artifacts, do not replay: " + operation)
                 continue
-            counts = summary(experiment, plan)["by_role"][row["role"]]
             # V2 still needs fault curation, deduplication and class/repository quotas.
-            if not isinstance(experiment, DataStudy) and counts.get("strict_reproduced", 0) >= plan["targets"][row["role"]]:
-                continue
-            state = read_json(experiment.manifest)
-            if any((r.get("result") or {}).get("historical_supported") and
-                   case_config(r["artifacts"]["case_id"])["source_case_id"] == row["source_case_id"]
-                   for name, r in state.get("operations", {}).items() if name.startswith("real-")):
-                continue
-            if isinstance(experiment, DataStudy):
-                profiles = [r for name, r in state.get('operations', {}).items() if name.startswith('real-')
-                            and case_config(r['artifacts']['case_id'])['source_case_id'] == row['source_case_id']]
-                if len(profiles) >= 2:
+            if is_v2:
+                case = case_for(row["case_id"])
+                source_profiles = by_source[case["source_case_id"]]
+                if any((record.get("result") or {}).get("historical_supported") for record in source_profiles):
+                    if checkpoint:
+                        checkpoint(stage="already_reproduced", case_id=row["case_id"])
+                    continue
+                if len(source_profiles) >= 2:
                     raise BudgetStop('Only one environment correction is allowed per source case')
-                if profiles:
-                    correction = case_config(row['case_id'])
-                    reason = correction.get('environment_correction')
-                    if (correction.get('profile_parent_case_id') != profiles[0]['artifacts']['case_id']
+                if source_profiles:
+                    if source_profiles[0]["status"] == "unknown":
+                        raise BudgetStop("An interrupted source cannot be retried without a confirmed outcome")
+                    reason = case.get('environment_correction')
+                    if (case.get('profile_parent_case_id') != source_profiles[0]['artifacts']['case_id']
                             or not isinstance(reason, str) or not reason.strip()):
                         raise ValueError('Environment correction needs its exact parent and recorded reason')
-            if limit is not None and processed >= limit:
+            else:
+                counts = summary(experiment, plan)["by_role"][row["role"]]
+                if counts.get("strict_reproduced", 0) >= plan["targets"][row["role"]]:
+                    continue
+                if any((r.get("result") or {}).get("historical_supported") and
+                       case_for(r["artifacts"]["case_id"])["source_case_id"] == row["source_case_id"]
+                       for name, r in operations.items() if name.startswith("real-")):
+                    continue
+                case = case_for(row["case_id"])
+            if checkpoint:
+                checkpoint(stage="admission", case_id=row["case_id"])
+            if "_locked_cases" in plan:
+                verify_locked_case(row["case_id"], case, plan["_locked_cases"][row["case_id"]])
+            if should_stop and should_stop():
                 break
+            started = monotonic()
             experiment.reserve(operation, "real_reproduction", timeout=1200)
+            guard_seconds = monotonic() - started
             folder = new_run("reproduce")
-            experiment.attach(operation, run_id=folder.name, case_id=row["case_id"], role=row["role"])
-            experiment.attach(operation, implementation_sha256=sha256(multicase.__file__))
-            if isinstance(experiment, DataStudy):
+            provenance = {"run_id": folder.name, "case_id": row["case_id"], "role": row["role"],
+                          "implementation_sha256": sha256(multicase.__file__)}
+            if is_v2:
                 from . import data_study, source_roles
-                experiment.attach(operation, budget_guard_sha256=sha256(data_study.__file__),
+                provenance.update(budget_guard_sha256=sha256(data_study.__file__),
                                   orchestration_sha256=sha256(__file__),
                                   source_role_policy_sha256=sha256(source_roles.__file__))
+            experiment.attach(operation, **provenance)
+            def execute(row=row, case=case, operation=operation, folder=folder,
+                        started=started, admission_seconds=guard_seconds,
+                        source_profiles=source_profiles if is_v2 else None):
+                guard_seconds = admission_seconds
+                guard_stop = None
 
-            def guard(name):
-                timeout = 1200 if name == "docker-build" else 300 if name.startswith("historical-") else 180
-                if isinstance(experiment, DataStudy) and name != 'docker-build' and not name.startswith('historical-'):
-                    experiment.check_prepare_step(timeout=timeout)
+                def guard(name):
+                    nonlocal guard_seconds, guard_stop
+                    if checkpoint:
+                        checkpoint(stage=name, case_id=row["case_id"], run_id=folder.name)
+                    checked_at = monotonic()
+                    timeout = 1200 if name == "docker-build" else 300 if name.startswith("historical-") else 180
+                    try:
+                        if is_v2 and name != 'docker-build' and not name.startswith('historical-'):
+                            experiment.check_prepare_step(timeout=timeout)
+                        else:
+                            experiment.check("real_reproduction", timeout=timeout)
+                    except BudgetStop as exc:
+                        guard_stop = exc
+                        raise
+                    finally:
+                        guard_seconds += monotonic() - checked_at
+
+                print(row["role"], row["case_id"], folder.name, "started", flush=True)
+                try:
+                    result = multicase.reproduce_case(case, folder, guard, **context)
+                    outcome = {"run_id": folder.name, "role": row["role"],
+                        "status": result["status"], "historical_supported": result.get("historical_supported", False),
+                        "head_passed": result.get("head_passed", False), "error": result.get("error")}
+                    experiment.finish(operation, "finished", result=outcome)
+                except Exception as exc:
+                    experiment.finish(operation, "failed", result={"run_id": folder.name, "role": row["role"]}, error=str(exc))
+                    summary(experiment, plan, case_for=case_for)
+                    raise
+                if is_v2:
+                    record = {"artifacts": {"case_id": row["case_id"]}, "result": outcome, "status": "finished"}
+                    operations[operation] = record
+                    source_profiles.append(record)
+                if checkpoint:
+                    checkpoint(stage="case_finished", case_id=row["case_id"], run_id=folder.name,
+                               outcome=outcome, duration_seconds=monotonic() - started, guard_seconds=guard_seconds)
                 else:
-                    experiment.check("real_reproduction", timeout=timeout)
-
-            print(row["role"], row["case_id"], folder.name, "started", flush=True)
-            try:
-                result = multicase.reproduce_case(case_config(row["case_id"]), folder, guard)
-                experiment.finish(operation, "finished", result={"run_id": folder.name, "role": row["role"],
-                    "status": result["status"], "historical_supported": result.get("historical_supported", False),
-                    "head_passed": result.get("head_passed", False), "error": result.get("error")})
-            except Exception as exc:
-                experiment.finish(operation, "failed", result={"run_id": folder.name, "role": row["role"]}, error=str(exc))
-                summary(experiment, plan)
-                raise
+                    summary(experiment, plan, case_for=case_for)
+                print(row["case_id"], result["status"], result.get("error", ""), flush=True)
+                if guard_stop is not None:
+                    raise guard_stop
+                if checkpoint and is_v2 and result["status"] == "environment_error":
+                    error = result.get("error") or "Unspecified environment error"
+                    if " failed: see " in error:
+                        stage, evidence = error.split(" failed: see ", 1)
+                        if evidence == stage + ".stderr.txt" and (folder / (stage + ".json")).is_file():
+                            command = read_json(folder / (stage + ".json"))
+                            detail = (folder / evidence).read_text(encoding="utf-8", errors="replace")
+                            reason = "long_path" if "Filename too long" in detail else command.get("exit_code")
+                            error = f"{stage}: {reason}, timeout={command.get('timed_out')}"
+                    return case["repo_url"], error
+                return None
             processed += 1
-            summary(experiment, plan)
-            print(row["case_id"], result["status"], result.get("error", ""), flush=True)
-    return summary(experiment, plan)
+            if workers == 1:
+                settled(execute())
+            else:
+                pending.append(pool.submit(execute))
+        drain()
+        return summary(experiment, plan, case_for=case_for)
 
 
 def main():

@@ -1,0 +1,111 @@
+{
+  "checked_at": "2026-11-30T20:46:24+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3563643800",
+      "run_id": "reproduce-20261130T133928518862Z",
+      "role": "validation",
+      "repo": "Accompany-VC/zatech-bot",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        63
+      ],
+      "patch_sha256": "bc23a933723e20b9dc258d6253f96e81f20e5fb0c884111c774d28c741af4134",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T133928518862Z",
+        "evidence_hashes": {
+          "manifest.json": "b0653139f16e5f931e731e84b9fc54078f8e66091b71a240259381cffa870599",
+          "license-evidence.json": "b17dacb671c231edd59cfde0616689671975ecf5261df52ee841c28548e2b801",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "4794e6ed8b209508ba8da8517c84948e0efd9ec37bd1c3da97d542a7b3dfbbd3",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "9671923de988496f6a99527d5f13a2ff9f091cc449aef5bec5fd407c6ec18ada",
+          "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "a6fb9b452ce0cab729a98f9f14303ef10bf428630a97eae081680d31ead0cdad"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "plugins/autoresponder/plugin.py",
+            "function": "_build_message_payload"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "plugins/autoresponder/plugin.py",
+            "function": "_build_message_payload"
+          }
+        ],
+        "mechanism": "The fallback f-string interpolates a replace expression that contains a backslash escape. Python 3.11 rejects that expression. The repair computes the replacement on a separate line before formatting.",
+        "evidence_reason": "The pinned Python 3.11 Docker compile harness fails in the original file at line 63 and succeeds on the fixed copy. The qualified function header before the problem is unchanged.",
+        "limitations": "Local syntax reproduction on Python 3.11. No historical CI result, application behavior or original fault author was verified.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-4022379048",
+      "run_id": "reproduce-20261130T134409661765Z",
+      "role": "validation",
+      "repo": "litlfred/chatgpt-to-claude",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        293,
+        302
+      ],
+      "patch_sha256": "e0c81ae48e12de601e953506014823acc3b36dea903da446da4d08554ee2d7f7",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T134409661765Z",
+        "evidence_hashes": {
+          "manifest.json": "7843e2028f2f393424e3b2c8de58e9195ede5ccd1f2446631a731e0d3d0664e6",
+          "license-evidence.json": "0e50870e8136c0537ef7ef31d3598470654646e053563bfdf5951f8b74322fc0",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "5199abfb4d97cab49a01e92c75ed9ddf4ffe9287911e54929e518aa603094bb2",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "82dd8a3f177cc1d2671c4345423752fe6a7233b22034017ffa0a4125de32fb83",
+          "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "1f7100259c8232cdb3962824636de7883f4a6f8ad348bdf7514527b09dd2a8ea"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "chatgpt_to_claude.py",
+            "function": "recover_assets"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "chatgpt_to_claude.py",
+            "function": "recover_assets"
+          }
+        ],
+        "mechanism": "Two expressions in this method embed a nested f-string with escaped quotes. Python 3.11 rejects the backslash in the outer replacement field. The repair computes the asset stem once and uses it in both paths.",
+        "evidence_reason": "The pinned Python 3.11 Docker compile harness fails in the original file at line 293 and succeeds on the fixed copy. The qualified function header before the problem is unchanged.",
+        "limitations": "Local syntax reproduction on Python 3.11. No historical CI result, application behavior or original fault author was verified.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

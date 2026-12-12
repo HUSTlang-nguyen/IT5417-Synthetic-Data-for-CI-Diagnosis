@@ -1,0 +1,95 @@
+{
+  "case_id": "sympy__sympy-20115-ds2-heldout-measured-r0",
+  "source_case_id": "sympy__sympy-20115",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "record_id": "sympy__sympy-20115",
+  "repo_url": "https://github.com/sympy/sympy",
+  "base": "d57aaf064041fe52c0fa357639b069100f8b28e1",
+  "head": "base+repair:cb82a29716456adf6624efd28e7600b035928ec101cbfb388a374ff1d018deb2",
+  "allowed_file": "sympy/printing/pycode.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "runner_kind": "python-source-v2",
+  "repair_patch": ".cache/dataset-v2-source/cases/sympy__sympy-20115-ds2-heldout-measured-r0/repair.patch",
+  "repair_patch_sha256": "cb82a29716456adf6624efd28e7600b035928ec101cbfb388a374ff1d018deb2",
+  "test_patch": ".cache/dataset-v2-source/cases/sympy__sympy-20115-ds2-heldout-measured-r0/test.patch",
+  "test_patch_sha256": "63423b6551715c49414e56aa0a5d19405dd7f384bb0c35e276262ddf90f83e25",
+  "source_record_sha256": "87f1d8d4f12be9a2925e71cf2445f59e46c588580cb8367a603ec92b76f9be31",
+  "fail_to_pass": [
+    "test_frac"
+  ],
+  "pass_to_pass": [
+    "test_PythonCodePrinter",
+    "test_PythonCodePrinter_standard",
+    "test_MpmathPrinter",
+    "test_NumPyPrinter",
+    "test_SciPyPrinter",
+    "test_pycode_reserved_words",
+    "test_sqrt",
+    "test_printmethod",
+    "test_codegen_ast_nodes",
+    "test_issue_14283",
+    "test_NumPyPrinter_print_seq",
+    "test_issue_16535_16536",
+    "test_fresnel_integrals",
+    "test_beta",
+    "test_airy",
+    "test_airy_prime"
+  ],
+  "test_targets": [
+    "test_frac",
+    "test_PythonCodePrinter",
+    "test_PythonCodePrinter_standard",
+    "test_MpmathPrinter",
+    "test_NumPyPrinter",
+    "test_SciPyPrinter",
+    "test_pycode_reserved_words",
+    "test_sqrt",
+    "test_printmethod",
+    "test_codegen_ast_nodes",
+    "test_issue_14283",
+    "test_NumPyPrinter_print_seq",
+    "test_issue_16535_16536",
+    "test_fresnel_integrals",
+    "test_beta",
+    "test_airy",
+    "test_airy_prime"
+  ],
+  "frozen_test_files": [
+    "sympy/printing/tests/test_pycode.py"
+  ],
+  "source_id_matching": "exact_unique_function_name",
+  "generation_protocol": "single-line-site-v3",
+  "focus_line": 1,
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Source tests fail on base, pass with frozen reference repair; local reconstruction only",
+  "dependencies": [
+    "mpmath==1.2.1"
+  ],
+  "python_paths": [
+    ".",
+    "src"
+  ],
+  "pytest_plugins": [],
+  "install_project": false,
+  "python_image": "python:3.9-slim-bookworm",
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "dataset_protocol": "dataset-v2",
+  "recipe_parent_case_id": "sympy__sympy-19254-ds1",
+  "source_version": "1.7",
+  "recipe_basis": {
+    "template_case_id": "sympy__sympy-20131-ds2-wave2",
+    "template_manifest_sha256": "d355b75c6c23fb62a1cd839e1ba805416da55e29742d20ff5521563ef391b7d7",
+    "template_run_id": "reproduce-20261123T224949833753Z"
+  }
+}

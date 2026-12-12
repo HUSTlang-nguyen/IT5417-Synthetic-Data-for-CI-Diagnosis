@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-12-09T02:49:08+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-15744",
+      "base": "292f372768836e2aebc713064c5139e8067eebcb",
+      "source_references": 11,
+      "status": "prepared",
+      "aliases": {
+        "Makes sure that FileResponse works over ASGI.": "tests/asgi/tests.py::ASGITest::test_file_response",
+        "get_asgi_application() returns a functioning ASGI callable.": "tests/asgi/tests.py::ASGITest::test_get_asgi_application"
+      },
+      "recipe_basis": {
+        "source_receipt": {
+          "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec09-django3-unittest-identity-source-proof/checkpoint.json",
+          "sha256": "7537fc333f2bfc55f057124d41714d40da36032c28fe85588879276438b42319",
+          "proved": 3
+        },
+        "template_run_id": "reproduce-20261201T180949291830Z",
+        "template_manifest_sha256": "cd41b4ff93bb152ac42347e9c68951fbe8e6f040a0866df94f31ede55b9aa7df",
+        "tests_after_patch": {
+          "tests/asgi/tests.py": "8419b09457ed6842ba4542b54cbd97b57f1c361571cd581995759d2020959197",
+          "tests/asgi/urls.py": "d27f89cdf26b618922bb78740e244cb0c770e1231bc8bc18abd9627037b383d5"
+        }
+      }
+    },
+    {
+      "sample_id": "django__django-16229",
+      "base": "04b15022e8d1f49af69d8a1e6cd678f31f1280ff",
+      "source_references": 22,
+      "status": "held",
+      "reason": "ValueError('Django short description did not identify one frozen test')"
+    },
+    {
+      "sample_id": "django__django-16429",
+      "base": "6c86495bcee22eac19d7fb040b2988b830707cbd",
+      "source_references": 25,
+      "status": "held",
+      "reason": "ValueError('Expected an explicit Django unittest method/class identity')"
+    }
+  ],
+  "plan": "data-manifests/dataset-v2-dec09-django-three-descriptions-plan.json",
+  "plan_sha256": "bec75a4849a2d934d6fc8a4bf3a493272f5b887433b3ff233cd4614191069f7d",
+  "prepared": 1
+}

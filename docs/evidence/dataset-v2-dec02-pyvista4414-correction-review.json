@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-02T01:20:32+07:00",
+  "records": [
+    {
+      "run_id": "reproduce-20261201T181648951264Z",
+      "sample_id": "pyvista__pyvista-4414",
+      "disposition": "hold_correction_exhausted",
+      "observed_target": {
+        "base": "fail",
+        "head": "fail"
+      },
+      "shared_regression_failures": [
+        "tests/test_polydata.py::test_invalid_file",
+        "tests/test_polydata.py::test_edge_mask",
+        "tests/test_polydata.py::test_boolean_union_intersection",
+        "tests/test_polydata.py::test_boolean_difference",
+        "tests/test_polydata.py::test_intersection",
+        "tests/test_polydata.py::test_subdivision[butterfly]",
+        "tests/test_polydata.py::test_subdivision[loop]",
+        "tests/test_polydata.py::test_subdivision[linear]",
+        "tests/test_polydata.py::test_decimate",
+        "tests/test_polydata.py::test_decimate_pro",
+        "tests/test_polydata.py::test_clip_plane",
+        "tests/test_polydata.py::test_project_points_to_plane",
+        "tests/test_polydata.py::test_tube",
+        "tests/test_polydata.py::test_smooth_inplace",
+        "tests/test_polydata.py::test_delaunay_2d",
+        "tests/test_polydata.py::test_ribbon_filter",
+        "tests/test_polydata.py::test_extrude"
+      ],
+      "evidence_hashes": {
+        "manifest.json": "e968662988e9b875c80a5726564ab036a4360d38ea1629a413db4d54e86605c2",
+        "historical-base.stdout.txt": "a5e2e802bcc0eaf67cb2e72da6422062f23963d0d83b8aab44973e9e6c547ed4",
+        "historical-fixed.stdout.txt": "12ca81f169dfd9035c5c642c91a2437f94cb8ec7ce8059481074450210b98b74",
+        "historical-base.junit.xml": "30eff18d91131fdcbfe799dd0dac1f0b5ebaa9b62fbfceb840dc1181b2ead3fc",
+        "historical-fixed.junit.xml": "45cbc3b079181f8a08700ea36d0e8f26d01ffd31ce48c605736f226f82fdd71e"
+      },
+      "cause_of_coverage_gap": "Package import correction allows collection. Missing optional dependencies include tqdm and meshio. Neither version meets the pinned reference requirements.",
+      "gold": "pending",
+      "training_eligibility": "pending"
+    }
+  ]
+}

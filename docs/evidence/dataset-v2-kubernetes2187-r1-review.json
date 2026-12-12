@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-11-30T04:32:57+07:00",
+  "records": [
+    {
+      "sample_id": "kubernetes-client__python-2187",
+      "run_id": "reproduce-20261129T212658617925Z",
+      "repo": "kubernetes-client/python",
+      "role": "test",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "reason": "When loading a kubeconfig after the first file, load_config merges the lists of clusters, contexts and users, but drops the later current-context scalar. Looking up the default context then raises ConfigException. The repair preserves the scalar when the incoming file supplies it.",
+      "cause_site_lines": [
+        723,
+        728,
+        730
+      ],
+      "patch_sha256": "c157563d7cfa2464271cab7148a9020f3f75447c9ffb0bdcb4926e78da9d3e4b",
+      "test_patch_sha256": "8fbcb1974759bb37b959dcb39f6c3d200ba70825226f7dc22f5e5237d64289aa",
+      "assessment": {
+        "run_id": "reproduce-20261129T212658617925Z",
+        "evidence_hashes": {
+          "manifest.json": "a37c7a8326e7925c4da432aa4fff2736222cd1b7eff9c87b6fca3a98c49cd4d7",
+          "license-evidence.json": "75cd6e1840f63bc7dbac5f8346192ecceb8a442692e206dcc6c2e04922e1d225",
+          "historical-base.stdout.txt": "b5a667de61b8a5ed77ac4ba84fc3328c6a91c29e705cbe2b1112292d02ac47d0",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "3313f5087ba15d38100599d4ff9362971505f9a7b1a8f0647ec2342ab48492b6",
+          "historical-fixed.stdout.txt": "83c88e2332a9a0ed47206cbb85e277beb98dd3fcc39593d3621aaab4a34aef76",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "7dff61b957b52796af38f561bff69225cb74bf30c9a823c6a73782d0797ac10a"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "kubernetes/base/config/kube_config.py",
+            "function": "KubeConfigMerger.load_config"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "When loading a kubeconfig after the first file, load_config merges the lists of clusters, contexts and users, but drops the later current-context scalar. Looking up the default context then raises ConfigException. The repair preserves the scalar when the incoming file supplies it.",
+        "evidence_reason": "Both alias references fail on base with missing current-context and pass on fixed. All 243 original regression references pass on both trees.",
+        "limitations": "Local reconstruction using original immutable tests and container-local TLS scratch mounts.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      }
+    }
+  ],
+  "qualification": "Gold and training eligibility remain pending. This is a test-split prototype review."
+}

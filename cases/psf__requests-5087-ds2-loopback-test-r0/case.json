@@ -1,0 +1,82 @@
+{
+  "case_id": "psf__requests-5087-ds2-loopback-test-r0",
+  "source_case_id": "psf__requests-5087",
+  "record_id": "psf__requests-5087",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/psf/requests",
+  "base": "a4c18cd733f97b5659a29589432d8a39e7a0de87",
+  "head": "base+repair:7141ba699611d84daa0d55f68e4ff34f4ac671648df520ca7d88ed9bfa2902d2",
+  "allowed_file": "requests/models.py",
+  "license": "Apache-2.0",
+  "verify_pinned_license": true,
+  "split": "development",
+  "runner_kind": "python-source-v2",
+  "experiment_role": "test",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "2.22",
+  "test_targets": [
+    "tests/test_lowlevel.py::test_response_content_retains_error",
+    "tests/test_lowlevel.py::test_chunked_upload",
+    "tests/test_lowlevel.py::test_digestauth_401_count_reset_on_redirect",
+    "tests/test_lowlevel.py::test_digestauth_401_only_sent_once",
+    "tests/test_lowlevel.py::test_digestauth_only_on_4xx",
+    "tests/test_lowlevel.py::test_redirect_rfc1808_to_non_ascii_location",
+    "tests/test_lowlevel.py::test_fragment_not_sent_with_request",
+    "tests/test_lowlevel.py::test_fragment_update_on_redirect"
+  ],
+  "frozen_test_files": [
+    "tests/test_lowlevel.py"
+  ],
+  "source_id_matching": "exact",
+  "fail_to_pass": [
+    "tests/test_lowlevel.py::test_response_content_retains_error"
+  ],
+  "pass_to_pass": [
+    "tests/test_lowlevel.py::test_chunked_upload",
+    "tests/test_lowlevel.py::test_digestauth_401_count_reset_on_redirect",
+    "tests/test_lowlevel.py::test_digestauth_401_only_sent_once",
+    "tests/test_lowlevel.py::test_digestauth_only_on_4xx",
+    "tests/test_lowlevel.py::test_redirect_rfc1808_to_non_ascii_location",
+    "tests/test_lowlevel.py::test_fragment_not_sent_with_request",
+    "tests/test_lowlevel.py::test_fragment_update_on_redirect"
+  ],
+  "repair_patch": ".cache/dataset-v2-source/cases/psf__requests-5087-ds2-loopback-test-r0/repair.patch",
+  "test_patch": ".cache/dataset-v2-source/cases/psf__requests-5087-ds2-loopback-test-r0/test.patch",
+  "repair_patch_sha256": "7141ba699611d84daa0d55f68e4ff34f4ac671648df520ca7d88ed9bfa2902d2",
+  "test_patch_sha256": "5afda3f819068965ad146bbff4c8b30550d626fe21ea797f6a5e202858c91d5f",
+  "source_record_sha256": "a9ba602f76c61f85ff6e796cbf2a76afcec9096786fd73665bbe56df55a55ad4",
+  "dependencies": [
+    "urllib3==1.25.11",
+    "chardet==3.0.4",
+    "idna==2.8",
+    "certifi==2023.7.22"
+  ],
+  "python_image": "python:3.9-slim-bookworm",
+  "pytest_version": "6.2.5",
+  "pytest_plugins": [],
+  "python_paths": [
+    "."
+  ],
+  "install_project": false,
+  "test_workdir": "work",
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "actor": "unknown",
+  "historical_hypothesis": "Check error propagation after reading Response.content twice, using all supplied tests on both versions.",
+  "recipe_basis": {
+    "receipts": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec01-requests-pyvista-flask-recipe-proof/checkpoint.json",
+      "sha256": "437046a720089b00a8c4d46f55a50be742f7581fe78848028d24ce334c2d12c3",
+      "proved": 4
+    },
+    "qualification": "The original source test server binds localhost to an ephemeral port. Use only the supplied target and regression nodes and keep Docker isolated with no runtime network. Package pins satisfy source setup.py."
+  }
+}

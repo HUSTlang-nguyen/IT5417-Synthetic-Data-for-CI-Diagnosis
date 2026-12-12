@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-11-30T04:40:42+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3796889321",
+      "run_id": "reproduce-20261129T213826144613Z",
+      "repo": "atmosinf/uu_p2_kde_project",
+      "role": "validation",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "cause_site_line": 39,
+      "reason": "A standalone print call is placed between parameters of search_movies. A call expression cannot appear as a parameter declaration. Moving it into the function body restores valid Python grammar.",
+      "repair_patch_sha256": "3dd4941c1c42887e72ad8ebee09ca60b00f2a43e231f7525e2c7ef635dd892d2",
+      "compilation_provenance_sha256": "ef0780c8a89d7f728bbfb849fbb88de80e7e829b753e447f663e64c7f56b5ac9",
+      "retrieval_observation": {
+        "base_source_line_visible": true,
+        "function_location_visible": false
+      },
+      "assessment": {
+        "run_id": "reproduce-20261129T213826144613Z",
+        "evidence_hashes": {
+          "manifest.json": "2e1ea8e29331880e1f6cf9e6e24a1df6b7a3a281e6cc1847929e8beb0acdfbbe",
+          "license-evidence.json": "9cc7dc9bfcef66e6167d442429df6f384b23356a018b0b96053c99fbfa130d36",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "cb31909572a004033c4b9355a3e01f6dbd1808916b0283cee68b02fecd4bd40b",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "47289e3f063ee168e3cf48db9245d3d2c3d78e3fc9a6e3148fabcd6b6ce16930",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "143c0562f876b6dd53b3c84632e19970c783f44c432881ad68d068711ae4bf14"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "backend/main.py",
+            "function": "search_movies"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "backend/main.py",
+            "function": "search_movies"
+          }
+        ],
+        "mechanism": "A standalone print call is placed between parameters of search_movies. A call expression cannot appear as a parameter declaration. Moving it into the function body restores valid Python grammar.",
+        "evidence_reason": "The compiler reports the misplaced print at base line 39. Compiling the same source file with the same harness passes after the pinned repair.",
+        "limitations": "Local Python 3.11 grammar only. Frozen V5 shows the faulty line in module scope and does not identify the function as a retrieved location.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      }
+    }
+  ],
+  "qualification": "A frozen retrieval miss is retained in the validation denominator. Gold and human confirmation remain pending."
+}

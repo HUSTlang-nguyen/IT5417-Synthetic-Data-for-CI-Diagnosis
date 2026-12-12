@@ -1,0 +1,105 @@
+{
+  "checked_at": "2026-12-11T02:33:29+07:00",
+  "records": [
+    {
+      "sample_id": "projectmesa__mesa-2463",
+      "run_id": "reproduce-20261210T192845115873Z",
+      "role": "test",
+      "repo": "mesa/mesa",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        342,
+        345,
+        346,
+        347,
+        349
+      ],
+      "patch_sha256": "3bc399dc3a9dd53422c6c034c7b4dc0a5ce0cb486769c203fe3db727007e3359",
+      "test_patch_sha256": "dfbff54d90207003703588c4c34cfa3239d2a501191158b62788d3ef4a273770",
+      "assessment": {
+        "run_id": "reproduce-20261210T192845115873Z",
+        "evidence_hashes": {
+          "manifest.json": "2d58cbbf2a9aa5afd4552bf43c403bbceae8a70e99781b134d3c72a188f11ecd",
+          "license-evidence.json": "7541af92f475e65299e04c83fe3d7c700e865cf5142b2fd9a00ba511273d08cb",
+          "historical-base.stdout.txt": "087c17a1dbf59e7fb1da14e0dcc2694467b64f9b84ca4e5167aa28185aa3d19f",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "022ac7ff2667927a906a4c3cef27554713d28730f3799696323dcf4c9cc161c9",
+          "historical-fixed.stdout.txt": "bea585dfa6c7866d7b402771659379afa2a97437825366f0c3a2679c4268d25d",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "2b379159eb87dddcbf2ee2194349e14048c7dc92694360ceae3a13d9b476d5d6"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "mesa/visualization/solara_viz.py",
+            "function": "_check_model_params"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Signature validation treats a variadic keyword parameter named kwargs as a mandatory named parameter because its default is inspect.Parameter.empty. Calling the validator with valid model parameters then raises ValueError for missing kwargs.",
+        "evidence_reason": "The pinned regression raises Missing required model parameter: kwargs on the base and passes on fixed. All 247 original PASS_TO_PASS references pass on both revisions.",
+        "limitations": "The reference validates the parameter checker, not the additional reactive-wrapper changes or arbitrary names for variadic parameters. The test log is local.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "projectmesa__mesa-2632",
+      "run_id": "reproduce-20261210T193037712705Z",
+      "role": "test",
+      "repo": "mesa/mesa",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        275,
+        280,
+        288,
+        289
+      ],
+      "patch_sha256": "5b71ca0230f88858c5bf40fe3fe1ff9f68b00c38073dd01b6d36b3a9e632f182",
+      "test_patch_sha256": "ffe5721ca5f01045a260170ce8e8f41cbff51e6b991156b0f2d400777a21fc28",
+      "assessment": {
+        "run_id": "reproduce-20261210T193037712705Z",
+        "evidence_hashes": {
+          "manifest.json": "84fd02908fd17cdde89bc1718f8b5b5ce97ed8f0ec550ab8413b7031a53cd9d5",
+          "license-evidence.json": "7541af92f475e65299e04c83fe3d7c700e865cf5142b2fd9a00ba511273d08cb",
+          "historical-base.stdout.txt": "aeb0133a23d0d1a4a5194f59c072f428a9e5d25de5c405d97f85be68a4a31069",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "eddae832b69f1e9c449de686ff8dbd65d990a3c5ce7fc5a6d3c5555fee28c0e7",
+          "historical-fixed.stdout.txt": "41004349c318d3d4d54b61d055fc42009df6212a15e54b5df67ee66d1f9e904c",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "92281f6d3bacc4360f53d3e9e75540a121091d63791357574a04f04dc5ae1d2d"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "mesa/experimental/cell_space/grid.py",
+            "function": "HexGrid._connect_cells_2d"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The old HexGrid uses offsets and parity indexed by the first coordinate, misaligning neighbors with the row-based hex orientation. The fixed method uses second-coordinate parity and corresponding offsets.",
+        "evidence_reason": "Both pinned topology regressions see two neighbors where three are expected on the base. Both pass on the fixed revision, and all 250 PASS_TO_PASS identifiers pass on both revisions.",
+        "limitations": "The references check topology and boundary counts, rather than rendering an interactive visualization. Evidence is local.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

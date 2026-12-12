@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-03T01:34:26+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-4014994683",
+      "run_id": "reproduce-20261202T183226930953Z",
+      "role": "validation",
+      "repo": "chanubc/Alfredo-Hybrid-RAG",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        23
+      ],
+      "patch_sha256": "a003fb5bcfa496a4957441b766377e591c52ead8aa17aea79a8eded9a041c143",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261202T183226930953Z",
+        "evidence_hashes": {
+          "manifest.json": "552747647c5456188bf1a33fc004a974a9b3831d84a155749960cf93badf77e1",
+          "license-evidence.json": "78686cbf5f9b0908bec85d0c82d1f9caeaa3915e3ccbeae160489f1461aac861",
+          "configuration-harness.json": "ac13a869cc8da3550ce1e08a4396ca0ac4518ce27dd15a2adde49e78f499b723",
+          "historical-base.stdout.txt": "29325551219f928921f575f0a54b09a2f9da6206179d0131275895d90889e8d9",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "770642c409697f1ee95a99121961e2cc4eb04b758b9792f3d657126ae395accc",
+          "historical-fixed.stdout.txt": "0b7fcd08e5775cc0f8451471c63406bff67d844029ed617d9b3d76a95199fe97",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "41b0d0ff956f5679557a7970391aa58d8bce5bb2813d5eff09d63ef9cb8c6621"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "requirements.txt",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The required minimum streamlit-cookies-controller version is 0.4.0, while the pinned PyPI history has no release above 0.0.4. Pip cannot choose a distribution for the original requirement. The repair lowers the floor to 0.0.4, so the same resolver selects the pinned wheel.",
+        "evidence_reason": "The base local test reports requirements.txt line 23 and No matching distribution found for the exact original spec. The fixed local test passes against the same offline hash-pinned wheel. Both revisions ran the same test in the constrained isolated image.",
+        "limitations": "This is an owned local pip dry-run for one original requirement against a pinned release snapshot. Other requirements and transitive dependencies were not evaluated. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

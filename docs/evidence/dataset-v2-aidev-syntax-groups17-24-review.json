@@ -1,0 +1,122 @@
+{
+  "checked_at": "2026-11-30T04:25:25+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3123727233",
+      "run_id": "reproduce-20261129T212227607866Z",
+      "role": "train",
+      "repo": "CARPIRED/Code",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_line": 37,
+      "reason": "An extra closing double quote at the end of the f-string starts an unterminated literal. The one-character repair removes it, and the same source file then compiles.",
+      "repair_patch_sha256": "5a52943554a291246f6da9cd654413366baefa7761ef3a3668ddfdf90b6b4aa8",
+      "compilation_provenance_sha256": "878730d93de6bdce7e7ffd0980542da6966865ea025d6c01997e76958553561e",
+      "source_inventory_hashes": {
+        "base": "7a7276de6bfbd69af5e3f0da84eee468aac97027849a1842c6f7df77ac4d6595",
+        "head": "3e32c745f25241ecba4a95480b1481a69d76545e97830f28a2bdd3524bbcc925"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T212227607866Z",
+        "evidence_hashes": {
+          "manifest.json": "41ed24ccc5aff43ad7908d985519a57388918f26562a918c94991f3fc6263ac9",
+          "license-evidence.json": "b53ee76028cfea33b94b88c08588acfc2a4875d0df8c875eef3f6e7031069aa4",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "023701f683093688e975b6fbc387d8e7b97fdff28376c666780668483267f0f9",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "6150a7ec90a7f3328d5a22572ad3c96b517f4c21871bb9c37391310fbd0cab1d",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "1c5e352bd390b3f5762ac51732d97f12d3c1b9b30c1d7db09c915e0b0735a225"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "medical_agent.py",
+            "function": "MedicalAgent.suggest_treatment"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "medical_agent.py",
+            "function": "MedicalAgent.suggest_treatment"
+          }
+        ],
+        "mechanism": "An extra closing double quote at the end of the f-string starts an unterminated literal. The one-character repair removes it, and the same source file then compiles.",
+        "evidence_reason": "The pinned base fails the owned compile-only test at the verified source line. The same harness passes on the pinned repaired revision.",
+        "limitations": "Local Python 3.11 grammar only. No application runtime or original CI inference.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3480540111",
+      "run_id": "reproduce-20261129T212348506489Z",
+      "role": "train",
+      "repo": "ArtyomZemlyak/tg-note",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_line": 46,
+      "reason": "The dangling attribute operator at self. is followed by no attribute name, which is invalid Python grammar. The repaired line is a complete self.logger assignment.",
+      "repair_patch_sha256": "0aa210efca49fe851593e99f924fb7ab9f9f23d4064c4de3e702d429b1c806cd",
+      "compilation_provenance_sha256": "91d370ef4216e0a05a74f1f7ab0abd2406970c4f632017dcd2c62bcce06085a2",
+      "source_inventory_hashes": {
+        "base": "725acb6bb4fe841342b2777a96d68f7c12293fe711fb509661f73bd8ef9556af",
+        "head": "a8d6632cc453d1474c01cc1e779c83ec8fee5221b0ec0dc227d1f29f162a5d28"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T212348506489Z",
+        "evidence_hashes": {
+          "manifest.json": "0ce608069d8d7ddab05504989810252432755c7a95d18632082aeeb6765f9102",
+          "license-evidence.json": "a4183a1d9e71387efb80e3601572da0f4115cc43ee7aa5e3300d45d28c365b9b",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "fc86d500b8b39607ff9a317579467155c076b6c4359893f4f26e501dd6ede816",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "54f76ac18ae86f2fd5f28b23d7b893efa2a292d868c621bcc68a538dc1e3526c",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "3b4977876239b0b4feb4b0271379c54c8ddac31cf8afd155cbff89d653f19875"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/bot/handlers.py",
+            "function": "BotHandlers.__init__"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "src/bot/handlers.py",
+            "function": "BotHandlers.__init__"
+          }
+        ],
+        "mechanism": "The dangling attribute operator at self. is followed by no attribute name, which is invalid Python grammar. The repaired line is a complete self.logger assignment.",
+        "evidence_reason": "The pinned base fails the owned compile-only test at the verified source line. The same harness passes on the pinned repaired revision.",
+        "limitations": "Local Python 3.11 grammar only. No application runtime or original CI inference.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      }
+    }
+  ],
+  "qualification": "Saved evidence review. Neither human confirmation nor final selection is inferred."
+}

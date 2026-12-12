@@ -1,0 +1,80 @@
+{
+  "checked_at": "2026-11-29T19:52:41+07:00",
+  "summary": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/a508d7599325401dab38d9de0a53da08-summary.json",
+    "sha256": "3e3aab15c6e3491c30491ad9cb7de4d518aa7a4c417b23309b0c5b97528057fd"
+  },
+  "lineage": {
+    "path": "data-manifests/dataset-v2-aidev-appium-cache-correction-plan.json",
+    "sha256": "e3f2a7dcb76bad51d10d7a234498164e7530f255dc4d16835fc37c6d19d0f796",
+    "prior_run": "reproduce-20261129T124442129768Z",
+    "cache_evidence": "runs/dataset-v2-20261122T190232092876Z/collection/prepare-appium-cache-only-correction"
+  },
+  "input_protocol": {
+    "path": "data-manifests/dataset-v2-input-protocol-v5.json",
+    "sha256": "277eb3b58bcb0278e6c7e45ebcd373ac0e03714155fcc4dd19b827b238a6a0cd"
+  },
+  "records": [
+    {
+      "sample_id": "aidev-3135401083",
+      "run_id": "reproduce-20261129T125048079712Z",
+      "repo": "kimkitae/appium-mcp",
+      "role": "train",
+      "disposition": "keep_for_silver_export",
+      "reason": "One elif has eleven leading spaces while the peer clauses use twelve. Python rejects that unindent at line 320. The single space restored by the immutable repair makes the same file compile, and the enclosing function header is unchanged.",
+      "evidence_hashes": {
+        "manifest.json": "244872639d9d92d0104a978d68e419799a5eb3134f91e710a37af409be9356fb",
+        "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+        "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+        "historical-base.stdout.txt": "c044c0278ec8e7ae565a74072e416cdf4f803ef102292a9a14fe97bbc3063f01",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "bdf120224e0a92b16958e1d540a07b2cdbba6c9da65c4c2b19e10426ab6472ad",
+        "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "1121a2e6df5d4fb238cb3725d8b9224edbca3170caff45094efd25cbc931b68e"
+      },
+      "assessment": {
+        "run_id": "reproduce-20261129T125048079712Z",
+        "evidence_hashes": {
+          "manifest.json": "244872639d9d92d0104a978d68e419799a5eb3134f91e710a37af409be9356fb",
+          "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "c044c0278ec8e7ae565a74072e416cdf4f803ef102292a9a14fe97bbc3063f01",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "bdf120224e0a92b16958e1d540a07b2cdbba6c9da65c4c2b19e10426ab6472ad",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "1121a2e6df5d4fb238cb3725d8b9224edbca3170caff45094efd25cbc931b68e"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/server.py",
+            "function": "create_mcp_server.handle_call_tool"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "src/server.py",
+            "function": "create_mcp_server.handle_call_tool"
+          }
+        ],
+        "mechanism": "One elif has eleven leading spaces while the peer clauses use twelve. Python rejects that unindent at line 320. The single space restored by the immutable repair makes the same file compile, and the enclosing function header is unchanged.",
+        "evidence_reason": "The original remote fetch failure has a separate run identity. The exact cached head completes source export, and the corrected study profile records base fail/fixed pass using the same compile-only harness.",
+        "limitations": "Local grammar evidence only. No Appium service or application methods were run, and original CI and actor are unconfirmed.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    }
+  ]
+}

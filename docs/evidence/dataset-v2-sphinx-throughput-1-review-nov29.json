@@ -1,0 +1,240 @@
+{
+  "checked_at": "2026-11-29T12:54:13+07:00",
+  "input_protocol": {
+    "path": "data-manifests/dataset-v2-input-protocol-v5.json",
+    "sha256": "277eb3b58bcb0278e6c7e45ebcd373ac0e03714155fcc4dd19b827b238a6a0cd"
+  },
+  "records": [
+    {
+      "sample_id": "sphinx-doc__sphinx-8362",
+      "run_id": "reproduce-20261129T054259549749Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "keep_for_silver_export",
+      "reason": "Autodoc derives a bare Baz() signature when the decorated class should show name and age. Wrapper traversal is disabled by default in the common signature helper. The repair changes the default and aligns the autodoc callers.",
+      "evidence_hashes": {
+        "manifest.json": "11ecd5d1aaceab76e879ae9f2ad04687484ea336f375e8de80b8d917338c10f2",
+        "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+        "historical-base.stdout.txt": "4f8275fff0d4d5949dd042defa6e67a2d00652fb962c66939e7db5a566b66655",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "90cc0c7ba0e2f1a437789f86fcc55089582ee370a64b885a8b2095841140374a",
+        "historical-fixed.stdout.txt": "5c4bd4862a390c47049504d27cabb1806bdbb4556f923c0953c6f7a30b2a93a6",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "e1e0f77871d05b1e4924ff89f734f455acdd9337a12d01dc6ab0190965821f2b"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T054259549749Z",
+        "evidence_hashes": {
+          "manifest.json": "11ecd5d1aaceab76e879ae9f2ad04687484ea336f375e8de80b8d917338c10f2",
+          "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+          "historical-base.stdout.txt": "4f8275fff0d4d5949dd042defa6e67a2d00652fb962c66939e7db5a566b66655",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "90cc0c7ba0e2f1a437789f86fcc55089582ee370a64b885a8b2095841140374a",
+          "historical-fixed.stdout.txt": "5c4bd4862a390c47049504d27cabb1806bdbb4556f923c0953c6f7a30b2a93a6",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "e1e0f77871d05b1e4924ff89f734f455acdd9337a12d01dc6ab0190965821f2b"
+        },
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending",
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/util/inspect.py",
+            "function": "signature"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "Autodoc derives a bare Baz() signature when the decorated class should show name and age. Wrapper traversal is disabled by default in the common signature helper. The repair changes the default and aligns the autodoc callers.",
+        "evidence_reason": "Observed saved JUnit failure and passing repaired run; matched immutable references.",
+        "limitations": "Local Sphinx test evidence only. V5 audit and semantic duplicate review pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown"
+      },
+      "review_family_hint": "autodoc signature wrapper traversal; compare 8362 and 7831 before selection"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-7831",
+      "run_id": "reproduce-20261129T054426577268Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "keep_for_silver_export",
+      "reason": "Autodoc renders the implementation wrapper signature (*args, **kwds) for a contextmanager instead of the original parameter names. The old helper passes follow_wrapped=False. The repair recognizes the contextlib wrapper and unwraps it.",
+      "evidence_hashes": {
+        "manifest.json": "37cbe0336b8cf56dff243d7d7687ac1f6a9eb5828172d22df342141453061532",
+        "license-evidence.json": "86df800eb740d9ea0ab7eb622ea1093d35752f701354fd604bbe89e18e092872",
+        "historical-base.stdout.txt": "855f2957b21845e46f18a5898c5fec6377029e7a12852a9a870f1e0af32a2c03",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "2c2e4faeeb70440710716aadcf6a071078964a58ad45014369de3b052077dd61",
+        "historical-fixed.stdout.txt": "2f85eba5f8e6cb3e9d402fd4db3cb014fd2284cf1b892f133781f8c73930522b",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "8b841fc4fa231427088b6c146c91097227537a9e866cdeff882d5a517626f52e"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T054426577268Z",
+        "evidence_hashes": {
+          "manifest.json": "37cbe0336b8cf56dff243d7d7687ac1f6a9eb5828172d22df342141453061532",
+          "license-evidence.json": "86df800eb740d9ea0ab7eb622ea1093d35752f701354fd604bbe89e18e092872",
+          "historical-base.stdout.txt": "855f2957b21845e46f18a5898c5fec6377029e7a12852a9a870f1e0af32a2c03",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "2c2e4faeeb70440710716aadcf6a071078964a58ad45014369de3b052077dd61",
+          "historical-fixed.stdout.txt": "2f85eba5f8e6cb3e9d402fd4db3cb014fd2284cf1b892f133781f8c73930522b",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "8b841fc4fa231427088b6c146c91097227537a9e866cdeff882d5a517626f52e"
+        },
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending",
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/util/inspect.py",
+            "function": "signature"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "Autodoc renders the implementation wrapper signature (*args, **kwds) for a contextmanager instead of the original parameter names. The old helper passes follow_wrapped=False. The repair recognizes the contextlib wrapper and unwraps it.",
+        "evidence_reason": "Observed saved JUnit failure and passing repaired run; matched immutable references.",
+        "limitations": "Local Sphinx test evidence only. V5 audit and semantic duplicate review pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown"
+      },
+      "review_family_hint": "autodoc signature wrapper traversal; compare 8362 and 7831 before selection"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-7351",
+      "run_id": "reproduce-20261129T054552390567Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "exclude_feature_extension",
+      "reason": "The saved test exercises the newly added once logging keyword. Base raises an unexpected-keyword TypeError before exercising the duplicate-document warning. Do not turn this test of a new logging option into an existing-fault sample.",
+      "evidence_hashes": {
+        "manifest.json": "b0fb7164ce51b2c2ca89d28add43c6765aa3c093995bd14cfb779fc5c38b70e6",
+        "license-evidence.json": "86df800eb740d9ea0ab7eb622ea1093d35752f701354fd604bbe89e18e092872",
+        "historical-base.stdout.txt": "fde46396cd65bf099884f3f4e9f67ff93271bad6f0cec05a6e7a4a10bababc2a",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "3731a101a15b0d820bb772a26bf4d2428256950044a1975a65caaea0d7710b6f",
+        "historical-fixed.stdout.txt": "105fff134df975e27255a40235013db122f06e260a4d66d1241dffb294ec1db9",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "f5008d710a12a5e16474325cf637b02a04fefd020633b21b8de6f07187ae83d9"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-8548",
+      "run_id": "reproduce-20261129T054718524053Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "keep_for_silver_export",
+      "reason": "The subclass documentation misses an inherited instance attribute. The old member collector uses the supplied analyzer for the documented class, while the repair analyzes definitions for each owning base in the MRO. The base assertion shows missing attribute directives.",
+      "evidence_hashes": {
+        "manifest.json": "02acae0861b55cc9f0d60d56886b24e114dd8c097a02d933d4bae5b5f91b7a1f",
+        "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+        "historical-base.stdout.txt": "86ce9fa0da39cf166322fab8e818d534f6f061305022f61ed20622adb4623965",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "fd77e1716e477c4911c65e898cc820e27ed29c01aa34e2faa480a5769b7ba3f5",
+        "historical-fixed.stdout.txt": "61fcdfa067d02089fe803d8a2c8e6bf88bd59b8bb5e215a0df6e909233a3f8e9",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "75d334f0126af8bd027660b82441428aab0c558387dcf8160a84309066616ecf"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T054718524053Z",
+        "evidence_hashes": {
+          "manifest.json": "02acae0861b55cc9f0d60d56886b24e114dd8c097a02d933d4bae5b5f91b7a1f",
+          "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+          "historical-base.stdout.txt": "86ce9fa0da39cf166322fab8e818d534f6f061305022f61ed20622adb4623965",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "fd77e1716e477c4911c65e898cc820e27ed29c01aa34e2faa480a5769b7ba3f5",
+          "historical-fixed.stdout.txt": "61fcdfa067d02089fe803d8a2c8e6bf88bd59b8bb5e215a0df6e909233a3f8e9",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "75d334f0126af8bd027660b82441428aab0c558387dcf8160a84309066616ecf"
+        },
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending",
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/ext/autodoc/importer.py",
+            "function": "get_class_members"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "The subclass documentation misses an inherited instance attribute. The old member collector uses the supplied analyzer for the documented class, while the repair analyzes definitions for each owning base in the MRO. The base assertion shows missing attribute directives.",
+        "evidence_reason": "Observed saved JUnit failure and passing repaired run; matched immutable references.",
+        "limitations": "Local Sphinx test evidence only. V5 audit and semantic duplicate review pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown"
+      }
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-7557",
+      "run_id": "reproduce-20261129T054850690209Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "defer_confounding",
+      "reason": "The base fails with TypeError because the new test calls getdoc with five arguments. The repair extends the signature to accept parent and member name. This execution does not independently isolate the decorated-method docstring behavior from the API change.",
+      "evidence_hashes": {
+        "manifest.json": "42330c1cca960b1f8cd66ba58605a8249199ac8ef98fdce8f61f3f56b8c29d36",
+        "license-evidence.json": "86df800eb740d9ea0ab7eb622ea1093d35752f701354fd604bbe89e18e092872",
+        "historical-base.stdout.txt": "9b037915165a0bc014e70ccd828f74993c94ee9099f9688cbd8cfed53edcc789",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "9d33ee5e9ef803bc744425b45eb924357be66229a633029de9db0a4d94f3a5a0",
+        "historical-fixed.stdout.txt": "00c74a3391206e4a781cf52ae314c0ca4067b52dde2c33ca3312a5d9d1253417",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "5401c0cfc2c0a30d14008ab74292eb627e4d63a4c8ebb1f8a33279a0456ed92a"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-7590",
+      "run_id": "reproduce-20261129T055016325505Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "exclude_feature_extension",
+      "reason": "The saved failing expression contains a user-defined C++ literal suffix. The patch adds corresponding grammar and regex support. Treat this as new parsing support for this fault subset.",
+      "evidence_hashes": {
+        "manifest.json": "b21e283ae9aee273332c79ff731009d02ce9cab78e0848c84ffe46888ae1c8b5",
+        "license-evidence.json": "86df800eb740d9ea0ab7eb622ea1093d35752f701354fd604bbe89e18e092872",
+        "historical-base.stdout.txt": "9146f2285ff2cbf1ff254eb9797706fb879bb0ea2040f1aabfd01ed3814ef503",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "0e68dd0af4b407db7f308dbeed601c0c20b80965b27692bfe73cb10e1f25b16f",
+        "historical-fixed.stdout.txt": "1a5d7e94f7b7975936a7088482a5e82c7f5c2b86d32fdb9c8173403e60b617f0",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "fa22a602d28ac7a7d3e981012eb33e65e5795cc9e69c34ee9de793aec6a949bf"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    }
+  ],
+  "dispositions": {
+    "keep_for_silver_export": 3,
+    "exclude_feature_extension": 2,
+    "defer_confounding": 1
+  },
+  "new_silver_exports": 0,
+  "qualification": "Saved evidence review. Three candidate proposals pending full audit. Two feature requests and one test/API confounding case remain outside proposed exports."
+}

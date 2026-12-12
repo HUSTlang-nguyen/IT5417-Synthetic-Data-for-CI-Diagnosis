@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-01T18:57:25+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3609167293",
+      "run_id": "reproduce-20261201T115523782113Z",
+      "role": "train",
+      "repo": "shahinmnm/poker-last",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        165
+      ],
+      "patch_sha256": "6c5a29a56cb554daf3b350aff104c9fb8512b4dd239e72f65302ff308f716dad",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261201T115523782113Z",
+        "evidence_hashes": {
+          "manifest.json": "7f01d0e353afca2f2fdcfbdd4c0b174442b5a9127082c1b57caf769809858ee8",
+          "license-evidence.json": "52fe506b21491eb78cc579ae515ba87ae391193bb7a73e7a1ee8cff7b051f307",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "bde69d8e05422729888a02d4539a9a37782ac93e4bf78e20fb927a2c4642a98a",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "cec1f2f21947985e724bf392e1ae56ec1458f3bba77f048ddb0319f13402049d",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "e766f5bcca7ddf6b31b23224257aa08d2b1da6de51653eea528d996f58ef2c43"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "telegram_poker_bot/shared/config.py",
+            "function": "Settings.derive_service_urls"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "telegram_poker_bot/shared/config.py",
+            "function": "Settings.derive_service_urls"
+          }
+        ],
+        "mechanism": "The next conditional unindents to ten spaces after a block at twelve spaces, but the enclosing body is at eight spaces. Python rejects this indentation level. The repair aligns both conditionals to the method body.",
+        "evidence_reason": "The original file fails the pinned Python 3.11 Docker compilation at line 165 with IndentationError. The fixed file passes the same check.",
+        "limitations": "Compilation confirms the parse failure only. Gold and training-use approval remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

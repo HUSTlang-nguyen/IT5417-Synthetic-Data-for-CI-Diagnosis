@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-06T15:09:24+07:00",
+  "run_id": "reproduce-20261206T080727188741Z",
+  "source_case_id": "pydata__xarray-6400",
+  "role": "test",
+  "execution": "strict_reference_match",
+  "base": {
+    "failed": 1,
+    "passed": 26
+  },
+  "fixed": {
+    "passed": 27
+  },
+  "evidence_hashes": {
+    "manifest.json": "c5a8a5323eafc1a67918f2603df8cadc46b4a2f2cedfe308442dc6689a1fa640",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "096c0a38fa431e9f5ef3c359d30becc922396ad450cdf004e93606d90a049625",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "5df0afbf702a75b85faa796b4ae7061ead91d85e933386fce15f9fefae18af73",
+    "historical-fixed.stdout.txt": "214bbec24660b3996fe3600698691a98856e28668815c57e1900d55d422d45b6",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "23c42baf582e1348ab222049a804a772355782c64ffc270e6b7459a89052d6b7"
+  },
+  "observed": "Base raises ValueError because display_values_threshold is absent from xarray/core/options.py. The repair introduces the option and wires it into formatting.",
+  "disposition": "hold_original_failure_not_measured",
+  "reason": "The reference regression uses a new option and does not test the reported HTML multi-index performance regression. The local success cannot establish that original failure or a causal location for it.",
+  "gold": "pending",
+  "training_eligibility": "pending"
+}

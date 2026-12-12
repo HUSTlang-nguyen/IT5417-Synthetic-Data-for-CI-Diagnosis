@@ -1,0 +1,62 @@
+{
+  "case_id": "aidev-3443687192-ds2-mt5-chembl-compile-lfs1",
+  "source_case_id": "aidev-3443687192",
+  "record_id": 3443687192,
+  "source_kind": "aidev",
+  "dataset": "hao-li/AIDev",
+  "dataset_revision": "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+  "revision": "v5",
+  "table": "all_pull_request",
+  "repo_url": "https://github.com/yegorsokolov/MT5",
+  "pr_url": "https://github.com/yegorsokolov/MT5/pull/863",
+  "base": "631b41f181543ebfe1647617abcfb433dc1030bd",
+  "head": "c6bd146507b106b77a6180759754f96480378a11",
+  "allowed_file": "mt5/backtest.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "local_compilation_check": true,
+  "test_targets": [
+    "mt5/backtest.py"
+  ],
+  "frozen_test_files": [],
+  "fail_to_pass": [],
+  "pass_to_pass": [],
+  "source_id_matching": "exact",
+  "repair_patch": ".cache/dataset-v2-source/cases/aidev-3443687192-ds2-mt5-chembl-compile/repair.patch",
+  "repair_patch_sha256": "8fff720870e7c92037cca3d9eb32168d8deed9786c8baab48f1a5280ebcc4a24",
+  "test_patch": ".cache/dataset-v2-source/cases/aidev-3443687192-ds2-mt5-chembl-compile/test.patch",
+  "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_record_sha256": "49fd5af0d197a206b1d319e8904ae9b6cafeb284ccfbe6ac1bc99302007f79c2",
+  "compilation_provenance": ".cache/dataset-v2-source/cases/aidev-3443687192-ds2-mt5-chembl-compile/compilation-provenance.json",
+  "compilation_provenance_sha256": "b188d327c993cd7558db83d049d16cea8160b94245f582d3338a8558e2cce668",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [],
+  "pytest_plugins": [],
+  "install_project": false,
+  "test_workdir": "work",
+  "python_paths": [
+    "."
+  ],
+  "resources": {
+    "memory_mb": 1024,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Base may fail local compilation and fixed may pass under the same owned compile-only harness. No automatic syntax label, upstream tests, historical CI or application behavior claim; generator use prohibited.",
+  "actor": "unknown",
+  "provenance_warning": "PR author identifies repair authorship, not who introduced the original fault.",
+  "profile_parent_case_id": "aidev-3443687192-ds2-mt5-chembl-compile",
+  "prior_reproduction_run": "reproduce-20261210T210336939299Z",
+  "preserve_lfs_pointers": true,
+  "environment_correction": "Preserve committed LFS pointer blobs for unrelated checkpoint/log data. Compile only the pinned production Python source.",
+  "correction_evidence": {
+    "path": "docs/evidence/dataset-v2-dec11-mt5-lfs-review.json",
+    "sha256": "57e31149f2be0be8898d455a314473f9fe19688ba82c9b3e1d6c11856d1b4e46"
+  }
+}

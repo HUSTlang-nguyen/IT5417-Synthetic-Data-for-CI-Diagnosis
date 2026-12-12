@@ -1,0 +1,107 @@
+{
+  "case_id": "pydata__xarray-7150-ds2-heldout-version-r0",
+  "source_case_id": "pydata__xarray-7150",
+  "record_id": "pydata__xarray-7150",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/pydata/xarray",
+  "base": "f93b467db5e35ca94fefa518c32ee9bf93232475",
+  "head": "base+repair:aca0ce99385fc00610305269ed9f662095bddd223500b1170720cccc79f49cf0",
+  "allowed_file": "xarray/backends/api.py",
+  "license": "Apache-2.0",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "test",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "2022.09",
+  "test_targets": [
+    "xarray/tests/test_backends_api.py"
+  ],
+  "frozen_test_files": [
+    "xarray/tests/test_backends_api.py"
+  ],
+  "fail_to_pass": [
+    "xarray/tests/test_backends_api.py::test_multiindex"
+  ],
+  "pass_to_pass": [
+    "xarray/tests/test_backends_api.py::test__get_default_engine",
+    "xarray/tests/test_backends_api.py::test_custom_engine",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_honor_chunks[False-shape0-pref_chunks0]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_honor_chunks[False-shape1-pref_chunks1]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_honor_chunks[False-shape2-pref_chunks2]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_honor_chunks[False-shape3-pref_chunks3]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_honor_chunks[True-shape0-pref_chunks0]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_honor_chunks[True-shape1-pref_chunks1]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_honor_chunks[True-shape2-pref_chunks2]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_honor_chunks[True-shape3-pref_chunks3]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_split_chunks[shape0-pref_chunks0-req_chunks0]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_split_chunks[shape1-pref_chunks1-req_chunks1]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_split_chunks[shape2-pref_chunks2-req_chunks2]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_split_chunks[shape3-pref_chunks3-req_chunks3]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_split_chunks[shape4-pref_chunks4-req_chunks4]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_join_chunks[shape0-pref_chunks0-req_chunks0]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_join_chunks[shape1-pref_chunks1-req_chunks1]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_join_chunks[shape2-pref_chunks2-req_chunks2]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_join_chunks[shape3-pref_chunks3-req_chunks3]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_join_chunks[shape4-pref_chunks4-req_chunks4]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_join_chunks[shape5-pref_chunks5-req_chunks5]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_join_chunks[shape6-pref_chunks6-req_chunks6]",
+    "xarray/tests/test_backends_api.py::TestPreferredChunks::test_join_chunks[shape7-pref_chunks7-req_chunks7]"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "repair_patch": ".cache/dataset-v2-source/cases/pydata__xarray-7150-ds2-heldout-version-r0/repair.patch",
+  "repair_patch_sha256": "aca0ce99385fc00610305269ed9f662095bddd223500b1170720cccc79f49cf0",
+  "test_patch": ".cache/dataset-v2-source/cases/pydata__xarray-7150-ds2-heldout-version-r0/test.patch",
+  "test_patch_sha256": "f2a285439aae2065c20c2c08c71ced87431bd208ed4c90528cf9a8a98aebcbb4",
+  "source_record_sha256": "9a30b71414561318fd66a2d97ef08b5defbae778216dc0e378ef8fd89d220683",
+  "dependencies": [
+    "numpy==1.23.0",
+    "packaging==23.1",
+    "pandas==1.5.3",
+    "python-dateutil==2.8.2",
+    "pytz==2023.3",
+    "six==1.16.0",
+    "scipy==1.11.1",
+    "dask==2022.8.1",
+    "netCDF4==1.6.5",
+    "cftime==1.6.3"
+  ],
+  "python_image": "python:3.10-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "pytest_plugins": [],
+  "install_project": false,
+  "test_workdir": "work",
+  "resources": {
+    "memory_mb": 4096,
+    "cpus": 2
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "actor": "unknown",
+  "historical_hypothesis": "Evaluate all immutable F2P/P2P references in an isolated local run.",
+  "recipe_basis": {
+    "receipts": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/heldout-xarray-seaborn-version-recipes-v1/checkpoint.json",
+      "sha256": "84ecd3ece666b796ad85bc1989b89d2f5fc665da971fbd54ba277a10fe591ae0",
+      "proved": 6
+    },
+    "version_recipe_files": {
+      "LICENSE": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+      "conftest.py": "956129fdcf63e291c07f1a570770e7b084d887a906ac5cac8627f9fa360d86f6",
+      "pyproject.toml": "2bd709bd7fe10d24cda4ee36095ffe5c42246600cf5b71cc65d051ff4bc4d234",
+      "requirements.txt": "3227651804ad24a81cc2bb104b8ae036992c0aca2877ae8e7494a2d209f0afc9",
+      "setup.cfg": "79d84606e6d31ec8a1c757eea9efe80d064f38d275e62e1fe8dea1e2beddcda1",
+      "setup.py": "65f0bc76e1c9b1320b8df9f6bdd7d9edd5679193c3415e03ec776eecd697a66d",
+      "xarray/tests/conftest.py": "bfc7c39019973ed0b3f62ff61a78da073d0d4de396a33f4a81b3d6f6fb8b8b6f",
+      "xarray/tests/test_backends_api.py": "d79be32e558e0ef3a014c51c21bafdf0c47952fbcd7d560e97ae8c186e41a10e"
+    },
+    "environment_template": "pydata__xarray-3114-ds2-provided-final",
+    "qualification": "Python and scientific dependency bounds from pinned commits. Use pandas 1.5 for old Seaborn and include Xarray NetCDF/cftime test dependencies."
+  }
+}

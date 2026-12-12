@@ -1,0 +1,102 @@
+{
+  "case_id": "pydata__xarray-6823-ds2-heldout-measured-r0",
+  "source_case_id": "pydata__xarray-6823",
+  "record_id": "pydata__xarray-6823",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/pydata/xarray",
+  "base": "a17a00f8f95195838e1d7360426454c8ed0570ea",
+  "head": "base+repair:fa47ff1f400475c76dad2e0ddf44c0145dfe76780161c5c65b4d02328492bd54",
+  "allowed_file": "xarray/core/common.py",
+  "license": "Apache-2.0",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "test",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "2022.06",
+  "test_targets": [
+    "xarray/tests/test_formatting.py"
+  ],
+  "frozen_test_files": [
+    "xarray/tests/test_formatting.py"
+  ],
+  "fail_to_pass": [
+    "xarray/tests/test_formatting.py::TestFormatting::test_array_repr"
+  ],
+  "pass_to_pass": [
+    "xarray/tests/test_formatting.py::TestFormatting::test_get_indexer_at_least_n_items",
+    "xarray/tests/test_formatting.py::TestFormatting::test_first_n_items",
+    "xarray/tests/test_formatting.py::TestFormatting::test_last_n_items",
+    "xarray/tests/test_formatting.py::TestFormatting::test_last_item",
+    "xarray/tests/test_formatting.py::TestFormatting::test_format_item",
+    "xarray/tests/test_formatting.py::TestFormatting::test_format_items",
+    "xarray/tests/test_formatting.py::TestFormatting::test_format_array_flat",
+    "xarray/tests/test_formatting.py::TestFormatting::test_pretty_print",
+    "xarray/tests/test_formatting.py::TestFormatting::test_maybe_truncate",
+    "xarray/tests/test_formatting.py::TestFormatting::test_format_timestamp_invalid_pandas_format",
+    "xarray/tests/test_formatting.py::TestFormatting::test_format_timestamp_out_of_bounds",
+    "xarray/tests/test_formatting.py::TestFormatting::test_attribute_repr",
+    "xarray/tests/test_formatting.py::TestFormatting::test_diff_array_repr",
+    "xarray/tests/test_formatting.py::TestFormatting::test_diff_attrs_repr_with_array",
+    "xarray/tests/test_formatting.py::TestFormatting::test_diff_dataset_repr",
+    "xarray/tests/test_formatting.py::TestFormatting::test_array_repr_variable",
+    "xarray/tests/test_formatting.py::TestFormatting::test_array_scalar_format",
+    "xarray/tests/test_formatting.py::test_inline_variable_array_repr_custom_repr",
+    "xarray/tests/test_formatting.py::test_set_numpy_options",
+    "xarray/tests/test_formatting.py::test_short_numpy_repr",
+    "xarray/tests/test_formatting.py::test_large_array_repr_length",
+    "xarray/tests/test_formatting.py::test_repr_file_collapsed",
+    "xarray/tests/test_formatting.py::test__mapping_repr[50-40-30]",
+    "xarray/tests/test_formatting.py::test__mapping_repr[35-40-30]",
+    "xarray/tests/test_formatting.py::test__mapping_repr[11-40-30]",
+    "xarray/tests/test_formatting.py::test__mapping_repr[1-40-30]",
+    "xarray/tests/test_formatting.py::test__element_formatter"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "repair_patch": ".cache/dataset-v2-source/cases/pydata__xarray-6823-ds2-heldout-measured-r0/repair.patch",
+  "repair_patch_sha256": "fa47ff1f400475c76dad2e0ddf44c0145dfe76780161c5c65b4d02328492bd54",
+  "test_patch": ".cache/dataset-v2-source/cases/pydata__xarray-6823-ds2-heldout-measured-r0/test.patch",
+  "test_patch_sha256": "c8d5fadb739d72f4aa1e93b78036ab45494b435d2907a55689a4bca66a410b6a",
+  "source_record_sha256": "0d0887deb946f3a1c2fe7d8eb4ca23633772b6dff1c796a21240e415cdb5ac10",
+  "dependencies": [
+    "numpy==1.23.0",
+    "packaging==23.1",
+    "pandas==1.5.3",
+    "python-dateutil==2.8.2",
+    "pytz==2023.3",
+    "six==1.16.0",
+    "scipy==1.11.1",
+    "dask==2022.8.1",
+    "netCDF4==1.6.5",
+    "cftime==1.6.3",
+    "sparse==0.13.0",
+    "bottleneck==1.3.7",
+    "numba==0.57.1",
+    "numexpr==2.8.4",
+    "pint==0.20.1"
+  ],
+  "python_image": "python:3.10-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "pytest_plugins": [],
+  "install_project": false,
+  "test_workdir": "work",
+  "resources": {
+    "memory_mb": 4096,
+    "cpus": 2
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "actor": "unknown",
+  "historical_hypothesis": "Evaluate all immutable F2P/P2P references in an isolated local run.",
+  "recipe_basis": {
+    "template_case_id": "pydata__xarray-6857-ds2-heldout-measured-optional-r1",
+    "template_manifest_sha256": "d9582891d415f8d32b0cf437689b1a82d9fd616b8a752919d8eb017392d0c4c0",
+    "template_run_id": "reproduce-20261201T061858334584Z"
+  }
+}

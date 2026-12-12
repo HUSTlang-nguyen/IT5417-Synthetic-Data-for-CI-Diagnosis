@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-02T08:30:58+07:00",
+  "records": [
+    {
+      "run_id": "reproduce-20261202T012531056183Z",
+      "sample_id": "django__django-15863",
+      "disposition": "held_for_one_scoped_environment_correction",
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "evidence_sha256": {
+        "manifest.json": "13967fd8ae1f73512bd9fdcd5cdb85b555206b60186d353c6d86e4a0c58c87be",
+        "historical-base.stdout.txt": "9bf90b1c7c519aa80da5cdf025f3955c0bd2e8cd9a951bd98afc309b99e1909f",
+        "historical-fixed.stdout.txt": "95fac92d40bcb71f664e4251ddf2664a3aba149d049352058cd7563a5b49cbc6",
+        "historical-base.junit.xml": "3f137bd4f54923e788f123928013ace764edef6aefd3bc9a92296d2be16e23bc",
+        "historical-fixed.junit.xml": "fbe5d9617fccae31f86debb9af3c42c04bc68ea045c266b4288089f887f9625e"
+      },
+      "test_source_sha256": "1b8253056473e5dbe4c61ce2e903f63b487a5bd31b4b3dcbcddcc2f5c80cf722",
+      "diagnosis": "Pytest 7.4.4 treats the imported Django template setup helper as a module-scoped xUnit fixture when the built-in Nose integration is enabled. It passes the module object where the helper expects a mapping. Both revisions get the same ten setup errors.",
+      "correction": "Consider disabling only the built-in Nose compatibility plugin for a separately pinned profile after the current worker is free. Keep role-specific trees, test files, all references and isolation.",
+      "upstream_reference": "https://github.com/pytest-dev/pytest/blob/7.4.4/src/_pytest/python.py#L500-L535"
+    }
+  ]
+}

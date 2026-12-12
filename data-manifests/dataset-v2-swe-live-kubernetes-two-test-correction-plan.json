@@ -1,0 +1,70 @@
+{
+  "created_at": "2026-11-30T04:21:16+07:00",
+  "source_role_lock_sha256": "7da64e4b3ac941e5ab213cdfede1fdbd67d51e920fd7417a20ed88aabdf292da",
+  "repo_roles": {
+    "kubernetes-client/python": "test"
+  },
+  "selected": [
+    {
+      "source_case_id": "kubernetes-client__python-2187",
+      "repo": "kubernetes-client/python",
+      "role": "test",
+      "base_commit": "df43d155d9252ab980bf5454e4b9574c5d5c7348",
+      "upstream_head": "69cfcda963a890c7dc93e1a3f2d8cb47f24ffb5e",
+      "case_id": "kubernetes-client__python-2187-ds2-swe-live-runtime-r1",
+      "case_sha256": "df259a6347ab26f90e6f866ae1a6c5aee8c7a0fea31f20a096381f8701475df9",
+      "source_version": "pinned-commit-local-runner",
+      "product_files": [
+        "kubernetes/base/config/kube_config.py"
+      ],
+      "test_files": [
+        "kubernetes/base/config/kube_config_test.py"
+      ]
+    },
+    {
+      "source_case_id": "kubernetes-client__python-2340",
+      "repo": "kubernetes-client/python",
+      "role": "test",
+      "base_commit": "a5c337329410c2132e2dea31a69e2a942111a1ec",
+      "upstream_head": "a588f513282a11908382830bec90c8f7c9d23a75",
+      "case_id": "kubernetes-client__python-2340-ds2-swe-live-runtime-r1",
+      "case_sha256": "4420eec54026cf7536a2548eb4bb92077f25a33931c4771ff0f7fe73c9bc2c5a",
+      "source_version": "pinned-commit-local-runner",
+      "product_files": [
+        "kubernetes/base/config/exec_provider.py"
+      ],
+      "test_files": [
+        "kubernetes/base/config/exec_provider_test.py"
+      ]
+    }
+  ],
+  "targets": {
+    "real": 1000,
+    "train": 700,
+    "validation": 150,
+    "test": 150
+  },
+  "parent_plan_sha256": "0257e5f38495c6abb922f24fd855b2892754e2345e4ff8f0f623a674e2c86f42",
+  "environment_corrections": [
+    {
+      "case_id": "kubernetes-client__python-2187-ds2-swe-live-r0",
+      "run_id": "reproduce-20261129T211203407063Z",
+      "manifest_sha256": "2827aa899faccb170a996d5e5e50ef5c5551c5e8c2272aa008130bf1cd017005",
+      "output_sha256": {
+        "base": "c63d88365b19a7d13c88045d05a0a01b691ccee2fff9282db65f321f04c08344",
+        "fixed": "ca1ca2d050184fd0b0fdcbc063f03de8e26c4459fb412cd6cfd47847d09d9da9"
+      },
+      "reason": "Original regression tests write TLS test files to two dedicated scratch paths beneath Kubernetes. Permit writes only on those empty private tmpfs paths."
+    },
+    {
+      "case_id": "kubernetes-client__python-2340-ds2-swe-live-r0",
+      "run_id": "reproduce-20261129T211637409265Z",
+      "manifest_sha256": "bf2d12261c44aef845318f6060691e51ea6d6ca68ca3d7020a828a8c183d4b7a",
+      "output_sha256": {
+        "base": "d65cfccfac30da3c537c9b7a9419014cc9586e0ead09a904b69400a06c8f50f8",
+        "fixed": "061871fd0187b23128e175a42df51d433346013233b6454f6d1584b4ea51021e"
+      },
+      "reason": "Both trees are missing durationpy during collection. Pin the minimum declared release 0.7 and give the unchanged shared TLS regressions the same private scratch paths evidenced on the first profile."
+    }
+  ]
+}

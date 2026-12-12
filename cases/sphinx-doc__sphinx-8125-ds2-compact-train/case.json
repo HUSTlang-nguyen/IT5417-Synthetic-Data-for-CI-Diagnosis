@@ -1,0 +1,90 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    ".",
+    "src"
+  ],
+  "dependencies": [
+    "docutils==0.16",
+    "Jinja2==3.0.3",
+    "Pygments==2.15.1",
+    "babel==2.12.1",
+    "alabaster==0.7.13",
+    "snowballstemmer==2.2.0",
+    "imagesize==1.4.1",
+    "packaging==23.2",
+    "requests==2.31.0",
+    "sphinxcontrib-applehelp==1.0.4",
+    "sphinxcontrib-devhelp==1.0.2",
+    "sphinxcontrib-jsmath==1.0.1",
+    "sphinxcontrib-htmlhelp==2.0.1",
+    "sphinxcontrib-serializinghtml==1.1.5",
+    "sphinxcontrib-qthelp==1.0.3",
+    "importlib-metadata==6.8.0",
+    "html5lib==1.1",
+    "filelock==3.12.4"
+  ],
+  "pytest_plugins": [
+    "sphinx.testing.fixtures"
+  ],
+  "install_project": false,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "system_tools": [
+    "git"
+  ],
+  "case_id": "sphinx-doc__sphinx-8125-ds2-compact-train",
+  "source_case_id": "sphinx-doc__sphinx-8125",
+  "record_id": "sphinx-doc__sphinx-8125",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/sphinx-doc/sphinx",
+  "base": "a163bbe870dc5bc7f3863ead37cd391be81fb0cc",
+  "head": "base+repair:ab622861c032e03221d7c7ecb8d15f44d3930ce709e36b815ca95da145fbddf4",
+  "allowed_file": "sphinx/ext/autodoc/__init__.py",
+  "license": "BSD-2-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "3.4",
+  "fail_to_pass": [
+    "tests/test_ext_autodoc_events.py::test_skip_module_member"
+  ],
+  "pass_to_pass": [
+    "tests/test_ext_autodoc_events.py::test_process_docstring",
+    "tests/test_ext_autodoc_events.py::test_cut_lines",
+    "tests/test_ext_autodoc_events.py::test_between",
+    "tests/test_ext_autodoc_events.py::test_between_exclude"
+  ],
+  "test_targets": [
+    "tests/test_ext_autodoc_events.py::test_skip_module_member",
+    "tests/test_ext_autodoc_events.py::test_process_docstring",
+    "tests/test_ext_autodoc_events.py::test_cut_lines",
+    "tests/test_ext_autodoc_events.py::test_between",
+    "tests/test_ext_autodoc_events.py::test_between_exclude"
+  ],
+  "frozen_test_files": [
+    "tests/test_ext_autodoc_events.py"
+  ],
+  "source_id_matching": "exact",
+  "repair_patch": ".cache/dataset-v2-source/cases/sphinx-doc__sphinx-8125-ds2-compact-train/repair.patch",
+  "repair_patch_sha256": "ab622861c032e03221d7c7ecb8d15f44d3930ce709e36b815ca95da145fbddf4",
+  "test_patch": ".cache/dataset-v2-source/cases/sphinx-doc__sphinx-8125-ds2-compact-train/test.patch",
+  "test_patch_sha256": "5d2ff7b4faac04c4105206c3ea208ffa72322cf30f809981b5790410f0d27f2f",
+  "source_record_sha256": "20188eab6b1f05f18044a345a528118c0634ef05574366b8af31094f5778a985",
+  "actor": "unknown",
+  "historical_hypothesis": "Reconstruct all original reference tests on the pinned pair.",
+  "recipe_basis": {
+    "template_run_id": "reproduce-20261129T055811926011Z",
+    "template_manifest_sha256": "7856f14f61f1507fb24ed97021e6bea9793f0c6e7fd606eaa9239bd13254a1c0"
+  }
+}

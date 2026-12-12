@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-11T03:52:03+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3854985534",
+      "run_id": "reproduce-20261210T205010855779Z",
+      "role": "train",
+      "repo": "jamesdwilson/nomadcast",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        245,
+        246
+      ],
+      "patch_sha256": "5af2b0f197664e16e16b028d32059d240bcc3d70c1aae9f5134808325e7795e3",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261210T205010855779Z",
+        "evidence_hashes": {
+          "manifest.json": "e628b0b7730facfb74dc0b021a11f2edd93de90fb86fe10f741c6264b5c43002",
+          "license-evidence.json": "718621df53e4d158d12a5b414d5327f1946cb38c48a250f277c93c612b574bb0",
+          "configuration-harness.json": "114d7292e871c898b26d43e95ced409047d8263587ccffb1fda3041f8e8d9159",
+          "historical-base.stdout.txt": "72c73842d473b05f3a059694d411689abc9698a32cbfcd630063d2977015f8f4",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "a6c43a1d97dfbe11e3b693f4db7ca85937c4782c6371291271cb0e0cf2774ac5",
+          "historical-fixed.stdout.txt": "9e12d2f094b89f2ced703a09f591a266bc5ddd99ce705ff45c721261d7849d86",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "4e7d63adc184f9a38179ae7f5eee11d312a7d8aafd5b844f5eeedb86c751981b"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "nomadcastd/fetchers.py",
+            "function": "ReticulumFetcher._populate_rns_module"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "importlib.util.find_spec on a dotted name imports its parent and raises ModuleNotFoundError when that parent is absent. The optional-module population loop assumes missing modules return None, so an absent parent escapes the fallback.",
+        "evidence_reason": "The owned local regression calls the original population method. The base stack identifies find_spec(candidate) at line 246 and the missing parent. The fixed method routes the lookup through _safe_find_spec, catches ModuleNotFoundError and returns without populating the optional module.",
+        "limitations": "The fixture uses a deliberately absent optional module and constructs the fetcher without its service initializer. It tests the original production method but does not establish the full Reticulum application flow or upstream historical CI. No upstream regression references are claimed.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

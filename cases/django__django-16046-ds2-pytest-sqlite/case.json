@@ -1,0 +1,78 @@
+{
+  "case_id": "django__django-16046-ds2-pytest-sqlite",
+  "source_case_id": "django__django-16046",
+  "record_id": "django__django-16046",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "ec13e801b820614ff374cb0046092caab8d67249",
+  "head": "base+repair:79a88249dd118392c24a507b5f70b562218f0054b63b923a3bf2a05100761b93",
+  "allowed_file": "django/utils/numberformat.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "test_targets": [
+    "tests/utils_tests/test_numberformat.py::TestNumberFormat::test_decimal_numbers",
+    "tests/utils_tests/test_numberformat.py::TestNumberFormat::test_decimal_subclass",
+    "tests/utils_tests/test_numberformat.py::TestNumberFormat::test_empty",
+    "tests/utils_tests/test_numberformat.py::TestNumberFormat::test_float_numbers",
+    "tests/utils_tests/test_numberformat.py::TestNumberFormat::test_format_number",
+    "tests/utils_tests/test_numberformat.py::TestNumberFormat::test_format_string",
+    "tests/utils_tests/test_numberformat.py::TestNumberFormat::test_large_number"
+  ],
+  "frozen_test_files": [
+    "tests/utils_tests/test_numberformat.py"
+  ],
+  "fail_to_pass": [
+    "test_empty (utils_tests.test_numberformat.TestNumberFormat)"
+  ],
+  "pass_to_pass": [
+    "test_decimal_numbers (utils_tests.test_numberformat.TestNumberFormat)",
+    "test_decimal_subclass (utils_tests.test_numberformat.TestNumberFormat)",
+    "test_float_numbers (utils_tests.test_numberformat.TestNumberFormat)",
+    "test_format_number (utils_tests.test_numberformat.TestNumberFormat)",
+    "test_format_string (utils_tests.test_numberformat.TestNumberFormat)",
+    "test_large_number (utils_tests.test_numberformat.TestNumberFormat)"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "django_sqlite": true,
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-16046-ds2-pytest-sqlite/repair.patch",
+  "repair_patch_sha256": "79a88249dd118392c24a507b5f70b562218f0054b63b923a3bf2a05100761b93",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-16046-ds2-pytest-sqlite/test.patch",
+  "test_patch_sha256": "328eca7eac168e44c3a50e791dadde3ac74d3f3f79d92feecf7e3026aa786e00",
+  "source_record_sha256": "c2070568b9bea3cc3bd0c7085b8e82cb42ec0f712b3664d402699349cea97a72",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "test_workdir": "work",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Run same immutable upstream Django unittest nodes through Pytest-Django with original SQLite test settings; compare every supplied F2P/P2P. Not complete Django runtests.py or historical CI logs; no source cause label before execution.",
+  "actor": "unknown",
+  "runtime_source_proof": {
+    "path": "docs/evidence/dataset-v2-django16046-source-proof.json",
+    "sha256": "747d9bc2efbdb3ebf5add0f78a13138c0c427f421017b57d99420838bec524dc"
+  }
+}

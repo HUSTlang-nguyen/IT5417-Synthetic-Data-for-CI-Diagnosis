@@ -1,0 +1,100 @@
+{
+  "case_id": "django__django-16398-ds2-pytest-sqlite",
+  "source_case_id": "django__django-16398",
+  "record_id": "django__django-16398",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "48b6108e50abb1b1f8143721bad8bd7e0be4cc89",
+  "head": "base+repair:32a008f6baa5a9f34a3edcd1e05f160081e09cacd282793c1ffa0962dff2e105",
+  "allowed_file": "django/db/models/sql/compiler.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "test_targets": [
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_foreign_key",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_foreign_key_multiple_prefetch",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_foreign_key_prefetch_related",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_one_to_one",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_one_to_one_multi_prefetch_related",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_one_to_one_multi_select_related",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_one_to_one_prefetch_related",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_one_to_one_select_related",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_queryset_and",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_queryset_or",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_queryset_or_different_cached_items",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_queryset_or_only_one_with_precache",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_reverse_fk_select_related_multiple",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_reverse_one_to_one",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_reverse_one_to_one_multi_prefetch_related",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_reverse_one_to_one_multi_select_related",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_reverse_one_to_one_prefetch_related",
+    "tests/known_related_objects/tests.py::ExistingRelatedInstancesTests::test_reverse_one_to_one_select_related"
+  ],
+  "frozen_test_files": [
+    "tests/known_related_objects/models.py",
+    "tests/known_related_objects/tests.py"
+  ],
+  "fail_to_pass": [
+    "test_reverse_fk_select_related_multiple (known_related_objects.tests.ExistingRelatedInstancesTests)"
+  ],
+  "pass_to_pass": [
+    "test_foreign_key (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_foreign_key_multiple_prefetch (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_foreign_key_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_one_to_one (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_one_to_one_multi_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_one_to_one_multi_select_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_one_to_one_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_one_to_one_select_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_queryset_and (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_queryset_or (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_queryset_or_different_cached_items (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_queryset_or_only_one_with_precache (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_reverse_one_to_one (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_reverse_one_to_one_multi_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_reverse_one_to_one_multi_select_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_reverse_one_to_one_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+    "test_reverse_one_to_one_select_related (known_related_objects.tests.ExistingRelatedInstancesTests)"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "django_sqlite": true,
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-16398-ds2-pytest-sqlite/repair.patch",
+  "repair_patch_sha256": "32a008f6baa5a9f34a3edcd1e05f160081e09cacd282793c1ffa0962dff2e105",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-16398-ds2-pytest-sqlite/test.patch",
+  "test_patch_sha256": "ee768fba0158c116c7f7763f374922b35568f332a89d3d5487a39f3a0db35e00",
+  "source_record_sha256": "9d4bab94de0be42bf306fa10f1e388bb905e6c7559eda41e17c7985fc78ad3b8",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "test_workdir": "work",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Run same immutable upstream Django unittest nodes through Pytest-Django with original SQLite test settings; compare every supplied F2P/P2P. Not complete Django runtests.py or historical CI logs; no source cause label before execution.",
+  "actor": "unknown",
+  "recipe_template_case_id": "django__django-16046-ds2-pytest-sqlite",
+  "recipe_template_case_sha256": "51f7aec876c596a6d7a575a1f9d8002ff7b2971f2c6dee26d09002f0209c3661",
+  "recipe_template_passing_run": "reproduce-20261124T064323069077Z"
+}

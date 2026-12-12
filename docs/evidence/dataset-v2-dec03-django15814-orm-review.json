@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-03T01:15:54+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-15814",
+      "run_id": "reproduce-20261202T181120877929Z",
+      "role": "validation",
+      "repo": "django/django",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        748,
+        750,
+        756
+      ],
+      "patch_sha256": "9ddef266c78908826b1873abc696b10a6da5b0b14c97ec1071b5edfeb8495ee7",
+      "test_patch_sha256": "c7912327c53e024c81e9629dc0fd134d0058d38fc1697678dd2b18d676931357",
+      "assessment": {
+        "run_id": "reproduce-20261202T181120877929Z",
+        "evidence_hashes": {
+          "manifest.json": "c998de99acfc3cd6c5ff0198ab346df81f2007bfc341f5a1ba6cba096347d1f0",
+          "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+          "historical-base.stdout.txt": "57126e13b88b779f318e63283b865b83ed53f74b7b674331ae46ec29a2641cde",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "38ce3e08f4f61dac7bc39193c18ceecc39616c4391c209de98be5697e0c4f620",
+          "historical-fixed.stdout.txt": "7f12b87e5405598017c748d824a367811016b19905ef23d6cce6cbb12e2d6cc2",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "306eb47d00b1d3bba1e3fdc5f2a8db30c6c18760e4d25a69693cbb043ad2e3ad"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/models/sql/query.py",
+            "function": "Query.deferred_to_data"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Traversing a related model can leave cur_model as a proxy. Deferred field planning adds required keys under that proxy while concrete field bookkeeping uses the concrete model. The necessary primary-key column can then be missing when select_related builds the related object. The repair normalizes the followed model to _meta.concrete_model before field and key bookkeeping.",
+        "evidence_reason": "The regression loads an Issue with select_related('assignee').only('assignee__status'), where the assignee is a proxy. Base raises ValueError because baseuser_ptr_id is absent from RelatedPopulator.init_list. Fixed passes the exact target, and all 29 regression references pass on both revisions.",
+        "limitations": "This is the pinned local SQLite run. The exception is observed in the populator and the faulty bookkeeping is in Query.deferred_to_data. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

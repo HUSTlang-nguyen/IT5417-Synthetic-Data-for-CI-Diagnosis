@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-11-30T05:23:20+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-7393",
+      "run_id": "reproduce-20261129T222017557580Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_line": 1535,
+      "reason": "The MultiIndex adapter returns level values in the pandas-provided dtype, ignoring the adapter dtype for individual coordinates. Stacking then returns int64 or float64 where the caller originally supplied int32 or float32. The repair chooses the recorded dtype and converts the level values through np.asarray.",
+      "patch_sha256": "c39f78a4cc572103cb731d89d95c33742854a9645cdd0cf039906d39e06d81d5",
+      "test_patch_sha256": "d88494d6960e7ee73ade8eb1cedf3510cc678f8ea73424805fa51bd7c99deee2",
+      "assessment": {
+        "run_id": "reproduce-20261129T222017557580Z",
+        "evidence_hashes": {
+          "manifest.json": "5bbdd6b1ca3554ad797e9363dec4e3dd1f9cb1e3f75ad7c6c2d411a0e368c146",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "8df584ac0452ffd36f26290be3b50987551b4c853e7fb0264a7a12245a01d084",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "8cf14275b500a821ddcfd276ea2de95d5f33721ae072786e2bd8beab2bb67c9e",
+          "historical-fixed.stdout.txt": "38ec52f3f979826f6b948bd96aff7b64598ba649d1ae074a2d63dc37c5fc631d",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "3e915ec3f2379caccfd4690c72406ec6115bf617bc299b1b05006c6a9838c377"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/indexing.py",
+            "function": "PandasMultiIndexingAdapter.__array__"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The MultiIndex adapter returns level values in the pandas-provided dtype, ignoring the adapter dtype for individual coordinates. Stacking then returns int64 or float64 where the caller originally supplied int32 or float32. The repair chooses the recorded dtype and converts the level values through np.asarray.",
+        "evidence_reason": "The supplied int32 and float32 regressions both fail on base and pass after the pinned fix. All 71 supplied P2P references pass on both trees.",
+        "limitations": "Local reconstruction. Related to the same MultiIndex subsystem as Xarray 7150, with distinct causal file, method and regression nodes.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Test prototype. Gold and training eligibility remain pending."
+}

@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-11-30T05:21:44+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-7203",
+      "run_id": "reproduce-20261129T221636879490Z",
+      "role": "test",
+      "observed_status": "hypothesis_not_confirmed",
+      "strict": false,
+      "disposition": "withhold_reference_disagreement",
+      "reason": "The target fails on base because repr forces a lazy array to compute and passes on fixed. The supplied P2P test_repr_file_collapsed also fails on base and passes on fixed, so the full reference contract does not pass.",
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "evidence_sha256": {
+        "manifest.json": "9fb17adff7245f94dea26cadf7d5fabd9c5c7e736aa9f75aacbd1c880ccc1bfe",
+        "historical-base.stdout.txt": "deea7af504e22e3a548c4c9c598b9952fec87ac91c1914203fe07ba3e28cc518",
+        "historical-base.junit.xml": "73a9b2d655428b7a45ff4ca118ac5ef6688cd7bf2f8cf8f8a00a9c265d6fc3a5",
+        "historical-fixed.stdout.txt": "9d73115207bfcb3ef6030f88f680c4cd65bb3a938239bdfeae362b9e0120a714",
+        "historical-fixed.junit.xml": "4a4757b6e204ec15ee6affad6cfd425fa28344e91f41e3d56ba46d06bfdc2a8a"
+      }
+    },
+    {
+      "sample_id": "mwaskom__seaborn-2576",
+      "run_id": "reproduce-20261129T221824752736Z",
+      "role": "validation",
+      "observed_status": "hypothesis_supported_locally",
+      "strict": true,
+      "disposition": "withhold_new_interface",
+      "reason": "All three original F2P references reach TypeError from passing the new facet_kws keyword on base. The repair also changes axis scaling, but those three failures do not reach the axis assertions.",
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "evidence_sha256": {
+        "manifest.json": "0846deea31b7a1c1db2a269cca59692e67a8c7ab1dd60c4e8773019f21807c1d",
+        "historical-base.stdout.txt": "60768324db536e9316e9ee8df979fe040ef9962869a44beb8e5c8f65d3bd8530",
+        "historical-base.junit.xml": "ca099c378333b5e75faf82c9f71975d34d10f1e42bd2ebc287176d2ca07d849e",
+        "historical-fixed.stdout.txt": "d33c86de1d891389c4cc09fc501d4eac7810277529ed227a3d20849d68caf64d",
+        "historical-fixed.junit.xml": "285d6d9dc6dd24a46986d8ba30a7ae26f96e0fe0b7c06a798c549b266dab9192"
+      }
+    }
+  ],
+  "qualification": "No site or causal label proposed for export."
+}

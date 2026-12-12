@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-01T19:23:21+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-6882",
+      "run_id": "reproduce-20261201T122110967164Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        223,
+        224
+      ],
+      "patch_sha256": "4eaa509dab19710be269a80b309d273a0880e01d0407c39a8ea0e9e260480f60",
+      "test_patch_sha256": "f5484fd597c3534bf883a7384f883c8fe0045c25bd20ce44bba23884ef654289",
+      "assessment": {
+        "run_id": "reproduce-20261201T122110967164Z",
+        "evidence_hashes": {
+          "manifest.json": "1d51bfb7809615ab7e51f107cb7ba648d3df1bbc7b9dea996e0d221afe0faf05",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "f7371f02153fcb996f0b3a82ece20140b65c009ebb8eee0ca6719145bc8875a3",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "0022502b81ac4434546e1373b6a3f65d7dc5c144e385a86cb344e9f84c47ffc7",
+          "historical-fixed.stdout.txt": "fca8370356bc39aac46558bdf2781168699cfa87148aeaa2bea7e2493c1de8cb",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "07f9c0e20350b9336b16c7758be72e19e8cb41cd11392c816aec2ca9d9a5e611"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/coding/times.py",
+            "function": "_decode_datetime_with_pandas"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The pandas datetime branch unconditionally reduces a flattened coordinate to minimum and maximum bounds. An empty time coordinate has no extrema, causing NumPy to raise. The repair skips the range checks for empty input.",
+        "evidence_reason": "The target fails on the base with the empty minimum-reduction ValueError, passes on the repair, and all 432 PASS_TO_PASS references match on both sides.",
+        "limitations": "The verified target selects use_cftime=False. The repair also touches the cftime fallback, which the target does not independently verify. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-03T01:20:27+07:00",
+  "records": [
+    {
+      "sample_id": "pallets__flask-4992",
+      "run_id": "reproduce-20261202T181828870040Z",
+      "role": "train",
+      "disposition": "exclude_feature_extension",
+      "observed": {
+        "base": {
+          "junit_sha256": "141065b59222bdc3619f787debb4bf0710ed1c16e863630dbf8c7cbe672411ea",
+          "reason": "tomllib added in 3.11"
+        },
+        "fixed": {
+          "junit_sha256": "c792e97b68eafd931bc0a6d99600df7fc56bea7e33978eda33df59dea4fcc604",
+          "reason": "tomllib added in 3.11"
+        }
+      },
+      "manifest_sha256": "2c2c07f14e36670f1cbdf13831beb280cf342a6eb502b0735f28bb498c0203d8",
+      "patch_sha256": "db912cc1331807c9b0715766eb45a5fac8c4036a99dd54c9ce998b675d0d8697",
+      "test_patch_sha256": "851c94393511592a1e3b65ea1d909b73b342ef55388819c6bd9632edb71ad304",
+      "reason": "The original issue requests a new binary-mode parameter for Config.from_file. The only target calls that new API and skips on both pinned Python 3.9 runs because tomllib is unavailable. The historical record remains unchanged. No correction or V5 planned.",
+      "gold": "pending",
+      "training_eligibility": "pending"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-12-09T18:02:53+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-4168644557",
+      "run_id": "reproduce-20261209T110119209205Z",
+      "role": "validation",
+      "repo": "adamtheturtle/openapi-mock",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        143,
+        147,
+        154,
+        160
+      ],
+      "patch_sha256": "260bf6c460d54140c90838c3d911b8a03dc7422ef8f8b5fefc6bb7a954f1c5a5",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261209T110119209205Z",
+        "evidence_hashes": {
+          "manifest.json": "4e35a5a629c9b1a24606a58ae5735585eca9838697ca728aa8f45c01e9dda944",
+          "license-evidence.json": "737e5b6ceba5849174de9d377887a10cdae367cf1ebb81997c90f4d9187f315f",
+          "configuration-harness.json": "358c70d69cfa168634ce71df50d1d69645b5ae0921d52006e7972500715e84e1",
+          "historical-base.stdout.txt": "7ec1f8b4eeab5046e1cf2cd9f59994924bc2bd9255ee98f1c02dc938ec0cb82a",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "9345a17db766f27deaf900e4dc1c08d858c11a147b0fd401a4acdcb02ef3ccd0",
+          "historical-fixed.stdout.txt": "b9ae9c91110ba9401b768a0c83c5c94d476a57dea8c6db4b9faef0dd5c1dd01d",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "d62d3962605e8e80cae7c0a114422f2a5c45a2e7501d5e8d7a2bb35aa84c868e"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The TOML order places pytest and coverage before mypy and pyrefly. The pinned formatter checks the textual order of the tool sections. Moving those two sections changes the ordering while preserving the parsed values.",
+        "evidence_reason": "The pinned isolated formatter returned status 1 on the base and the same check passed on the fixed revision. The project declares the formatter in its lint hook. The verified diff moves the two sections and parsed TOML data compare equal.",
+        "limitations": "This reproduces the selected formatter check, using the version declared in pyproject.toml with the recorded transitive dependency. It does not establish the full historical CI result. The runner disabled patch output and the legacy V5 retriever may miss the TOML context.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

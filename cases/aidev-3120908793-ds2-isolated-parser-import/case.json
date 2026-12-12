@@ -1,0 +1,55 @@
+{
+  "case_id": "aidev-3120908793-ds2-isolated-parser-import",
+  "source_case_id": "aidev-3120908793",
+  "record_id": 3120908793,
+  "source_kind": "aidev",
+  "dataset": "hao-li/AIDev",
+  "dataset_revision": "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+  "revision": "v5",
+  "table": "all_pull_request",
+  "repo_url": "https://github.com/tsilva/parsehealthlog",
+  "base": "72731e78c89347b19427a566936758b5925a5c8c",
+  "head": "c2e36e4a70324916c6923bfc0e84e3a9ce65662b",
+  "allowed_file": "requirements.txt",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "local_configuration_check": true,
+  "configuration_recipe": "role_isolated_parser_import",
+  "frozen_test_files": [],
+  "fail_to_pass": [],
+  "pass_to_pass": [],
+  "test_targets": [
+    "requirements.txt"
+  ],
+  "test_workdir": "work",
+  "python_image": "python:3.11-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "install_project": false,
+  "dependencies": [
+    "openai==3.66.0",
+    "python-dotenv==1.2.4"
+  ],
+  "pytest_plugins": [],
+  "resources": {
+    "memory_mb": 1024,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "repair_patch": ".cache/dataset-v2-source/cases/aidev-3120908793-ds2-isolated-parser-import/repair.patch",
+  "repair_patch_sha256": "146d89eef8bc3bf6aca2c6065864fbe1e5e45410c788747147fc7be52b5e6104",
+  "test_patch": ".cache/dataset-v2-source/cases/aidev-3120908793-ds2-isolated-parser-import/test.patch",
+  "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_record_sha256": "6430307576aea8b2452f230828143db5116d7b4b677ce87b5b7e8fc5d4b0d142",
+  "configuration_provenance": ".cache/dataset-v2-source/cases/aidev-3120908793-ds2-isolated-parser-import/configuration-provenance.json",
+  "configuration_provenance_sha256": "a3386abeea6a4c71ed5661f3934409034f6d6deb332d616ed2629b3e0c87268d",
+  "historical_hypothesis": "The original requirements omit dependencies imported by the unchanged parser.",
+  "actor": "unknown"
+}

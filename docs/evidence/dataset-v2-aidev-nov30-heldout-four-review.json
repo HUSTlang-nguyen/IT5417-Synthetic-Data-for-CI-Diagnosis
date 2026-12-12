@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-11-30T14:47:03+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3126407797",
+      "run_id": "reproduce-20261130T073811086047Z",
+      "role": "test",
+      "repo": "leesangmin4533/nova1",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        260,
+        261
+      ],
+      "patch_sha256": "2fd78c91da57426c0d8debd966bb252693cd114faf9656f8552987010a3d2aa8",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T073811086047Z",
+        "evidence_hashes": {
+          "manifest.json": "230c19a33a1730e0d51f8f2505be22adbf470a7c3f0882b56f5654d981ec7eb7",
+          "license-evidence.json": "e7fd4371f289451aca58348eefa9e3bb83426b2970330ae6af375c9ac4d2cd0b",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "deefdfd7bf71e50307406dd4a4ad50933864c74260c6c691ffdd495b77dec3b7",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "f7af814c739138f50c5c6ece4fd69ea0b1139f5f8038e7539cdae3d6e3fc9f35",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "d10ac258aa949ce905e0edbb21cac8558efce1a0e6324d130bc3b91cd7e047a9"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "main.py",
+            "function": "TradingApp.loop"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "main.py",
+            "function": "TradingApp.loop"
+          }
+        ],
+        "mechanism": "The bid and ask assignments are indented an extra level immediately after a statement that does not open a new block. The repair aligns them with the enclosing loop method body.",
+        "evidence_reason": "The compiler stops at the bids assignment on base line 260 with IndentationError: unexpected indent. The fixed checkout passes the same Python 3.11 compile smoke.",
+        "limitations": "Compilation only. No trading behavior, external API, or historical CI claim.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

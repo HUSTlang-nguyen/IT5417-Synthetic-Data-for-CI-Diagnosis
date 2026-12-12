@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-11-30T05:10:20+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3821866575",
+      "run_id": "reproduce-20261129T220723706121Z",
+      "repo": "thewriterben/ApothecaryDaemon",
+      "role": "test",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        22,
+        32
+      ],
+      "compiler_reported_line": 1796,
+      "reason": "The module has a duplicate documentation section pasted as bare prose after MedicineTradition. Its remaining triple quote opens a string instead of closing a docstring and disrupts subsequent tokenization. The compiler detects an unterminated string farther down the file. The pinned repair removes the duplicate prose and quote along with other duplicate material.",
+      "repair_patch_sha256": "0581d7827dbffe62ad44d1e2773a60ee61872682208abf2c1e1c2bb80c307a0d",
+      "compilation_provenance_sha256": "066454104b33c0b545f2561941394482c05eaa4f532e174f042f22018c89072e",
+      "retrieval_observation": {
+        "module_location_visible": true,
+        "bare_prose_visible": false
+      },
+      "assessment": {
+        "run_id": "reproduce-20261129T220723706121Z",
+        "evidence_hashes": {
+          "manifest.json": "6201c6d827d03b9bfa95f41e01e4acaca7c44b3bca98fb52ec9591ffe53c53c5",
+          "license-evidence.json": "436d10c922b302403971f57e666bbafe220de947d1fbbca6182a24766aa53d7c",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "1e409ee87f82f95901630e8f355a5cef2656d63e61af396d7ebc362229f2d0b2",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "a9fda848dcaacae782d1b993cc6e046caee78d380aeee4fa3af083d9e25d5252",
+          "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "6298ace583898b45aef36591d50e5691c192bd1663733b6e3831f69c197bfa7a"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pdf_processor.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The module has a duplicate documentation section pasted as bare prose after MedicineTradition. Its remaining triple quote opens a string instead of closing a docstring and disrupts subsequent tokenization. The compiler detects an unterminated string farther down the file. The pinned repair removes the duplicate prose and quote along with other duplicate material.",
+        "evidence_reason": "The bare text and unmatched delimiter are present in the verified base bytes and deleted by the repair. The identical local compile harness fails on base and passes on fixed.",
+        "limitations": "Local grammar only. The repair is broad and the run verifies the full immutable repair. It does not isolate each edit or establish application behavior.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      }
+    }
+  ],
+  "qualification": "Gold and human confirmation remain pending."
+}

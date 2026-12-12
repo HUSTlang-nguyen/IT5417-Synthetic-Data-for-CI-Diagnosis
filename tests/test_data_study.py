@@ -5,11 +5,36 @@ import unittest
 from unittest.mock import patch, Mock, MagicMock
 from contextlib import nullcontext
 from ci_demo.common import read_json, write_json, sha256
-from ci_demo.data_study import DataStudy, elapsed, tree_bytes
+from ci_demo.data_study import DataStudy, elapsed, runtime_storage_path, tree_bytes
 from ci_demo.batch import BudgetStop
 
 
 class StudyTests(unittest.TestCase):
+    def test_parallel_storage_scan_matches_serial_on_nested_roots(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "top").write_bytes(b"top")
+            for name in ("a", "b", "c"):
+                path = root / name / "subtree" / "nested"
+                path.mkdir(parents=True)
+                (path / "data").write_bytes(b"1234567")
+            self.assertEqual(tree_bytes(root, workers=4), tree_bytes(root))
+            self.assertEqual(tree_bytes(root, workers=4), 24)
+
+    def test_runtime_directory_requires_an_existing_guarded_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            contexts = root / "case-contexts"
+            contexts.mkdir()
+            self.assertIsNone(runtime_storage_path({}, "case-contexts"))
+            state = {"runtime_storage_root": str(root), "artifact_baseline": []}
+            with self.assertRaisesRegex(ValueError, "outside the study baseline"):
+                runtime_storage_path(state, "case-contexts")
+            state["artifact_baseline"].append({"path": str(root), "bytes": 0})
+            self.assertEqual(runtime_storage_path(state, "case-contexts"), contexts)
+            with self.assertRaisesRegex(ValueError, "missing or redirected"):
+                runtime_storage_path(state, "audit-staging")
+
     def test_collection_waits_for_metadata_scan_without_changing_learning_default(self):
         from ci_demo.experiment import Experiment
         for cls, seconds in [(Experiment, 30), (DataStudy, 120)]:

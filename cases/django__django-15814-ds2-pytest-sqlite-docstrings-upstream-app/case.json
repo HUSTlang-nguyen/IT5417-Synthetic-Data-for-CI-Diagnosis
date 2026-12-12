@@ -1,0 +1,152 @@
+{
+  "case_id": "django__django-15814-ds2-pytest-sqlite-docstrings-upstream-app",
+  "source_case_id": "django__django-15814",
+  "record_id": "django__django-15814",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "5eb6a2b33d70b9889e1cafa12594ad6f80773d3a",
+  "head": "base+repair:9ddef266c78908826b1873abc696b10a6da5b0b14c97ec1071b5edfeb8495ee7",
+  "allowed_file": "django/db/models/sql/query.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "test_targets": [
+    "tests/proxy_models/tests.py::ProxyModelAdminTests::test_cascade_delete_proxy_model_admin_warning",
+    "tests/proxy_models/tests.py::ProxyModelAdminTests::test_delete_str_in_model_admin",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_abstract_base_with_model_fields",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_basic_proxy",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_basic_proxy_reverse",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_concrete_model",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_content_type",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_correct_type_proxy_of_proxy",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_eq",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_filter_proxy_relation_reverse",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_inheritance_new_table",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_myperson_manager",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_new_fields",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_no_base_classes",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_no_proxy",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_otherperson_manager",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_permissions_created",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_proxy_bug",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_proxy_delete",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_proxy_for_model",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_proxy_included_in_ancestors",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_proxy_load_from_fixture",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_proxy_model_signals",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_proxy_update",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_same_manager_queries",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_select_related",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_select_related_only",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_swappable",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_too_many_concrete_classes",
+    "tests/proxy_models/tests.py::ProxyModelTests::test_user_proxy_models"
+  ],
+  "frozen_test_files": [
+    "tests/proxy_models/tests.py"
+  ],
+  "fail_to_pass": [
+    "test_select_related_only (proxy_models.tests.ProxyModelTests)"
+  ],
+  "pass_to_pass": [
+    "test_abstract_base_with_model_fields (proxy_models.tests.ProxyModelTests)",
+    "Creating a Person makes them accessible through the MyPerson proxy.",
+    "A new MyPerson also shows up as a standard Person.",
+    "test_concrete_model (proxy_models.tests.ProxyModelTests)",
+    "test_content_type (proxy_models.tests.ProxyModelTests)",
+    "Correct type when querying a proxy of proxy",
+    "test_eq (proxy_models.tests.ProxyModelTests)",
+    "test_filter_proxy_relation_reverse (proxy_models.tests.ProxyModelTests)",
+    "The StatusPerson models should have its own table (it's using ORM-level",
+    "test_myperson_manager (proxy_models.tests.ProxyModelTests)",
+    "test_new_fields (proxy_models.tests.ProxyModelTests)",
+    "test_no_base_classes (proxy_models.tests.ProxyModelTests)",
+    "Person is not proxied by StatusPerson subclass.",
+    "test_otherperson_manager (proxy_models.tests.ProxyModelTests)",
+    "test_permissions_created (proxy_models.tests.ProxyModelTests)",
+    "test_proxy_bug (proxy_models.tests.ProxyModelTests)",
+    "Proxy objects can be deleted",
+    "test_proxy_for_model (proxy_models.tests.ProxyModelTests)",
+    "Proxy models are included in the ancestors for a model's DoesNotExist",
+    "test_proxy_load_from_fixture (proxy_models.tests.ProxyModelTests)",
+    "Test save signals for proxy models",
+    "test_proxy_update (proxy_models.tests.ProxyModelTests)",
+    "The MyPerson model should be generating the same database queries as",
+    "We can still use `select_related()` to include related models in our",
+    "test_swappable (proxy_models.tests.ProxyModelTests)",
+    "test_too_many_concrete_classes (proxy_models.tests.ProxyModelTests)",
+    "test_user_proxy_models (proxy_models.tests.ProxyModelTests)",
+    "Test if admin gives warning about cascade deleting models referenced",
+    "Test if the admin delete page shows the correct string representation"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "django_sqlite": true,
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-15814-ds2-pytest-sqlite-docstrings/repair.patch",
+  "repair_patch_sha256": "9ddef266c78908826b1873abc696b10a6da5b0b14c97ec1071b5edfeb8495ee7",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-15814-ds2-pytest-sqlite-docstrings/test.patch",
+  "test_patch_sha256": "c7912327c53e024c81e9629dc0fd134d0058d38fc1697678dd2b18d676931357",
+  "source_record_sha256": "2f802e46c6034f7aff5e45f967e093c42c55a4e753c3cef0ae60fb8274ff49c7",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "test_workdir": "work",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Confirm the original exact references, including unique unittest short descriptions on frozen source tests.",
+  "actor": "unknown",
+  "recipe_basis": {
+    "source_receipt": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-django-six-unittest-identity-source-proof/checkpoint.json",
+      "sha256": "e9742e4ca24d16e8e69de737e89488efad97e27597a3ce3aa0bfd8fea85848e4",
+      "proved": 6
+    },
+    "template_run_id": "reproduce-20261201T180949291830Z",
+    "template_manifest_sha256": "cd41b4ff93bb152ac42347e9c68951fbe8e6f040a0866df94f31ede55b9aa7df",
+    "tests_after_patch": {
+      "tests/proxy_models/tests.py": "f27a1b4224823c983f8952f37b3ad09cd845dc42c4c9c483908bd9b7f09f7631"
+    },
+    "orm_source_receipt": {
+      "path": "docs/evidence/dataset-v2-dec03-django-orm-source-check.json",
+      "sha256": "b35d3454d43889ab7414557cf78b127b27e9270076c3e4246f8c7cb0ded5f274",
+      "precedent_run": "reproduce-20261202T175959948192Z"
+    }
+  },
+  "django_test_descriptions": {
+    "Creating a Person makes them accessible through the MyPerson proxy.": "tests/proxy_models/tests.py::ProxyModelTests::test_basic_proxy",
+    "A new MyPerson also shows up as a standard Person.": "tests/proxy_models/tests.py::ProxyModelTests::test_basic_proxy_reverse",
+    "Correct type when querying a proxy of proxy": "tests/proxy_models/tests.py::ProxyModelTests::test_correct_type_proxy_of_proxy",
+    "The StatusPerson models should have its own table (it's using ORM-level": "tests/proxy_models/tests.py::ProxyModelTests::test_inheritance_new_table",
+    "Person is not proxied by StatusPerson subclass.": "tests/proxy_models/tests.py::ProxyModelTests::test_no_proxy",
+    "Proxy objects can be deleted": "tests/proxy_models/tests.py::ProxyModelTests::test_proxy_delete",
+    "Proxy models are included in the ancestors for a model's DoesNotExist": "tests/proxy_models/tests.py::ProxyModelTests::test_proxy_included_in_ancestors",
+    "Test save signals for proxy models": "tests/proxy_models/tests.py::ProxyModelTests::test_proxy_model_signals",
+    "The MyPerson model should be generating the same database queries as": "tests/proxy_models/tests.py::ProxyModelTests::test_same_manager_queries",
+    "We can still use `select_related()` to include related models in our": "tests/proxy_models/tests.py::ProxyModelTests::test_select_related",
+    "Test if admin gives warning about cascade deleting models referenced": "tests/proxy_models/tests.py::ProxyModelAdminTests::test_cascade_delete_proxy_model_admin_warning",
+    "Test if the admin delete page shows the correct string representation": "tests/proxy_models/tests.py::ProxyModelAdminTests::test_delete_str_in_model_admin"
+  },
+  "django_upstream_test_app": "proxy_models"
+}

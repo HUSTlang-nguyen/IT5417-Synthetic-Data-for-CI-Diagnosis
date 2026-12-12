@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache"
 RUNS = ROOT / "runs"
 BANGKOK = timezone(timedelta(hours=7))
+NO_CONSOLE = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 
 def now():
     return datetime.now(BANGKOK).isoformat(timespec="seconds")
@@ -68,7 +69,7 @@ def command(args, folder, name, timeout=300, cwd=None):
         result = subprocess.run(
             [str(a) for a in args], cwd=cwd, capture_output=True,
             text=True, encoding="utf-8", errors="replace", timeout=timeout,
-            shell=False,
+            shell=False, creationflags=NO_CONSOLE,
         )
         code, stdout, stderr = result.returncode, result.stdout, result.stderr
     except subprocess.TimeoutExpired as exc:

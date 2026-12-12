@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-11-30T14:48:11+07:00",
+  "run_id": "reproduce-20261130T074027636987Z",
+  "source_case_id": "aidev-3775596589",
+  "observed": "Base compile fails at line 145 and fixed passes the identical smoke",
+  "cause_type_proposed": "syntax",
+  "location_proposed": {
+    "file": "src/symbo_agentic_reasoners/agents/provers/model_checker.py",
+    "function": "Transition.to_dict",
+    "base_lines": [
+      145,
+      146
+    ]
+  },
+  "mechanism": "An extraneous copied docstring opens within the returned dictionary after the action entry. The fixed tree removes it and repairs other preceding docstrings.",
+  "disposition": "hold_export",
+  "reason": "Existing qualified-function validator requires an unchanged file prefix before the repaired function header. This repair changes earlier code. Recorded the causal function without flattening it to module scope.",
+  "evidence": {
+    "manifest.json": "ddf50f8448043b5d46739e2fb3013c7e1c552e738ad3310105538f3d4b6c6b9f",
+    "historical-base.stdout.txt": "e905840907ba8d3b14a4aca841da8c990e4c6f5b5d57de4ebf4f7e2610a9d081",
+    "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+    "historical-base.junit.xml": "f6d699144283699489cfc73f84deadb5fcf56238f906b7c807e6b8a9ab17b4c7",
+    "historical-fixed.junit.xml": "b1a0f63389e52d82b9cd8badf64658f8e3a8252bbc66e71990a7a9934d8e7497"
+  },
+  "repair_patch": {
+    "path": ".cache/dataset-v2-source/cases/aidev-3775596589-ds2-rare-compile/repair.patch",
+    "sha256": "334576bc7a7187a2d8e3f4087bb9d0a14d6ef1f58cb85d082ddb7e193437dcf8"
+  },
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "gold": "pending"
+}

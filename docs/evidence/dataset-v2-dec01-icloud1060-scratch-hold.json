@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-01T19:06:33+07:00",
+  "run_id": "reproduce-20261201T120117691641Z",
+  "manifest": {
+    "path": "runs/reproduce-20261201T120117691641Z/manifest.json",
+    "sha256": "a1dacd3d07e3e1679ea4b08792385eec7f412096a51b9236058800ad4a628b30"
+  },
+  "junit": {
+    "base": {
+      "path": "runs/reproduce-20261201T120117691641Z/historical-base.junit.xml",
+      "sha256": "95106f0f0603a34a00c2ebdf7b5249f32ad5c8852ce417a87a8d0cd04b43fc69"
+    },
+    "fixed": {
+      "path": "runs/reproduce-20261201T120117691641Z/historical-fixed.junit.xml",
+      "sha256": "a70a72895d8ea716022346198995b53bedd80362909dc03786e30576123cd9d0"
+    }
+  },
+  "regression_mismatches": {
+    "base": 138,
+    "head": 138
+  },
+  "reason": "Target test fails then passes. Regression helpers attempt to create tests/fixtures below a read-only source directory. That subtree is absent from both source inventories. The current runner has no writable scratch rule for this source.",
+  "disposition": "hold_without_export",
+  "gold": "pending",
+  "training_eligibility": "pending"
+}

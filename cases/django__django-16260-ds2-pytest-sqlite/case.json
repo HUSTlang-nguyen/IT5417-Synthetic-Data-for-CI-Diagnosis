@@ -1,0 +1,75 @@
+{
+  "case_id": "django__django-16260-ds2-pytest-sqlite",
+  "source_case_id": "django__django-16260",
+  "record_id": "django__django-16260",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "444b6da7cc229a58a2c476a52e45233001dc7073",
+  "head": "base+repair:522017c58423eb599628e711fd0586de113e107e935fce9e528d9ce2041f580c",
+  "allowed_file": "django/db/models/base.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "test_targets": [
+    "tests/contenttypes_tests/test_fields.py::GenericForeignKeyTests::test_clear_cached_generic_relation",
+    "tests/contenttypes_tests/test_fields.py::GenericForeignKeyTests::test_get_content_type_no_arguments",
+    "tests/contenttypes_tests/test_fields.py::GenericForeignKeyTests::test_get_object_cache_respects_deleted_objects",
+    "tests/contenttypes_tests/test_fields.py::GenericForeignKeyTests::test_incorrect_get_prefetch_queryset_arguments",
+    "tests/contenttypes_tests/test_fields.py::GenericForeignKeyTests::test_str",
+    "tests/contenttypes_tests/test_fields.py::GenericRelationTests::test_value_to_string"
+  ],
+  "frozen_test_files": [
+    "tests/contenttypes_tests/test_fields.py"
+  ],
+  "fail_to_pass": [
+    "test_clear_cached_generic_relation (contenttypes_tests.test_fields.GenericForeignKeyTests)"
+  ],
+  "pass_to_pass": [
+    "test_value_to_string (contenttypes_tests.test_fields.GenericRelationTests)",
+    "test_get_content_type_no_arguments (contenttypes_tests.test_fields.GenericForeignKeyTests)",
+    "test_get_object_cache_respects_deleted_objects (contenttypes_tests.test_fields.GenericForeignKeyTests)",
+    "test_incorrect_get_prefetch_queryset_arguments (contenttypes_tests.test_fields.GenericForeignKeyTests)",
+    "test_str (contenttypes_tests.test_fields.GenericForeignKeyTests)"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "django_sqlite": true,
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-16260-ds2-pytest-sqlite/repair.patch",
+  "repair_patch_sha256": "522017c58423eb599628e711fd0586de113e107e935fce9e528d9ce2041f580c",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-16260-ds2-pytest-sqlite/test.patch",
+  "test_patch_sha256": "d8af984bdd00799e3f7f4aa4f118deb6dfdceb7bd88902d7ee67718f6873f89a",
+  "source_record_sha256": "a01fbda5a1c3286fa30a8ee42912240739f972e2b878eed2bfdfca5021b28950",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "test_workdir": "work",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Run same immutable upstream Django unittest nodes through Pytest-Django with original SQLite test settings; compare every supplied F2P/P2P. Not complete Django runtests.py or historical CI logs; no source cause label before execution.",
+  "actor": "unknown",
+  "recipe_template_case_id": "django__django-16046-ds2-pytest-sqlite",
+  "recipe_template_case_sha256": "51f7aec876c596a6d7a575a1f9d8002ff7b2971f2c6dee26d09002f0209c3661",
+  "recipe_template_passing_run": "reproduce-20261124T064323069077Z"
+}

@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-03T01:12:23+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-15737",
+      "run_id": "reproduce-20261202T180612759904Z",
+      "role": "validation",
+      "repo": "django/django",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        1102,
+        1105
+      ],
+      "patch_sha256": "92049c23b63f7384e64098a33dc4395c44c42d3ff4180edb6d56fa8da1a5b212",
+      "test_patch_sha256": "0e7714e77af651522d3f3b2f491a56c06b617d114af20c1a51f2a045763cb861",
+      "assessment": {
+        "run_id": "reproduce-20261202T180612759904Z",
+        "evidence_hashes": {
+          "manifest.json": "df69b162d4733f41c17562391b920ed8a3cdbce9010d0ecd19c8f59eb9c63ca5",
+          "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+          "historical-base.stdout.txt": "c8013a70fa844a90f334bfe979b021bd7b57a989dc0bf29177edac1d5c2ad17e",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "952ba03f02cd2cb391604e090752967bffb2c4a64b71f465dbf6d720f3677183",
+          "historical-fixed.stdout.txt": "9a2a833f6fe33d8359b82e1e6e5ade572c730d3f8f3397a3fb9c52cca031a59a",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "14db09c7df951b2eb645bf27815b78227159560f1a698d8afac61cc558f187c8"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/models/base.py",
+            "function": "Model._prepare_related_fields_for_save"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The save preparation writes only the related primary key using field.attname. ForeignKeyDeferredAttribute invalidates the cached object when the key changes; later access retrieves a separate copy, so an in-memory update is lost through the relation. The repair assigns the related object through field.name, whose descriptor updates the key and restores the object in the relation cache.",
+        "evidence_reason": "The exact regression assigns an unsaved category, saves both objects, changes its name in memory to dogs, and reads the record relation. Base reports dogs versus cats at the equality assertion; fixed passes. All thirty-seven other references pass on both revisions.",
+        "limitations": "Local SQLite reconstruction with the pinned many_to_one test bootstrap. The assertion reports the stale value; the cache path is supported by the unchanged descriptors and the repair. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

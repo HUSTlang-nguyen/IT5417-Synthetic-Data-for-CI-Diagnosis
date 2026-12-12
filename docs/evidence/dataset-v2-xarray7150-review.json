@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-11-30T05:15:12+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-7150",
+      "run_id": "reproduce-20261129T221254429726Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_line": 237,
+      "reason": "The helper decides whether to wrap a variable for copy-on-write by checking its dimension names. A MultiIndex level coordinate may be registered as an index without sharing its own name with a dimension, so the base code attempts to write protected IndexVariable data. The repair checks the dataset index mapping before wrapping.",
+      "patch_sha256": "aca0ce99385fc00610305269ed9f662095bddd223500b1170720cccc79f49cf0",
+      "test_patch_sha256": "f2a285439aae2065c20c2c08c71ced87431bd208ed4c90528cf9a8a98aebcbb4",
+      "assessment": {
+        "run_id": "reproduce-20261129T221254429726Z",
+        "evidence_hashes": {
+          "manifest.json": "08555c62b866740666d6f2d31487eae83a806687a4849eefa041397655c07c33",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "7bce7f3dab16e9d620e5faf61330ddfac5fdcf357fcb0e28013d16dfb4abe04d",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "877244cdd19f9e4109ea5ea8efcea24d7faba7437d30b4a7b913cef298cb7893",
+          "historical-fixed.stdout.txt": "478395d1c13982f4f287c7c7171054729e561d388270573b311bc1b39d7ece2a",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "6df1c7af68d41cf9f2a0fad2bde60462908488e69d4efc1af22d5bd51738a4b6"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/backends/api.py",
+            "function": "_protect_dataset_variables_inplace"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The helper decides whether to wrap a variable for copy-on-write by checking its dimension names. A MultiIndex level coordinate may be registered as an index without sharing its own name with a dimension, so the base code attempts to write protected IndexVariable data. The repair checks the dataset index mapping before wrapping.",
+        "evidence_reason": "The original test_multiindex raises ValueError on base and passes on fixed. All 23 supplied P2P references pass on both trees.",
+        "limitations": "Local reconstruction with original test references in the locked runtime.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Test prototype. Gold and training eligibility remain pending."
+}

@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-01T02:08:27+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-6461",
+      "run_id": "reproduce-20261130T190326863079Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        1832
+      ],
+      "patch_sha256": "f4043eceaf8852c1c3027b5beafe65e7ca86d1d65a90a16e3d33df5acc6c98c6",
+      "test_patch_sha256": "3de04a73e4226b0a72f3f1d42def8bc6190068e2267a90ab16bc02203686f806",
+      "assessment": {
+        "run_id": "reproduce-20261130T190326863079Z",
+        "evidence_hashes": {
+          "manifest.json": "398c26b7c804ee8828f4c58d7efd8a9cf26b9a7839df77711c9632a1be334a81",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "420bc628f95ab4a55053880ef1ee637d09db1570ffcb25d8e47d56593d353a28",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "2649def34aeec612a079aab6a32cc008bde037e2b8b9cb2fe939fe419e4176eb",
+          "historical-fixed.stdout.txt": "ee8dd2303db98d8700b961cd254a1f4da83bc51b1ad07007afc2f2ade8989c75",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "4114161fcd280afd66966341144bcfd212447631d882e4becae4c58fb68ab471"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/computation.py",
+            "function": "where"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "When keep_attrs is True, where assumes the merged attribute list contains a second item. For scalar x and an attributed condition the list has only the condition entry, so attrs[1] raises IndexError. The repair takes x.attrs directly with an empty mapping as the fallback.",
+        "evidence_reason": "test_where_attrs fails in where at base line 1832 and passes after the pinned repair. All 247 source PASS_TO_PASS references match in both phases.",
+        "limitations": "Local reproduction on the pinned recipe. Gold and training use remain subject to review.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

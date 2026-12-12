@@ -1,0 +1,107 @@
+{
+  "created_at": "2026-12-01T02:13:45+07:00",
+  "source_role_lock_sha256": "7da64e4b3ac941e5ab213cdfede1fdbd67d51e920fd7417a20ed88aabdf292da",
+  "repo_roles": {
+    "pydata/xarray": "test",
+    "mwaskom/seaborn": "validation"
+  },
+  "selected": [
+    {
+      "source_case_id": "mwaskom__seaborn-2979",
+      "repo": "mwaskom/seaborn",
+      "role": "validation",
+      "base_commit": "ebc4bfe9f8bf5c4ff10b14da8a49c8baa1ba76d0",
+      "source_version": "0.12",
+      "product_files": [
+        "seaborn/_core/plot.py",
+        "seaborn/_core/subplots.py"
+      ],
+      "test_files": [
+        "tests/_core/test_plot.py",
+        "tests/_core/test_subplots.py"
+      ],
+      "repair_bytes": 2338,
+      "f2p_count": 3,
+      "p2p_count": 127,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "mwaskom__seaborn-2979-ds2-heldout-measured-r0",
+      "case_sha256": "5f3f6364e13f4ddc9c4c37123232feaad2754a66789680441734de0b08d93c2a"
+    },
+    {
+      "source_case_id": "pydata__xarray-6386",
+      "repo": "pydata/xarray",
+      "role": "test",
+      "base_commit": "073512ed3f997c0589af97eaf3d4b20796b18cf8",
+      "source_version": "2022.03",
+      "product_files": [
+        "xarray/core/groupby.py"
+      ],
+      "test_files": [
+        "xarray/tests/test_groupby.py"
+      ],
+      "repair_bytes": 653,
+      "f2p_count": 1,
+      "p2p_count": 101,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "pydata__xarray-6386-ds2-heldout-measured-r0",
+      "case_sha256": "9e5746143e84e7c1856c676cf3e58e21d0d6db66d825eae43e992e2249315d7e"
+    },
+    {
+      "source_case_id": "mwaskom__seaborn-3187",
+      "repo": "mwaskom/seaborn",
+      "role": "validation",
+      "base_commit": "22cdfb0c93f8ec78492d87edb810f10cb7f57a31",
+      "source_version": "0.12",
+      "product_files": [
+        "seaborn/_core/scales.py",
+        "seaborn/utils.py"
+      ],
+      "test_files": [
+        "tests/_core/test_plot.py",
+        "tests/test_relational.py"
+      ],
+      "repair_bytes": 1531,
+      "f2p_count": 2,
+      "p2p_count": 248,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "mwaskom__seaborn-3187-ds2-heldout-measured-r0",
+      "case_sha256": "2f79257f48e8026c9036e29ef9dded0558c005168d9b4c46dd72e235e9510ff3"
+    },
+    {
+      "source_case_id": "mwaskom__seaborn-3202",
+      "repo": "mwaskom/seaborn",
+      "role": "validation",
+      "base_commit": "d25872b0fc99dbf7e666a91f59bd4ed125186aa1",
+      "source_version": "0.12",
+      "product_files": [
+        "seaborn/_core/plot.py",
+        "seaborn/_core/scales.py"
+      ],
+      "test_files": [
+        "tests/_core/test_plot.py",
+        "tests/_core/test_scales.py"
+      ],
+      "repair_bytes": 1826,
+      "f2p_count": 2,
+      "p2p_count": 256,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "mwaskom__seaborn-3202-ds2-heldout-measured-r0",
+      "case_sha256": "4021d5f060c38db064d9e73be93f61b791a3336b7b0f67a8d9f8d52126ee3979"
+    }
+  ],
+  "targets": {
+    "real": 1000,
+    "train": 700,
+    "validation": 150,
+    "test": 150
+  },
+  "qualification": "Same repository/version runtime as a saved strict profile. Different frozen commits and test patches. Verify pinned license in each source before build."
+}

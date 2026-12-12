@@ -294,3 +294,50 @@ Bốn header hàm được đối chiếu với prefix source không đổi và 
 [Review/hash](evidence/dataset-v2-marshmallow1524-review.json): năm test base không ném ValidationError cho URL/email chứa newline; cùng132test đều pass fixed. Regex dùng `$`, vốn chấp nhận vị trí trước newline cuối, thay vì `\Z` kiểm tra cuối chuỗi nghiêm ngặt. Đề xuất logic/value; URL có vị trí `URL.RegexMemoizer._regex_generator` dòng68. Regex Email là class constants khởi tạo ở phần thân class, được biểu diễn bằng `<module>` theo schema hiện hành; đây là định vị thô, không tự gán hàm caller `Email.__call__` thành chỗ định nghĩa lỗi.
 
 Profile r1 chỉ sửa phép ghép ID theo parser nguồn đã ghim, không sửa source/test/dependency/command hoặc verdict raw cũ. Đã qua đối chiếu inventory, patch, F2P/P2P, log/hash/cleanup. Giữ thêm một ứng viên silver, tổng80prototypeV5; chưa đo tác động bảo mật, chưa có gold hoặc phê duyệt train.
+
+## Rà hàng chờ 61 lượt tái hiện đạt ngày 28/11/2026
+
+Đã rà hết các lượt đạt còn thiếu biên nhận tại thời điểm lập hàng chờ. Hồ sơ từng case ghi quan sát trong test, cơ chế, vị trí đề xuất và hash của patch, log, JUnit cùng các file nguồn được viện dẫn. [Biên nhận 61 lượt](evidence/dataset-v2-collection-backlog-nov28-review.json).
+
+| Kiến nghị | Số lượt | Căn cứ |
+|---|---:|---|
+| Giữ để kiểm tra và xuất silver V5 | 33 | 31 train, 2 test. Có 24 logic/value, 8 API/type và 1 dependency/configuration. |
+| Loại khỏi tập lỗi hiện có | 12 | Các test chỉ xác nhận tính năng hoặc tham số mới chưa có trong base. |
+| Chờ làm rõ bằng chứng | 16 | 11 trường hợp chưa rõ hợp đồng trước sửa, 4 trường hợp log đo khác lỗi được mô tả, 1 trường hợp có nhiều nguyên nhân với cách biểu diễn vị trí chưa chốt. |
+
+Ví dụ pytest9798 cho thấy trình dựng thông báo khi so sánh sequence đã nhập NumPy chỉ để lấy giá trị vô cực. Cài đặt thiếu NumPy vẫn chạy tới chỗ so sánh nhưng log không dựng được chi tiết mismatch. Đề xuất `dependency/configuration` tại `ApproxSequenceLike._repr_compare`. Xarray4339 ghi nhận cả tham số fallback đã được mô tả nhưng vắng trong chữ ký `StringAccessor.get` và tùy chọn của `StringAccessor.wrap` không được chuyển tiếp. Hai vị trí cùng thuộc một case `API/type`.
+
+Audit đầy đủ ngày 28/11 đã xuất cả 33 đề xuất sau khi kiểm tra inventory base/fixed, hash evidence và giao thức V5. Tổng có 114 prototype, gồm 89 train, 10 validation và 15 test. Bản tạm trên D và bản xuất hiện hành khớp hash. Nhãn gold, xác nhận người dùng và quyền dùng để huấn luyện của các mẫu mới đều `pending`. Các nhóm Sphinx cùng file cần được kiểm tra họ trùng lặp trước khi chọn bộ cuối. [Kết quả audit trong snapshot](../data-manifests/dataset-v2-status.json).
+
+## Xarray và Seaborn — lô held-out tiếp theo
+
+Ba lượt đã đối chiếu patch, hash file nguồn và log base/fixed. Vị trí dưới đây là dòng của bản lỗi. [Chi tiết, run IDs và hash](evidence/dataset-v2-measured-heldout-followup-review.json).
+
+| Case | Quan sát và nguyên nhân | Nhãn và vị trí đề xuất | Kiến nghị |
+|---|---|---|---|
+| Seaborn 2946 | Callable estimator đi qua `Series.agg`, làm phép so với scalar sinh Series và báo lỗi giá trị chân lý mơ hồ. Bản sửa gọi callable một lần với cả cột. | `logic/value`, `seaborn/_statistics.py`, `EstimateAggregator.__call__`, dòng 481 | Giữ prototype validation. |
+| Xarray 7229 | `keep_attrs=True` dùng thuộc tính cấp DataArray làm giá trị chung. Tọa độ ghi `x_da` thay vì `x_coord` như assert yêu cầu. | `logic/value`, `xarray/core/computation.py`, `where`, dòng 1863–1866 | Giữ prototype test. |
+| Seaborn 3190 | Hai giá trị boolean đi qua phép đổi đơn vị và transform, rồi bị trừ để tính span. NumPy báo TypeError. Bản sửa chuyển hai đầu mút sang float. | `API/type`, `seaborn/_core/scales.py`, `ContinuousBase._setup`, dòng 349–351 | Giữ prototype validation. |
+
+Cả ba đã xuất V5 với input gồm log và code, còn patch và nhãn nằm trong evidence/reference. Xác nhận người dùng, gold và quyền dùng để huấn luyện vẫn pending.
+
+## AIDev train — hai lỗi cú pháp
+
+- **Fermentatorium 4060392403:** `app.py` cấp module, dòng 428–431. Một nhánh `if` có comment nhưng thiếu câu lệnh nên Python báo `IndentationError` khi đến `except`. Bản sửa thêm `pass` cho nhánh `if` và lệnh ghi cảnh báo cho nhánh `except`.
+- **KManager 3771144807:** `vermietung/models.py`, thân class `Vertrag`, dòng 333–338. Lời gọi khai báo `CharField` thiếu dấu đóng. Schema file/hàm dùng `<module>` cho vị trí ngoài phương thức, còn receipt giữ dòng và tên class.
+
+Cả hai bản lỗi fail và bản sửa pass cùng phép kiểm tra biên dịch trong Docker. Hai mẫu đã xuất V5 train với nhãn `syntax` silver. Bằng chứng chỉ xác nhận cú pháp trong môi trường đã ghim. Gold và quyền dùng để huấn luyện còn pending. [Review, run IDs và hash](evidence/dataset-v2-aidev-train-syntax-groups33-38-review.json).
+
+## AIDev — lô bảy hồ sơ lỗi hiếm ngày 30/11
+
+Năm lượt base fail và fixed pass qua harness đã ghim. Ba lỗi cú pháp train là constructor sai thụt lề, phép gán vào lời gọi hàm và dấu backtick thừa. Mẫu test syntax là f-string xuống dòng ở Python 3.11. Mẫu test dependency/configuration trỏ đến backend setuptools không tồn tại trong môi trường đã ghim. Cả năm được xuất V5. Phép kiểm tra backend chỉ xác nhận import và sự hiện diện của hook. Gold và quyền dùng để huấn luyện vẫn pending. [Review và hash nguồn](evidence/dataset-v2-aidev-rare-real-cohort-nov30-review.json).
+
+
+## Hai lỗi cú pháp train — hoàn tất ngày 12/12
+
+| Case | Quan sát đã kiểm chứng | Vị trí và giới hạn | Kiến nghị |
+|---|---|---|---|
+| Unit conversion 3644542903 | Dictionary dùng `"c" := celsius` ở dòng 455; base SyntaxError, fixed compile pass. | Lỗi trong async_setup nhưng prefix thay đổi trước header, nên mapper lưu `<module>`. Chưa chạy Home Assistant. | Giữ prototype silver train. |
+| Pierwszy 3569300314 | Method chèn sai và dòng 195 thụt lề bất ngờ; base IndentationError, fixed compile pass. | Header method di chuyển trong patch; mapper lưu `<module>`. Chưa kiểm giá trị tính toán. | Giữ prototype silver train. |
+
+[Review và hash](evidence/dataset-v2-dec12-next40-syntax2-review.json). Hai lượt dùng cùng harness compile-only giữa base/fixed, tổng 147 giây. Kho 372 V5: 291 train, 40 validation, 41 test. Gold và quyền train chưa được duyệt. [Bàn giao](evidence/dataset-v2-dec12-batch-handoff.json).

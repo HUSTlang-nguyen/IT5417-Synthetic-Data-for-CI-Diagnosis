@@ -1,0 +1,554 @@
+{
+  "checked_at": "2026-11-29T19:40:04+07:00",
+  "input_protocol": {
+    "path": "data-manifests/dataset-v2-input-protocol-v5.json",
+    "sha256": "277eb3b58bcb0278e6c7e45ebcd373ac0e03714155fcc4dd19b827b238a6a0cd"
+  },
+  "summary": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/7607f37af6fa4c7d9a5e02897dd53bae-summary.json",
+    "sha256": "e7bd68e60fd84405260fcd0543a61bb0192169f342b98a13e0cd00c3602871a6"
+  },
+  "outcomes": [
+    {
+      "sample_id": "aidev-3328597738",
+      "run_id": "reproduce-20261129T062002597806Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "0317b1dbc5c1cd0282d693b76178ec2fd2682f101e1c46dc20b89cbc5d7f06e4"
+    },
+    {
+      "sample_id": "aidev-3264450668",
+      "run_id": "reproduce-20261129T062132400576Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "6f478c4ed2be82dd5281b971f15344babcbcca136d1fbce5644ec5574402f357"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-10048",
+      "run_id": "reproduce-20261129T062248733187Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "a5eeb03f8372f84ef7ecc441f295fd6e5b3a6a209b033294bdbc5c8838f78941"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-9261",
+      "run_id": "reproduce-20261129T062448857689Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "cfa5e3960df344afc0501604bd3224a6088b777fd0197f710c72d5b3284b933a"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-7374",
+      "run_id": "reproduce-20261129T062616329895Z",
+      "status": "hypothesis_not_confirmed",
+      "manifest_sha256": "09de6cb31f48d233f6d150d803c9e28d29ebb5b74812781e448efc8521169992"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-8771",
+      "run_id": "reproduce-20261129T062809879563Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "1acb8b1de459b4622f09b3f35b2229c7ed081114ba6bc27e5d415c1445657e5f"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-8539",
+      "run_id": "reproduce-20261129T062935783536Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "27fd7e1d054dc966403a04eb410760b88afa6285008ff6f04086ec6ea18ee25e"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-9171",
+      "run_id": "reproduce-20261129T063055510073Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "af7abcacd5c8f5d2007aa93650eddc3692cc17bd24d7a25d45f3a60d7fd4e1a5"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-7356",
+      "run_id": "reproduce-20261129T063228062983Z",
+      "status": "hypothesis_not_confirmed",
+      "manifest_sha256": "648520b16a770537880d5f5b549fe173f53fb7e5a1cbab0580485ea2fb715e57"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-11311",
+      "run_id": "reproduce-20261129T063417581160Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "e472a4a784b93125b601f0c5ad3925a620a5e8b9f3e54fad035acac42654fcde"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-9459",
+      "run_id": "reproduce-20261129T063534907848Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "25285f3a41b4a4e779b3ac51a47e8e1cbdfa802e312c49d3239a087dbeba626e"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-9053",
+      "run_id": "reproduce-20261129T063712606488Z",
+      "status": "hypothesis_not_confirmed",
+      "manifest_sha256": "0ebbce763f9361f94e25052bc3df4789fd9e5e30413b7ff35a1906578ff1f811"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-10360",
+      "run_id": "reproduce-20261129T063832394820Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "6ad6f3f0acc7f57d2bc57b7c065a8f6aa00f4e350eb87ace0db380b7cbf404b4"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-7906",
+      "run_id": "reproduce-20261129T064000875021Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "2a2caef298a672b38a67fecd3e1c138e9463065cbc8775e9967099cbcf1af874"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-9155",
+      "run_id": "reproduce-20261129T064127690943Z",
+      "status": "hypothesis_supported_locally",
+      "manifest_sha256": "20327ea2cc8a861a6cdedecf864ef974a67aa76e1b9f826f81bbc1597173b665"
+    }
+  ],
+  "records": [
+    {
+      "sample_id": "aidev-3328597738",
+      "run_id": "reproduce-20261129T062002597806Z",
+      "role": "train",
+      "repo": "ereal21/naujas3",
+      "disposition": "keep_for_silver_export",
+      "reason": "A trailing comma and explicit continuation in the unparenthesized import consumes the next from token, which Python rejects at line 27. The parenthesized import ends the broken line continuation. A separate incomplete call elsewhere also changes, so compilation proves the first reported failure was repaired and the entire fixed file parses; it does not isolate all effects.",
+      "evidence_hashes": {
+        "manifest.json": "0317b1dbc5c1cd0282d693b76178ec2fd2682f101e1c46dc20b89cbc5d7f06e4",
+        "license-evidence.json": "8ecfa7c9759ef7afe06ec5166d1ce88dcd246bd73e9377a080e77b082bfe37bd",
+        "historical-base.stdout.txt": "147e97a3fce8bf6ef3f8c7b33422fe790cdee2bbc7707865dece0d0bbd98e1b8",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "eac37503626accf3c861bdd4f3b6bf352cd9112e0affeefc35f6a6b8904cab96",
+        "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "fd6ac30bb5c9c907a76c6a6e31e1230588fe75ba2b09f4c152705a3e6d482a88",
+        "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47"
+      },
+      "failing_test_names": [
+        "test_source_compiles"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T062002597806Z",
+        "evidence_hashes": {
+          "manifest.json": "0317b1dbc5c1cd0282d693b76178ec2fd2682f101e1c46dc20b89cbc5d7f06e4",
+          "license-evidence.json": "8ecfa7c9759ef7afe06ec5166d1ce88dcd246bd73e9377a080e77b082bfe37bd",
+          "historical-base.stdout.txt": "147e97a3fce8bf6ef3f8c7b33422fe790cdee2bbc7707865dece0d0bbd98e1b8",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "eac37503626accf3c861bdd4f3b6bf352cd9112e0affeefc35f6a6b8904cab96",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "fd6ac30bb5c9c907a76c6a6e31e1230588fe75ba2b09f4c152705a3e6d482a88",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "bot/handlers/user/main.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "A trailing comma and explicit continuation in the unparenthesized import consumes the next from token, which Python rejects at line 27. The parenthesized import ends the broken line continuation. A separate incomplete call elsewhere also changes, so compilation proves the first reported failure was repaired and the entire fixed file parses; it does not isolate all effects.",
+        "evidence_reason": "Saved base compilation fails and the fixed file compiles with the same owned harness.",
+        "limitations": "Local Python grammar check only. Application behavior, original CI and fault authorship are unconfirmed.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3264450668",
+      "run_id": "reproduce-20261129T062132400576Z",
+      "role": "train",
+      "repo": "EoghannIrving/playlist-pilot",
+      "disposition": "keep_for_silver_export",
+      "reason": "The unindented prompt and summary block closes the async function early, leaving await at module scope in the saved base log. The repair indents the block into fetch_order_suggestions and the full file compiles.",
+      "evidence_hashes": {
+        "manifest.json": "6f478c4ed2be82dd5281b971f15344babcbcca136d1fbce5644ec5574402f357",
+        "license-evidence.json": "0e50870e8136c0537ef7ef31d3598470654646e053563bfdf5951f8b74322fc0",
+        "historical-base.stdout.txt": "2ffe5b084187f9fc6f9b0ab414a0df3cc5f37ef46e8c72f302193a19effa3d35",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "05601050575964a531a9f1584c1401e685fe9a186a0f6426d7778edcb9aba88d",
+        "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "971b101e083af96187a08a204b420e9857a01b17cc51262889b4e94f26f83414",
+        "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47"
+      },
+      "failing_test_names": [
+        "test_source_compiles"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T062132400576Z",
+        "evidence_hashes": {
+          "manifest.json": "6f478c4ed2be82dd5281b971f15344babcbcca136d1fbce5644ec5574402f357",
+          "license-evidence.json": "0e50870e8136c0537ef7ef31d3598470654646e053563bfdf5951f8b74322fc0",
+          "historical-base.stdout.txt": "2ffe5b084187f9fc6f9b0ab414a0df3cc5f37ef46e8c72f302193a19effa3d35",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "05601050575964a531a9f1584c1401e685fe9a186a0f6426d7778edcb9aba88d",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "971b101e083af96187a08a204b420e9857a01b17cc51262889b4e94f26f83414",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "services/gpt.py",
+            "function": "fetch_order_suggestions"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "services/gpt.py",
+            "function": "fetch_order_suggestions"
+          }
+        ],
+        "mechanism": "The unindented prompt and summary block closes the async function early, leaving await at module scope in the saved base log. The repair indents the block into fetch_order_suggestions and the full file compiles.",
+        "evidence_reason": "Saved base compilation fails and the fixed file compiles with the same owned harness.",
+        "limitations": "Local Python grammar check only. Application behavior, original CI and fault authorship are unconfirmed.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      }
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-10048",
+      "run_id": "reproduce-20261129T062248733187Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "exclude_copy_change",
+      "reason": "The assertion checks heading rather than headline in permalink title text. The patch changes wording in two renderers; no broken link, wrong target or runtime fault is shown.",
+      "evidence_hashes": {
+        "manifest.json": "a5eeb03f8372f84ef7ecc441f295fd6e5b3a6a209b033294bdbc5c8838f78941",
+        "license-evidence.json": "b5c0f8723244856995cb84260cb7bc9a936d42023a9593a94e80127683faaa03",
+        "historical-base.stdout.txt": "572fe2b55af338e04722ac9e60e0859492680b4701d063ec8488d354efebd36c",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "7f7b9e0a79af7e32ccc3467d76ab8956be135b643ed459c87341893e3702ca5c",
+        "historical-fixed.stdout.txt": "4624f43b9718794d229321048c30e441f82b34357b0d4147319a156185c676bc",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "015315cda812efef578ddd3ae1f8cbbc675f7fada9c87b5a05b863e92a7fcd78"
+      },
+      "failing_test_names": [
+        "test_html_permalink_icon"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-9261",
+      "run_id": "reproduce-20261129T062448857689Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "keep_for_silver_export",
+      "reason": "getdoc calls inspect.getdoc before reading the original inherited method docstring. That normalizes whitespace and strips its leading structure. The fixed path retrieves the raw inherited __doc__ by class and name first; the same test now preserves the original whitespace.",
+      "evidence_hashes": {
+        "manifest.json": "cfa5e3960df344afc0501604bd3224a6088b777fd0197f710c72d5b3284b933a",
+        "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+        "historical-base.stdout.txt": "ba5f0e7b3c83aaf02c757511951c8b368320cfb916df35ebf918c3742eef1b2c",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "028ac64deeacab6074ace451498a665dc91a63c5779189b1f52cc79df487dd8b",
+        "historical-fixed.stdout.txt": "4c707c5e7839d9c634909be3fc0e08d7fb8c73318b4a4ab9f940cb25ee5242bc",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "aebf9754c6a1ec0f3fa0b7485a10e78a73e49b6fee1ab04f2bc642dfa528c9fe"
+      },
+      "failing_test_names": [
+        "test_getdoc_inherited_decorated_method"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T062448857689Z",
+        "evidence_hashes": {
+          "manifest.json": "cfa5e3960df344afc0501604bd3224a6088b777fd0197f710c72d5b3284b933a",
+          "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+          "historical-base.stdout.txt": "ba5f0e7b3c83aaf02c757511951c8b368320cfb916df35ebf918c3742eef1b2c",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "028ac64deeacab6074ace451498a665dc91a63c5779189b1f52cc79df487dd8b",
+          "historical-fixed.stdout.txt": "4c707c5e7839d9c634909be3fc0e08d7fb8c73318b4a4ab9f940cb25ee5242bc",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "aebf9754c6a1ec0f3fa0b7485a10e78a73e49b6fee1ab04f2bc642dfa528c9fe"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/util/inspect.py",
+            "function": "getdoc"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "getdoc calls inspect.getdoc before reading the original inherited method docstring. That normalizes whitespace and strips its leading structure. The fixed path retrieves the raw inherited __doc__ by class and name first; the same test now preserves the original whitespace.",
+        "evidence_reason": "Saved base assertions fail and fixed passes under the same pinned tests.",
+        "limitations": "Local reproduction only. Full source and duplicate gates still apply.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      }
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-8771",
+      "run_id": "reproduce-20261129T062809879563Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "exclude_feature",
+      "reason": "Base prints a materialized object default while the added preserve-defaults extension prefers expressions saved from source. The assertion tests the new configuration path.",
+      "evidence_hashes": {
+        "manifest.json": "1acb8b1de459b4622f09b3f35b2229c7ed081114ba6bc27e5d415c1445657e5f",
+        "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+        "historical-base.stdout.txt": "7ab8b21761f31c846d40fd9f4f21eee35ff73230af0568db232a0bd265152ebb",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "55f3f0ba5981266b54fe9bb1ed2540d3899badc87def97dd1cd3b7951e856832",
+        "historical-fixed.stdout.txt": "86adeee9fcf6d421b2aabbbf0d89f37e902eefcb3ba7dcb8428d071c9b254bd4",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "d434050f6c3ce5e7553ffae4bce01778bdd776858dbb771d583766a52b1679a9"
+      },
+      "failing_test_names": [
+        "test_preserve_defaults"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-8539",
+      "run_id": "reproduce-20261129T062935783536Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "defer_mixed_change",
+      "reason": "Failures include missing type descriptions and an added documented-only target. The repair introduces the target and changes class admission logic. The saved result does not separate the pre-existing behavior from the new option.",
+      "evidence_hashes": {
+        "manifest.json": "27fd7e1d054dc966403a04eb410760b88afa6285008ff6f04086ec6ea18ee25e",
+        "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+        "historical-base.stdout.txt": "ce6657ebc391c2799a55850a5cd484235d0797a088a8456f89ebb3b64164567f",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "7a4ef6423094634fca85a5f0f34ea295193c7af4a805acd076f5de5129b6e8cc",
+        "historical-fixed.stdout.txt": "446e1efc7b6c2f2ec9c1bf7a14e209b82ec36934fb07bd94606c74c71132f385",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "003ace169d39ad19efbb335e824e36799138096f0323c28289532a588c0291d7"
+      },
+      "failing_test_names": [
+        "test_autodoc_typehints_description_no_undoc",
+        "test_autodoc_typehints_description_with_documented_init",
+        "test_autodoc_typehints_description_with_documented_init_no_undoc"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-9171",
+      "run_id": "reproduce-20261129T063055510073Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "exclude_feature",
+      "reason": "Base places the constructor signature on the class heading. Patched tests ask for the new separated configuration and a standalone constructor directive.",
+      "evidence_hashes": {
+        "manifest.json": "af7abcacd5c8f5d2007aa93650eddc3692cc17bd24d7a25d45f3a60d7fd4e1a5",
+        "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+        "historical-base.stdout.txt": "0ba73893ff41c1002706bc2256bbdda8915e82d427c5e9a51a1f5b35f3ea047b",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "4cbd7a5a8053dbbb57a512c6689dc27a2f204de97454941dc2d2f43f5dfa3dbc",
+        "historical-fixed.stdout.txt": "8e9a19cbc77f9643c311a2ef346789c2d7d3ce856f27aa5b3df859ae1d1d8b91",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "52498269fa5a8ae908b8b875a614c70ebc7ea364978fd7a0798f0dbcbecce7a2"
+      },
+      "failing_test_names": [
+        "test_autodoc_class_signature_separated_init",
+        "test_autodoc_class_signature_separated_new"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-11311",
+      "run_id": "reproduce-20261129T063417581160Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "exclude_protocol_change",
+      "reason": "New tests request inline signature node metadata and explicit visitors. Base lacks the new marker and returns the old node collection; the repair introduces a different extension protocol.",
+      "evidence_hashes": {
+        "manifest.json": "e472a4a784b93125b601f0c5ad3925a620a5e8b9f3e54fad035acac42654fcde",
+        "license-evidence.json": "86059ed8e6034a4b0ea76d120d1a91f9d194456f393c87801062967103f26131",
+        "historical-base.stdout.txt": "8c0b46212df4a3b135792bde9f9d7bdfca4dbc52d2e48c77f35bc668103b0273",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "6b4ca720ff7e584b0d7137a2764e914d369943e5eec7928304fbf28bfdd97ef0",
+        "historical-fixed.stdout.txt": "c5266a75c3819abb1982e856e1121e2ef43a6dbc3f8090efde6f236d76fd6dcc",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "a7c35606a1a4075ff0478d3596dea473abe06486782b3cb342b03895a04ff98b"
+      },
+      "failing_test_names": [
+        "test_desc_sig_element_nodes",
+        "test_support_desc_inline[with_default_visitors_for_desc_sig_elements-no_explicit_visitor]",
+        "test_support_desc_inline[without_default_visitors_for_desc_sig_elements-no_explicit_visitor]",
+        "test_custom_implementation[with_default_visitors_for_desc_sig_elements-no_explicit_visitor]",
+        "test_custom_implementation[with_default_visitors_for_desc_sig_elements-explicit_desc_sig_space_visitor]",
+        "test_custom_implementation[with_default_visitors_for_desc_sig_elements-explicit_desc_sig_element_visitor]",
+        "test_custom_implementation[with_default_visitors_for_desc_sig_elements-explicit_desc_sig_space_and_desc_sig_element_visitors]",
+        "test_custom_implementation[without_default_visitors_for_desc_sig_elements-no_explicit_visitor]",
+        "test_custom_implementation[without_default_visitors_for_desc_sig_elements-explicit_desc_sig_space_visitor]",
+        "test_custom_implementation[without_default_visitors_for_desc_sig_elements-explicit_desc_sig_element_visitor]",
+        "test_custom_implementation[without_default_visitors_for_desc_sig_elements-explicit_desc_sig_space_and_desc_sig_element_visitors]"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-9459",
+      "run_id": "reproduce-20261129T063534907848Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "defer_mixed_change",
+      "reason": "Base drops the inventory prefix from a missing target and resolves a domain newly configured to be disabled. The repair changes inventory resolution and adds the disabling option; a focused existing-contract regression would isolate the prefix issue.",
+      "evidence_hashes": {
+        "manifest.json": "25285f3a41b4a4e779b3ac51a47e8e1cbdfa802e312c49d3239a087dbeba626e",
+        "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+        "historical-base.stdout.txt": "1c496433aa65dad3c5838ba6c2a0c400e5d64f39c657e9f0090fa9da2324dc2f",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "4c45ac3b9f7f3d0fbe43c3d63e3e6b80870d7679bcd22eed39b60c262fcf2fe1",
+        "historical-fixed.stdout.txt": "98b5c66ec68a0116c2dafdd7b5dee77bef92af3f4c911546ae41bd5f75bd2bd9",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "1f48e61af997fe3d5bf2424319c4eeef0cff3cdfe134cfb5faa761362f9327d7"
+      },
+      "failing_test_names": [
+        "test_missing_reference",
+        "test_missing_reference_disabled_domain"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-10360",
+      "run_id": "reproduce-20261129T063832394820Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "exclude_feature",
+      "reason": "Existing parser rejects the newly covered C/C++ attribute forms. The patch broadens attribute parsing/rendering. Local DefinitionError does not indicate invalid Python grammar.",
+      "evidence_hashes": {
+        "manifest.json": "6ad6f3f0acc7f57d2bc57b7c065a8f6aa00f4e350eb87ace0db380b7cbf404b4",
+        "license-evidence.json": "c465c85d881677430ec7b192b676f3a23198de84da8a4146eff58b0d7fcea833",
+        "historical-base.stdout.txt": "44f1d092e83d9213f8ec604cee9138c5443d2ae81ea637bd1be9cce0d2edc369",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "da142cdfa2a8fc82c0aa8f430f2cf82b9aa807ab6bb39910becf077eae4795c4",
+        "historical-fixed.stdout.txt": "0589ed5cd5c693312ad18e750df94a1e667f1b097b0b6cf6ab36411e3d16a680",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "83ac1c60af088cc76110fc160f866f81e1528710e175eb9cdeb235e64313901d"
+      },
+      "failing_test_names": [
+        "test_domain_c_ast_attributes",
+        "test_domain_cpp_ast_attributes"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-7906",
+      "run_id": "reproduce-20261129T064000875021Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "exclude_feature",
+      "reason": "The new noindexentry option needs four domains to retain targets while suppressing index entries. The patched tests require the new option behavior; the base did not implement it.",
+      "evidence_hashes": {
+        "manifest.json": "2a2caef298a672b38a67fecd3e1c138e9463065cbc8775e9967099cbcf1af874",
+        "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+        "historical-base.stdout.txt": "f02e95275f03dd52c1dc3a2a90aaac68fc1d96a0d386e8d99e64d51399614805",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "57ed704818f22df39fc3d3dd7f7e386036d74cea26f34595fc55882990945152",
+        "historical-fixed.stdout.txt": "3ce61f0a7743e3f7b90b189b251db46b7179da2b2748dbe5d66fb3f9ab486040",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "308b66a06686919d3dbfdf2a57b82c5875898499ab1967ec0dba04f4bae8c250"
+      },
+      "failing_test_names": [
+        "test_noindexentry",
+        "test_noindexentry",
+        "test_noindexentry",
+        "test_noindexentry"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "sample_id": "sphinx-doc__sphinx-9155",
+      "run_id": "reproduce-20261129T064127690943Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "disposition": "keep_for_silver_export",
+      "reason": "Field.make_xref builds a generic pending cross-reference without calling the configured domain role; C and C++ tests show repeated warnings for valid builtin int. The repair supplies inline context to run domain roles and assigns expression roles to the affected declarations. The local success is for the combined role and field routing changes.",
+      "evidence_hashes": {
+        "manifest.json": "20327ea2cc8a861a6cdedecf864ef974a67aa76e1b9f826f81bbc1597173b665",
+        "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+        "historical-base.stdout.txt": "811290da09095457926893ccbcbdbc99f7063a5b95a197706b40bd03eb056cb0",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "aca885d10b0738408943f6b7aa9ddf6a99f5c1ad00d58496c6e8030670218d76",
+        "historical-fixed.stdout.txt": "5dee9954d0cccbc184edf4cdc7c60a287b423e2bd72663beb668d511e48e2335",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "b83b85d900aa3201d41dfd1b53fdb886b9aa3d4084596c31e1187273bb9c0da8"
+      },
+      "failing_test_names": [
+        "test_build_field_role",
+        "test_build_domain_cpp_field_role"
+      ],
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T064127690943Z",
+        "evidence_hashes": {
+          "manifest.json": "20327ea2cc8a861a6cdedecf864ef974a67aa76e1b9f826f81bbc1597173b665",
+          "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+          "historical-base.stdout.txt": "811290da09095457926893ccbcbdbc99f7063a5b95a197706b40bd03eb056cb0",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "aca885d10b0738408943f6b7aa9ddf6a99f5c1ad00d58496c6e8030670218d76",
+          "historical-fixed.stdout.txt": "5dee9954d0cccbc184edf4cdc7c60a287b423e2bd72663beb668d511e48e2335",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "b83b85d900aa3201d41dfd1b53fdb886b9aa3d4084596c31e1187273bb9c0da8"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "medium",
+        "locations": [
+          {
+            "file": "sphinx/util/docfields.py",
+            "function": "Field.make_xref"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Field.make_xref builds a generic pending cross-reference without calling the configured domain role; C and C++ tests show repeated warnings for valid builtin int. The repair supplies inline context to run domain roles and assigns expression roles to the affected declarations. The local success is for the combined role and field routing changes.",
+        "evidence_reason": "Saved base assertions fail and fixed passes under the same pinned tests.",
+        "limitations": "Local reproduction only. Full source and duplicate gates still apply.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      }
+    }
+  ],
+  "qualification": "Saved local base/fixed observations with independent causal recommendations. Full V5 export, duplicate review and human approval are separate."
+}

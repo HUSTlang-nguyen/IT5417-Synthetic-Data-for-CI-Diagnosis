@@ -1,0 +1,105 @@
+{
+  "created_at": "2026-12-01T19:15:51+07:00",
+  "source_role_lock_sha256": "7da64e4b3ac941e5ab213cdfede1fdbd67d51e920fd7417a20ed88aabdf292da",
+  "repo_roles": {
+    "pydata/xarray": "test",
+    "mwaskom/seaborn": "validation"
+  },
+  "selected": [
+    {
+      "source_case_id": "mwaskom__seaborn-2813",
+      "repo": "mwaskom/seaborn",
+      "role": "validation",
+      "base_commit": "60e58eb07e4448694ca25e887684d39d5138babd",
+      "source_version": "0.12",
+      "product_files": [
+        "seaborn/_statistics.py",
+        "seaborn/axisgrid.py",
+        "seaborn/regression.py"
+      ],
+      "test_files": [
+        "seaborn/tests/test_statistics.py"
+      ],
+      "repair_bytes": 1803,
+      "f2p_count": 2,
+      "p2p_count": 56,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "mwaskom__seaborn-2813-ds2-heldout-measured-r0",
+      "case_sha256": "a6a32c19de6d4a0ba431cc239bb101a330b1de7ad8aa05a48d69ca88178edb07"
+    },
+    {
+      "source_case_id": "pydata__xarray-6823",
+      "repo": "pydata/xarray",
+      "role": "test",
+      "base_commit": "a17a00f8f95195838e1d7360426454c8ed0570ea",
+      "source_version": "2022.06",
+      "product_files": [
+        "xarray/core/common.py"
+      ],
+      "test_files": [
+        "xarray/tests/test_formatting.py"
+      ],
+      "repair_bytes": 1336,
+      "f2p_count": 1,
+      "p2p_count": 27,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "pydata__xarray-6823-ds2-heldout-measured-r0",
+      "case_sha256": "c242367b8e1e8269bdf4c55449f57abbe0dfa70fa8cd5fec7fbef169e20081be"
+    },
+    {
+      "source_case_id": "pydata__xarray-6882",
+      "repo": "pydata/xarray",
+      "role": "test",
+      "base_commit": "3c8ce0f4f6fd287bcd1bc3783d51d4ce5a6bc55d",
+      "source_version": "2022.06",
+      "product_files": [
+        "xarray/coding/times.py"
+      ],
+      "test_files": [
+        "xarray/tests/test_coding_times.py"
+      ],
+      "repair_bytes": 1482,
+      "f2p_count": 1,
+      "p2p_count": 432,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "pydata__xarray-6882-ds2-heldout-measured-r0",
+      "case_sha256": "3d9b914276f0df7be58ca42d8652214f3ee8e9247c90b97f26e0f03e8f0e8ee2"
+    },
+    {
+      "source_case_id": "pydata__xarray-6999",
+      "repo": "pydata/xarray",
+      "role": "test",
+      "base_commit": "1f4be33365573da19a684dd7f2fc97ace5d28710",
+      "source_version": "2022.06",
+      "product_files": [
+        "xarray/core/dataarray.py",
+        "xarray/core/dataset.py"
+      ],
+      "test_files": [
+        "xarray/tests/test_dataarray.py",
+        "xarray/tests/test_dataset.py"
+      ],
+      "repair_bytes": 3748,
+      "f2p_count": 2,
+      "p2p_count": 809,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "pydata__xarray-6999-ds2-heldout-measured-r0",
+      "case_sha256": "a65756eb30e2b7aab66661adaf7690462c8687ea86113badf6e27cb5a9977e81"
+    }
+  ],
+  "targets": {
+    "real": 1000,
+    "train": 700,
+    "validation": 150,
+    "test": 150
+  },
+  "qualification": "Same repository/version runtime as a saved strict profile. Different frozen commits and test patches. Verify pinned license in each source before build."
+}

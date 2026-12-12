@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-06T15:01:14+07:00",
+  "records": [
+    {
+      "sample_id": "sphinx-doc__sphinx-8729",
+      "run_id": "reproduce-20261206T050552447189Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        313
+      ],
+      "patch_sha256": "70814b9b7c8603b329dbe36038087724df4a1026a84a4f6a5e6f8bd516254fa3",
+      "test_patch_sha256": "d08ae4f13278c1f3d98d7c1aa415131214fd1dd17cf9d7c3631b91f57b14cf46",
+      "assessment": {
+        "run_id": "reproduce-20261206T050552447189Z",
+        "evidence_hashes": {
+          "manifest.json": "ae8c4c0f3b2c366bae0140529b212cdb3a9781b548a68e621cee66317bc3bb7d",
+          "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+          "historical-base.stdout.txt": "2250be87c00eee08ce33b9f65bc9f4c640b795ec2cb200317aa39541bc968de6",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "0362254e6af6abe20630bbc2735581f6ee7727d653cc7892462231ebfcc88461",
+          "historical-fixed.stdout.txt": "f151e7961020a7bfdf9dddfb26d3e2c638db9cf2a0f85d6cc215e45aafbef554",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "158b5ffa84ad1baea9df8c032f52fa4b5251d8854d19830d35d09fd717575e1b"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/ext/apidoc.py",
+            "function": "recurse_tree"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The namespace traversal decides whether to emit an RST page using the immediate directory and its file list. The condition does not ask whether any descendant contains a Python module that survives the exclusion rules. The repair walks the filtered descendants through has_child_module and emits the namespace page when eligible descendants exist.",
+        "evidence_reason": "All four pinned excludes regressions miss the expected a.rst on base, with 20 control references passing. Fixed passes all 24 tests with the same reference patch.",
+        "limitations": "Local reconstruction of the saved test references. Human confirmation and final selection remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

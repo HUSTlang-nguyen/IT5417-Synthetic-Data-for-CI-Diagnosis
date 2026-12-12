@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-11T03:59:29+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3134731639",
+      "run_id": "reproduce-20261210T205738818768Z",
+      "role": "train",
+      "repo": "bastelix/calServer-print",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        324,
+        325
+      ],
+      "patch_sha256": "5c31e6a5191f4846e32170e348d362208aed892e2f536b5ca2e14e45acb94d6c",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261210T205738818768Z",
+        "evidence_hashes": {
+          "manifest.json": "3ba373dc1e076141d3c7fbf355ce9cda5c4aae2755ebe29e96c474a68cec0ec0",
+          "license-evidence.json": "326d66eb0cb5abaa3b49848f95ed75b3bcce313baf426079899eee0b8599ef91",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "feb45025eef30116c4056e2d8d3a47ce5da9b7f8aee9ead2078f0abb84bab286",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "f3e81beb4dd9f17d1787424e92e758541535fa561491bcc6290ea8e511dc0fe8",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "b42b262d66406a8645a7b63acc6c02c10cffec1ed4f38a9d59b44f76b88e2026"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "app/main.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The nested login_page function header is followed by an unindented nonlocal statement. Python requires an indented suite after the function definition and rejects the module before executing it.",
+        "evidence_reason": "The base compiler log reports IndentationError at line 325 after the header on line 324. The same Python 3.11 compiler check passes on the repaired original file. The patch indents the login function body.",
+        "limitations": "The reference location is module scope because the original cannot be parsed and unrelated added lines precede the nested header in fixed. Only syntax compilation was tested. The original patch also adds Tailwind markup whose runtime behavior is outside the check. User confirmation and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

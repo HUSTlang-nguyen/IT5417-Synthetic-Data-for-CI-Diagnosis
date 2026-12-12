@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-12-01T01:40:46+07:00",
+  "source_role_lock_sha256": "7da64e4b3ac941e5ab213cdfede1fdbd67d51e920fd7417a20ed88aabdf292da",
+  "repo_roles": {
+    "pydata/xarray": "test"
+  },
+  "selected": [
+    {
+      "source_case_id": "pydata__xarray-7347",
+      "repo": "pydata/xarray",
+      "role": "test",
+      "base_commit": "92e7cb5b21a6dee7f7333c66e41233205c543bc1",
+      "source_version": "2022.09",
+      "product_files": [
+        "xarray/core/merge.py"
+      ],
+      "test_files": [
+        "xarray/tests/test_dataset.py"
+      ],
+      "repair_bytes": 1442,
+      "f2p_count": 1,
+      "p2p_count": 385,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "pydata__xarray-7347-ds2-heldout-measured-optional-r1",
+      "case_sha256": "42aa6d6aa4b21401488dd2e429da25a122a704a56de854aa08e4a4073f3026f0"
+    },
+    {
+      "source_case_id": "pydata__xarray-7391",
+      "repo": "pydata/xarray",
+      "role": "test",
+      "base_commit": "f128f248f87fe0442c9b213c2772ea90f91d168b",
+      "source_version": "2022.09",
+      "product_files": [
+        "xarray/core/dataset.py"
+      ],
+      "test_files": [
+        "xarray/tests/test_dataset.py"
+      ],
+      "repair_bytes": 642,
+      "f2p_count": 1,
+      "p2p_count": 388,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "pydata__xarray-7391-ds2-heldout-measured-optional-r1",
+      "case_sha256": "4352486178c102a15fef0ccd6ef1b7c60ea7f086f626a5a4b407c05836f4f20f"
+    }
+  ],
+  "targets": {
+    "real": 1000,
+    "train": 700,
+    "validation": 150,
+    "test": 150
+  },
+  "parent_plan_sha256": "453a7b3cf13792501ba34437096b23d2c18fbae105e49fe919e22f2e214c3700",
+  "qualification": "Both original phases match the target but source PASS_TO_PASS tests are skipped for missing sparse, bottleneck, numexpr and pint. Pin the optional test dependencies and compatible numba under the same Python/NumPy recipe. Keep the original test patch and reference IDs."
+}

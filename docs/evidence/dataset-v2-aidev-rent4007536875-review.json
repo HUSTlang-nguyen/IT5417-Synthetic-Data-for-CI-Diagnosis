@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-30T20:16:29+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-4007536875",
+      "run_id": "reproduce-20261130T131342729425Z",
+      "role": "train",
+      "repo": "pantheosdev/Rent-Vs-Buy-Simulator",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        4879
+      ],
+      "patch_sha256": "0321b9469405ad91b53cc3c0f46670eeaffad1d7fda2f644ec0cdf13e49ca1a2",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T131342729425Z",
+        "evidence_hashes": {
+          "manifest.json": "b46647245f7d8f35e40e6c69a95ff664c8a78454238270895b81664fe13a3f8d",
+          "license-evidence.json": "8ab226e0f08dd7ceba1d8a1f2e97885190a928a22ed9fcbc9f859cea12ed9b21",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "55ab9a0df9325f8c36f4d1dbf0b5428846d04981f5d6b6c2451eed4a3fbf80c6",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "3a1bbffa2694268b3b38e9c014feb3f86d23a17ac89c194705c1f8941ea002ce",
+          "historical-fixed.stdout.txt": "e30157f666dc81b3f7b60696cdc24f866a54e873f7632a168c7b15669c1ae24d",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "eb191cf35ebd61f2119c1bcaf7ac51b3eccb2e28f51c89ffed213f0f8f2957e1"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "app.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The interpolated expression contains a backslash in a newline literal. The Python 3.11 parser rejects the enclosing f-string. The repair computes the escaped HTML with the newline replacement in an ordinary statement before interpolation.",
+        "evidence_reason": "Docker reports the f-string SyntaxError on the adjacent closing literal at line 4880. The forbidden expression is on line 4879. The fixed file passes the same compile test. The source repository QA workflow pins Python 3.11.",
+        "limitations": "A Python 3.11 compile result. No Streamlit behavior or historical CI run was verified.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

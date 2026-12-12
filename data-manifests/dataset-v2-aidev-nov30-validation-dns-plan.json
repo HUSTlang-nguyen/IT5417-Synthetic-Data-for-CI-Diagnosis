@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-11-30T20:38:00+07:00",
+  "source_role_lock_sha256": "7da64e4b3ac941e5ab213cdfede1fdbd67d51e920fd7417a20ed88aabdf292da",
+  "repo_roles": {
+    "Accompany-VC/zatech-bot": "validation",
+    "litlfred/chatgpt-to-claude": "validation",
+    "sup760/python_dns_update_cloudflare": "test"
+  },
+  "selected": [
+    {
+      "source_case_id": "aidev-3563643800",
+      "repo": "Accompany-VC/zatech-bot",
+      "role": "validation",
+      "base_commit": "69dfa07be895777cc091e364090405b1942ebabd",
+      "upstream_head": "9c48cbab8e6696284b3a331b6b4c85ccb837dcbf",
+      "source_version": "local-Python3.11-compilation",
+      "product_files": [
+        "plugins/autoresponder/plugin.py"
+      ],
+      "test_files": [],
+      "case_id": "aidev-3563643800-ds2-rare-compile",
+      "case_sha256": "1df5828f50ecc8ebb430485510e8341ad43103f6cdc4ae8f07a156295f5efdf1",
+      "source_reference_policy": "local_compilation_smoke_v1",
+      "source_supplied_test_references": false
+    },
+    {
+      "source_case_id": "aidev-4022379048",
+      "repo": "litlfred/chatgpt-to-claude",
+      "role": "validation",
+      "base_commit": "f694007fd0073688637086176e4fb37dd2c2fe91",
+      "upstream_head": "e47fcb966a94827afbaf0ca679fc7715f584d1bf",
+      "source_version": "local-Python3.11-compilation",
+      "product_files": [
+        "chatgpt_to_claude.py"
+      ],
+      "test_files": [],
+      "case_id": "aidev-4022379048-ds2-rare-compile",
+      "case_sha256": "b300600830dad11aa7a2b0ead6f5971e3b9798f367964894c98caaca7cd6fa73",
+      "source_reference_policy": "local_compilation_smoke_v1",
+      "source_supplied_test_references": false
+    },
+    {
+      "source_case_id": "aidev-3147273305",
+      "repo": "sup760/python_dns_update_cloudflare",
+      "role": "test",
+      "base_commit": "f9eb8072b3e84c0a63c11db3eb8813aed820c168",
+      "upstream_head": "43a3221ce55bfe65eca25b5d8c8ac54c536a0f57",
+      "source_version": "local-Python3.11-compilation",
+      "product_files": [
+        "update_dns.py"
+      ],
+      "test_files": [],
+      "case_id": "aidev-3147273305-ds2-rare-compile-recovered",
+      "case_sha256": "bc9ef9604c470180313287c8a95e3af1dcf56adb92293b5c6638f1818cd7ff30",
+      "source_reference_policy": "local_compilation_smoke_v1",
+      "source_supplied_test_references": false
+    }
+  ],
+  "targets": {
+    "real": 1000,
+    "train": 700,
+    "validation": 150,
+    "test": 150
+  },
+  "parent_plans": [
+    {
+      "path": "data-manifests/dataset-v2-aidev-nov30-validation-syntax-two-plan.json",
+      "sha256": "5cd6e73cb3e0c3275d4d8f4e4129f5f0441509b18fb9769850235cc05941b8c9"
+    },
+    {
+      "path": "data-manifests/dataset-v2-aidev-heldout-dns-local-recovery-plan.json",
+      "sha256": "087f707f59133090e672392324f4e8134a7514f31286685b35f55195e95c05ed"
+    }
+  ],
+  "qualification": "Previously screened AIDev identities, new to the execution ledger, in frozen held-out roles."
+}

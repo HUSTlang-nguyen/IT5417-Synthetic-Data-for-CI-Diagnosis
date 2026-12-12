@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-12-01T18:51:33+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-6857",
+      "run_id": "reproduce-20261201T061858334584Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        470,
+        510
+      ],
+      "patch_sha256": "f523da419323bfb5bd1d12270189fa8468fbab5c946435fd8f2b73230558de58",
+      "test_patch_sha256": "6a2e691283a3f150f40a6045fc7095d1d96940386b5c0dad5709bd6de962581e",
+      "assessment": {
+        "run_id": "reproduce-20261201T061858334584Z",
+        "evidence_hashes": {
+          "manifest.json": "d9582891d415f8d32b0cf437689b1a82d9fd616b8a752919d8eb017392d0c4c0",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "d43714acbec0736920d54d168d971039b01c6b1de92356a004a494a29e77a67e",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "57dc3aa59441ce78528b9220bfe8885d14e1f00f699a03cc55b0a73ee3322285",
+          "historical-fixed.stdout.txt": "ee18f67218b5b279666971daa90bd956cc77220e15ff8069954b06434f40bc46",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "4098be3f9035d7c714391e7f7f4e1d717f39e1a1eccc0e918287c293dfdf640d"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/alignment.py",
+            "function": "Aligner.override_indexes"
+          },
+          {
+            "file": "xarray/core/alignment.py",
+            "function": "Aligner._get_indexes_and_vars"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Both aligner paths hand off a shared index variable without copying it. Attribute processing during alignment can then modify a variable still owned by another input. Copying at assignment isolates variable metadata.",
+        "evidence_reason": "For both left and override joins, the originally unannotated input gains units=m on the base. Both target tests and all 367 regression references match after the optional dependency correction.",
+        "limitations": "Verified in a local reconstruction. Gold and training-use approval remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

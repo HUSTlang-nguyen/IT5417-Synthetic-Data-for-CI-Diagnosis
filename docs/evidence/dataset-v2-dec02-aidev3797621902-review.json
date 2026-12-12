@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-02T08:14:36+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3797621902",
+      "run_id": "reproduce-20261202T011112504077Z",
+      "role": "train",
+      "repo": "ansible/aap-rag-content",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        63
+      ],
+      "patch_sha256": "3c154b9d2b7d313bf8a2890f42d78c302ed31bcd1c0516f35b1f92bfef990e3e",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261202T011112504077Z",
+        "evidence_hashes": {
+          "manifest.json": "53839ebf7737a3ae8a0d58a14cf010f3e77c86b90517324bc75cb1b694ce2a76",
+          "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+          "configuration-harness.json": "ac223bf282cc80589476539460481035c43959fdf94a994f212fef596a2cfde8",
+          "historical-base.stdout.txt": "571dae0217d946b83852635f7b441a3fb52a465f724bcb2f39f1b364caada746",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "0ff1e4a52a217c351449109433e39fbd182acb0c549db87410c52f582a649bdb",
+          "historical-fixed.stdout.txt": "c0e12056134ca7cc4fc2bb47fc4a6ba513b2e22d5660dd89cca04334c0b038f7",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "14c4f1bc1726f956be1d8850ac78f33d2c380b236eeddc604c8207f7e20b02fc"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The project metadata uses a bare LICENSE string where the pinned Setuptools schema expects a license-file or license-text table. The repair declares LICENSE as the file value.",
+        "evidence_reason": "The exact owned Docker metadata test reports ValueError for project.license on the base and passes on the repaired original commit using the same pinned Setuptools version.",
+        "limitations": "The test validates metadata without installing the application or building a wheel. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

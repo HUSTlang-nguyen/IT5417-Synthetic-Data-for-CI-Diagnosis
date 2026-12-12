@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-09T17:53:00+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-6938",
+      "run_id": "reproduce-20261209T105101897370Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        2882,
+        2884
+      ],
+      "patch_sha256": "d4ea59b82202690181a9d254cef7d3759a1a0ef37a7c2cb43923c656b3313d02",
+      "test_patch_sha256": "fd68042cf44b0446b4cb7e74ac2469c89121f06dfe01eb7b7179f41395474c4f",
+      "assessment": {
+        "run_id": "reproduce-20261209T105101897370Z",
+        "evidence_hashes": {
+          "manifest.json": "99beaa83cf47704a7687cefdcd9c8122225680c0052251f1e0ca6bd42458e13a",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "b413ca2136f66a2d2ce42bfcfe53e535eb3222eb16779f998425a12dd23dd33c",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "05bc8eb6c1e493e23dfe5eac5c2a93318a060f00665c57049b751cc1e7f72a6a",
+          "historical-fixed.stdout.txt": "2c484dd33cd1a85a3f6e0f27474f1247fef886dbb68c10e9603fe7168dc04382",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "31df4d7b87f0cd26ccabc5c4b06982cd4f81b001af4d93e817c4eb1febfcf7f8"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/variable.py",
+            "function": "IndexVariable.to_index_variable"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "IndexVariable.to_index_variable returns self. Dataset.swap_dims then writes dims on that object, so the result can alias and mutate the source variable. The repaired method returns a copy.",
+        "evidence_reason": "The base reference fails the identity assertion on a direct call to IndexVariable.to_index_variable. The same reference passes on the fixed tree, where the subsequent dims reassignment also leaves the original dims intact. All 430 original PASS_TO_PASS identifiers pass on both trees.",
+        "limitations": "The direct regression exercises aliasing on IndexVariable rather than the full Dataset.swap_dims entry point. The grouped invocation also ran extra cases; their counts are separate from the 431 original reference IDs. These are local reconstruction logs. Silver proposal pending confirmation.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

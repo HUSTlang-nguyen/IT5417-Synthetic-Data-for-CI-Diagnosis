@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-02T01:09:27+07:00",
+  "records": [
+    {
+      "sample_id": "sympy__sympy-15304",
+      "run_id": "reproduce-20261201T180356440200Z",
+      "role": "train",
+      "repo": "sympy/sympy",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        396,
+        397
+      ],
+      "patch_sha256": "56eeffe1675e0a1a5ac14f6e37fe4180c9dd44dac1125fc771cd3238c532c148",
+      "test_patch_sha256": "386e2f249df8498f32691421214271b512c931547bbb6fb9cd2ee86165c22fcd",
+      "assessment": {
+        "run_id": "reproduce-20261201T180356440200Z",
+        "evidence_hashes": {
+          "manifest.json": "52704a780b79afe0be3f59801843485564ee9f2dec73f93d75cb60f6b9d30cbf",
+          "license-evidence.json": "9bd8bac30047332f7664aec254cd29da02960590e2d3eb332b4c6cf6e19ce70b",
+          "historical-base.stdout.txt": "ee4ad66b6c88ae8149d9b4b5572f7628666581dfdb848b0643cf80911f877c6f",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "fc508a5d2a6994171d89e01cac41917e31fd6ddb6b565a8a3399e1021eae8dd7",
+          "historical-fixed.stdout.txt": "40535bca16e2c8209b204376ceb2e056afd831da9e0eccae8bb49cbcc0de20ae",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "8f0d14a7e215e7b0bb16b259992a48084aa6313841ca31f8742e87439731567a"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sympy/physics/continuum_mechanics/beam.py",
+            "function": "Beam.apply_load"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The positive-order branch corrects a load after its end using only the highest and constant powers. Translating a quadratic to the endpoint also requires the linear term, so the old representation leaves residual load. The repair uses every coefficient in the shifted polynomial.",
+        "evidence_reason": "The saved test_Beam assertion at test_beam.py:150 shows the expected expression contains 4*SingularityFunction(x, 3, 1) and the base expression lacks it. The repaired revision passes the reference and both sides pass the eleven regressions.",
+        "limitations": "The saved failing assertion isolates apply_load. The repair also adjusts remove_load, which is outside the selected causal site. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

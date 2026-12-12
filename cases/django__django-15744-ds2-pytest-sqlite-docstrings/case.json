@@ -1,0 +1,100 @@
+{
+  "case_id": "django__django-15744-ds2-pytest-sqlite-docstrings",
+  "source_case_id": "django__django-15744",
+  "record_id": "django__django-15744",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "292f372768836e2aebc713064c5139e8067eebcb",
+  "head": "base+repair:b130b254b7466393c38055f4c0674d67da08eb0f7ed448d787a46b69fd02ed71",
+  "allowed_file": "django/core/handlers/asgi.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "test_targets": [
+    "tests/asgi/tests.py::ASGITest::test_concurrent_async_uses_multiple_thread_pools",
+    "tests/asgi/tests.py::ASGITest::test_disconnect",
+    "tests/asgi/tests.py::ASGITest::test_file_response",
+    "tests/asgi/tests.py::ASGITest::test_get_asgi_application",
+    "tests/asgi/tests.py::ASGITest::test_get_query_string",
+    "tests/asgi/tests.py::ASGITest::test_headers",
+    "tests/asgi/tests.py::ASGITest::test_non_unicode_query_string",
+    "tests/asgi/tests.py::ASGITest::test_post_body",
+    "tests/asgi/tests.py::ASGITest::test_request_lifecycle_signals_dispatched_with_thread_sensitive",
+    "tests/asgi/tests.py::ASGITest::test_static_file_response",
+    "tests/asgi/tests.py::ASGITest::test_wrong_connection_type"
+  ],
+  "frozen_test_files": [
+    "tests/asgi/tests.py",
+    "tests/asgi/urls.py"
+  ],
+  "fail_to_pass": [
+    "test_post_body (asgi.tests.ASGITest)"
+  ],
+  "pass_to_pass": [
+    "test_concurrent_async_uses_multiple_thread_pools (asgi.tests.ASGITest)",
+    "test_disconnect (asgi.tests.ASGITest)",
+    "Makes sure that FileResponse works over ASGI.",
+    "get_asgi_application() returns a functioning ASGI callable.",
+    "test_get_query_string (asgi.tests.ASGITest)",
+    "test_headers (asgi.tests.ASGITest)",
+    "test_non_unicode_query_string (asgi.tests.ASGITest)",
+    "test_request_lifecycle_signals_dispatched_with_thread_sensitive (asgi.tests.ASGITest)",
+    "test_static_file_response (asgi.tests.ASGITest)",
+    "test_wrong_connection_type (asgi.tests.ASGITest)"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "django_sqlite": true,
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-15744-ds2-pytest-sqlite-docstrings/repair.patch",
+  "repair_patch_sha256": "b130b254b7466393c38055f4c0674d67da08eb0f7ed448d787a46b69fd02ed71",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-15744-ds2-pytest-sqlite-docstrings/test.patch",
+  "test_patch_sha256": "12d8e945de08f1ae437ffc2e29304082cd71856e53c7325c2c47b901f15b2cd5",
+  "source_record_sha256": "a749b1e9eb352c72cbeaefa5a70060995d0522cd1257c0adef079f4801341c13",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "test_workdir": "work",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Confirm the original exact references, including unique unittest short descriptions on frozen source tests.",
+  "actor": "unknown",
+  "recipe_basis": {
+    "source_receipt": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec09-django3-unittest-identity-source-proof/checkpoint.json",
+      "sha256": "7537fc333f2bfc55f057124d41714d40da36032c28fe85588879276438b42319",
+      "proved": 3
+    },
+    "template_run_id": "reproduce-20261201T180949291830Z",
+    "template_manifest_sha256": "cd41b4ff93bb152ac42347e9c68951fbe8e6f040a0866df94f31ede55b9aa7df",
+    "tests_after_patch": {
+      "tests/asgi/tests.py": "8419b09457ed6842ba4542b54cbd97b57f1c361571cd581995759d2020959197",
+      "tests/asgi/urls.py": "d27f89cdf26b618922bb78740e244cb0c770e1231bc8bc18abd9627037b383d5"
+    }
+  },
+  "django_test_descriptions": {
+    "Makes sure that FileResponse works over ASGI.": "tests/asgi/tests.py::ASGITest::test_file_response",
+    "get_asgi_application() returns a functioning ASGI callable.": "tests/asgi/tests.py::ASGITest::test_get_asgi_application"
+  }
+}

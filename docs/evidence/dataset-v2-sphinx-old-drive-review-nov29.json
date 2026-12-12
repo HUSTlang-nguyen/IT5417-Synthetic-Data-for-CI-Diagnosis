@@ -1,0 +1,163 @@
+{
+  "checked_at": "2026-11-29T12:40:05+07:00",
+  "input_protocol": {
+    "path": "data-manifests/dataset-v2-input-protocol-v5.json",
+    "sha256": "277eb3b58bcb0278e6c7e45ebcd373ac0e03714155fcc4dd19b827b238a6a0cd"
+  },
+  "records": [
+    {
+      "run_id": "reproduce-20261129T052444050991Z",
+      "sample_id": "sphinx-doc__sphinx-7670",
+      "disposition": "exclude_feature_extension",
+      "reason": "The new tests require support for C++ requires clauses. The base parser rejects the new grammar and the patch introduces its AST and parsing support. The saved test establishes missing feature support.",
+      "role": "train",
+      "evidence_hashes": {
+        "manifest.json": "56c9830fd9b0ac7aa646312b33c9dfba1710d5fd82d4ffb95531895051056f30",
+        "license-evidence.json": "86df800eb740d9ea0ab7eb622ea1093d35752f701354fd604bbe89e18e092872",
+        "historical-base.stdout.txt": "d960e339076c544eaee4cb3f60ec199bc5dc26f6931442a204eca44c5e3988a1",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "79fab18a3bcfc6a34f4b252e242b906c1d1d16b4e214e17e32583594f461416f",
+        "historical-fixed.stdout.txt": "c765a6caf175af6d2c45edabfc359ee347a8b21d8d7023a36c6f9b4caf5b0278",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "59733696505a1b4a40ad6cb5be507f288ad68a5df96d8f27e4b1773e8b95edb1"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "run_id": "reproduce-20261129T052654553735Z",
+      "sample_id": "sphinx-doc__sphinx-7380",
+      "disposition": "exclude_feature_extension",
+      "reason": "The base C++ domain rejects braced initializers and pack expansion in the newly tested declarations. The patch adds parser and AST support for those forms. Defer this feature cohort outside the existing-fault subset.",
+      "role": "train",
+      "evidence_hashes": {
+        "manifest.json": "b3ad8fa8a0e73201cf39f63340e8d9e1ebbd6750fe2dc7d83aa5fdbc2cfcb0b2",
+        "license-evidence.json": "86df800eb740d9ea0ab7eb622ea1093d35752f701354fd604bbe89e18e092872",
+        "historical-base.stdout.txt": "7362d57dca198043582a06e504be58f6361d7705de42ed769961d9e0ecaf72c3",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "c91610762779e48f05b02e3676a86a0460ee91119f09b7f3f7d571931440015e",
+        "historical-fixed.stdout.txt": "db7c467180a030a5f05291198c6e57c5252b7027e8055b20070982472613607f",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "5b3f23746781053f74053329b00345518e8c3b0d173af5503db1749e3735e0a7"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    },
+    {
+      "run_id": "reproduce-20261129T052851237696Z",
+      "sample_id": "sphinx-doc__sphinx-8551",
+      "disposition": "keep_for_silver_export",
+      "reason": "Python documentation field cross-references are built without the current environment and consequently omit the defining module and class. The base test reports a missing py:module attribute. Fixed forwards the environment and sets the Python context.",
+      "role": "train",
+      "evidence_hashes": {
+        "manifest.json": "19e386b1473c67c21daa1b9fef5434e1b92a66e3ffd594f8c4c296ed7c6c2823",
+        "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+        "historical-base.stdout.txt": "62f6b4dbee3d102dbc3bf578d3a55633127b2e8d4b781c70ddd91656b44aca4e",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "15889f869d32ecdca826e22fcac48eca0ae74855da68aa66def85cf348102934",
+        "historical-fixed.stdout.txt": "a21a8ab49cb0602f807f75f8959eb33ea5e5436a9525f9b8e8af760cdc5af839",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "1bc0498ea2650acf1c5e17689e9f746c76c12d244589a7e7d9e9db99e5b854c2"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T052851237696Z",
+        "evidence_hashes": {
+          "manifest.json": "19e386b1473c67c21daa1b9fef5434e1b92a66e3ffd594f8c4c296ed7c6c2823",
+          "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+          "historical-base.stdout.txt": "62f6b4dbee3d102dbc3bf578d3a55633127b2e8d4b781c70ddd91656b44aca4e",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "15889f869d32ecdca826e22fcac48eca0ae74855da68aa66def85cf348102934",
+          "historical-fixed.stdout.txt": "a21a8ab49cb0602f807f75f8959eb33ea5e5436a9525f9b8e8af760cdc5af839",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "1bc0498ea2650acf1c5e17689e9f746c76c12d244589a7e7d9e9db99e5b854c2"
+        },
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending",
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/domains/python.py",
+            "function": "PyXrefMixin.make_xref"
+          },
+          {
+            "file": "sphinx/util/docfields.py",
+            "function": "DocFieldTransformer.transform"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "Python documentation field cross-references are built without the current environment and consequently omit the defining module and class. The base test reports a missing py:module attribute. Fixed forwards the environment and sets the Python context.",
+        "evidence_reason": "Matched saved fail-to-pass evidence and the pinned source/repair patch.",
+        "limitations": "Local Sphinx test only. Full base/fixed inventory and V5 audit pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown"
+      }
+    },
+    {
+      "run_id": "reproduce-20261129T053112401204Z",
+      "sample_id": "sphinx-doc__sphinx-9654",
+      "disposition": "keep_for_silver_export",
+      "reason": "The autodoc header reads __orig_bases__ by normal attribute lookup, which can obtain the parent class value instead of the documented subclass bases. The base test emits typing.List in the header where the direct Quux base is expected. Fixed inspects the subclass dictionary and checks the value.",
+      "role": "train",
+      "evidence_hashes": {
+        "manifest.json": "a7cd810a57027e1ca38a6d1f32452060e1d71888aa6ea420eb13acdda9b08b7b",
+        "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+        "historical-base.stdout.txt": "4552cfa5c1e17ff5f9972202d17d1081bc8f1fee0eafef8ceb4c20d1071753b8",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "c43b51d01943ee29446e8b1565482a0c9f7b976c8af2edaf35f2502182dac3a6",
+        "historical-fixed.stdout.txt": "7fee425051d3fdb2f5475ce98b94696912c63ec9cefc5207a934c6f3344a43a1",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "3b270e4822617505e3255928d14b7832665dd1f21b409d197bf809cc22ff47bd"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "assessment": {
+        "run_id": "reproduce-20261129T053112401204Z",
+        "evidence_hashes": {
+          "manifest.json": "a7cd810a57027e1ca38a6d1f32452060e1d71888aa6ea420eb13acdda9b08b7b",
+          "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+          "historical-base.stdout.txt": "4552cfa5c1e17ff5f9972202d17d1081bc8f1fee0eafef8ceb4c20d1071753b8",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "c43b51d01943ee29446e8b1565482a0c9f7b976c8af2edaf35f2502182dac3a6",
+          "historical-fixed.stdout.txt": "7fee425051d3fdb2f5475ce98b94696912c63ec9cefc5207a934c6f3344a43a1",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "3b270e4822617505e3255928d14b7832665dd1f21b409d197bf809cc22ff47bd"
+        },
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending",
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/ext/autodoc/__init__.py",
+            "function": "ClassDocumenter.add_directive_header"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "The autodoc header reads __orig_bases__ by normal attribute lookup, which can obtain the parent class value instead of the documented subclass bases. The base test emits typing.List in the header where the direct Quux base is expected. Fixed inspects the subclass dictionary and checks the value.",
+        "evidence_reason": "Matched saved fail-to-pass evidence and the pinned source/repair patch.",
+        "limitations": "Local Sphinx test only. Full base/fixed inventory and V5 audit pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown"
+      }
+    }
+  ],
+  "dispositions": {
+    "exclude_feature_extension": 2,
+    "keep_for_silver_export": 2
+  },
+  "new_silver_exports": 0,
+  "qualification": "Saved local reconstruction review. Full V5 audit pending for the two proposed keeps."
+}

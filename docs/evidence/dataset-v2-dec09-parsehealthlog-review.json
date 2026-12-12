@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-09T17:35:21+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3120908793",
+      "run_id": "reproduce-20261209T103247098311Z",
+      "role": "validation",
+      "repo": "tsilva/parsehealthlog",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        1,
+        2
+      ],
+      "patch_sha256": "146d89eef8bc3bf6aca2c6065864fbe1e5e45410c788747147fc7be52b5e6104",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261209T103247098311Z",
+        "evidence_hashes": {
+          "manifest.json": "5c8bf24836333e0a83acd3b20d4492b6d648f341793b0ee92492c15e1d7671ec",
+          "license-evidence.json": "ecda3cd0aae7bb0a94bd1b0bc51f83b99942d5f1b1ef4d25a8aaf3d53105dc4d",
+          "configuration-harness.json": "c04704c8cbb6e028fcbad20af5be0a402ff050a462a4e8d55139229b5da32ed7",
+          "historical-base.stdout.txt": "1e73935f1cf6267627e073bd0c59ac40cc91fb1c06e84324ffdd15bf6d46bd9f",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "66aa5094a5e559cbd707d50027e8a8a949276301b57040463393c1a17d71b4bf",
+          "historical-fixed.stdout.txt": "a3a633f63e232d2432224aff2468327e8d7be0573190d4b6ca51dd5e00861d03",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "c45ba14298c5f91064d6b6bf6bfe3a4bd6c71109eb9e9795f820e745a16a197c"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "requirements.txt",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The baseline requirements omit libraries used by unchanged top-level imports in main.py. With the declared baseline dependency set present, importing tqdm fails immediately. The repaired requirements add tqdm and the other two imported dependencies, and all three imports then succeed.",
+        "evidence_reason": "The exact manifest, package declaration patches and unchanged main.py hashes were verified. The isolated Linux Python 3.11 base raises a native ModuleNotFoundError for tqdm. The fixed environment passes the same import-only test.",
+        "limitations": "The harness checks imports only. It does not execute the parser or test data. The base test stops at the first missing import, so only the tqdm failure is directly observed. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

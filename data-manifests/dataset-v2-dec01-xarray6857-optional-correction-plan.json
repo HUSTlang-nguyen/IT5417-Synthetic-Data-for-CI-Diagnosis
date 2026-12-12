@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T13:16:56+07:00",
+  "source_role_lock_sha256": "7da64e4b3ac941e5ab213cdfede1fdbd67d51e920fd7417a20ed88aabdf292da",
+  "repo_roles": {
+    "pydata/xarray": "test"
+  },
+  "selected": [
+    {
+      "source_case_id": "pydata__xarray-6857",
+      "repo": "pydata/xarray",
+      "role": "test",
+      "base_commit": "434f9e8929942afc2380eab52a07e77d30cc7885",
+      "source_version": "2022.06",
+      "product_files": [
+        "xarray/core/alignment.py"
+      ],
+      "test_files": [
+        "xarray/tests/test_dataset.py"
+      ],
+      "repair_bytes": 890,
+      "f2p_count": 2,
+      "p2p_count": 367,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "pydata__xarray-6857-ds2-heldout-measured-optional-r1",
+      "case_sha256": "99b28c56c15c9e41fe09908606d603aa12a34efa37992b97033cf56febd508b0"
+    }
+  ],
+  "targets": {
+    "real": 1000,
+    "train": 700,
+    "validation": 150,
+    "test": 150
+  },
+  "parent_plan_sha256": "57ae3b47e05b8f971d86860bbae522159346f6becfd89c7e78d81b25391daa2c",
+  "qualification": "Both original phases match the target but source PASS_TO_PASS tests are skipped for missing sparse, bottleneck, numexpr and pint. Pin the optional test dependencies and compatible numba under the same Python/NumPy recipe. Keep the original test patch and reference IDs."
+}

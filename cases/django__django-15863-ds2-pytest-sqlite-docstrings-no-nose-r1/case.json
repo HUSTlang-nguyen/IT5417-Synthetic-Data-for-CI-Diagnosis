@@ -1,0 +1,103 @@
+{
+  "case_id": "django__django-15863-ds2-pytest-sqlite-docstrings-no-nose-r1",
+  "source_case_id": "django__django-15863",
+  "record_id": "django__django-15863",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "37c5b8c07be104fd5288cd87f101e48cb7a40298",
+  "head": "base+repair:4365d72ea378ade486b73aa06016bee46cd0c3ed122a34404ce4d66fc4c6a1e2",
+  "allowed_file": "django/template/defaultfilters.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "test_targets": [
+    "tests/template_tests/filter_tests/test_floatformat.py::FloatformatTests::test_floatformat01",
+    "tests/template_tests/filter_tests/test_floatformat.py::FloatformatTests::test_floatformat02",
+    "tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_float_dunder_method",
+    "tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_force_grouping",
+    "tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_infinity",
+    "tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_inputs",
+    "tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_low_decimal_precision",
+    "tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_negative_zero_values",
+    "tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_unlocalize",
+    "tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_zero_values"
+  ],
+  "frozen_test_files": [
+    "tests/template_tests/filter_tests/test_floatformat.py"
+  ],
+  "fail_to_pass": [
+    "test_inputs (template_tests.filter_tests.test_floatformat.FunctionTests)"
+  ],
+  "pass_to_pass": [
+    "test_floatformat01 (template_tests.filter_tests.test_floatformat.FloatformatTests)",
+    "test_floatformat02 (template_tests.filter_tests.test_floatformat.FloatformatTests)",
+    "test_float_dunder_method (template_tests.filter_tests.test_floatformat.FunctionTests)",
+    "test_force_grouping (template_tests.filter_tests.test_floatformat.FunctionTests)",
+    "test_infinity (template_tests.filter_tests.test_floatformat.FunctionTests)",
+    "#15789",
+    "test_negative_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests)",
+    "test_unlocalize (template_tests.filter_tests.test_floatformat.FunctionTests)",
+    "test_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests)"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "django_sqlite": true,
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-15863-ds2-pytest-sqlite-docstrings/repair.patch",
+  "repair_patch_sha256": "4365d72ea378ade486b73aa06016bee46cd0c3ed122a34404ce4d66fc4c6a1e2",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-15863-ds2-pytest-sqlite-docstrings/test.patch",
+  "test_patch_sha256": "bc4d2fb542281042679a69cc02a7cc34095f8fd7f6d5ea9cd93c83d010717646",
+  "source_record_sha256": "42ad7624b3ace5779c1d555053a075f5abb885cb29c8a2b7fd993070626e16ce",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "test_workdir": "work",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Confirm the original exact references, including unique unittest short descriptions on frozen source tests.",
+  "actor": "unknown",
+  "recipe_basis": {
+    "source_receipt": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-django4-unittest-identity-source-proof/checkpoint.json",
+      "sha256": "b95ddf2efed6d0e3f4b2622807cacc010bb48056a0f99ad23ac6d8e8f5da6773",
+      "proved": 4
+    },
+    "template_run_id": "reproduce-20261201T180949291830Z",
+    "template_manifest_sha256": "cd41b4ff93bb152ac42347e9c68951fbe8e6f040a0866df94f31ede55b9aa7df",
+    "tests_after_patch": {
+      "tests/template_tests/filter_tests/test_floatformat.py": "1b8253056473e5dbe4c61ce2e903f63b487a5bd31b4b3dcbcddcc2f5c80cf722"
+    }
+  },
+  "django_test_descriptions": {
+    "#15789": "tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_low_decimal_precision"
+  },
+  "profile_parent_case_id": "django__django-15863-ds2-pytest-sqlite-docstrings",
+  "prior_reproduction_run": "reproduce-20261202T012531056183Z",
+  "environment_correction": "Disable the Pytest 7.4.4 Nose compatibility hook that calls the imported Django template setup helper with a module. Both previous revisions failed before the selected tests ran.",
+  "django_disable_nose": true,
+  "correction_evidence": {
+    "path": "docs/evidence/dataset-v2-dec02-django15863-environment-review.json",
+    "sha256": "cab7193b436590bf3fd00aa81fe22c63c29510988c740362c2143a98beecccd6"
+  }
+}

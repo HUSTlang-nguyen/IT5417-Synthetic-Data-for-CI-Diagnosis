@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-11T04:16:09+07:00",
+  "checks": {
+    "multicase_tests": 50,
+    "passed": 50,
+    "long_path_fixture": true,
+    "lfs_pointer_fixture": true
+  },
+  "change": "Build self-contained bare Git fixture in short sibling staging on the context volume; copy it to final context after Git commands finish. Preserve commit/inventory/no-alternates checks.",
+  "test_command": "GIT_CONFIG_COUNT=0 python -m unittest tests.test_multicase",
+  "environment_note": "Codex inherited empty Git config values are lost when unittest patch.dict restores Windows os.environ; offline test process uses GIT_CONFIG_COUNT=0. No production credential configuration changed.",
+  "research_runs_replayed": 0
+}

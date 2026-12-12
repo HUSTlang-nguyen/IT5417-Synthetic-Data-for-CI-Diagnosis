@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-11T02:42:16+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3908146518",
+      "run_id": "reproduce-20261210T194016539510Z",
+      "role": "train",
+      "repo": "mitchellostrow/DSA",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        17,
+        26
+      ],
+      "patch_sha256": "08b74897f9be52f58f011ed516a428043e18725dc678e5ef1a73e0554129a3ed",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261210T194016539510Z",
+        "evidence_hashes": {
+          "manifest.json": "a3890a68051599b8d858549df6545e987e65e7f22a8de98c62ad44e4a51bb8c6",
+          "license-evidence.json": "68dae281d6a6ddc40f1cc36d6ca595602d3c51da5acb4a397d32bc66d86a93e5",
+          "configuration-harness.json": "68f3060aefcb1190b07ba814b565b5910453b0112670d0bb2f15a7efa94b7057",
+          "historical-base.stdout.txt": "3a423102f54a4555e2254d015df11dbf48a2ff77643b044719c1633d468c61ae",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "16d1edc0bf4a5dfb66b34a6e354be31b97f0a7c3c7b3addd0b2fa71fcc1e3ec3",
+          "historical-fixed.stdout.txt": "aacabd53558b41f4e3f3b4f199ffa25b1b454686b13d733422a701bdf2ca70db",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "5c59e7c4f419e7ed3c905818c0be8123c49ccf93fcb6d3aad3b49ebcab644ac1"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The project dependencies omit prettytable, while the unchanged analyzer imports PrettyTable. Linux wheel resolution adds only prettytable and wcwidth after the repair. The isolated base environment cannot import PrettyTable and the fixed environment can.",
+        "evidence_reason": "The saved base log shows ModuleNotFoundError for prettytable. The same import passes on fixed. The exact original patch adds prettytable to project dependencies, matching its existing declaration in setup.py.",
+        "limitations": "Only the dependency delta import was executed in Docker. Linux-target resolution checked the full declared graph without installing it. The DSA application and its scientific dependencies were not executed. This is local reconstruction evidence; the frozen V5 retriever can miss the TOML location.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

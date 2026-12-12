@@ -1,0 +1,204 @@
+{
+  "checked_at": "2026-11-30T19:54:31+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-4074272657",
+      "run_id": "reproduce-20261130T125012731121Z",
+      "role": "train",
+      "repo": "humoflife/ai-agent-demo",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        18
+      ],
+      "patch_sha256": "64011a41df1d8aa4560d54c0e927234fc3808456a5fab75dc05064cf96bb0c84",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T125012731121Z",
+        "evidence_hashes": {
+          "manifest.json": "f2c8838c19474b6a74956b09332a65cf210cbc428cb2958d8575ea4822b48f84",
+          "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "dac5b60c35ae41502ca2bfca6fc6f10beaad1a5fa7f9fb96adfc0247bff9f792",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "8c95d6489ffa48235b93edeb08a8a12c1af17f840dc350d98b783088dd14e26e",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "b715ba9e12d32ac85e21ed542efbe6210318416fa0aba29b8d29226087f7b23c"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "agent/parser.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Class-level dataclass field uses the token pair || in a Python expression. Parsing stops before imports or class initialization. The repair uses a valid empty-string default.",
+        "evidence_reason": "Base compile smoke reports invalid syntax at the double bar on line 18 and fixed passes the same smoke.",
+        "limitations": "The diff also removes fakeimport, which the compile smoke does not execute or verify. The causal statement is in the Intent class body outside a method.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3127312499",
+      "run_id": "reproduce-20261130T125117546092Z",
+      "role": "train",
+      "repo": "web-shredder/momentic-ai",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        1402
+      ],
+      "patch_sha256": "9706964b32fadb8dd94754ed86dfa06c8511ed2d5a3411bfdaa888ec2986ec38",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T125117546092Z",
+        "evidence_hashes": {
+          "manifest.json": "327f3be23eecb236d7582516034996d8f7333a2ff52f48fddf40e7694f9dc801",
+          "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "77ecb7154c37a5139f115567bafae7a741da3d1d9259b2cd40e6a826aa5b005d",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "1351287c7d7609c974bad7c973d4455da6e3f8b3b704c9fbdb3e4bc3c42a8f13",
+          "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "b6b45fd97e6e0fec57334196353132505671a5dd5f7866ad68ad834e82af7f04"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "streamlit_app.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "A duplicate rerun call is indented deeper than the immediately preceding text statement permits. The developer repair removes the two duplicate statements.",
+        "evidence_reason": "Base compiler reports unexpected indent at line 1402 and the fixed file passes the same compile smoke.",
+        "limitations": "The evidence verifies local syntax only, without checking Streamlit behavior.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3979491446",
+      "run_id": "reproduce-20261130T125221239085Z",
+      "role": "train",
+      "repo": "rebeccashill/GaiaOptics.ai",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        343
+      ],
+      "patch_sha256": "709c13e134a14adc3c18014131225fd17c77b55fa5f7390e5fea797590ec42c3",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T125221239085Z",
+        "evidence_hashes": {
+          "manifest.json": "fae2cee9a3d43f629c56422825aa299d3e59da4287a64c92bda47abeb0aa707e",
+          "license-evidence.json": "17fd2a9e0843acdec23f442ab4a3499a9a27d30c64b160bee2bfd4c23d0cb590",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "4d93b7a17cfcf6337b32c48c37934d4905b61bc46d903133223bb7190d8404b0",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "ad056360207801c1dc3cb7da8e5e7d9b33a225b95b07a2dfd62ee438b919bcea",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "cc92374abbea3940767ae3610c08632a06c33a021cdc513f29014d3992fb4404"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "GaiaOptics/cli.py",
+            "function": "run_data_center"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "GaiaOptics/cli.py",
+            "function": "run_data_center"
+          }
+        ],
+        "mechanism": "A second if fragment follows the comma terminating the room_temp_c entry. The result is not a valid dictionary item. The fix expresses the presence and nonempty checks as one conditional expression.",
+        "evidence_reason": "Base compiler points to the second if on line 343; fixed passes the same compile smoke.",
+        "limitations": "Local compilation does not establish the simulator result or historical CI.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3544181131",
+      "run_id": "reproduce-20261130T125325139930Z",
+      "role": "train",
+      "repo": "agentic-dev-io/ai-friendly-tools",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        74
+      ],
+      "patch_sha256": "fdfa70bebd22000142957c1344627483f0ad3aabaaacc4377ded6cf3e31ce324",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T125325139930Z",
+        "evidence_hashes": {
+          "manifest.json": "9a75ea00e5153b3ca48374f379308927cb3596a0c687f2b81a6e06a363a4e280",
+          "license-evidence.json": "8712c479d57946b29ec520f5becdc9df1e9f13fe2028ac55c4f64af29b6a1f15",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "dc02b71b55cdbdeda43700cf8cffb9ec2c87d273af3e56adc4be104bb82258e2",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "453edd45166bd32b3b590464d33889a75a8a147176671079bb7be862553f189d",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "9ea79e70df7ed7cf2e2a056a5e6e8806922dc2c09c358d9c51532a27a79fcf77"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "libs/aifts-mcp-manager/src/aifts_mcp_manager/cli.py",
+            "function": "serve"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "libs/aifts-mcp-manager/src/aifts_mcp_manager/cli.py",
+            "function": "serve"
+          }
+        ],
+        "mechanism": "A console.print call is left open in serve. The parser then encounters the following function declaration inside the unfinished expression. The repair closes this call and two analogous later ones.",
+        "evidence_reason": "Base compile smoke fails at def status on line 80 after the unclosed call on line 74. Fixed passes the identical compile smoke.",
+        "limitations": "The first causal site is serve. The saved base log does not independently test later missing delimiters or runtime behavior.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-11T02:28:58+07:00",
+  "records": [
+    {
+      "sample_id": "projectmesa__mesa-2523",
+      "run_id": "reproduce-20261210T192550963154Z",
+      "role": "test",
+      "repo": "mesa/mesa",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        121,
+        123,
+        126,
+        127
+      ],
+      "patch_sha256": "2eaca2af2835b9009d506e8c3cc91e1a8912d5b8c1e2bf5134501ba58987d6cd",
+      "test_patch_sha256": "1cd3c20052508351a0a44b0db0f0d3e40d95bc97424f24cf7736fd4bf2eba311",
+      "assessment": {
+        "run_id": "reproduce-20261210T192550963154Z",
+        "evidence_hashes": {
+          "manifest.json": "cc39cf32b9d37a20351095a5d5b38619ab748c57b487c11a8bf02712505462e7",
+          "license-evidence.json": "7541af92f475e65299e04c83fe3d7c700e865cf5142b2fd9a00ba511273d08cb",
+          "historical-base.stdout.txt": "02945f0c3e85ae51905ad0b06ced27864e7637cf8e03488f6fbda5eacbfdf7cb",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "5869451fbe34eb767bffebfcdbc8d0b53da7fcdceb0ee645c0f86fda4df303dc",
+          "historical-fixed.stdout.txt": "36bb6d106280f5c651f9988db7294b7336284daee2a4db0a6c0d2f32781f3435",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "a6aec7d1827212b07a4147243dc9a3243fb16b80eb7e2c09c49793eddc6abce3"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "mesa/batchrunner.py",
+            "function": "_make_model_kwargs"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "An empty parameter list produces an empty alternatives list. Passing that list to the Cartesian product yields zero combinations, so the outer batch loop runs no simulations and reports no invalid-input error.",
+        "evidence_reason": "The original test reaches the assertion that ValueError was expected for the empty parameter. The repaired helper rejects the empty list and the reference passes. The 238 original PASS_TO_PASS references pass on both revisions with the declared pytest-mock plugin.",
+        "limitations": "The reference exercises the helper and list input, not the full CSV-producing integration or all possible iterables. This is a Python 3.11 local reconstruction. The upstream test expectation is visible as natural traceback evidence.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

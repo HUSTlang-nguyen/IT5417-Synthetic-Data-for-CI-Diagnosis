@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-02T08:20:03+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-15790",
+      "base": "c627226d05dd52aef59447dcfb29cec2c2b11b8a",
+      "source_references": 13,
+      "status": "prepared",
+      "aliases": {
+        "Error if template loaders are specified and APP_DIRS is True.": "tests/check_framework/test_templates.py::CheckTemplateSettingsAppDirsTest::test_app_dirs_and_loaders"
+      },
+      "recipe_basis": {
+        "source_receipt": {
+          "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-django4-unittest-identity-source-proof/checkpoint.json",
+          "sha256": "b95ddf2efed6d0e3f4b2622807cacc010bb48056a0f99ad23ac6d8e8f5da6773",
+          "proved": 4
+        },
+        "template_run_id": "reproduce-20261201T180949291830Z",
+        "template_manifest_sha256": "cd41b4ff93bb152ac42347e9c68951fbe8e6f040a0866df94f31ede55b9aa7df",
+        "tests_after_patch": {
+          "tests/check_framework/test_templates.py": "002a18530cdeb385784616e99d19fa1c684edaef6bb765528bf5e32b3a0a4aa4"
+        }
+      }
+    },
+    {
+      "sample_id": "django__django-15863",
+      "base": "37c5b8c07be104fd5288cd87f101e48cb7a40298",
+      "source_references": 10,
+      "status": "prepared",
+      "aliases": {
+        "#15789": "tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_low_decimal_precision"
+      },
+      "recipe_basis": {
+        "source_receipt": {
+          "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-django4-unittest-identity-source-proof/checkpoint.json",
+          "sha256": "b95ddf2efed6d0e3f4b2622807cacc010bb48056a0f99ad23ac6d8e8f5da6773",
+          "proved": 4
+        },
+        "template_run_id": "reproduce-20261201T180949291830Z",
+        "template_manifest_sha256": "cd41b4ff93bb152ac42347e9c68951fbe8e6f040a0866df94f31ede55b9aa7df",
+        "tests_after_patch": {
+          "tests/template_tests/filter_tests/test_floatformat.py": "1b8253056473e5dbe4c61ce2e903f63b487a5bd31b4b3dcbcddcc2f5c80cf722"
+        }
+      }
+    },
+    {
+      "sample_id": "django__django-16002",
+      "base": "806e9e2d0dcf8f58e376fb7e2a8b9771e2a9ce16",
+      "source_references": 13,
+      "status": "prepared",
+      "aliases": {
+        "Should be able to filter decimal fields using strings (#8023).": "tests/model_fields/test_decimalfield.py::DecimalFieldTests::test_filter_with_strings",
+        "Really big values can be used in a filter statement.": "tests/model_fields/test_decimalfield.py::DecimalFieldTests::test_lookup_really_big_value",
+        "Trailing zeros in the fractional part aren't truncated.": "tests/model_fields/test_decimalfield.py::DecimalFieldTests::test_roundtrip_with_trailing_zeros",
+        "Ensure decimals don't go through a corrupting float conversion during": "tests/model_fields/test_decimalfield.py::DecimalFieldTests::test_save_without_float_conversion"
+      },
+      "recipe_basis": {
+        "source_receipt": {
+          "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-django4-unittest-identity-source-proof/checkpoint.json",
+          "sha256": "b95ddf2efed6d0e3f4b2622807cacc010bb48056a0f99ad23ac6d8e8f5da6773",
+          "proved": 4
+        },
+        "template_run_id": "reproduce-20261201T180949291830Z",
+        "template_manifest_sha256": "cd41b4ff93bb152ac42347e9c68951fbe8e6f040a0866df94f31ede55b9aa7df",
+        "tests_after_patch": {
+          "tests/model_fields/test_decimalfield.py": "a08b6f7fe8cb264b68bce4133042824785c7d82048a6da02ff4c63cb9d8a39a3"
+        }
+      }
+    },
+    {
+      "sample_id": "django__django-16136",
+      "base": "19e6efa50b603af325e7f62058364f278596758f",
+      "source_references": 9,
+      "status": "held",
+      "reason": "ValueError('Django short description did not identify one frozen test')"
+    }
+  ],
+  "plan": "data-manifests/dataset-v2-dec02-django-four-descriptions-plan.json",
+  "plan_sha256": "42cb0e7e470638dda0285036c04710612a1854f58c84958a1b68d3fa015232aa",
+  "prepared": 3
+}

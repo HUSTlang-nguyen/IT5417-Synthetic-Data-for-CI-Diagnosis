@@ -1,0 +1,108 @@
+{
+  "checked_at": "2026-12-01T13:09:45+07:00",
+  "records": [
+    {
+      "sample_id": "mwaskom__seaborn-3187",
+      "run_id": "reproduce-20261130T191910089042Z",
+      "role": "validation",
+      "repo": "mwaskom/seaborn",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        381,
+        702
+      ],
+      "patch_sha256": "578f98370810261561a8936dd7202e8c6644ef8d9ae52a54578a680f3cb4fc1f",
+      "test_patch_sha256": "580a0ee004bb0143ba24afcaf0e45ec309635fa4610049ed91a8a15f7e9e1fc8",
+      "assessment": {
+        "run_id": "reproduce-20261130T191910089042Z",
+        "evidence_hashes": {
+          "manifest.json": "542ad3752864129cc51b03e8b1c752d303773fd8cf4a54195ad230aff658968f",
+          "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+          "historical-base.stdout.txt": "e5a37deb3d56ae62394ea6cd00637c1f0be2f4a4665af4b747468497d690ad86",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "31407bcf440c4dc8b2585b12dde895ca8343b193a5e96cd4149936482ee9563a",
+          "historical-fixed.stdout.txt": "0ab0976729c41d8c469f17dda482cb8651b2f8f4d65aad647440efa2d3bcbd1e",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "d503f195604eb9b51977ed75649494d1b42a9efd262af22b153af463f7c8dfbc"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "seaborn/_core/scales.py",
+            "function": "ContinuousBase._setup"
+          },
+          {
+            "file": "seaborn/utils.py",
+            "function": "locator_to_legend_entries"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Both legend paths use a formatter that can shorten large values with a separate scale or offset. The legend draws just the shortened tick strings, so the displayed values lose their magnitude. The repair disables offset and scientific formatting for those legend labels.",
+        "evidence_reason": "The base legend displays 1 and 2.5 instead of values above ten million in separate Objects and relational tests. Both target references pass after repair and all 248 PASS_TO_PASS references match on base and fixed.",
+        "limitations": "Local reference verification. The label describes behavior under the saved tests. Gold and training-use approval remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "mwaskom__seaborn-3202",
+      "run_id": "reproduce-20261130T192150510154Z",
+      "role": "validation",
+      "repo": "mwaskom/seaborn",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        1509,
+        166
+      ],
+      "patch_sha256": "1df91fb1ed59cf6cf52f7cc2f2f4dc9e8e0420f8467ca2218e179acc0ec727c5",
+      "test_patch_sha256": "5626139fc78d9734f30ce082039a5406fc68aa9ac084277f57b0cddbfb111472",
+      "assessment": {
+        "run_id": "reproduce-20261130T192150510154Z",
+        "evidence_hashes": {
+          "manifest.json": "a322951a9c0d1e697a467b03e08f7cb592208c039b4828dd0133e77d296ff968",
+          "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+          "historical-base.stdout.txt": "0b5e1b55867887edbe5dbc5996a6e5c083ad2bfc41236358f1bb093bdffd3cbe",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "6f6182bc4a9b00f060ad50d5a7ad1463ddb83c62b0f313c3f8b268304e6971fc",
+          "historical-fixed.stdout.txt": "286c4449236931e3f9278c80040f5e5385109e4a2e1d91f183be12a04dcc8404",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "3772438e7cc438ebab840c2972de3af4f0740b77399ff701c3a778421885f286"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "seaborn/_core/plot.py",
+            "function": "Plotter._setup_split_generator.split_generator"
+          },
+          {
+            "file": "seaborn/_core/scales.py",
+            "function": "Nominal._setup"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "An empty faceted slice can be yielded as a plot group, and nominal scaling tries to infer the vectorized formatter output type from an empty array. The repair skips empty groups and declares the formatter output type explicitly.",
+        "evidence_reason": "The base produces one split instead of zero and raises a ValueError for empty vectorize input in the separate scale test. Both target references pass after repair and all 256 PASS_TO_PASS references match on base and fixed.",
+        "limitations": "Local reference verification. The label describes behavior under the saved tests. Gold and training-use approval remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

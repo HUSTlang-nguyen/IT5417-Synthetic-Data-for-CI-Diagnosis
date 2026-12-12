@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-11-30T14:11:57+07:00",
+  "qualification": "Local reconstruction. Neither case entered the V5 prototype pool.",
+  "records": [
+    {
+      "case_id": "python-attrs__attrs-1417-ds2-swe-live-editables-bound-r1",
+      "role": "train",
+      "run_id": "reproduce-20261129T224857257707Z",
+      "status": "hypothesis_not_confirmed",
+      "reference_mismatches": [
+        {
+          "side": "base",
+          "set": "FAIL_TO_PASS",
+          "references": 1,
+          "mismatches": {}
+        },
+        {
+          "side": "head",
+          "set": "FAIL_TO_PASS",
+          "references": 1,
+          "mismatches": {}
+        },
+        {
+          "side": "base",
+          "set": "PASS_TO_PASS",
+          "references": 1423,
+          "mismatches": {
+            "fail": 84,
+            "skip": 1
+          }
+        },
+        {
+          "side": "head",
+          "set": "PASS_TO_PASS",
+          "references": 1423,
+          "mismatches": {
+            "fail": 84,
+            "skip": 1
+          }
+        }
+      ],
+      "evidence": {
+        "manifest.json": "8369d8b272ca82d92eae9dc8615d3edad3f3ada83ea9844379259c154d2b2cf6",
+        "historical-base.stdout.txt": "b5653ed015994f866b689e8b4f8a2146c439a5caef72bffa822c17d3f0dca35a",
+        "historical-fixed.stdout.txt": "0f6a72fe0ed1ab2175616da4289004c394cac30466549d03b6bf6e127283bfbc",
+        "historical-base.junit.xml": "28327a479e6d56e1ddba8d2d9a26bdd4511f12054cff3f8bb519281bf9bcacd1",
+        "historical-fixed.junit.xml": "c32cccede51133abc0342db32811617dfdc4cd689421555af624603f39630727"
+      },
+      "reason": "Target failed on base and passed on fixed. Both sides had 85 mismatched PASS_TO_PASS references after the single editables environment correction."
+    },
+    {
+      "case_id": "jpadilla__pyjwt-952-ds2-swe-live-r0",
+      "role": "validation",
+      "run_id": "reproduce-20261130T070807233341Z",
+      "status": "hypothesis_not_confirmed",
+      "reference_mismatches": [
+        {
+          "side": "base",
+          "set": "FAIL_TO_PASS",
+          "references": 1,
+          "mismatches": {}
+        },
+        {
+          "side": "head",
+          "set": "FAIL_TO_PASS",
+          "references": 1,
+          "mismatches": {}
+        },
+        {
+          "side": "base",
+          "set": "PASS_TO_PASS",
+          "references": 262,
+          "mismatches": {
+            "fail": 1,
+            "skip": 1
+          }
+        },
+        {
+          "side": "head",
+          "set": "PASS_TO_PASS",
+          "references": 262,
+          "mismatches": {
+            "fail": 1,
+            "skip": 1
+          }
+        }
+      ],
+      "evidence": {
+        "manifest.json": "39d69073e1b74f2f0523b5bc104241a9f812dfa69636db5c71ab1cc976674837",
+        "historical-base.stdout.txt": "2ee1816100e0c97fb6576c0b0708d23f3b313a0bf4cd23d59601269a73781093",
+        "historical-fixed.stdout.txt": "3f9851bc8ae27629b7a5493a2f3cc30c1e1e475ac871314cad80c412d98d7cf6",
+        "historical-base.junit.xml": "9adc1afdf07f4fcb3eb0e48905858c2177504713dc2e2c947d7e42487230723c",
+        "historical-fixed.junit.xml": "6372226446547755cde7f393c6503dffc839673ba0da1a828a05b6036a8b9282"
+      },
+      "reason": "Target failed on base and passed on fixed. Both sides retained an external-DNS failure and a non-pass expected-failure case among original PASS_TO_PASS refs. Network isolation and original references are unchanged."
+    }
+  ]
+}

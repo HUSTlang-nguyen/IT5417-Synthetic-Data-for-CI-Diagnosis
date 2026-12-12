@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-01T19:16:46+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-4139291568",
+      "run_id": "reproduce-20261201T121445293509Z",
+      "role": "test",
+      "repo": "CesarManzoCode/HiperForge",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        213
+      ],
+      "patch_sha256": "a2149995ecd3a09809c9d74023b4c20b360397aaba4849d66833e3494457a585",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261201T121445293509Z",
+        "evidence_hashes": {
+          "manifest.json": "0ead67bc47642656fa9fdf2eb5829a9e4aa8bb77e0a9136fa85f96c9eb07590e",
+          "license-evidence.json": "7048e0fd799a13caa3ff9ebc5bb0f5454bbace66bf8150d6b67c27c8715ea187",
+          "configuration-harness.json": "b95456196ff9c4d83a35ce31762e6453f9f722f06cb75cb70caa375e5c1d8983",
+          "historical-base.stdout.txt": "ca267af84a3d7db9f0956aad5240020e15936251b126731822cc501f8a5cd3ad",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "9023f53596b72f28f094e49d3ec9d301fb8a2d90c901af532c7987eb410160ce",
+          "historical-fixed.stdout.txt": "31adb2ea7e00ad9a9341031b7306846c3f9d71f7e3661c6c1fdf646fe9cab5c3",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "16933f9f639140d564db7b97b1a30cce3aab5fc57301f6ba6a9801f0cb1c1a57"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The pyproject optional-dependencies repeats the test key. The TOML parser rejects the repeated assignment before it can resolve the build backend. The repair consolidates the list and the pinned Hatchling module exposes the wheel-build hook.",
+        "evidence_reason": "The isolated check raises TOMLDecodeError at line 213 on the original file and passes with the repaired one.",
+        "limitations": "The evidence covers local TOML parsing and backend hook presence. Gold and training use remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

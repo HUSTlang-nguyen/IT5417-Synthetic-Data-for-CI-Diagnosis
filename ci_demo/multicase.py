@@ -16,11 +16,14 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 from . import ollama, runner
-from .common import CACHE, ROOT, command, new_run, now, read_json, require_success, run_path, sha256, successful, write_json
+from .common import CACHE, NO_CONSOLE, ROOT, command, new_run, now, read_json, require_success, run_path, sha256, successful, write_json
 
 PROTOCOL = "single-file-exact-edit-v2"
 SITE_PROTOCOL = "single-line-site-v3"
 SITE_PROMPT_REVISION = "single-line-site-v3-quality-r3"
+KUBE_CONFIG_SCRATCH = frozenset({"kubernetes/tmp_file_path_test", "kubernetes/base/tmp_file_path_test"})
+ICLOUD_TEST_SCRATCH = "tests/fixtures"
+PYVISTA_SYSTEM_TOOLS = ["libx11-6", "libgl1", "libxrender1"]
 SITE_SCHEMA = {"type": "object", "additionalProperties": False,
                "properties": {k: {"type": "string"} for k in ("path", "site_id", "replacement", "explanation")},
                "required": ["path", "site_id", "replacement", "explanation"]}
@@ -56,15 +59,60 @@ def check_bootstrap_pins(case):
             raise ValueError('Dependency conflicts with fixed bootstrap pin: ' + package)
 
 
+def django_test_target(target, descriptions=None):
+    if descriptions and isinstance(target, str) and target in descriptions:
+        return descriptions[target]
+    match = re.fullmatch(r'([A-Za-z_]\w*) \(([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+)\)', target) if isinstance(target, str) else None
+    if not match:
+        raise ValueError('Expected an explicit Django unittest method/class identity')
+    name, qualified_class = match.groups()
+    module, cls = qualified_class.rsplit('.', 1)
+    return 'tests/' + module.replace('.', '/') + '.py::' + cls + '::' + name
+
+
+def django_description_targets(tree, files, descriptions):
+    """Bind exact unittest short descriptions to unique nodes in the frozen tests."""
+    matches = {description: [] for description in descriptions}
+    for file in files:
+        source = tree / safe_relative(file)
+        if not source.is_file() or not source.resolve().is_relative_to(tree.resolve()):
+            raise ValueError('Django reference escaped the frozen test tree')
+        for cls in ast.parse(source.read_text(encoding='utf-8')).body:
+            if not isinstance(cls, ast.ClassDef):
+                continue
+            for method in cls.body:
+                if not isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef)) or not method.name.startswith('test'):
+                    continue
+                doc = ast.get_docstring(method, clean=False)
+                if doc and (description := doc.strip().split('\n', 1)[0].strip()) in matches:
+                    matches[description].append(f'{file}::{cls.name}::{method.name}')
+    if any(len(nodes) != 1 for nodes in matches.values()):
+        raise ValueError('Django short description did not identify one frozen test')
+    return {description: nodes[0] for description, nodes in matches.items()}
+
+
 def validate_case(case):
+    if 'preserve_lfs_pointers' in case and (
+            case['preserve_lfs_pointers'] is not True or not case.get('local_compilation_check')
+            or case.get('source_case_id') != 'aidev-3443687192'
+            or case.get('repo_url') != 'https://github.com/yegorsokolov/MT5'):
+        raise ValueError('LFS pointer export is scoped to the declared MT5 compilation check')
     if case.get("runner_kind") != "python-source-v2" or case.get("split") != "development":
         raise ValueError("Only registered development cases are supported")
     if "experiment_role" in case and case["experiment_role"] not in {"train", "validation", "test"}:
         raise ValueError("Unknown frozen experiment role")
     if case.get("test_workdir", "source") not in ("source", "work"):
         raise ValueError("Test working directory must be source or isolated work tmpfs")
-    if case.get("system_tools", []) not in ([], ["git"]):
-        raise ValueError("Only the declared git build/runtime tool is supported")
+    system_tools = case.get("system_tools", [])
+    if system_tools not in ([], ["git"], PYVISTA_SYSTEM_TOOLS):
+        raise ValueError("Unsupported system package recipe")
+    if system_tools == PYVISTA_SYSTEM_TOOLS and (
+            case.get("repo_url") != "https://github.com/pyvista/pyvista"
+            or case.get("source_kind") != "swebench"
+            or case.get("dataset_protocol") != "dataset-v2"
+            or case.get("python_image") != "python:3.9-slim-bookworm"
+            or "vtk==9.1.0" not in case.get("dependencies", [])):
+        raise ValueError("OpenGL libraries are scoped to the pinned PyVista VTK recipe")
     if 'git_test_fixture' in case and (case['git_test_fixture'] is not True
             or case['repo_url'] != 'https://github.com/gitpython-developers/GitPython'
             or case.get('system_tools') != ['git']):
@@ -73,7 +121,7 @@ def validate_case(case):
     if 'local_compilation_check' in case:
         from .compilation import provenance
         provenance(case)
-    if 'local_configuration_check' in case:
+    if 'local_configuration_check' in case or 'configuration_recipe' in case:
         from .configuration import provenance
         provenance(case)
     if case.get("test_reference_policy") is not None:
@@ -101,22 +149,86 @@ def validate_case(case):
         safe_relative(target.split("::")[0])
     for path in case.get("python_paths", ["."]):
         if path != ".": safe_relative(path)
-    if any(p not in {"logs", "test_logs"} for p in case.get("writable_dirs", [])):
-        raise ValueError("Only isolated declared runtime log directories may be writable under source")
+    writable = {"logs", "test_logs"}
+    if (case["repo_url"] == "https://github.com/kubernetes-client/python"
+            and case["source_kind"] == "swebench" and case.get("dataset_protocol") == "dataset-v2"
+            and case.get("dataset") == "SWE-bench-Live/SWE-bench-Live"
+            and case.get("dataset_revision") == "3da151be953883d3cd4e1ea0dc7a042ff2abf8f4"
+            and case.get("source_case_id") in {"kubernetes-client__python-2187", "kubernetes-client__python-2340"}):
+        writable.update(KUBE_CONFIG_SCRATCH)
+    if (case["repo_url"] == "https://github.com/icloud-photos-downloader/icloud_photos_downloader"
+            and case["source_kind"] == "swebench" and case.get("dataset_protocol") == "dataset-v2"
+            and case.get("dataset") == "SWE-bench-Live/SWE-bench-Live"
+            and case.get("dataset_revision") == "3da151be953883d3cd4e1ea0dc7a042ff2abf8f4"
+            and case.get("source_case_id") == "icloud-photos-downloader__icloud_photos_downloader-1060"
+            and case.get("base") == "337ea77aefb5c1189681a2971c037caeeec43f51"):
+        writable.add(ICLOUD_TEST_SCRATCH)
+    if any(p not in writable for p in case.get("writable_dirs", [])):
+        raise ValueError("Only isolated declared runtime directories may be writable under source")
     for directory in case.get("writable_dirs", []):
         if any(p == directory or p.startswith(directory + "/") for p in [case["allowed_file"], *case["frozen_test_files"]]):
             raise ValueError("Runtime tmpfs must not cover source/tests")
     if case.get("generation_protocol", PROTOCOL) not in {PROTOCOL, SITE_PROTOCOL}:
         raise ValueError("Unknown generator protocol")
-    if case.get("source_id_matching", "exact") not in {"exact", "exact_or_unique_truncated_param", "exact_unique_function_name", "swebench_pytest_options", "swebench_pytest_whitespace"}:
+    if case.get("source_id_matching", "exact") not in {"exact", "exact_or_unique_truncated_param", "exact_unique_function_name", "swebench_pytest_options", "swebench_pytest_whitespace", "django_unittest_pytest"}:
         raise ValueError("Unknown source test identity matching policy")
+    if not isinstance(case.get('django_sqlite', False), bool):
+        raise ValueError('Django SQLite setting must be boolean')
+    if 'django_disable_nose' in case and (
+            case['django_disable_nose'] is not True or case.get('django_sqlite') is not True
+            or case.get('source_case_id') != 'django__django-15863'
+            or case.get('profile_parent_case_id') != 'django__django-15863-ds2-pytest-sqlite-docstrings'):
+        raise ValueError('Nose compatibility correction requires the pinned Django floatformat profile')
+    if 'django_upstream_test_app' in case:
+        app = case['django_upstream_test_app']
+        scope = (case.get('source_case_id'), case.get('profile_parent_case_id'), app)
+        if (case.get('django_sqlite') is not True or scope not in (
+                ('django__django-16002', 'django__django-16002-ds2-pytest-sqlite-docstrings', 'model_fields'),
+                ('django__django-15995', None, 'many_to_one'),
+                ('django__django-15737', None, 'many_to_one'),
+                ('django__django-15814', None, 'proxy_models'),
+                ('django__django-15744', 'django__django-15744-ds2-pytest-sqlite-docstrings', 'asgi'))
+                or any(not target.startswith(f'tests/{app}/') for target in case['test_targets'])):
+            raise ValueError('Upstream Django app bootstrap requires a pinned profile and its exact test app')
+    if case.get('django_sqlite') or case.get('source_id_matching') == 'django_unittest_pytest' or 'django_test_descriptions' in case:
+        if any(not isinstance(case.get(key), list) for key in ('fail_to_pass', 'pass_to_pass', 'dependencies')):
+            raise ValueError('Django references and dependencies must be explicit lists')
+        required = {'django_sqlite': True, 'source_kind': 'swebench',
+                    'repo_url': 'https://github.com/django/django', 'source_version': '4.2',
+                    'source_id_matching': 'django_unittest_pytest', 'test_workdir': 'work',
+                    'python_image': 'python:3.11-slim-bookworm', 'python_paths': ['.', 'tests'],
+                    'pytest_plugins': ['pytest_django.plugin']}
+        descriptions = case.get('django_test_descriptions', {})
+        if (not isinstance(descriptions, dict) or not set(descriptions) <= set(case['pass_to_pass'])
+                or any(not description.strip() or '\n' in description or '::' in description
+                       or re.fullmatch(r'\w+ \([\w.]+\)', description)
+                       or not isinstance(node, str)
+                       or not re.fullmatch(r'tests/(?:[A-Za-z_]\w*/)*[A-Za-z_]\w*\.py::[A-Za-z_]\w*::test\w*', node)
+                       or node.split('::')[0] not in case['frozen_test_files']
+                       for description, node in descriptions.items())):
+            raise ValueError('Django short descriptions require explicit frozen PASS_TO_PASS nodes')
+        references = case['fail_to_pass'] + case['pass_to_pass']
+        targets = {django_test_target(t, descriptions) for t in references}
+        if (any(case.get(key) != value for key, value in required.items())
+                or case.get('test_reference_policy') is not None or not case.get('install_project', True)
+                or case.get('pytest_version', '7.4.4') != '7.4.4'
+                or not {'asgiref==3.6.0', 'sqlparse==0.4.4', 'pytest-django==4.8.0'} <= set(case.get('dependencies', []))
+                or (descriptions and len(targets) != len(references))
+                or sorted(case['test_targets']) != sorted(targets)):
+            raise ValueError('Django SQLite requires the declared pinned 4.2 Pytest recipe and exact original nodes')
     if case.get('source_id_matching') == 'swebench_pytest_whitespace' and (
             case.get('source_kind') != 'swebench' or case.get('test_reference_policy') is not None
-            or case['repo_url'] not in {'https://github.com/marshmallow-code/marshmallow',
+            or not (case['repo_url'] in {'https://github.com/marshmallow-code/marshmallow',
                 'https://github.com/pvlib/pvlib-python', 'https://github.com/pydata/xarray',
                 'https://github.com/pylint-dev/astroid', 'https://github.com/pytest-dev/pytest',
                 'https://github.com/pallets/flask', 'https://github.com/pyvista/pyvista',
-                'https://github.com/sqlfluff/sqlfluff'}):
+                'https://github.com/sqlfluff/sqlfluff'} or (
+                    case['repo_url'] in {'https://github.com/pypa/twine',
+                                         'https://github.com/joke2k/faker',
+                                         'https://github.com/reata/sqllineage',
+                                         'https://github.com/python-attrs/attrs'}
+                    and case.get('dataset') == 'SWE-bench-Live/SWE-bench-Live'
+                    and case.get('dataset_revision') == '3da151be953883d3cd4e1ea0dc7a042ff2abf8f4'))):
         raise ValueError('Whitespace source identifiers require the declared SWE pytest parser/repo')
     if case.get('source_id_matching') == 'swebench_pytest_options' and (case.get('source_kind') != 'swebench' or case['repo_url'] not in {
             'https://github.com/psf/requests','https://github.com/pydicom/pydicom','https://github.com/pylint-dev/pylint'}):
@@ -135,6 +247,12 @@ def validate_case(case):
         raise ValueError("Unsupported Python build image")
     if not isinstance(case.get("stdlib_distutils", False), bool):
         raise ValueError("stdlib_distutils must be a boolean recipe setting")
+    if "dynaconf_test_dotenv_sha256" in case:
+        checksum = case["dynaconf_test_dotenv_sha256"]
+        if (case["repo_url"] != "https://github.com/dynaconf/dynaconf"
+                or case["source_kind"] != "swebench" or case.get("dataset_protocol") != "dataset-v2"
+                or not isinstance(checksum, str) or not re.fullmatch(r"[a-f0-9]{64}", checksum)):
+            raise ValueError("Dynaconf test dotenv requires a pinned v2 source fixture")
     if case.get("test_timeout", 300) > 300 or case.get("build_timeout", 1200) > 1200:
         raise ValueError("Stage timeout exceeds batch protocol")
     for package in case.get("dependencies", []):
@@ -206,14 +324,17 @@ def archive_links(archive):
     return links
 
 
-def export_commit(repo, revision, destination, evidence, name, guard):
+def export_commit(repo, revision, destination, evidence, name, guard, *, preserve_lfs_pointers=False):
     if guard: guard(name + "-commit")
     cached = command(["git", "-C", repo, "cat-file", "-e", revision + "^{commit}"], evidence, name + "-commit")
     if not successful(cached):
         checked(["git", "-C", repo, "fetch", "--depth=1", "origin", revision], evidence, name + "-fetch", guard=guard)
-    actual = subprocess.check_output(["git", "-C", str(repo), "rev-parse", revision + "^{commit}"], text=True).strip()
+    actual = subprocess.check_output(["git", "-C", str(repo), "rev-parse", revision + "^{commit}"],
+                                     text=True, creationflags=NO_CONSOLE).strip()
     if actual != revision: raise ValueError("Fetched commit identity mismatch")
-    raw = subprocess.check_output(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf", "-C", str(repo), "archive", revision], timeout=90)
+    filters = ["-c", "filter.lfs.process=", "-c", "filter.lfs.smudge=", "-c", "filter.lfs.required=false"] if preserve_lfs_pointers else []
+    raw = subprocess.check_output(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf", *filters, "-C", str(repo), "archive", revision],
+                                  timeout=90, creationflags=NO_CONSOLE)
     destination.mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
         links = archive_links(archive)
@@ -264,8 +385,10 @@ def apply_patch_file(tree, path, evidence, name, guard):
     # roots prevent git apply from interpreting paths against the outer checkout.
     metadata = tree.parent / ".patch-git"
     if not metadata.exists():
-        checked(["git", "init", "--bare", metadata], evidence, "patch-repository-init", guard=guard)
-    prefix = ["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf", "--git-dir=" + str(metadata.resolve()), "--work-tree=" + str(tree.resolve()), "apply"]
+        checked(["git", "-c", "core.longpaths=true", "init", "--bare", metadata],
+                evidence, "patch-repository-init", guard=guard)
+    prefix = ["git", "-c", "core.longpaths=true", "-c", "core.autocrlf=false", "-c", "core.eol=lf",
+              "--git-dir=" + str(metadata.resolve()), "--work-tree=" + str(tree.resolve()), "apply"]
     checked([*prefix, "--check", str(path.resolve())], evidence, name + "-check", cwd=tree, guard=guard)
     checked([*prefix, str(path.resolve())], evidence, name, cwd=tree, guard=guard)
 
@@ -291,12 +414,16 @@ def pinned_license(base, declared):
 def prepare_git_fixture(case, repo, work, evidence, guard=None):
     """GitPython's TestBase needs a real repo even for its pure utility tests."""
     fixture = work / 'fixture.git'
-    checked(['git', '-c', 'core.longpaths=true', '-c', 'init.templateDir=', 'init', '--bare', 'fixture.git'], evidence, 'fixture-init', cwd=work, guard=guard)
-    prefix = ['git', '-c', 'core.longpaths=true', '--git-dir=fixture.git']
-    checked([*prefix, 'fetch', '--depth=1', str(repo.resolve()), case['base']], evidence, 'fixture-fetch', cwd=work, guard=guard)
-    checked([*prefix, 'update-ref', 'refs/heads/pinned-source', case['base']], evidence, 'fixture-ref', cwd=work, guard=guard)
-    checked([*prefix, 'symbolic-ref', 'HEAD', 'refs/heads/pinned-source'], evidence, 'fixture-head', cwd=work, guard=guard)
-    actual = subprocess.check_output([*prefix, 'rev-parse', 'HEAD'], cwd=work, text=True, timeout=30).strip()
+    # Git's chdir still rejects long Windows paths; copy the self-contained bare repo afterwards.
+    with tempfile.TemporaryDirectory(prefix='git-fixture-', dir=work.parent) as temporary:
+        checked(['git', '-c', 'core.longpaths=true', '-c', 'init.templateDir=', 'init', '--bare', 'fixture.git'], evidence, 'fixture-init', cwd=temporary, guard=guard)
+        prefix = ['git', '-c', 'core.longpaths=true', '--git-dir=fixture.git']
+        checked([*prefix, 'fetch', '--depth=1', str(repo.resolve()), case['base']], evidence, 'fixture-fetch', cwd=temporary, guard=guard)
+        checked([*prefix, 'update-ref', 'refs/heads/pinned-source', case['base']], evidence, 'fixture-ref', cwd=temporary, guard=guard)
+        checked([*prefix, 'symbolic-ref', 'HEAD', 'refs/heads/pinned-source'], evidence, 'fixture-head', cwd=temporary, guard=guard)
+        actual = subprocess.check_output([*prefix, 'rev-parse', 'HEAD'], cwd=temporary, text=True, timeout=30,
+                                         creationflags=NO_CONSOLE).strip()
+        shutil.copytree(Path(temporary) / 'fixture.git', fixture)
     if actual != case['base'] or (fixture / 'objects/info/alternates').exists():
         raise ValueError('Git fixture must contain the pinned commit without host alternates')
     metadata = {'commit': actual, 'inventory': inventory(fixture), 'runtime_path': '/fixtures/source.git'}
@@ -304,18 +431,25 @@ def prepare_git_fixture(case, repo, work, evidence, guard=None):
     return metadata
 
 
-def prepare_case(case, evidence, guard=None):
+def prepare_case(case, evidence, guard=None, *, context_root=None):
     validate_case(case)
     check_bootstrap_pins(case)
     identity = hashlib.sha256(json.dumps(case, sort_keys=True).encode()).hexdigest()[:16]
-    work = CACHE / "case-contexts" / case["case_id"] / identity / evidence.name
+    contexts = context_root if context_root is not None else CACHE / "case-contexts"
+    work = contexts / case["case_id"] / identity / evidence.name
     work.mkdir(parents=True)
     repo = CACHE / "sources-v2" / case["repo_url"].removeprefix("https://github.com/")
-    if not (repo / ".git").is_dir():
-        repo.mkdir(parents=True, exist_ok=True)
-        checked(["git", "init", str(repo)], evidence, "source-init", guard=guard)
-        checked(["git", "-C", repo, "remote", "add", "origin", case["repo_url"] + ".git"], evidence, "source-origin", guard=guard)
-    source_links = {"base": export_commit(repo, case["base"], work / "base", evidence, "base", guard) or {}}
+    from .batch import batch_lock
+    repo_key = hashlib.sha256(str(repo).casefold().encode()).hexdigest()
+    with batch_lock(CACHE / "source-locks" / (repo_key + ".lock"), wait_seconds=330):
+        if not (repo / ".git").is_dir():
+            repo.mkdir(parents=True, exist_ok=True)
+            checked(["git", "init", str(repo)], evidence, "source-init", guard=guard)
+            checked(["git", "-C", repo, "remote", "add", "origin", case["repo_url"] + ".git"], evidence, "source-origin", guard=guard)
+        export_options = {"preserve_lfs_pointers": True} if case.get('preserve_lfs_pointers') else {}
+        source_links = {"base": export_commit(repo, case["base"], work / "base", evidence, "base", guard, **export_options) or {}}
+        if case["source_kind"] != "swebench":
+            source_links["head"] = export_commit(repo, case["head"], work / "head", evidence, "head", guard, **export_options) or {}
     if case["source_kind"] == "swebench":
         shutil.copytree(work / "base", work / "head")
         source_links["head"] = dict(source_links["base"])
@@ -326,7 +460,6 @@ def prepare_case(case, evidence, guard=None):
             from .upstream_tests import verify_products
             verify_products(case, work / "head")
     else:
-        source_links["head"] = export_commit(repo, case["head"], work / "head", evidence, "head", guard) or {}
         # Freeze declared head tests onto the base as a reconstruction harness.
         # These are upstream tests, never generated candidate tests.
         for path in case["frozen_test_files"]:
@@ -337,11 +470,25 @@ def prepare_case(case, evidence, guard=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(work / "head" / path, target)
     inventories = {role: inventory(work / role) for role in ("base", "head")}
+    vacant_scratch = KUBE_CONFIG_SCRATCH | {ICLOUD_TEST_SCRATCH}
+    for directory in vacant_scratch.intersection(case.get("writable_dirs", [])):
+        paths = [directory, *(str(p) for p in PurePosixPath(directory).parents)]
+        if any((work / role / directory).exists() or any(p in source_links[role] for p in paths)
+               for role in inventories):
+            raise ValueError("Test scratch would overlay existing source or a source symlink")
     for role in inventories: write_json(evidence / (role + "-source.json"), inventories[role])
     ensure_frozen_tests(inventories)
+    if "dynaconf_test_dotenv_sha256" in case and any(
+            inventories[role].get("tests/.env") != case["dynaconf_test_dotenv_sha256"]
+            for role in ("base", "head")):
+        raise ValueError("Pinned Dynaconf test dotenv differs from the source fixture")
     for path in case["frozen_test_files"]:
         if inventories["base"].get(path) != inventories["head"].get(path):
             raise ValueError("Test bytes differ between base and fixed")
+    if descriptions := case.get('django_test_descriptions'):
+        for role in ('base', 'head'):
+            if django_description_targets(work / role, case['frozen_test_files'], descriptions) != descriptions:
+                raise ValueError('Django short description differs from its frozen target')
     source = work / "head" / case["allowed_file"]
     if not source.is_file(): raise ValueError("Allowlisted source file missing")
     resolved_targets = source_function_targets(case, work / "head") if case.get("source_id_matching") == "exact_unique_function_name" else case["test_targets"]
@@ -353,15 +500,23 @@ def prepare_case(case, evidence, guard=None):
         from .compilation import prepare
         compilation_harness = prepare(case, work, evidence)
     configuration_harness = None
+    fixed_dependencies = ()
     if case.get('local_configuration_check'):
-        from .configuration import prepare
+        from .configuration import isolated_fixed_dependencies, prepare
         configuration_harness = prepare(case, work, evidence)
+        fixed_dependencies = isolated_fixed_dependencies(case)
     dependencies = bootstrap_dependencies(case) + case.get("dependencies", [])
     install = ["/opt/venv/bin/pip", "install", "--disable-pip-version-check", *dependencies]
+    if fixed_dependencies:
+        install.insert(2, '--only-binary=:all:')
     dockerfile = ("FROM " + case.get("python_image", "python:3.11-slim-bookworm") + "\n"
                   "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1\n")
-    if case.get("system_tools"):
+    if case.get("system_tools") == ["git"]:
         dockerfile += "RUN apt-get update && apt-get install -y --no-install-recommends git && dpkg-query -W git\n"
+    elif case.get("system_tools") == PYVISTA_SYSTEM_TOOLS:
+        packages = " ".join(PYVISTA_SYSTEM_TOOLS)
+        dockerfile += (f"RUN apt-get update && apt-get install -y --no-install-recommends {packages}"
+                       f" && dpkg-query -W {packages} && rm -rf /var/lib/apt/lists/*\n")
     dockerfile += (
                   "RUN python -m venv /opt/venv\n"
                   "RUN " + json.dumps(install) + "\n"
@@ -374,6 +529,11 @@ def prepare_case(case, evidence, guard=None):
         dockerfile += 'COPY compilation-harness /compilation-harness\n'
     if configuration_harness:
         dockerfile += 'COPY configuration-harness /configuration-harness\n'
+        if fixed_dependencies:
+            fixed_install = ['/opt/venv-fixed/bin/pip', *install[1:], *fixed_dependencies]
+            dockerfile += 'RUN python -m venv /opt/venv-fixed\n'
+            dockerfile += 'RUN ' + json.dumps(fixed_install) + '\n'
+            dockerfile += 'RUN ["/opt/venv-fixed/bin/pip","freeze","--all"]\n'
     links = [("/source/" + role + "/" + path, target) for role in ("base", "head") for path, target in source_links[role].items()]
     if links:
         program = ("import os; links=" + repr(links) + "; "
@@ -432,6 +592,11 @@ def execute(case, gate, evidence, name, role="head", candidate=None, guard=None)
     args += ["--env", "PYTHONPATH=" + ":".join(paths), "--env", "HOME=/tmp", "--env", "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1"]
     if case.get("stdlib_distutils", False):
         args += ["--env", "SETUPTOOLS_USE_DISTUTILS=stdlib"]
+    if case.get('django_sqlite', False):
+        args += ['--env', 'DJANGO_SETTINGS_MODULE=test_sqlite']
+    if "dynaconf_test_dotenv_sha256" in case:
+        args += ["--env", "LOAD_DOTENV_FOR_DYNACONF=true", "--env",
+                 "DOTENV_PATH_FOR_DYNACONF=/source/" + role + "/tests/.env"]
     if case.get('local_compilation_check'):
         args += ['--env', 'CI_COMPILE_SOURCE=/source/' + role + '/' + case['allowed_file']]
     if case.get('local_configuration_check'):
@@ -441,23 +606,39 @@ def execute(case, gate, evidence, name, role="head", candidate=None, guard=None)
     if candidate:
         if "," in str(candidate.resolve()): raise ValueError("Invalid candidate mount path")
         args += ["--mount", "type=bind,src=" + str(candidate.resolve()) + ",dst=/source/" + role + "/" + case["allowed_file"] + ",readonly"]
+    python = "/opt/venv/bin/python"
+    if case.get('local_configuration_check') and role == 'head':
+        from .configuration import isolated_fixed_dependencies
+        if isolated_fixed_dependencies(case):
+            python = "/opt/venv-fixed/bin/python"
     evidence.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="junit-", dir=evidence) as tmp:
         output = Path(tmp).resolve(); output.chmod(0o777)
         if "," in str(output): raise ValueError("Invalid results mount path")
-        args += ["--mount", "type=bind,src=" + str(output) + ",dst=/results", gate["image_id"],
-                 "/opt/venv/bin/python", *(['-I', '-B'] if case.get('local_compilation_check') or case.get('local_configuration_check') else []), "-m", "pytest", "-v", "-p", "no:cacheprovider",
-                 "--junitxml=/results/results.xml"]
+        args += ["--mount", "type=bind,src=" + str(output) + ",dst=/results", gate["image_id"], python]
+        if case.get('django_upstream_test_app'):
+            args += ['-B', '-c',
+                     'import sys; import runtests; '
+                     'runtests.setup_run_tests(0, None, None, test_labels=[sys.argv[1]]); '
+                     'import pytest; raise SystemExit(pytest.main(sys.argv[2:]))',
+                     case['django_upstream_test_app']]
+        else:
+            if case.get('local_compilation_check') or case.get('local_configuration_check'):
+                args += ['-I', '-B']
+            args += ['-m', 'pytest']
+        args += ['-v', '-p', 'no:cacheprovider', '--junitxml=/results/results.xml']
         for plugin in case.get("pytest_plugins", []): args += ["-p", plugin]
+        if case.get('django_disable_nose'):
+            args += ['-p', 'no:nose']
         targets = gate.get("resolved_test_targets", case["test_targets"])
         if case.get('local_compilation_check'):
             from .compilation import TARGET
             args += ['--rootdir=/compilation-harness', '--confcutdir=/compilation-harness']
             targets = ['/compilation-harness/' + TARGET]
         elif case.get('local_configuration_check'):
-            from .configuration import TARGET
+            from .configuration import recipe
             args += ['--rootdir=/configuration-harness', '--confcutdir=/configuration-harness']
-            targets = ['/configuration-harness/' + TARGET]
+            targets = ['/configuration-harness/' + recipe(case)[1]]
         elif case.get("test_workdir") == "work":
             args += ["--rootdir=/source/" + role]
             targets = ["/source/" + role + "/" + target for target in targets]
@@ -470,6 +651,8 @@ def execute(case, gate, evidence, name, role="head", candidate=None, guard=None)
         if successful(cleanup) and not result["timed_out"] and junit.is_file() and not junit.is_symlink() and junit.stat().st_size <= 2_000_000:
             shutil.copyfile(junit, evidence / (name + ".junit.xml")); result["junit"] = name + ".junit.xml"
         result.update(container=container, container_removed=successful(cleanup), role=role)
+        if case.get('django_test_descriptions'):
+            result['django_test_descriptions'] = case['django_test_descriptions']
         write_json(evidence / (name + ".json"), result)
         return result
 
@@ -513,6 +696,7 @@ def split_test_id(target):
 def resolve_targets(result, folder, targets, expected, mode="exact"):
     """Match exact identities or declared source-parser groups, never fuzzy names."""
     outcomes = test_outcomes(result, folder); records = []
+    descriptions = result.get('django_test_descriptions', {}) if mode == 'django_unittest_pytest' else {}
     for target in targets:
         if mode == "exact_unique_function_name":
             matches = [(c, n) for c, n in outcomes if n == target]
@@ -522,9 +706,16 @@ def resolve_targets(result, folder, targets, expected, mode="exact"):
                             "resolution": "exact_unique_function_name" if resolved else "unresolved",
                             "expected": expected, "observed": outcomes.get(resolved)})
             continue
-        parts = split_test_id(target); cls = parts[0].removesuffix(".py")
+        converted = django_test_target(target, descriptions) if mode == 'django_unittest_pytest' else target
+        parts = split_test_id(converted); cls = parts[0].removesuffix(".py")
+        if mode == 'swebench_pytest_whitespace' and cls == 'tests/test_mypy.yml':
+            # Pytest's JUnit classname retains the YAML extension as a dotted component.
+            cls = 'tests/test_mypy/yml'
         if len(parts) > 2: cls += "/" + "/".join(parts[1:-1])
-        name = parts[-1]; resolved = name if (cls, name) in outcomes else None; how = "exact"
+        name = parts[-1]; resolved = name if (cls, name) in outcomes else None
+        how = 'django_unittest_to_pytest' if mode == 'django_unittest_pytest' else 'exact'
+        if target in descriptions:
+            how = 'django_unittest_short_description_exact'
         if mode in {'swebench_pytest_options', 'swebench_pytest_whitespace'}:
             # Pinned SWE pytest parsers split whitespace; only the options parser folds absolute paths.
             def canonical(value):
@@ -553,18 +744,21 @@ def resolve_targets(result, folder, targets, expected, mode="exact"):
     return bool(records) and all(r["resolved_name"] is not None and r["observed"] == expected for r in records), records
 
 
-def reproduce_case(case, folder=None, guard=None):
+def reproduce_case(case, folder=None, guard=None, *, context_root=None):
     folder = folder or new_run("reproduce")
     manifest = {"schema_version": 2, "kind": "case_reproduction", "run_id": folder.name, "source": case,
                 "created_at": now(), "status": "running", "qualification": "Local reconstruction with frozen upstream tests; not historical CI logs"}
     if case.get('local_compilation_check'):
         manifest['qualification'] = 'Local compilation smoke with a pipeline-owned immutable harness; no upstream test or historical CI claim'
     if case.get('local_configuration_check'):
-        from .configuration import QUALIFICATION
-        manifest['qualification'] = QUALIFICATION
+        from .configuration import recipe
+        manifest['qualification'] = recipe(case)[2]
+    if case.get('django_sqlite'):
+        manifest['qualification'] = 'Selected upstream Django unittest nodes via Pytest-Django and original SQLite settings; not the complete Django runner or historical CI logs'
     write_json(folder / "manifest.json", manifest)
     try:
-        gate = prepare_case(case, folder, guard); manifest["environment"] = gate
+        context = {"context_root": context_root} if context_root is not None else {}
+        gate = prepare_case(case, folder, guard, **context); manifest["environment"] = gate
         manifest["base"] = execute(case, gate, folder, "historical-base", "base", guard=guard)
         manifest["head"] = execute(case, gate, folder, "historical-fixed", guard=guard)
         base_fail = bool(runner.failure_signature(manifest["base"], folder))

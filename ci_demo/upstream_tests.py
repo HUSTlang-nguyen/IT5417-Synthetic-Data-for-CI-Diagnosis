@@ -90,7 +90,8 @@ def references(case):
     if case.get('local_configuration_check'):
         from . import configuration
         configuration.provenance(case)
-        return [configuration.TARGET], [], configuration.POLICY
+        policy, target, _, _ = configuration.recipe(case)
+        return [target], [], policy
     if case.get('local_compilation_check'):
         from . import compilation
         compilation.provenance(case)

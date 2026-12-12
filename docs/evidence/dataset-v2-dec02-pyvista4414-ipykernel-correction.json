@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-02T01:15:55+07:00",
+  "run_id": "reproduce-20261201T181230335475Z",
+  "reason": "Both revisions fail while loading the pinned tests/conftest.py because it imports ipykernel before collecting any reference. Add ipykernel 6.22.0, which declares Python >=3.8, to the same Python 3.9 image. Keep all exact references and existing isolation.",
+  "source_conftest_sha256": "14427821de62f8b4c86bdb832fd848d0d46d6c4652b469e791035bc9c6577dc8",
+  "package_source": "https://pypi.org/project/ipykernel/6.22.0/",
+  "evidence_sha256": {
+    "manifest.json": "3ae3b4a91fdaea2c54e5042003036852a730c290b3058320d2425fc4faaf3c3c",
+    "historical-base.stderr.txt": "8d923847cce03687a5f6a2c04e63c31ea8acc996d64ac1e0b263d7f8097b71c0",
+    "historical-fixed.stderr.txt": "87067eea8ec910d01bd6209967c22885ca002ec5a5035d8fe40501d46dd00b1f"
+  }
+}

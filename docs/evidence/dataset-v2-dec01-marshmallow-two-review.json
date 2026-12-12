@@ -1,0 +1,99 @@
+{
+  "checked_at": "2026-12-01T02:11:53+07:00",
+  "records": [
+    {
+      "sample_id": "marshmallow-code__marshmallow-1810",
+      "run_id": "reproduce-20261130T190720780255Z",
+      "role": "train",
+      "repo": "marshmallow-code/marshmallow",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        418,
+        419
+      ],
+      "patch_sha256": "44162d78fcf385e1e3019ae4cc35de2dc096743327c8f7f3b79892cf2f5f4962",
+      "test_patch_sha256": "b2f31eb5d0cafd22377e21801022f2dbe28941c1851001f16602aad7af229def",
+      "assessment": {
+        "run_id": "reproduce-20261130T190720780255Z",
+        "evidence_hashes": {
+          "manifest.json": "d28fc16cbf2ce0871a0991162e891bab9d108815484a71887e809fed8893fd04",
+          "license-evidence.json": "7e2af116d2bb2c8af891d7f83d7e3f061e272e4309ac7ae14a8d75e13ff93c6b",
+          "historical-base.stdout.txt": "0cd6e66acdcee6b4b8680efa7f0fbaad4b64c00a7e96ff191878e06d2d3e1bad",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "85345b0c913d1eaae6f2239841c7016d5488e47a25148aef7d56e27f9df81f0e",
+          "historical-fixed.stdout.txt": "630a2a6ef25bfb2ea3683cd613875d342182ec57a919f87ecc9a2723ea59a02a",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "a0fc257ef35e6b1ac628dab10e985398518ab21d65704e5179ba69287de2a128"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/marshmallow/fields.py",
+            "function": "Field.root"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The root getter follows any parent attribute. A schema with a declared field named parent also has that attribute, so the loop continues past the owning schema and the getter returns None. The repair stores the owning root as fields are bound.",
+        "evidence_reason": "The pinned regression test fails on the base and passes after repair. All 111 source PASS_TO_PASS references match in both runs.",
+        "limitations": "Local reconstruction of the pinned source tests. Gold and training use remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "marshmallow-code__marshmallow-1164",
+      "run_id": "reproduce-20261130T190845894590Z",
+      "role": "train",
+      "repo": "marshmallow-code/marshmallow",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        832
+      ],
+      "patch_sha256": "b99f306453be207d914f9a10d1b6592acd1c414c2124eda20116763f939f0721",
+      "test_patch_sha256": "f337bb77bb6415a26edda749962ff2f7282cad2b2dda247c2a70f862d235f523",
+      "assessment": {
+        "run_id": "reproduce-20261130T190845894590Z",
+        "evidence_hashes": {
+          "manifest.json": "9305731bda3762cbbc358ba9ed406baf35696583e5a3b11d0da6798a92abd207",
+          "license-evidence.json": "26fcd2d33d7a8cec4a1127746af17e2ad82a53b9453ecee16e67c3427ce6b064",
+          "historical-base.stdout.txt": "ec887ee4167585948b5ddc400abf064250cd561d111fe4fb9c4dc52504254795",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "4a42bc3b980221206f1cb4355a4a86784c85e6dbdbf2b7d257634d5a59dbacd0",
+          "historical-fixed.stdout.txt": "9865f341572ef3f793a8cc8684a9d8f5655196771e7081dd37ab1653ff214104",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "7563ec4a490aac65c63d2f8cee45f24360cf8ffd3a21f80c668bfb47d74a2619"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/marshmallow/schema.py",
+            "function": "BaseSchema.__filter_fields"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "When inferring the fields for a generator, next(iter(obj)) advances the same iterator later used for serialization. The first object is lost. The repair materializes nested collections and inspects the first item by indexing.",
+        "evidence_reason": "The pinned regression test fails on the base and passes after repair. All 101 source PASS_TO_PASS references match in both runs.",
+        "limitations": "Local reconstruction of the pinned source tests. Gold and training use remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

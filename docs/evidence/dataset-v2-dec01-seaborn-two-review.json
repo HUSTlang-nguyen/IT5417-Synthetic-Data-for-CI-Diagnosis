@@ -1,0 +1,103 @@
+{
+  "checked_at": "2026-12-01T01:38:01+07:00",
+  "records": [
+    {
+      "sample_id": "mwaskom__seaborn-2848",
+      "run_id": "reproduce-20261130T182903740715Z",
+      "role": "validation",
+      "repo": "mwaskom/seaborn",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        149,
+        150,
+        154,
+        155,
+        157
+      ],
+      "patch_sha256": "c57a9e1c3469d1fa115576ec277fa828a7a5e4b32c41e3975bc5b426cf33048d",
+      "test_patch_sha256": "ac2da37d734c9c3c388b098ae9b631c8c06bf4590e4449ca2d186d68baad6e9d",
+      "assessment": {
+        "run_id": "reproduce-20261130T182903740715Z",
+        "evidence_hashes": {
+          "manifest.json": "67643623fae77c041a61b088cf719a12f9a029c1524b6a53a791de5fb48cfcaf",
+          "license-evidence.json": "d4facd85a61476bf512b436037f861fe8c4964965c8537e47950136f76545265",
+          "historical-base.stdout.txt": "80e9f5d66cddc0d863c1036325a04b09aa374d998e2a5f6c44cab8c7ff6edd1d",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "2d573d1bf3368629bf55b1beaf5377401a96b9210acb07af60696a1323cfa8d7",
+          "historical-fixed.stdout.txt": "df9f40229ba9dc6cec9066fd39aeea7737f61599243fb24848c5a21be18b1e9f",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "e2f0b5f88b96ca3521e0fdd6dc3bc7f82982efa779b525af8d46883512d45d79"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "seaborn/_oldcore.py",
+            "function": "HueMapping._lookup_single"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "An omitted hue category is absent from the lookup table while the mapping has no numeric norm. The missing-category path nevertheless tries numeric interpolation and then applies isnan to the categorical string. The repair returns a transparent color for the categorical miss.",
+        "evidence_reason": "The original test_hue_order fails on base, passes on fixed, and all 50 pinned PASS_TO_PASS references pass on both sides.",
+        "limitations": "The claim covers the original local regression and reference tests. Source commit authorship does not establish the actor responsible for the fault.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "mwaskom__seaborn-3180",
+      "run_id": "reproduce-20261130T183432242982Z",
+      "role": "validation",
+      "repo": "mwaskom/seaborn",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        957,
+        958
+      ],
+      "patch_sha256": "cd419305032553d779955b0c5a777bb89586b40a9c6cef326e0b0861bcecafc9",
+      "test_patch_sha256": "ff72c6c718f1d994a608b2f56041f6d3a4f5f9bae8018fa47b7ef37d52159b66",
+      "assessment": {
+        "run_id": "reproduce-20261130T183432242982Z",
+        "evidence_hashes": {
+          "manifest.json": "1d4859df0a741619f3337cc37db44b73b47cf80759c2bf878f21c0e6803b7b8a",
+          "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+          "historical-base.stdout.txt": "53fffc48ffd70793d043b3b9cc35b2489de4a2c919ce4a4a4647d05eaeda40fe",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "23a9d41c328b66abc1bab1425f204c4d65461e86a233b7dbf8b1fb94db11ba4f",
+          "historical-fixed.stdout.txt": "0f1d8c9f1ef9028b3098f54e190c2cfb74fa9b45f405ba95819655abcde37951",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "bb58818592630ff560a5ab5c1a59b57b1991fa7c5db869c7fda5646024271b2d"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "seaborn/relational.py",
+            "function": "relplot"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The plotting code passes None for an unnamed input axis and keeps the placeholder axis label produced internally for unshared facets. The repair supplies an explicit empty label through set_axis_labels.",
+        "evidence_reason": "The original test_relplot_unshared_axis_labels fails on base, passes on fixed, and all 74 pinned PASS_TO_PASS references pass on both sides.",
+        "limitations": "The claim covers the original local regression and reference tests. Source commit authorship does not establish the actor responsible for the fault.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

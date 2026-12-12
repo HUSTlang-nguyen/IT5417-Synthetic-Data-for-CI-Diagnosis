@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-09T02:49:33+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-6394",
+      "run_id": "reproduce-20261208T194648521684Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        869
+      ],
+      "patch_sha256": "3be87b13ca74deccf5e7286d8ff3d62a5362ed7c99f3e651b715b7c8db04c966",
+      "test_patch_sha256": "6bfdf85baaf8fbca9ad99ec05e006eb4f4c3261c6ec96c038750d8c78502e5a5",
+      "assessment": {
+        "run_id": "reproduce-20261208T194648521684Z",
+        "evidence_hashes": {
+          "manifest.json": "3b2d81b047128b5a7ac07773fe8df6077b0ac790d71f57c80a980f8b740fa982",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "177a9966162a241e18696cb1a120ad3708abe496fdf56c970d1f57b37f585245",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "b9e4383b38ea43582aa068be352e03c50e90f2d63eed511e88e807a0b23bd90b",
+          "historical-fixed.stdout.txt": "5bd298fc92c63bce8f7f04763b1252fdd318e60c699ae5e0e64810483e84d307",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "b74ce2b769f67585b8bdd41fba75d6972f37d7600108e05db3b882ba251ae74e"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/groupby.py",
+            "function": "DataArrayGroupByBase._combine"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "When a DataArray groupby mapping returns a Dataset, _combine forwards the obsolete coords keyword into Dataset._overwrite_indexes, which accepts the index variables as variables. Passing those variables as the second positional argument satisfies the Dataset signature.",
+        "evidence_reason": "One exact base regression fails with unexpected keyword argument coords and the remaining 102 references pass. The fixed run passes the same 103 references. The one-line production repair changes only how the index variables are passed.",
+        "limitations": "Local Docker evidence under the pinned recipe. The regression names GH6379 as the related reverse-direction operation. Treat these as a related family if both enter selection. No user label or training approval.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

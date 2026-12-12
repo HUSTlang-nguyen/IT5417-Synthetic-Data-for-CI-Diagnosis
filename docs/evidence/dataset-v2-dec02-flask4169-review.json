@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-02T00:41:20+07:00",
+  "records": [
+    {
+      "sample_id": "pallets__flask-4169",
+      "run_id": "reproduce-20261201T174006701326Z",
+      "role": "train",
+      "repo": "pallets/flask",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        339,
+        342
+      ],
+      "patch_sha256": "55b454613c216e69d95791ca67db720d986b44100da5e458a966f39d0c53f062",
+      "test_patch_sha256": "ca385d83ea0a9b50b36576d4188579be06348694582f6727d73909e816aae3d5",
+      "assessment": {
+        "run_id": "reproduce-20261201T174006701326Z",
+        "evidence_hashes": {
+          "manifest.json": "7557b1ccba9930d018e5adbcd312d7715bb0c4f21ea666617fbca0f6d872d719",
+          "license-evidence.json": "044981a041a68818b04afd959430fa14604b0dfd3b57e0b2cab577d224890518",
+          "historical-base.stdout.txt": "3145618d6b4ccd0e6e702ddf4bc34f7724c43878fb891075c8ae0ec7b4c587ea",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "3f8266d929f34a7cfb771c13872a4794ee1fc844a72337d37d0d863a0fd90896",
+          "historical-fixed.stdout.txt": "b555e458f63552b27d886813403caefcce930d73e6a70b3fdaeea29223bf1b5f",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "0402c1e4633b5d357f339fa212b399e4ea9a4d52ad31bc1e986d836f58f4d33b"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/flask/cli.py",
+            "function": "DispatchingApp._flush_bg_loading_exception"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The background handler saves the tuple returned by sys.exc_info(). The foreground flush method raises that tuple as if it were an exception, which triggers TypeError and hides BadExc. The fix stores and re-raises the exception instance.",
+        "evidence_reason": "The exact test test_lazy_load_error expects BadExc and gets TypeError at src/flask/cli.py:342 on the base. The fixed revision passes the same test; all 24 exact regression references pass in both revisions.",
+        "limitations": "The evidence is local and required the recorded Blinker 1.5 correction on both sides. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-11-30T04:44:16+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3893757307",
+      "run_id": "reproduce-20261129T214111930159Z",
+      "repo": "munjed80/smart-accounting-pla",
+      "role": "validation",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "cause_site_line": 44,
+      "reason": "The import_bank_file declaration puts a required parameter after parameters that have defaults. Python rejects the signature before any request code runs. The repair moves the required arguments before the defaulted ones.",
+      "repair_patch_sha256": "036bba0107151cabfb9811d90fa8d61c58e9717c29dc09c83d82d16e62039401",
+      "compilation_provenance_sha256": "7772c575aaa7f3b4d9525136e157b7efab7d78c6a13964177fe274ef53cd1e3e",
+      "retrieval_observation": {
+        "base_source_line_visible": true,
+        "function_location_visible": false
+      },
+      "assessment": {
+        "run_id": "reproduce-20261129T214111930159Z",
+        "evidence_hashes": {
+          "manifest.json": "8dca90d233fd4a4bc96df9832052968f93ffa2bdc35b1a2cdced537baf158943",
+          "license-evidence.json": "84f7576842c1c521d7374b195607687e9c9b212aa9d9b39a005de95e73b8347f",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "dc6ece7f53bf0d5fa9f6444a0c97cb649dc6c5f322b9b7933b223593667d52a4",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "66da146f7100b48b94ea82392d533415398e2946af8277397e295e399485296a",
+          "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "b3bfeb34d5d38fc11f4309928bf6aa79da1167bd4727884932534c952326a492"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "backend/app/api/v1/bank.py",
+            "function": "import_bank_file"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "backend/app/api/v1/bank.py",
+            "function": "import_bank_file"
+          }
+        ],
+        "mechanism": "The import_bank_file declaration puts a required parameter after parameters that have defaults. Python rejects the signature before any request code runs. The repair moves the required arguments before the defaulted ones.",
+        "evidence_reason": "The parser reports line 44 in import_bank_file on base and the same local compile harness passes on the pinned fixed tree.",
+        "limitations": "Local Python 3.11 grammar only. The repair also reorders arguments in suggest_matches and apply_action. This label identifies the first failure observed in the saved compiler log.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      }
+    }
+  ],
+  "qualification": "Retain validation retrieval misses in the denominator. Gold and human confirmation remain pending."
+}

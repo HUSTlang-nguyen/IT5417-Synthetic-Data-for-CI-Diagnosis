@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-02T01:01:17+07:00",
+  "records": [
+    {
+      "sample_id": "pyvista__pyvista-4853",
+      "run_id": "reproduce-20261201T175949940577Z",
+      "role": "validation",
+      "repo": "pyvista/pyvista",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        65
+      ],
+      "patch_sha256": "90bfd34af27cd8a113f2dbcf9ceb9d738dc398cc548174ae52f6654fb0b2cdd2",
+      "test_patch_sha256": "7c7077c21ac8da558a56729d8b248fb8f8197ce834760f87fa809df0a147df89",
+      "assessment": {
+        "run_id": "reproduce-20261201T175949940577Z",
+        "evidence_hashes": {
+          "manifest.json": "dd9a3c45da072c701cd90cb62328878972d2bb216b5c572d3e9a8c5a11a2c5d2",
+          "license-evidence.json": "28c475928c4d1ba0d2c22885eb5b9bb082f25fcb78b61539bd5d9fe0d7d51eb3",
+          "historical-base.stdout.txt": "33742db9b8195a1c11c9783e5de041868ca661bc335dbd4c69dd78497c14677f",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "d83b47263327d543d01b769d2016b03710f07a1346b77b910b037b68f73bdc35",
+          "historical-fixed.stdout.txt": "51780a0eb9f4326ba4edc91e5e65f6f02df0eed94555d8d099e858a2ba19d49b",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "ba0ff18bfce93e8cd895864b8e0afc802593b92493c645778ce43037261a6c4a"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyvista/core/utilities/geometric_objects.py",
+            "function": "translate"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "For an input direction parallel to the default Y reference, the fallback rolls that reference onto Z. The cross products then rotate the ellipsoid transverse axes differently from the X-direction convention. Choosing negative X as the fallback keeps the corresponding X/Y coordinate relation and preserves Z.",
+        "evidence_reason": "The exact direction test fails on the signed X/Y coordinate comparison at test_parametric_geometry.py:161 on base and passes on repaired source. All 23 exact regression references pass on both versions after the same package installation correction.",
+        "limitations": "The pinned local tests exercise two perpendicular directions. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

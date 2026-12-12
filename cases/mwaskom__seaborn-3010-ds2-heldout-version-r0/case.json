@@ -1,0 +1,90 @@
+{
+  "case_id": "mwaskom__seaborn-3010-ds2-heldout-version-r0",
+  "source_case_id": "mwaskom__seaborn-3010",
+  "record_id": "mwaskom__seaborn-3010",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/mwaskom/seaborn",
+  "base": "0f5a013e2cf43562deec3b879458e59a73853813",
+  "head": "base+repair:2d282a78db2b88dc42330fea5dc78b0551629b7d15c6d5b22f20c57a2ee3d1d7",
+  "allowed_file": "seaborn/_stats/regression.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "0.12",
+  "test_targets": [
+    "tests/_stats/test_regression.py"
+  ],
+  "frozen_test_files": [
+    "tests/_stats/test_regression.py"
+  ],
+  "fail_to_pass": [
+    "tests/_stats/test_regression.py::TestPolyFit::test_missing_data"
+  ],
+  "pass_to_pass": [
+    "tests/_stats/test_regression.py::TestPolyFit::test_no_grouper",
+    "tests/_stats/test_regression.py::TestPolyFit::test_one_grouper"
+  ],
+  "source_id_matching": "exact_or_unique_truncated_param",
+  "repair_patch": ".cache/dataset-v2-source/cases/mwaskom__seaborn-3010-ds2-heldout-version-r0/repair.patch",
+  "repair_patch_sha256": "2d282a78db2b88dc42330fea5dc78b0551629b7d15c6d5b22f20c57a2ee3d1d7",
+  "test_patch": ".cache/dataset-v2-source/cases/mwaskom__seaborn-3010-ds2-heldout-version-r0/test.patch",
+  "test_patch_sha256": "1ba4f740fddbe1d3e1b82f09cf4dc724bd0d65eeed3a108f0892519b0ec8761b",
+  "source_record_sha256": "423cdc824130f9fe915324bd5d1fac524435719c4733c04d0dcfc16556776329",
+  "dependencies": [
+    "contourpy==1.1.0",
+    "cycler==0.11.0",
+    "fonttools==4.42.1",
+    "importlib-resources==6.0.1",
+    "kiwisolver==1.4.5",
+    "matplotlib==3.7.2",
+    "numpy==1.25.2",
+    "packaging==23.1",
+    "pandas==1.5.3",
+    "pillow==10.0.0",
+    "pyparsing==3.0.9",
+    "python-dateutil==2.8.2",
+    "pytz==2023.3.post1",
+    "scipy==1.11.2",
+    "six==1.16.0",
+    "tzdata==2023.1",
+    "zipp==3.16.2"
+  ],
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "pytest_plugins": [],
+  "install_project": false,
+  "test_workdir": "work",
+  "resources": {
+    "memory_mb": 4096,
+    "cpus": 2
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "actor": "unknown",
+  "historical_hypothesis": "Evaluate all immutable F2P/P2P references in an isolated local run.",
+  "recipe_basis": {
+    "receipts": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/heldout-xarray-seaborn-version-recipes-v1/checkpoint.json",
+      "sha256": "84ecd3ece666b796ad85bc1989b89d2f5fc665da971fbd54ba277a10fe591ae0",
+      "proved": 6
+    },
+    "version_recipe_files": {
+      "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4",
+      "pyproject.toml": "8243f48e7d4ff14d57869697fae755b551e2c7dbb8374f58ed3b24268216ae92",
+      "setup.cfg": "ce58271a58a04436060eaf043a7fd082269063f1fe4f5705167a382ae18f5e9e",
+      "tests/_stats/test_regression.py": "12e12e96be7da9f96e0576e2baeeed5cebe8174a3f544c82b614e640424d6ae2",
+      "tests/conftest.py": "0f47311f076dd8f9bd64fbd866dcfd1f9cb3750085f48c5b953a802383e141ed"
+    },
+    "environment_template": "mwaskom__seaborn-3216-ds2-heldout3",
+    "qualification": "Python and scientific dependency bounds from pinned commits. Use pandas 1.5 for old Seaborn and include Xarray NetCDF/cftime test dependencies."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-11-30T05:27:29+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-16067",
+      "run_id": "reproduce-20261129T222342317628Z",
+      "role": "validation",
+      "repo": "django/django",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_line": 490,
+      "reason": "DecimalValidator counts a positive exponent as trailing digits even when the value is zero. This gives Decimal(\"0E+1\") too many digits before the decimal point. The fixed code retains the single zero digit and counts the exponent only for nonzero values.",
+      "patch_sha256": "c4de91d45f242979db5d2386356e05f31da3aff455164e9ae47842f81e885626",
+      "test_patch_sha256": "4cbdd7a0321229910672bf053539627a9d6ef2456d37718b669993524b986780",
+      "assessment": {
+        "run_id": "reproduce-20261129T222342317628Z",
+        "evidence_hashes": {
+          "manifest.json": "8885adcd0dd51221f4f432590394643c5c748033ff16b2b9e692cba1ba946274",
+          "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+          "historical-base.stdout.txt": "90b433dddd109110ff68b946f5d43fc0fc524df98aa00fdd621ae743c861efb8",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "8b873c04f583dfdff37e8ca13898cb4e6e2dc94ce323e12e93df4c19731d81f0",
+          "historical-fixed.stdout.txt": "e7d7739a40948480e4576b70a10db2ffe4bd1fe2d4196139c148fc9c846e31a4",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "50f4c43ab2fdb07513ad384f6121489a6091e42b73eb0a14ed6c0bfddc04c460"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/core/validators.py",
+            "function": "DecimalValidator.__call__"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "DecimalValidator counts a positive exponent as trailing digits even when the value is zero. This gives Decimal(\"0E+1\") too many digits before the decimal point. The fixed code retains the single zero digit and counts the exponent only for nonzero values.",
+        "evidence_reason": "The original target fails on the base case and passes after the repair. The 13 original regression references pass on both trees after supplying Pillow on both sides.",
+        "limitations": "Selected original Django unittest references on the pinned SQLite recipe. Pillow resolves a separate skip and does not change the fault label.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Validation prototype. Gold and training eligibility remain pending."
+}

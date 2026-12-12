@@ -1,0 +1,52 @@
+{
+  "case_id": "aidev-3854985534-ds2-missing-parent-probe-bound",
+  "source_case_id": "aidev-3854985534",
+  "record_id": 3854985534,
+  "source_kind": "aidev",
+  "dataset": "hao-li/AIDev",
+  "dataset_revision": "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+  "revision": "v5",
+  "table": "all_pull_request",
+  "repo_url": "https://github.com/jamesdwilson/nomadcast",
+  "base": "1b84990af7c98ebc94262b0d36bb4a29adfbaed9",
+  "head": "293e1957f60b67186f759c88ca756c96e50b5c90",
+  "allowed_file": "nomadcastd/fetchers.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "local_configuration_check": true,
+  "configuration_recipe": "missing_parent_probe",
+  "frozen_test_files": [],
+  "fail_to_pass": [],
+  "pass_to_pass": [],
+  "test_targets": [
+    "nomadcastd/fetchers.py"
+  ],
+  "test_workdir": "work",
+  "python_image": "python:3.11-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "install_project": false,
+  "dependencies": [],
+  "pytest_plugins": [],
+  "resources": {
+    "memory_mb": 1024,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "repair_patch": ".cache/dataset-v2-source/cases/aidev-3854985534-ds2-missing-parent-probe/repair.patch",
+  "repair_patch_sha256": "5af2b0f197664e16e16b028d32059d240bcc3d70c1aae9f5134808325e7795e3",
+  "test_patch": ".cache/dataset-v2-source/cases/aidev-3854985534-ds2-missing-parent-probe/test.patch",
+  "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_record_sha256": "e65f72852945c586451c2f2fea0d66336095e84896a4b5129e181bc685e1bb8a",
+  "configuration_provenance": ".cache/dataset-v2-source/cases/aidev-3854985534-ds2-missing-parent-probe/configuration-provenance.json",
+  "configuration_provenance_sha256": "2c428734bc4fc356e66a14b54da2178dcac8515c25f7d4d481383cdbe2d5ff87",
+  "historical_hypothesis": "Optional submodule discovery should tolerate a missing parent package and leave the module unpopulated.",
+  "actor": "unknown"
+}

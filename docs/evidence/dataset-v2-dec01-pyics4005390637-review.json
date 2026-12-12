@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-01T19:07:25+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-4005390637",
+      "run_id": "reproduce-20261201T120533156146Z",
+      "role": "validation",
+      "repo": "obinexusmk2/pyics",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        59
+      ],
+      "patch_sha256": "669d768c7657e4d89c7aaa71e6f44abe74c7881393ed5f67be50306c8fd60905",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261201T120533156146Z",
+        "evidence_hashes": {
+          "manifest.json": "a8113deb2dd9ae781d4fd6cbf48b6e43a58d57a22ec9bde9417b974f165f71a8",
+          "license-evidence.json": "af172112dc8e4fae79958ae25525e513644648f663d8ecdae845662fc02ea568",
+          "configuration-harness.json": "b95456196ff9c4d83a35ce31762e6453f9f722f06cb75cb70caa375e5c1d8983",
+          "historical-base.stdout.txt": "92422308593a1a94bb734d9520601d970187001a3a8ab5a5e001b26c4c1fcea3",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "3c0acae2c38cfb6e4c16aedb70a57545ea0d919867eca70610a73fc510628712",
+          "historical-fixed.stdout.txt": "ba0746d0f549303c7a3c4d1184b7e1a1177f062a39602277ff756d5361a66e55",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "5cb6a87a5945f5ece6d46dab2f0aab24bd2c33a4da53b6036406a45fbf25b102"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The TOML file declares project.scripts twice. The parser raises before resolving the declared build backend. The repair combines script metadata into one table; the owned check then confirms the pinned setuptools backend exposes build_wheel.",
+        "evidence_reason": "The isolated Python 3.11 harness reports TOMLDecodeError at line 59 for the original file and passes against the repaired file.",
+        "limitations": "Local TOML parsing and backend hook check only. Gold and training use remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

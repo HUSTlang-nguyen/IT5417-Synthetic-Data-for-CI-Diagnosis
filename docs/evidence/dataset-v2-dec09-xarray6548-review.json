@@ -1,0 +1,150 @@
+{
+  "checked_at": "2026-12-09T18:06:02+07:00",
+  "summary": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/181bcb696094451ca4d933a75be4b5ec-summary.json",
+    "sha256": "d51f57908f8a47226b5f9e07cbab88c92b0aec2e79cdb3af03af2b7fe9f5709d"
+  },
+  "records": [
+    {
+      "sample_id": "pydata__xarray-6548",
+      "run_id": "reproduce-20261209T110349823696Z",
+      "role": "test",
+      "disposition": "held_reference_mismatch",
+      "assessment": "The reported unnamed coordinate raises KeyError in the original. The pinned base also fails nine original P2Ps with use_dask enabled. A skip would not satisfy their pass expectation. Preserve the declared reference and avoid exporting this attempt.",
+      "evidence": {
+        "manifest.json": "42a5e70673ed9f76ee5765924da384486a5511ef677db8032cc149d47d96c18a",
+        "historical-base.stdout.txt": "80c3e0f3766be62c07eb6ec5c91904468083fc490f012c578653aaac9bd08c2a",
+        "historical-fixed.stdout.txt": "fd62f049d830a0072e9e3e1f96037f78d5dd6928233b1eb4d14b37c181ee553d",
+        "historical-base.junit.xml": "8f375336be60f3f52e455409d210b7c4722ef0940aae737ea9fa949f7f8aa36d",
+        "historical-fixed.junit.xml": "0fb45b0324d4b3a7c28c16930e951e16665339b52143df43467134c076b05042"
+      },
+      "repair_patch_sha256": "242dfe8e0d6401f5aa68d766cb9651775af74d32375d54a11371657c8aa3bcef",
+      "test_patch_sha256": "deaff7b67076ed98704a8dce2f025d12198dec4db14e0de119896d25ae99246d",
+      "observed": {
+        "base/FAIL_TO_PASS": {
+          "references": 10,
+          "matched": 10,
+          "unmatched": []
+        },
+        "head/FAIL_TO_PASS": {
+          "references": 10,
+          "matched": 10,
+          "unmatched": []
+        },
+        "base/PASS_TO_PASS": {
+          "references": 253,
+          "matched": 244,
+          "unmatched": [
+            {
+              "source_id": "xarray/tests/test_computation.py::test_polyval[simple-True]",
+              "resolved_class": "xarray/tests/test_computation",
+              "resolved_name": "test_polyval[simple-True]",
+              "resolved_names": [
+                "test_polyval[simple-True]"
+              ],
+              "resolution": "swebench_canonical_group",
+              "expected": "pass",
+              "observed": "fail"
+            },
+            {
+              "source_id": "xarray/tests/test_computation.py::test_polyval[broadcast-x-True]",
+              "resolved_class": "xarray/tests/test_computation",
+              "resolved_name": "test_polyval[broadcast-x-True]",
+              "resolved_names": [
+                "test_polyval[broadcast-x-True]"
+              ],
+              "resolution": "swebench_canonical_group",
+              "expected": "pass",
+              "observed": "fail"
+            },
+            {
+              "source_id": "xarray/tests/test_computation.py::test_polyval[shared-dim-True]",
+              "resolved_class": "xarray/tests/test_computation",
+              "resolved_name": "test_polyval[shared-dim-True]",
+              "resolved_names": [
+                "test_polyval[shared-dim-True]"
+              ],
+              "resolution": "swebench_canonical_group",
+              "expected": "pass",
+              "observed": "fail"
+            },
+            {
+              "source_id": "xarray/tests/test_computation.py::test_polyval[reordered-index-True]",
+              "resolved_class": "xarray/tests/test_computation",
+              "resolved_name": "test_polyval[reordered-index-True]",
+              "resolved_names": [
+                "test_polyval[reordered-index-True]"
+              ],
+              "resolution": "swebench_canonical_group",
+              "expected": "pass",
+              "observed": "fail"
+            },
+            {
+              "source_id": "xarray/tests/test_computation.py::test_polyval[sparse-index-True]",
+              "resolved_class": "xarray/tests/test_computation",
+              "resolved_name": "test_polyval[sparse-index-True]",
+              "resolved_names": [
+                "test_polyval[sparse-index-True]"
+              ],
+              "resolution": "swebench_canonical_group",
+              "expected": "pass",
+              "observed": "fail"
+            },
+            {
+              "source_id": "xarray/tests/test_computation.py::test_polyval[array-dataset-True]",
+              "resolved_class": "xarray/tests/test_computation",
+              "resolved_name": "test_polyval[array-dataset-True]",
+              "resolved_names": [
+                "test_polyval[array-dataset-True]"
+              ],
+              "resolution": "swebench_canonical_group",
+              "expected": "pass",
+              "observed": "fail"
+            },
+            {
+              "source_id": "xarray/tests/test_computation.py::test_polyval[dataset-array-True]",
+              "resolved_class": "xarray/tests/test_computation",
+              "resolved_name": "test_polyval[dataset-array-True]",
+              "resolved_names": [
+                "test_polyval[dataset-array-True]"
+              ],
+              "resolution": "swebench_canonical_group",
+              "expected": "pass",
+              "observed": "fail"
+            },
+            {
+              "source_id": "xarray/tests/test_computation.py::test_polyval[dataset-dataset-True]",
+              "resolved_class": "xarray/tests/test_computation",
+              "resolved_name": "test_polyval[dataset-dataset-True]",
+              "resolved_names": [
+                "test_polyval[dataset-dataset-True]"
+              ],
+              "resolution": "swebench_canonical_group",
+              "expected": "pass",
+              "observed": "fail"
+            },
+            {
+              "source_id": "xarray/tests/test_computation.py::test_polyval[datetime-True]",
+              "resolved_class": "xarray/tests/test_computation",
+              "resolved_name": "test_polyval[datetime-True]",
+              "resolved_names": [
+                "test_polyval[datetime-True]"
+              ],
+              "resolution": "swebench_canonical_group",
+              "expected": "pass",
+              "observed": "fail"
+            }
+          ]
+        },
+        "head/PASS_TO_PASS": {
+          "references": 253,
+          "matched": 253,
+          "unmatched": []
+        }
+      },
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending"
+    }
+  ]
+}

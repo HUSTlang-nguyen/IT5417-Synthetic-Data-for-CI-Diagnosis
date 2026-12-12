@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T02:17:04+07:00",
+  "source_role_lock_sha256": "7da64e4b3ac941e5ab213cdfede1fdbd67d51e920fd7417a20ed88aabdf292da",
+  "repo_roles": {
+    "pydata/xarray": "test"
+  },
+  "selected": [
+    {
+      "source_case_id": "pydata__xarray-7147",
+      "repo": "pydata/xarray",
+      "role": "test",
+      "base_commit": "9f390f50718ee94237084cbc1badb66f9a8083d6",
+      "source_version": "2022.09",
+      "product_files": [
+        "xarray/conventions.py"
+      ],
+      "test_files": [
+        "xarray/tests/test_conventions.py"
+      ],
+      "repair_bytes": 1231,
+      "f2p_count": 1,
+      "p2p_count": 79,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "pydata__xarray-7147-ds2-heldout-measured-iris-r1",
+      "case_sha256": "0bd67af63a987f38d80aab6df7852454a7dd9042192193755c1a51477405365d"
+    }
+  ],
+  "targets": {
+    "real": 1000,
+    "train": 700,
+    "validation": 150,
+    "test": 150
+  },
+  "parent_plan_sha256": "90ad99fb4833e321bd611447092af8268e0441575e5fd961da8d1a328d0f2040",
+  "qualification": "The target test matches, and the only reference mismatch on either side is the Iris roundtrip skipped with requires iris. The pinned upstream test environment declares iris. Add compatible Iris dependencies while preserving Python, NumPy, every source reference and both patch hashes."
+}

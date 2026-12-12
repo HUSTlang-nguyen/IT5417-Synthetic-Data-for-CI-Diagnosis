@@ -1,0 +1,48 @@
+{
+  "reviewed_at": "2026-11-24T13:52:24+07:00",
+  "sample_id": "django__django-16046",
+  "run_id": "reproduce-20261124T064323069077Z",
+  "role": "validation",
+  "input_protocol": {
+    "path": "data-manifests/dataset-v2-input-protocol-v5.json",
+    "sha256": "277eb3b58bcb0278e6c7e45ebcd373ac0e03714155fcc4dd19b827b238a6a0cd"
+  },
+  "assessment": {
+    "run_id": "reproduce-20261124T064323069077Z",
+    "evidence_hashes": {
+      "manifest.json": "63ea0b5e717dddad8348e1f46e1e2e71fe1cbf3b387efc521923cb72e24baaef",
+      "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+      "historical-base.stdout.txt": "22644033b48cede21686218388fd16982564e770707a5b5c965ca7a957cc4f5b",
+      "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical-base.junit.xml": "57d028cb873bfe85b36da4b65c9d577a23b86b27ce5e63f0ef3a407f669a13ad",
+      "historical-fixed.stdout.txt": "93f259d7f672011b2177cb99321cb4a43de8dcd6bf36f6c121c47b670ffd1e22",
+      "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical-fixed.junit.xml": "aabdea6d2a87749b58b49a97cd26a2bfd73c022d2c017494987f357049b8ac32"
+    },
+    "quality": "silver",
+    "disposition": "include",
+    "cause_type": "logic/value",
+    "confidence": "high",
+    "locations": [
+      {
+        "file": "django/utils/numberformat.py",
+        "function": "format"
+      }
+    ],
+    "missing_definitions": [],
+    "mechanism": "Number formatting converts the input to a string and then indexes str_number[0] without checking that it is nonempty. An empty string reaches that index and raises IndexError. Repair handles None/empty input before numeric grouping/sign processing.",
+    "evidence_reason": "Saved test_empty fails with IndexError at django/utils/numberformat.py:71; six original P2P tests pass. The same seven frozen upstream unit nodes all pass fixed under identical Pytest-Django/SQLite setup. Full source/test inventories, original patches, exact unittest-to-Pytest source references, log/JUnit hashes and cleanup verified.",
+    "limitations": "Only seven supplied upstream nodes were executed via Pytest-Django with original SQLite settings, not full Django runtests.py or historical CI. The saved failure proves empty-string indexing; the newly added None guard is in the repair but not a separately observed base failure before the first assertion stops. No DB backend/app compatibility or security claims. Environment/source-ID adaptation did not change the frozen V5 retriever or use diagnostic-model feedback.",
+    "label_source": "code_patch_and_saved_upstream_unit_execution_review",
+    "actor": "unknown",
+    "human_confirmation": "pending",
+    "gold": "pending",
+    "training_eligibility": "pending",
+    "input_leakage_review": "Frozen V5 receives failing log and production source only. Repair/test patch, source issue, recipe proof and reference labels are not retrieval inputs. Stack trace/path/line are legitimate evidence; no automatic exclusion from comments."
+  },
+  "assessment_sha256": "9de4022c4cb207020030ef734bb2af155d90dcae05bc1953f75629ccf2b940f2",
+  "export_directory": ".cache/dataset-v2/records-retrieval-v5/django__django-16046",
+  "manifest_sha256": "8e0ad080e3cc388df16aa985dcf7afa9febe0a4b31eb9b51d3c4ebde6ce6ae5f",
+  "new_silver_exports": 1,
+  "qualification": "Saved evidence read-only causal review; no Docker/source/model rerun for review. Existing validation repo role retained, no generation. Silver/human/gold/training/finalselection states distinct."
+}

@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-11-30T05:07:43+07:00",
+  "source_role_lock_sha256": "7da64e4b3ac941e5ab213cdfede1fdbd67d51e920fd7417a20ed88aabdf292da",
+  "repo_roles": {
+    "django/django": "validation"
+  },
+  "selected": [
+    {
+      "source_case_id": "django__django-16067",
+      "repo": "django/django",
+      "role": "validation",
+      "base_commit": "c11336cd990e155371a5185cf3bd6942cad8d9da",
+      "source_version": "4.2",
+      "product_files": [
+        "django/core/validators.py"
+      ],
+      "test_files": [
+        "tests/validators/tests.py"
+      ],
+      "repair_bytes": 724,
+      "f2p_count": 1,
+      "p2p_count": 13,
+      "case_recipe_status": "not_prepared",
+      "license_status": "requires_pinned_file_evidence",
+      "source_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "case_id": "django__django-16067-ds2-pytest-sqlite-pillow-r1",
+      "case_sha256": "ef3faa3ddcd2b546ca79d82680b835ee51922da3e5f318ed7d54b88cc759218e"
+    }
+  ],
+  "targets": {
+    "real": 1000,
+    "train": 700,
+    "validation": 150,
+    "test": 150
+  },
+  "qualification": "One optional-dependency correction on a validator case. Keep all original test and repair bytes and references.",
+  "parent_plan_sha256": "9cd8383154f9a94fcd595267f8b505e05a2a75a8e6ac519db9f09c826fdc69b6",
+  "environment_corrections": [
+    {
+      "case_id": "django__django-16067-ds2-pytest-sqlite",
+      "run_id": "reproduce-20261129T215416508184Z",
+      "manifest_sha256": "bf607dc64fdb1aa80cfb0fe58dad91a3bc4f011da5d7d03f9a00d85b0bd1c38f",
+      "fixed_junit_sha256": "13016303149fa076a9695b235e3e713f19d1919ce1f01ae7b33accbd447eca6c",
+      "reason": "The fixed tree skips the original fail-to-pass method because a later subtest needs Pillow. Add the existing project pin Pillow 10.0.0 without changing the test set, patches or SQLite settings."
+    }
+  ]
+}

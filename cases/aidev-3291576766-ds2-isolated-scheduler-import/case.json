@@ -1,0 +1,52 @@
+{
+  "case_id": "aidev-3291576766-ds2-isolated-scheduler-import",
+  "source_case_id": "aidev-3291576766",
+  "record_id": 3291576766,
+  "source_kind": "aidev",
+  "dataset": "hao-li/AIDev",
+  "dataset_revision": "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+  "revision": "v5",
+  "table": "all_pull_request",
+  "repo_url": "https://github.com/STAFE-GROUP-AB/2do-developer",
+  "base": "773ba8081b16b83d0dbfa2f9f87791391f7e526c",
+  "head": "e48faed1bd98a08e3ac08b716c8ae3675747a139",
+  "allowed_file": "pyproject.toml",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "local_configuration_check": true,
+  "configuration_recipe": "role_isolated_croniter_import",
+  "frozen_test_files": [],
+  "fail_to_pass": [],
+  "pass_to_pass": [],
+  "test_targets": [
+    "pyproject.toml"
+  ],
+  "test_workdir": "work",
+  "python_image": "python:3.11-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "install_project": false,
+  "dependencies": [],
+  "pytest_plugins": [],
+  "resources": {
+    "memory_mb": 1024,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "repair_patch": ".cache/dataset-v2-source/cases/aidev-3291576766-ds2-isolated-scheduler-import/repair.patch",
+  "repair_patch_sha256": "af89964fd2ffe5aee512d4964b93b04d5aa360fcaa91ad0baf5994d5a320b6f5",
+  "test_patch": ".cache/dataset-v2-source/cases/aidev-3291576766-ds2-isolated-scheduler-import/test.patch",
+  "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_record_sha256": "8925a1cc1a47fd257617064d4cf72200efa7434877d7b3d8d943d04e516ffb84",
+  "configuration_provenance": ".cache/dataset-v2-source/cases/aidev-3291576766-ds2-isolated-scheduler-import/configuration-provenance.json",
+  "configuration_provenance_sha256": "e711ece5cbad4007fd330b9727e8775f69286932fd9a51e9546cc9066d381a86",
+  "historical_hypothesis": "PEP 621 declarations omit croniter required by the unchanged scheduler; setup.py and requirements.txt already list it. Isolated declaration/import probe only.",
+  "actor": "unknown"
+}

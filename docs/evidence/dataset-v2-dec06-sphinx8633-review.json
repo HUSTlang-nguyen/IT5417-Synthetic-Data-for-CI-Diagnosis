@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-06T11:48:24+07:00",
+  "records": [
+    {
+      "sample_id": "sphinx-doc__sphinx-8633",
+      "run_id": "reproduce-20261202T184142690198Z",
+      "role": "train",
+      "repo": "sphinx-doc/sphinx",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        2166,
+        2169
+      ],
+      "patch_sha256": "750560db2ef482d8066a29a8369d63d55e1ccfa011ed768d792c642c6a8fcbd6",
+      "test_patch_sha256": "f2a5bc650bddeac6a82e9c97a2877e9871f3d3647893ddf3c87a1bce3b5a516e",
+      "assessment": {
+        "run_id": "reproduce-20261202T184142690198Z",
+        "evidence_hashes": {
+          "manifest.json": "497e9218b48be38e3a7223c9c13172a46feb6fb3b3c8d0fcbff88ec584fcf666",
+          "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+          "historical-base.stdout.txt": "23f148e6c2d784714a62d1d47230683268fb5c46ba1ec51478fae3202e828824",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "ef2baeddfebeabd6500741e1aaddbec9886943a08605e7f5adae160e5464b42a",
+          "historical-fixed.stdout.txt": "505f7a9ff610f78f16a5f7883a6473f95b52e381a3fc4f20c58e2a48ade5dcca",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "8b8bfe7a8ab7effb64c2334ff411c0a356937d07a1cd01184ed8851949e0abd3"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/ext/autodoc/__init__.py",
+            "function": "NonDataDescriptorMixin.get_doc"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The non-data descriptor path returns an empty list where the documented suppression signal is None. Documenter.add_content adds an empty placeholder for the list and emits autodoc-process-docstring. The repair records descriptor status and returns None on that path so the documenter skips emission.",
+        "evidence_reason": "The target registers a listener that raises if invoked. Base dispatches the event with empty lines and reports ExtensionError, with RuntimeError from the listener. Fixed passes the target and the five original regressions pass in both versions.",
+        "limitations": "The local regression demonstrates unexpected event dispatch. The issue description also mentions other autodoc failures addressed in the larger patch. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

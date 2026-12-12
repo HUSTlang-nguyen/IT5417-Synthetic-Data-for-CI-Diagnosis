@@ -1,0 +1,73 @@
+{
+  "checked_at": "2026-11-29T20:06:14+07:00",
+  "input_protocol": {
+    "path": "data-manifests/dataset-v2-input-protocol-v5.json",
+    "sha256": "277eb3b58bcb0278e6c7e45ebcd373ac0e03714155fcc4dd19b827b238a6a0cd"
+  },
+  "summary": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/eeb50217fc0d414b8fd1f108327889f6-summary.json",
+    "sha256": "d5730b2e0354c7d959d217d1e6ebc809db7a38b564d75967fc2b521f5c7372ab"
+  },
+  "lineage": {
+    "path": "data-manifests/dataset-v2-swe-bench-live-dynaconf1241-dotenv-correction-plan.json",
+    "sha256": "5dbcdd6eb8adfd092be6c69f5146c275849517bf24af0075f49cdca387e79200",
+    "original_run": "reproduce-20261129T125704165993Z",
+    "original_manifest_sha256": "18b524dd687d421ec0fb9340e1c62a5db3368d9dd6a322e74979fccd17008fac"
+  },
+  "records": [
+    {
+      "sample_id": "dynaconf__dynaconf-1241",
+      "run_id": "reproduce-20261129T130335446156Z",
+      "role": "train",
+      "repo": "dynaconf/dynaconf",
+      "disposition": "keep_for_silver_export",
+      "reason": "For comma-delimited @merge values, Merge.__init__ only splits the text. Each item remains an unparsed string, with whitespace in subsequent tokens. The fixed loop sends each token through parse_conf_data with TOML parsing, yielding integer 7 rather than string 7 while preserving explicit quoted string inputs.",
+      "evidence_hashes": {
+        "manifest.json": "03a2f3b0f2ceaebb8fade9a670dc6b5b9b26f0ec712e5f3cf8c309e3a182b011",
+        "license-evidence.json": "f774630484f7e64e929b7fe4216a69a54f263b6818a2029e70a43b567694d7d4",
+        "historical-base.stdout.txt": "9a02abb635d0ae3231a213f8764b68a8668ff7c9ed66a883363dfac612ad232a",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "00766ca5afbbcabea5fe68c6d6466975a3f13a40b607ea29755e4fb71060e959",
+        "historical-fixed.stdout.txt": "c3fe70857e55d6e89b79b00553c195cc7de0a1906b6aaa482a5d557246909a79",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "1ad2ea9331ce65928fb3cb6dc44d7ba53d3ae4057efafeeca102df998549ab3d"
+      },
+      "assessment": {
+        "run_id": "reproduce-20261129T130335446156Z",
+        "evidence_hashes": {
+          "manifest.json": "03a2f3b0f2ceaebb8fade9a670dc6b5b9b26f0ec712e5f3cf8c309e3a182b011",
+          "license-evidence.json": "f774630484f7e64e929b7fe4216a69a54f263b6818a2029e70a43b567694d7d4",
+          "historical-base.stdout.txt": "9a02abb635d0ae3231a213f8764b68a8668ff7c9ed66a883363dfac612ad232a",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "00766ca5afbbcabea5fe68c6d6466975a3f13a40b607ea29755e4fb71060e959",
+          "historical-fixed.stdout.txt": "c3fe70857e55d6e89b79b00553c195cc7de0a1906b6aaa482a5d557246909a79",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "1ad2ea9331ce65928fb3cb6dc44d7ba53d3ae4057efafeeca102df998549ab3d"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "dynaconf/utils/parse_conf.py",
+            "function": "Merge.__init__"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "For comma-delimited @merge values, Merge.__init__ only splits the text. Each item remains an unparsed string, with whitespace in subsequent tokens. The fixed loop sends each token through parse_conf_data with TOML parsing, yielding integer 7 rather than string 7 while preserving explicit quoted string inputs.",
+        "evidence_reason": "Same 28 original test nodes. The base assertion compares string 7 with integer 7, fixed passes, and all 27 original PASS_TO_PASS nodes pass on both sides. Both trees use the same pinned tests/.env bytes.",
+        "limitations": "Local reconstruction using the pinned environment correction. Original CI, fault author and any benchmark performance remain unverified.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "human_confirmation": "pending",
+        "gold": "pending",
+        "training_eligibility": "pending"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "case_id": "django__django-15790-ds2-pytest-sqlite-docstrings",
+  "source_case_id": "django__django-15790",
+  "record_id": "django__django-15790",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "c627226d05dd52aef59447dcfb29cec2c2b11b8a",
+  "head": "base+repair:a65603185800ad90c357cc17c5e6c9f9f03cb9d6cb82dd1830139721b8cdc33c",
+  "allowed_file": "django/core/checks/templates.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "test_targets": [
+    "tests/check_framework/test_templates.py::CheckTemplateSettingsAppDirsTest::test_app_dirs_and_loaders",
+    "tests/check_framework/test_templates.py::CheckTemplateSettingsAppDirsTest::test_app_dirs_removed",
+    "tests/check_framework/test_templates.py::CheckTemplateSettingsAppDirsTest::test_loaders_removed",
+    "tests/check_framework/test_templates.py::CheckTemplateStringIfInvalidTest::test_string_if_invalid_both_are_strings",
+    "tests/check_framework/test_templates.py::CheckTemplateStringIfInvalidTest::test_string_if_invalid_first_is_string",
+    "tests/check_framework/test_templates.py::CheckTemplateStringIfInvalidTest::test_string_if_invalid_not_specified",
+    "tests/check_framework/test_templates.py::CheckTemplateStringIfInvalidTest::test_string_if_invalid_not_string",
+    "tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_same_library_in_installed_apps_libraries",
+    "tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_with_different_library_name",
+    "tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_with_different_name",
+    "tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_with_same_library_name",
+    "tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_with_same_library_name_and_module_name",
+    "tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_with_same_name"
+  ],
+  "frozen_test_files": [
+    "tests/check_framework/test_templates.py"
+  ],
+  "fail_to_pass": [
+    "test_template_tags_same_library_in_installed_apps_libraries (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)"
+  ],
+  "pass_to_pass": [
+    "Error if template loaders are specified and APP_DIRS is True.",
+    "test_app_dirs_removed (check_framework.test_templates.CheckTemplateSettingsAppDirsTest)",
+    "test_loaders_removed (check_framework.test_templates.CheckTemplateSettingsAppDirsTest)",
+    "test_string_if_invalid_both_are_strings (check_framework.test_templates.CheckTemplateStringIfInvalidTest)",
+    "test_string_if_invalid_first_is_string (check_framework.test_templates.CheckTemplateStringIfInvalidTest)",
+    "test_string_if_invalid_not_specified (check_framework.test_templates.CheckTemplateStringIfInvalidTest)",
+    "test_string_if_invalid_not_string (check_framework.test_templates.CheckTemplateStringIfInvalidTest)",
+    "test_template_tags_with_different_library_name (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)",
+    "test_template_tags_with_different_name (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)",
+    "test_template_tags_with_same_library_name (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)",
+    "test_template_tags_with_same_library_name_and_module_name (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)",
+    "test_template_tags_with_same_name (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "django_sqlite": true,
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-15790-ds2-pytest-sqlite-docstrings/repair.patch",
+  "repair_patch_sha256": "a65603185800ad90c357cc17c5e6c9f9f03cb9d6cb82dd1830139721b8cdc33c",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-15790-ds2-pytest-sqlite-docstrings/test.patch",
+  "test_patch_sha256": "965e61ca051d3b6e3bc525006120006081c29842796f9ad32bb5b2ad6b4cae46",
+  "source_record_sha256": "216175838fd31d9e07bb8a91a8fb9093fbf2c37de6d4e6742c680ac5b30cb0f6",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "test_workdir": "work",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Confirm the original exact references, including unique unittest short descriptions on frozen source tests.",
+  "actor": "unknown",
+  "recipe_basis": {
+    "source_receipt": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-django4-unittest-identity-source-proof/checkpoint.json",
+      "sha256": "b95ddf2efed6d0e3f4b2622807cacc010bb48056a0f99ad23ac6d8e8f5da6773",
+      "proved": 4
+    },
+    "template_run_id": "reproduce-20261201T180949291830Z",
+    "template_manifest_sha256": "cd41b4ff93bb152ac42347e9c68951fbe8e6f040a0866df94f31ede55b9aa7df",
+    "tests_after_patch": {
+      "tests/check_framework/test_templates.py": "002a18530cdeb385784616e99d19fa1c684edaef6bb765528bf5e32b3a0a4aa4"
+    }
+  },
+  "django_test_descriptions": {
+    "Error if template loaders are specified and APP_DIRS is True.": "tests/check_framework/test_templates.py::CheckTemplateSettingsAppDirsTest::test_app_dirs_and_loaders"
+  }
+}

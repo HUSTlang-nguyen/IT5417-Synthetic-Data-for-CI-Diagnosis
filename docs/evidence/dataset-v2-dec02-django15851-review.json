@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-02T01:14:38+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-15851",
+      "run_id": "reproduce-20261201T180949291830Z",
+      "role": "validation",
+      "repo": "django/django",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        35,
+        36,
+        37
+      ],
+      "patch_sha256": "d23e1d4544ee70e3e7e9773d80632826d9bd3da37f5e23a2b9570826fa7023c5",
+      "test_patch_sha256": "95470180dc5529e89656dd0394338e8ed4aeb0a48a5613c4522dc15abdfd1293",
+      "assessment": {
+        "run_id": "reproduce-20261201T180949291830Z",
+        "evidence_hashes": {
+          "manifest.json": "cd41b4ff93bb152ac42347e9c68951fbe8e6f040a0866df94f31ede55b9aa7df",
+          "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+          "historical-base.stdout.txt": "626bc22ee2713319a291ef501b6277c4008d3d3ce981dce11889a35db53f419c",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "6d2ec69b753e0a7efcb96b67fbea2043a97086241aae894a7b3da93acea4aede",
+          "historical-fixed.stdout.txt": "e6dfa283819176d920462c1691f77215d496d25c82fd4607a67e8f256bc7d8a0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "a3c2eae9a69493a4719a77bf543695f652799b78887ba4dcca90c8f5845d766f"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/backends/postgresql/client.py",
+            "function": "DatabaseClient.settings_to_cmd_args_env"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The command builder appends the database name before caller options. The generated psql argument order leaves options after the positional database name. Moving the extension before the name restores the expected argument list.",
+        "evidence_reason": "The saved assertion at tests/dbshell/test_postgresql.py:155 shows psql, dbname, --help instead of psql, --help, dbname on base. The same test passes after repair and all eight regressions pass on both sides.",
+        "limitations": "The local evidence verifies argument construction with the upstream unit tests. It does not execute psql against a server. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

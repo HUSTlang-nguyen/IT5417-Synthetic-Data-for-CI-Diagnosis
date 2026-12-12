@@ -15,7 +15,7 @@
 - 48giờ thực thi máy cộng dồn: download/build/reproduction/generation/verification/audit, không tính viết code, đọc review hay chờ người dùng. Không reset budget v1.
 - Sàng lọc tối đa5000source identities, thử tối đa2000case mới, tối đa3000request7B mới. Không replay unknown. Tối đa một profile môi trường hiệu chỉnh có lý do/case.
 - Docker và7B tuần tự, metadata/download độc lập tối đa2tác vụ. Build1200s/test300s/model180s. Baseline pass → ba fail ổn định → restoration pass; candidate chỉ chạy Docker cô lập.
-- Không bắt đầu stage mới khi hết giờ, ổ artifact/Docker còn dưới40GiB hoặc artifact tăng100GiB so với baseline. Không tự prune/xóa cache/raw.
+- Không bắt đầu stage mới khi hết giờ, ổ artifact/Docker còn dưới 20 GiB hoặc artifact tăng100GiB so với baseline. Không tự prune/xóa cache/raw.
 - Không gọi3B, train, chạy nhiều training seed, chấm model trên test hay sửa kết quả v1. Đợt train sau ưu tiên seed5417, kế hoạch riêng.
 
 ## Các mốc theo thứ tự
@@ -50,5 +50,6 @@
 - A1 done: portable v1.1 đã publish codex, kiểm tra archive/relocation và hash lock gốc.
 - B done trong phạm vi calibration: review50real/30synthetic development; khóa input v3 từ train-only calibration trước held-out causal review; bổ sung v4 từ51train với source snapshot/hash riêng trước review syntax held-out mới. V3 và export cũ giữ nguyên; coverage không phải accuracy. Nhãn vẫn silver.
 - C doing: source-role lock đã ghim; sàng lọc/tái hiện, review và mở rộng các repo/class còn thiếu. Worker và số liệu hiện tại tại [snapshot](../data-manifests/dataset-v2-status.json).
+- Thu thập real chạy nền bằng [worker Windows](demo-runbook.md#thu-thập-real-v2-trong-phiên-windows), dùng một worker sau phép đo Sphinx. Đã audit hết 147 nguồn v1 train đã ghim và xuất Dynaconf sau hiệu chỉnh. Kho có 275 prototype V5, gồm 250 train, 10 validation và 15 test. Mở rộng nguồn SWE-bench-Live cho train và dự phòng held-out, theo từng repo. Giữ thứ tự và tham chiếu đã khóa cho validation/test.
 - D todo: chốt train seeds/quota rồi sinh, kiểm chứng và curate synthetic theo ngân sách đã duyệt.
 - E todo: đủ toàn bộ cổng mới khóa/audit/export v2, kiểm tra phục hồi và publish; không giảm mục tiêu để gọi hoàn tất.

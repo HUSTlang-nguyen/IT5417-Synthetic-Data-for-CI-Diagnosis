@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-02T08:39:28+07:00",
+  "records": [
+    {
+      "sample_id": "django__django-15863",
+      "run_id": "reproduce-20261202T013508528157Z",
+      "role": "validation",
+      "repo": "django/django",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        152,
+        153,
+        156
+      ],
+      "patch_sha256": "4365d72ea378ade486b73aa06016bee46cd0c3ed122a34404ce4d66fc4c6a1e2",
+      "test_patch_sha256": "bc4d2fb542281042679a69cc02a7cc34095f8fd7f6d5ea9cd93c83d010717646",
+      "assessment": {
+        "run_id": "reproduce-20261202T013508528157Z",
+        "evidence_hashes": {
+          "manifest.json": "61b80027a52b14d4d1450146519a134cfeb40203e504ca2b4694cda14d8588db",
+          "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+          "historical-base.stdout.txt": "9c97aee075b2987097c08ba0a45b1932418aa92c03de3501c2b100d9adf7884b",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "a273bf0522fedad13c3799a7f14c8734f55d8eb2927cbe6d31cede7e25cd0f81",
+          "historical-fixed.stdout.txt": "a5e6d2f34f1f33c594274b64db75989fba13e819f4eddd9218ece67f3c1fccdd",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "e47869df6b994ef21849446c5f31f534f3c2937d5a4f2f736350f688d202790a"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/template/defaultfilters.py",
+            "function": "floatformat"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "For Decimal inputs, repr produces a string such as Decimal('123456.123456789012345678901'). Decimal cannot parse this wrapper, so floatformat falls back via binary float and loses decimal digits. The repair uses str, which gives Decimal the numeric text directly.",
+        "evidence_reason": "The base fails the exact floatformat precision test with 123456.123456789000000000000 instead of 123456.123456789012345678901. The fixed revision passes that test, and all nine regression references pass on both revisions.",
+        "limitations": "The run used a pinned SQLite/Pytest recipe with the Nose compatibility plugin disabled in both revisions to avoid misidentifying a test helper as a fixture. These are local results. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

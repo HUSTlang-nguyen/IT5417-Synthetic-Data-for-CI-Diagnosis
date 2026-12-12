@@ -1,0 +1,60 @@
+{
+  "case_id": "aidev-4139291568-ds2-backend-hatchling",
+  "source_case_id": "aidev-4139291568",
+  "record_id": 4139291568,
+  "source_kind": "aidev",
+  "dataset": "hao-li/AIDev",
+  "dataset_revision": "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+  "revision": "v5",
+  "table": "all_pull_request",
+  "repo_url": "https://github.com/CesarManzoCode/HiperForge",
+  "pr_url": "https://github.com/CesarManzoCode/HiperForge/pull/1",
+  "base": "1a4de020da1e402f43d5e8a4a94d43d8fdaf0ee0",
+  "head": "0c5890de327dd2d4c55ea756bf1792857c166d0c",
+  "allowed_file": "pyproject.toml",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "test",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "local_configuration_check": true,
+  "test_targets": [
+    "pyproject.toml"
+  ],
+  "frozen_test_files": [],
+  "fail_to_pass": [],
+  "pass_to_pass": [],
+  "source_id_matching": "exact",
+  "repair_patch": ".cache/dataset-v2-source/cases/aidev-4139291568-ds2-backend-hatchling/repair.patch",
+  "repair_patch_sha256": "a2149995ecd3a09809c9d74023b4c20b360397aaba4849d66833e3494457a585",
+  "test_patch": ".cache/dataset-v2-source/cases/aidev-4139291568-ds2-backend-hatchling/test.patch",
+  "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_record_sha256": "acb95c131610bd014cb6a3e6812a2a128b627a1956dd8597b19b40b679a2921b",
+  "configuration_provenance": ".cache/dataset-v2-source/cases/aidev-4139291568-ds2-backend-hatchling/configuration-provenance.json",
+  "configuration_provenance_sha256": "22df23cc354c4854e315f2fefedebdec8bad4205d268b54c809360e91abe71b1",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "hatchling==1.26.3",
+    "packaging==24.2",
+    "pathspec==0.12.1",
+    "pluggy==1.5.0",
+    "trove-classifiers==2024.10.21.16"
+  ],
+  "pytest_plugins": [],
+  "install_project": false,
+  "test_workdir": "work",
+  "python_paths": [
+    "."
+  ],
+  "resources": {
+    "memory_mb": 1024,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Base contains a duplicate TOML key. The repaired pyproject may parse and resolve its Hatchling backend under the identical isolated bootstrap. No build, upstream test, historical CI or generator claim.",
+  "actor": "unknown",
+  "provenance_warning": "PR author identifies repair authorship, not who introduced the original fault."
+}

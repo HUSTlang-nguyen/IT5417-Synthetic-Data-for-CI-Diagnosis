@@ -1,0 +1,91 @@
+{
+  "case_id": "django__django-16067-ds2-pytest-sqlite",
+  "source_case_id": "django__django-16067",
+  "record_id": "django__django-16067",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "c11336cd990e155371a5185cf3bd6942cad8d9da",
+  "head": "base+repair:c4de91d45f242979db5d2386356e05f31da3aff455164e9ae47842f81e885626",
+  "allowed_file": "django/core/validators.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "test_targets": [
+    "tests/validators/tests.py::TestValidatorEquality::test_basic_equality",
+    "tests/validators/tests.py::TestValidatorEquality::test_decimal_equality",
+    "tests/validators/tests.py::TestValidatorEquality::test_email_equality",
+    "tests/validators/tests.py::TestValidatorEquality::test_file_extension_equality",
+    "tests/validators/tests.py::TestValidatorEquality::test_prohibit_null_characters_validator_equality",
+    "tests/validators/tests.py::TestValidatorEquality::test_regex_equality",
+    "tests/validators/tests.py::TestValidatorEquality::test_regex_equality_blank",
+    "tests/validators/tests.py::TestValidatorEquality::test_regex_equality_nocache",
+    "tests/validators/tests.py::TestValidators::test_max_length_validator_message",
+    "tests/validators/tests.py::TestValidators::test_message_dict",
+    "tests/validators/tests.py::TestValidators::test_message_list",
+    "tests/validators/tests.py::TestValidators::test_regex_validator_flags",
+    "tests/validators/tests.py::TestValidators::test_single_message",
+    "tests/validators/tests.py::TestValidators::test_validators"
+  ],
+  "frozen_test_files": [
+    "tests/validators/tests.py"
+  ],
+  "fail_to_pass": [
+    "test_validators (validators.tests.TestValidators)"
+  ],
+  "pass_to_pass": [
+    "test_basic_equality (validators.tests.TestValidatorEquality)",
+    "test_decimal_equality (validators.tests.TestValidatorEquality)",
+    "test_email_equality (validators.tests.TestValidatorEquality)",
+    "test_file_extension_equality (validators.tests.TestValidatorEquality)",
+    "test_prohibit_null_characters_validator_equality (validators.tests.TestValidatorEquality)",
+    "test_regex_equality (validators.tests.TestValidatorEquality)",
+    "test_regex_equality_blank (validators.tests.TestValidatorEquality)",
+    "test_regex_equality_nocache (validators.tests.TestValidatorEquality)",
+    "test_max_length_validator_message (validators.tests.TestValidators)",
+    "test_message_dict (validators.tests.TestValidators)",
+    "test_message_list (validators.tests.TestValidators)",
+    "test_regex_validator_flags (validators.tests.TestValidators)",
+    "test_single_message (validators.tests.TestValidators)"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "django_sqlite": true,
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-16067-ds2-pytest-sqlite/repair.patch",
+  "repair_patch_sha256": "c4de91d45f242979db5d2386356e05f31da3aff455164e9ae47842f81e885626",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-16067-ds2-pytest-sqlite/test.patch",
+  "test_patch_sha256": "4cbdd7a0321229910672bf053539627a9d6ef2456d37718b669993524b986780",
+  "source_record_sha256": "59c98d862ce96b46632219ac7c59d26de5e9d279354f4b9bcdefbe9dd826b368",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "test_workdir": "work",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Run same immutable upstream Django unittest nodes through Pytest-Django with original SQLite test settings; compare every supplied F2P/P2P. Not complete Django runtests.py or historical CI logs; no source cause label before execution.",
+  "actor": "unknown",
+  "recipe_template_case_id": "django__django-16046-ds2-pytest-sqlite",
+  "recipe_template_case_sha256": "51f7aec876c596a6d7a575a1f9d8002ff7b2971f2c6dee26d09002f0209c3661",
+  "recipe_template_passing_run": "reproduce-20261124T064323069077Z"
+}

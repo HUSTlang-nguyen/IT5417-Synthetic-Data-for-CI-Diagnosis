@@ -16,6 +16,272 @@ Trạng thái: `todo` / `doing` / `waiting_user` / `blocked` / `done` / `deferre
 
 ## Điểm tiếp tục hiện tại
 
+- **12/12/2026 — hoàn tất lô hai profile, kho 372 V5:** thêm hai train syntax; kho 291/40/41, trần repo 286/40/41 trước lọc trùng. 574 profile kết thúc, 537 nguồn, 298 strict, unknown 1. 97/97 kiểm thử liên quan đạt. Lô đã kết thúc; gold/training eligibility chưa duyệt. **Tiếp theo:** tiếp tục nguồn cho split/lớp còn thiếu sau checkpoint Git, không chạy lại profile đã xong. [Bàn giao](evidence/dataset-v2-dec12-batch-handoff.json).
+
+- **11/12/2026 — hai profile syntax mới chuẩn bị chạy:** fresh-next40 sàng lọc 40, có 28 cần rà, 5 patch lớn, 7 HTTP. Hai repo MIT đủ provenance cho compile-only; Sims4ModSorter giữ ngoài do chưa có kiểm family CC0 trong recipe. 2do archive lỗi đường dẫn commit trước build, không xuất. **Tiếp theo:** theo đúng lô hai compile và đọc verdict trước rà V5. [Plan](../data-manifests/dataset-v2-dec11-aidev-next40-syntax3-syntax-plan.json).
+
+- **11/12/2026 — sửa fixture Git Windows:** 50/50 kiểm multicase đạt; staging ngắn cùng ổ context, không chạy lại thí nghiệm. Kho giữ 370. **Tiếp theo:** kiểm nguồn và import bị thiếu của 2do 3291576766 trước cấp profile. [Kiểm tra](evidence/dataset-v2-dec11-git-fixture-longpath-check.json).
+
+- **11/12/2026 — kho 370 V5:** MT5 hiệu chỉnh đạt và xuất 1 train syntax. Kho 289/40/41, trần repo 284/40/41. **Tiếp theo:** xử lý fixture cwd dài Windows trong runner, sau đó chọn hồ sơ fresh40 còn lại. [Review MT5](evidence/dataset-v2-dec11-mt5-review.json).
+
+- **11/12/2026 — hiệu chỉnh MT5 đang khởi chạy:** Git archive có thể giữ pointer LFS bằng cờ từng lệnh, giới hạn đúng profile compile MT5. **Tiếp theo:** theo verdict và rà hash. Kiểm runner 49/50 đạt, một fixture Git cũ lỗi khởi tạo. [Plan hiệu chỉnh](../data-manifests/dataset-v2-dec11-mt5-lfs-correction-plan.json).
+
+- **11/12/2026 — MT5 archive lỗi LFS:** profile dừng trước build do checkpoints/.gitkeep trả 404. Kho giữ 369. **Tiếp theo:** kiểm khả năng giữ nguyên pointer LFS cho compile-only bằng hiệu chỉnh khai báo rõ, hoặc chọn nguồn fresh40 tiếp theo nếu chưa đủ bằng chứng. [Review lỗi môi trường](evidence/dataset-v2-dec11-mt5-lfs-review.json).
+
+- **11/12/2026 — MT5 đủ nguồn, ChEMBL giữ ngoài:** một profile compile MT5 đã ghim; ChEMBL thiếu license tại base. **Tiếp theo:** đọc kết quả MT5 và xuất sau khi kiểm compiler log/hash. Kho 369. [Chuẩn bị](evidence/dataset-v2-dec11-aidev-mt5-chembl-syntax-preparation.json).
+
+- **11/12/2026 — kho 369 V5:** calServer thêm 1 train syntax. Fresh40 kết thúc 40 nguồn, 23 cần kiểm tiếp, 11 patch lớn và 6 lỗi HTTP. **Tiếp theo:** xác minh nguồn MT5 3443687192 và ChEMBL 3476595634 có patch Python nhỏ. [Review calServer](evidence/dataset-v2-dec11-calserver-review.json).
+
+- **11/12/2026 — calServer qua kiểm nguồn:** chuẩn bị 1 profile train compile-only, exact commit và giấy phép đã ghim. Lô fresh40 có 40 ID và không trùng 12 ID cũ. **Tiếp theo:** theo worker calServer, đọc tổng kết metadata khi kết thúc. Kho giữ 368. [Plan](../data-manifests/dataset-v2-dec11-aidev-calserver-syntax-plan.json).
+
+- **11/12/2026 — LPM giữ chờ môi trường có bằng chứng:** shim config có sẵn trong layout cài đặt, chưa chứng minh lỗi ở layout gốc. **Tiếp theo:** theo metadata fresh40 PID 20552, bộ lọc đã bao gồm tên biên nhận dec11. Kho giữ 368. [Review LPM](evidence/dataset-v2-dec11-lpm-layout-review.json).
+
+- **11/12/2026 — kho 368 V5:** nomadcast thêm 1 train API/type, lỗi find_spec với parent vắng chuyển fail sang pass. Kho 287/40/41, trần repo 282/40/41 trước lọc trùng. **Tiếp theo:** đánh giá test import LPM dưới layout cài đặt thực, kiểm tránh lỗi do runner thiếu đường dẫn. [Review](evidence/dataset-v2-dec11-nomadcast-probe-review.json).
+
+- **11/12/2026 — nomadcast đang chuẩn bị thực thi:** hồi quy local gọi production method để kiểm ModuleNotFoundError khi parent tùy chọn vắng. **Tiếp theo:** đọc lô Docker và rà evidence trước xuất. [Plan](../data-manifests/dataset-v2-dec11-nomadcast-probe-bound-train-plan.json).
+
+- **11/12/2026 — hai nguồn import đã ghim:** nomadcast và LPM khớp exact diff một file và license gốc. Cả hai có test upstream. **Tiếp theo:** đọc test_daemon/test_app_install của nomadcast và xác minh đường import để chuẩn bị recipe gốc. Kho giữ 367. [Review nguồn](evidence/dataset-v2-dec11-import-source-review.json).
+
+- **11/12/2026 — sàng lọc train 12/12:** tám hồ sơ cần kiểm tiếp, bốn lỗi HTTP. Case video 3768096523 thiếu giấy phép ở commit gốc, giữ ngoài trước Docker. **Tiếp theo:** đọc metadata nomadcast 3854985534 và LPM 3789555756 từ tiến trình ẩn 20948, kiểm khả năng tái hiện import. Kho giữ 367. [Review nguồn video](evidence/dataset-v2-dec11-video-source-review.json).
+
+- **11/12/2026 — kho 367 V5:** DSA thêm 1 train dependency/configuration, import gốc fail và fixed pass. Kho 286/40/41, trần repo 281/40/41 trước lọc trùng. **Tiếp theo:** đọc kết quả screen train tối đa 12 case mới từ metadata AIDev đã ghim. [Review DSA](evidence/dataset-v2-dec11-dsa-prettytable-review.json).
+
+- **11/12/2026 — DSA đang chạy:** đã xác minh đồ thị Linux 72 package ở gốc, 74 ở bản sửa. Hai package bổ sung là prettytable và wcwidth. Worker ẩn kiểm chính lệnh import của analyzer trong hai môi trường cô lập. **Tiếp theo:** đọc kết quả và audit hash nếu đạt. [Biên nhận Linux](evidence/dataset-v2-dec11-dsa-linux-resolution.json).
+
+- **11/12/2026 — kho 366 V5:** lô Mesa sau khi ghim fixture đạt 3/3 và xuất ba case test. Kho 285/40/41; trần repo 280/40/41 trước lọc trùng. **Tiếp theo:** kiểm DSA 3908146518 lớp dependency/configuration trên Linux, dựa trên chênh lệch metadata và import đã chứng minh trong nguồn. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **11/12/2026 — kho 364 V5:** Mesa 2523 khớp 1 F2P và 238 P2P khi nạp pytest-mock. Xuất 1 test, hash khớp. Kho 285/40/39, gold và quyền train pending. **Tiếp theo:** theo hai hồ sơ Mesa 2463/2632 trong cùng worker, rà log và đóng tổng kết lô. [Review Mesa](evidence/dataset-v2-dec11-mesa2523-review.json).
+
+- **11/12/2026 — lô Mesa ba hồ sơ:** lượt 2523 ban đầu có 1 F2P khớp. Một P2P thiếu fixture mocker trên cả hai revision. Đã mở một lần hiệu chỉnh 2523 và hai hồ sơ Mesa mới có sẵn plugin. **Tiếp theo:** theo đúng job 2bf710e048ef4b9c89d29d7a215cd303 và đọc biên nhận resolver DSA. [Plan Mesa](../data-manifests/dataset-v2-dec11-mesa-three-pytest-mock-test-plan.json).
+
+- **11/12/2026 — real v2 đang chạy Mesa:** đã mở worker cho case 2523, vai trò test. 2463 và 2632 đã xác minh commit/giấy phép. **Tiếp theo:** đối chiếu kết quả 2523 và ghim lô tiếp theo theo bằng chứng môi trường. [Plan 2523](../data-manifests/dataset-v2-dec09-mesa2523-test-plan.json).
+
+- **09/12/2026 — xarray 6548 giữ ngoài V5:** đủ 10 F2P và 253 test pass phía fixed, chín tham chiếu P2P phía base vẫn fail khi bật Dask. Kho giữ 363. **Tiếp theo:** kiểm biên nhận commit và giấy phép từ mesa/mesa. GitHub xác nhận hai PR đã merge cùng ID repo 24245737, bộ nguồn vẫn giữ định danh projectmesa__mesa và vai trò test. [Review](evidence/dataset-v2-dec09-xarray6548-review.json).
+
+- **09/12/2026 — kho 363 V5:** xuất thêm validation openapi-mock 4168644557. Base lỗi formatter và fixed pass với cùng phiên bản, raw log không có patch. V5 hiện bỏ sót file TOML. Kho 285/40/38, gold và quyền train pending. **Tiếp theo:** theo worker xarray 6548 và rà tất cả tham chiếu khi lô kết thúc. [Review](evidence/dataset-v2-dec09-openapi-formatter-review.json).
+
+- **09/12/2026 — formatter và syntax:** đã ghim openapi-mock 4168644557 để so hai TOML trong Docker. Hai hồ sơ syntax đã xác minh commit nhưng chưa có giấy phép ở bản gốc nên giữ ngoài. **Tiếp theo:** đọc kết quả formatter, đối chiếu đầu vào V5 và vận hành kế tiếp với xarray 6548. [Plan formatter](../data-manifests/dataset-v2-dec09-openapi-formatter-validation-plan.json).
+
+- **09/12/2026 — kho 362 V5:** thêm xarray 6938 vào test sau lượt hiệu chỉnh Windows, 1 F2P và 430 P2P khớp. Kho 285/39/38, trần theo repo 280/39/38 trước rà trùng. Gold, xác nhận và quyền train pending. **Tiếp theo:** kiểm pyproject-fmt 2.20.0 theo cấu hình CI của openapi-mock trên hai revision đã xác minh. [Review xarray](evidence/dataset-v2-dec09-xarray6938-review.json) · [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **09/12/2026 — xarray 6938 thử hiệu chỉnh:** lệnh Windows 38.248 ký tự dừng trước Pytest. Worker ẩn chạy lần hiệu chỉnh duy nhất với selector theo hàm và giữ nguyên 431 định danh để chấm. **Tiếp theo:** đọc tổng kết và rà bản sao IndexVariable nếu đạt, rồi kiểm biên nhận nguồn AIDev 4168644557/3164784768. [Biên nhận](evidence/dataset-v2-dec09-xarray6938-command-review.json).
+
+- **09/12/2026 — Flask 4045 giữ ngoài V5:** tái hiện đạt cả hai F2P và 50 P2P. Test mục tiêu thay contract tên blueprint và loại exception, chưa chứng minh lỗi tra cứu tuyến. Kho 361 V5. **Tiếp theo:** chạy xarray 6938 với 431 tham chiếu đã ghim, rà bản sao khi có evidence. [Review Flask](evidence/dataset-v2-dec09-flask4045-review.json).
+
+- **09/12/2026 — kho 361 V5:** thêm ParseHealthLog vào validation bằng lỗi import Linux gốc, 1/1 strict và 1 V5. Nhãn và tuyển chọn cuối pending. **Tiếp theo:** chọn nguồn dependency hoặc syntax đã xác minh giấy phép ở commit gốc. CodeBot và PV Predictions giữ ngoài. [Review ParseHealthLog](evidence/dataset-v2-dec09-parsehealthlog-review.json).
+
+- **09/12/2026 — Capsule đạt kiểm chứng, chưa xuất V5:** 1/1 tái hiện import thiếu FastAPI trên Linux, 0 V5 vì harness ghi sẵn file nguyên nhân trong stdout. Hai nguồn dependency validation khác đang được xác minh. **Tiếp theo:** đọc biên nhận nguồn, kiểm yêu cầu runtime và giữ input không chứa gợi ý vị trí do harness thêm. [Review](evidence/dataset-v2-dec09-capsule-import-review.json).
+
+- **09/12/2026 — kho 360 V5:** bổ sung xarray 6394 (test) và Django 15744 (validation). Trên 3 profile của 2 nguồn, 2 lượt tái hiện đạt và đủ điều kiện xuất ứng viên. Tuyển chọn, nhãn gold và quyền train đang chờ. **Tiếp theo:** kiểm chứng Capsule 3126899461 trên Linux với dependency tách riêng theo revision. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **09/12/2026 — real v2 chạy tiếp, kho 359 V5:** xarray 6394 thêm 1 test. Capsule 3126899461 qua đối chiếu metadata, chờ recipe Linux tách dependency theo revision. Django 15744 đã qua khâu ghim tham chiếu và đang chạy. **Tiếp theo:** rà Django rồi kiểm chứng runtime case dependency. [Review xarray](evidence/dataset-v2-dec09-xarray6394-review.json) · [Metadata Capsule](evidence/dataset-v2-dec09-capsule-resolver-review.json).
+
+- **09/12/2026 — hoàn tất dọn 30,16 GiB:** 504 context đã đóng được chuyển sang D, giữ đường dẫn gốc và hash của 358 mẫu. C còn khoảng 48,03 GiB, D còn 55,69 GiB. Goal vẫn paused. **Tiếp theo:** xác minh AIDev 3126899461 khi tiếp tục thu thập. [Biên nhận](evidence/dataset-v2-dec09-cleanup.json).
+
+- **08/12/2026 — thử lưu bằng chứng trên D:** ba V5 đọc được từ Git clone sạch khi Docker tắt. Prerequisite để dọn đã được xác nhận bằng trình đọc evidence cho ba hồ sơ. Bản gốc của manifest giữ nguyên đường dẫn qua junction. Goal paused, kho 358 ứng viên. **Tiếp theo:** xác nhận dung lượng qua cổng trước khi mở lại thu thập. [Biên nhận](evidence/dataset-v2-dec08-retention-pilot.json).
+
+- **06/12/2026 — chốt xarray 6400:** 1/1 khớp test tham chiếu, 0 V5 vì test đo tùy chọn hiển thị được thêm, không đo hồi quy hiệu năng HTML nêu trong issue. Kho giữ 358 V5. **Tiếp theo:** xác minh dependency hai phía của AIDev 3126899461 trước khi cấp lượt held-out. [Review](evidence/dataset-v2-dec06-xarray6400-review.json).
+
+- **06/12/2026 — dọn 107 image Docker, kho 358 V5:** Docker giảm 7,49 GB image, Windows chưa thu hồi dung lượng vì VHDX chưa co. Đã kiểm hash 357 V5 cũ và ledger, xuất thêm Sphinx 8729. Kho có 285 train, 37 validation, 36 test, trần theo repo 280/37/36 trước rà trùng và tuyển chọn. **Tiếp theo:** theo lô test xarray 6400 và rà bằng chứng sau thực thi. [Snapshot](../data-manifests/dataset-v2-status.json) · [Rà Sphinx](evidence/dataset-v2-dec06-sphinx8729-review.json).
+
+- **06/12/2026 — dọn tệp tạm, kho 357 V5:** thêm 2 mẫu Sphinx và 1 mẫu Twine, tổng 284 train, 37 validation, 36 test. Có tối đa 279/37/36 mẫu theo trần repo trước rà trùng và tuyển chọn. Gold và quyền train pending. **Tiếp theo:** theo Sphinx 8729 trên worker ẩn, đồng thời chuẩn bị kiểm chứng hồ sơ dependency test AIDev 3126899461. [Review Sphinx](evidence/dataset-v2-dec06-sphinx35-autodoc-review.json) · [Review Twine](evidence/dataset-v2-dec06-twine1188-review.json).
+
+- **06/12/2026 — kiểm lại kho 354 V5:** 354 danh tính nguồn, 0 nhóm repo/commit cắt split, hai nhóm gần trùng cần cân nhắc khi tuyển chọn. Lô autodoc được tiếp tục sau khi khôi phục Docker Linux. Đang xác minh một nguồn cấu hình validation từ hồ sơ đã sàng lọc. **Tiếp theo:** rà kết quả autodoc và kiểm giấy phép, commit cho hồ sơ cấu hình. [Đối chiếu kho](evidence/dataset-v2-v5-real-pool-354-audit-summary.json).
+
+- **06/12/2026 — chốt lô Sphinx 3.5 và giữ Twine:** Sphinx 8721/8633 thử hai, một lượt đạt. 8721 sai cả hành vi mục tiêu lẫn hồi quy so với tham chiếu. Twine 1188 qua build rồi dừng ở cổng dung lượng C trước test. **Tiếp theo:** xuất 8633 từ bằng chứng đã lưu, rồi dùng recipe đã đạt cho nhóm autodoc ngắn. [Rà 8633](evidence/dataset-v2-dec06-sphinx8633-review.json) · [Rà 8721](evidence/dataset-v2-dec03-sphinx8721-review.json).
+
+- **03/12/2026 — 353 mẫu V5:** AIDev 4014994683 thử 1, tái hiện đạt 1 và xuất 1 validation lớp dependency/configuration. Đã ghim hai bug thật Sphinx 3.5 sau khi đọc issue, patch và test mục tiêu. Kiểm nguồn SWE-bench-Live qua API dừng ở HTTP 403, đang đọc nguồn Twine đã có vai trò train qua Git. **Tiếp theo:** theo lô Sphinx và kiểm khả năng dùng hồ sơ Twine. [Rà AIDev](evidence/dataset-v2-dec03-alfredo-dependency-review.json) · [Plan Sphinx](../data-manifests/dataset-v2-dec03-sphinx35-confirmed-bugs-train-plan.json).
+
+- **03/12/2026 — Sphinx 2/2 đạt thực thi, xuất 0:** hai test mục tiêu kiểm tính năng mới. Giữ bốn hồ sơ chưa chạy chờ rà yêu cầu gốc. Phép thử ngoại tuyến cho AIDev 4014994683 đã xác nhận lỗi phiên bản, và hồ sơ validation chính thức đã ghim. **Tiếp theo:** đọc tổng kết lượt AIDev, kiểm hash và xuất nếu đạt. [Rà Sphinx](evidence/dataset-v2-dec03-sphinx-feature-gate-review.json) · [Plan AIDev](../data-manifests/dataset-v2-dec03-alfredo-dependency-plan.json).
+
+- **03/12/2026 — 352 mẫu V5:** Flask thử 2, tái hiện đạt 1, xuất 1 train. Flask 4992 bị skip ở cả hai phía và nằm ngoài kho vì test mục tiêu kiểm một tham số API mới. Đã ghim sáu hồ sơ Sphinx train, mở hai hồ sơ đầu tiên. **Tiếp theo:** theo dõi lô Sphinx và rà các lượt đạt. [Rà Flask 4074](evidence/dataset-v2-dec03-flask4074-review.json) · [Plan Sphinx](../data-manifests/dataset-v2-dec03-sphinx-compact-train-plan.json).
+
+- **03/12/2026 — 351 mẫu V5:** Lô Django 15737/15814 thử 2, đạt 2, xuất 2 validation. Input của cả hai chưa truy hồi đúng hàm nguyên nhân. Worker ẩn đã chuyển sang hai hồ sơ Flask train. **Tiếp theo:** đọc tổng kết Flask, audit lượt đạt và đối chiếu nguồn mới trong danh sách SWE-bench-Live. [Rà 15737](evidence/dataset-v2-dec03-django15737-orm-review.json) · [Rà 15814](evidence/dataset-v2-dec03-django15814-orm-review.json).
+
+- **03/12/2026 — hai hồ sơ Flask train đã ghim:** 4074/4992 khớp commit, giấy phép và toàn bộ tham chiếu gốc. Tiến trình chuyển tiếp chờ lô Django kết thúc. Đã tách 33 hồ sơ SWE-bench-Live từ metadata đã sàng lọc để kiểm nguồn train tiếp. **Tiếp theo:** kiểm tra tổng kết Django và lần chuyển sang Flask. [Plan Flask](../data-manifests/dataset-v2-dec03-flask-two-train-plan.json) · [Danh sách SWE-bench-Live](evidence/dataset-v2-dec03-swe-live-train-shortlist.json).
+
+- **03/12/2026 — 349 mẫu V5:** Django 15995 thử 1, đạt 1 và xuất 1 mẫu validation. Worker ẩn nhận Django 15737/15814. Kiểm toán ở mốc 348 cho thấy cần thêm ít nhất 85 nguồn train ngoài các hồ sơ đã ghim, ngay cả khi mọi ứng viên trong trần repo đều đạt. **Tiếp theo:** rà lô ORM và mở thêm nguồn train ở các repo còn chỗ. [Rà 15995](evidence/dataset-v2-dec03-django15995-orm-review.json) · [Trần nguồn](evidence/dataset-v2-dec03-real-throughput-capacity.json).
+
+- **03/12/2026 — 348 mẫu V5:** Django 16002 tái hiện đạt và xuất một mẫu validation. Phần code truy hồi thiếu hàm nguyên nhân; mẫu chờ cổng tuyển chọn định vị. Worker ẩn đã nhận hồ sơ Django 15995. **Tiếp theo:** đối chiếu tổng kết 15995 trước khi quyết định hồ sơ ORM còn lại. [Review 16002](evidence/dataset-v2-dec03-django16002-orm-review.json).
+
+- **03/12/2026 — hiệu chỉnh Django ORM đã ghim:** Thu thập đủ 13 test tham chiếu trên cả hai revision bằng cách nạp đúng ứng dụng `model_fields`. Job đầu dừng ở preflight Docker với 0 lượt thử. Docker Linux đã phục hồi. **Tiếp theo:** theo cùng job 16002 và đối chiếu đầy đủ F2P/P2P trước khi mở nhóm ORM. [Plan](../data-manifests/dataset-v2-dec03-django16002-orm-correction-plan.json).
+
+- **02/12/2026 — 347 mẫu V5:** Lô Django validation thử 3, tái hiện đạt 1 và xuất 1. Lượt hiệu chỉnh Django 15863 đạt và xuất thêm một mẫu. Input truy hồi đúng hàm nhưng phần code trích dẫn thiếu dòng nguyên nhân. Gold và quyền train vẫn pending. **Tiếp theo:** xác minh quy trình nạp ứng dụng upstream trước khi chạy nhóm ORM. [Mốc Git ở 346 mẫu](evidence/dataset-v2-checkpoint-2026-12-02-django.md).
+
+- **02/12/2026 — ba Django tiếp theo đã ghim:** 3/6 ứng viên có ánh xạ test đầy đủ. Worker hiện tại vẫn chạy. **Tiếp theo:** đọc tổng kết và kiểm chuyển lô tuần tự. [Chuẩn bị](evidence/dataset-v2-dec02-django-six-description-preparation.json).
+
+- **02/12/2026 — Django 15790 tái hiện đạt:** hai hồ sơ trong lô còn chờ tổng kết. Sáu nguồn tiếp theo đã qua đối chiếu metadata, đang kiểm ánh xạ test. **Tiếp theo:** rà theo lô trước khi xuất V5.
+
+- **02/12/2026 — ba Django validation đang chạy:** sáu mô tả unittest đã xác minh khớp duy nhất và giữ nguyên tham chiếu. Một hồ sơ chờ vì chưa định danh được test. **Tiếp theo:** theo worker và rà kết quả. [Bằng chứng](evidence/dataset-v2-dec02-django-four-description-preparation.json).
+
+- **02/12/2026 — 345 mẫu V5:** Setuptools đạt 1/1 và xuất một train cấu hình. Tệp nguyên nhân chưa được truy hồi, chờ cổng tuyển chọn. **Tiếp theo:** kiểm định danh unittest Django ở cả hai phía. [Rà Setuptools](evidence/dataset-v2-dec02-aidev3797621902-review.json).
+
+- **02/12/2026 — Setuptools đang chạy:** worker ẩn đã nhận một hồ sơ train cấu hình. **Tiếp theo:** rà lỗi project.license và audit nếu đạt. [Plan](../data-manifests/dataset-v2-aidev-dec02-setuptools-license3797621902-plan.json).
+
+- **02/12/2026 — hồ sơ Setuptools đã ghim:** 11 kiểm thử liên quan đạt. Chờ dịch vụ duyệt lệnh khởi chạy worker vì giới hạn sử dụng. **Tiếp theo:** chạy plan một hồ sơ, rà và xuất nếu qua cổng. [Plan](../data-manifests/dataset-v2-aidev-dec02-setuptools-license3797621902-plan.json).
+
+- **02/12/2026 — xác minh công thức cấu hình:** Docker đã phục hồi. Setuptools báo lỗi project.license ở base và đọc được bản sửa. **Tiếp theo:** ghim recipe và đưa qua worker real. [Probe](evidence/dataset-v2-dec02-setuptools-license-probe.json).
+
+- **02/12/2026 — lô AIDev cú pháp đạt 1/4, xuất 0:** vị trí hàm của lượt đạt chưa qua cổng. Hai nguồn cấu hình đã khớp Git. **Tiếp theo:** đối chiếu probe Setuptools. [Rà cú pháp](evidence/dataset-v2-dec02-aidev-mixed-syntax-review.json).
+
+- **02/12/2026 — bốn AIDev đang chạy:** một worker ẩn thử ba train, một test từ năm hồ sơ đã kiểm nguồn. Đang kiểm ba ứng viên cấu hình riêng. **Tiếp theo:** đọc tổng kết và rà hồ sơ đạt. [Bằng chứng chuẩn bị](evidence/dataset-v2-aidev-dec02-mixed-syntax-five-preparation.json).
+
+- **02/12/2026 — PyVista 4414 giữ ngoài V5:** hiệu chỉnh đạt 0/1. Đang xác minh năm hồ sơ AIDev hướng syntax và đã đặt chuyển lô tự động. **Tiếp theo:** đọc metadata, rà các lượt đủ bằng chứng. [Kết quả PyVista](evidence/dataset-v2-dec02-pyvista4414-correction-review.json).
+
+- **02/12/2026 — 344 mẫu V5:** Django 15851 đạt và xuất validation. PyVista 4414 chạy lượt hiệu chỉnh với ipykernel. Kho 278 train, 30 validation, 36 test. **Tiếp theo:** đọc verdict và mở nguồn lớp hiếm đủ provenance. [Review Django](evidence/dataset-v2-dec02-django15851-review.json).
+
+- **02/12/2026 — 343 mẫu V5:** SymPy dừng sạch sau 3/6 hồ sơ, 1 đạt và xuất train. Trần train theo repo vẫn 273. Worker ẩn đã tiếp quản Django và PyVista validation. **Tiếp theo:** theo verdict validation. [Phân tích SymPy](evidence/dataset-v2-dec02-sympy15304-review.json).
+
+- **02/12/2026 — ưu tiên validation:** kho đã có 144 SymPy, vượt trần tuyển chọn 140 từ một repo. Đang dừng lô tại ranh giới hồ sơ và đã xếp Django 15851, PyVista 4414. **Tiếp theo:** rà lượt đã đóng và theo job validation. [Chuẩn bị](evidence/dataset-v2-dec02-django-pyvista-validation-preparation.json).
+
+- **02/12/2026 — sáu SymPy đang chạy:** một worker ẩn xử lý sáu hồi quy train. Xác minh metadata hai nguồn validation song song. **Tiếp theo:** đọc verdict rồi rà theo lô. [Plan](../data-manifests/dataset-v2-dec02-sympy-six-regressions-plan.json).
+
+- **02/12/2026 — 342 mẫu V5:** PyVista 4853 đạt sau hiệu chỉnh và xuất validation. Kho gồm 277 train, 29 validation, 36 test. **Tiếp theo:** chạy sáu hồ sơ train SymPy và chuẩn bị nguồn held-out độc lập. [Phân tích](evidence/dataset-v2-dec02-pyvista4853-review.json).
+
+- **02/12/2026 — PyVista 4853 hiệu chỉnh:** lượt gốc dừng ở thu thập test, đạt 0/1. Worker ẩn tiếp tục với công thức cài gói PyVista trong image. Kho vẫn 341. **Tiếp theo:** rà verdict và ưu tiên held-out khác nhóm. [Biên bản](evidence/dataset-v2-dec02-pyvista4853-packaging-correction.json).
+
+- **02/12/2026 — PyVista 4853 đang chạy:** một hồ sơ validation giữ 24 tham chiếu. 4406 chờ vì test dùng API chỉ có ở bản sửa. **Tiếp theo:** đọc verdict và rà nếu đạt. [Sàng lọc](evidence/dataset-v2-dec02-pyvista-heldout-screen.json).
+
+- **02/12/2026 — 341 mẫu V5:** PyVista 3710 đạt 1/1, xuất một validation. Kho 277 train, 28 validation và 36 test. **Tiếp theo:** ghim công thức cho các nguồn validation chưa thử sau khi xác minh metadata. [Phân tích](evidence/dataset-v2-dec02-pyvista3710-review.json).
+
+- **02/12/2026 — chạy PyVista validation:** Docker đã xác minh thư viện VTK, 49 kiểm thử runner đạt. Một worker ẩn xử lý PyVista 3710 với đủ 37 tham chiếu. **Tiếp theo:** theo kết quả và rà nếu đạt. [Bằng chứng runtime](evidence/dataset-v2-dec02-pyvista3710-opengl-proof.json).
+
+- **02/12/2026 — 340 mẫu V5:** Flask 4169 đạt 1/1 sau hiệu chỉnh Blinker, xuất một train. Kho có 277 train, 27 validation, 36 test. **Tiếp theo:** xác minh thư viện động PyVista 3710 cho validation. [Phân tích](evidence/dataset-v2-dec02-flask4169-review.json).
+
+- **02/12/2026 — hiệu chỉnh Flask đang chạy:** một worker ẩn nhận Flask 4169 với Blinker 1.5. Đã xác nhận commit và test hình học của PyVista 3710. **Tiếp theo:** đọc verdict Flask và xác minh runtime VTK cho validation. [Bằng chứng PyVista](evidence/dataset-v2-dec02-pyvista3710-runtime-proof.json).
+
+- **02/12/2026 — 339 mẫu V5:** Flask đạt 1/2, xuất một train. Kho có 276 train, 27 validation, 36 test. **Tiếp theo:** xác minh runtime validation PyVista. [Mốc Git](evidence/dataset-v2-checkpoint-2026-12-02.md).
+
+- **02/12/2026 — 338 mẫu V5:** SymPy đạt 5/7, xuất bốn train. Requests đạt 1/1, xuất một test. Kho có 275 train, 27 validation, 36 test. **Tiếp theo:** theo hai Flask và xác minh runtime validation PyVista. [Review SymPy](evidence/dataset-v2-dec02-sympy-three-review.json) · [Review Requests](evidence/dataset-v2-dec02-requests5087-review.json).
+
+- **01/12/2026 — 333 mẫu V5:** IMOGI đạt 1/1, thêm một train cú pháp. Kho gồm 271 train, 27 validation, 35 test. **Tiếp theo:** chạy lô bảy SymPy dùng công thức cùng phiên bản. [Review](evidence/dataset-v2-dec01-imogi3803310684-review.json).
+
+- **01/12/2026 — 332 mẫu V5:** lô bốn Seaborn/Xarray đạt 2/4, xuất một validation và một test. Kho gồm 270 train, 27 validation và 35 test. Audit kiểm tra 332 danh tính chính xác và không phát hiện nhóm repo/commit cắt split. **Tiếp theo:** theo IMOGI và mở rộng nguồn. [Audit](evidence/dataset-v2-v5-real-pool-332-audit-summary.json).
+
+- **01/12/2026 — 330 mẫu V5:** HiperForge đạt và bổ sung một test dependency/configuration. Kho 270 train, 26 validation, 34 test. iCloud giữ ngoài V5 sau hiệu chỉnh. **Tiếp theo:** theo lô bốn Seaborn/Xarray. [Review HiperForge](evidence/dataset-v2-dec01-hiperforge4139291568-review.json).
+
+- **01/12/2026 — 329 mẫu V5:** PyICS đạt 1/1, xuất mẫu validation dependency/configuration đầu tiên. Kho 270 train, 26 validation, 33 test. **Tiếp theo:** thử hiệu chỉnh iCloud và hồ sơ HiperForge đã ghim. [Review](evidence/dataset-v2-dec01-pyics4005390637-review.json).
+
+- **01/12/2026 — 328 mẫu V5:** AIDev đạt 1/1 sau khôi phục Docker và xuất một train cú pháp. Kho gồm 270 train, 25 validation và 33 test. **Tiếp theo:** kiểm chứng một nguồn validation iCloud với đủ tham chiếu. [Review](evidence/dataset-v2-dec01-aidev3609167293-review.json).
+
+- **01/12/2026 — 327 mẫu V5:** Xarray 6857 đạt sau hiệu chỉnh và xuất một test. Kho 269 train, 25 validation, 33 test. **Tiếp theo:** theo worker AIDev và kiểm tra các recipe held-out đã có provenance. [Review](evidence/dataset-v2-dec01-xarray6857-review.json).
+
+- **01/12/2026 — lô Xarray đạt 0/2:** đã mở một hiệu chỉnh 6857 vì thiếu dependency optional có bằng chứng. Giữ 6601 ngoài V5. Kho giữ 326. **Tiếp theo:** theo worker hiệu chỉnh và xác nhận hai nguồn AIDev qua đọc tĩnh.
+
+- **01/12/2026 — 326 mẫu V5:** lô held-out đạt 4/4, xuất ba validation Seaborn và một test Xarray. Kho gồm 269 train, 25 validation và 32 test. Hồ sơ 7147 đã dùng lượt hiệu chỉnh và giữ ngoài V5. **Tiếp theo:** mở lô Xarray 2022.03/06 đã sàng lọc. [Review Seaborn](evidence/dataset-v2-dec01-seaborn-legend-empty-review.json).
+
+- **01/12/2026 — 323 mẫu V5:** Seaborn 2979 đã xuất validation. Kho gồm 269 train, 23 validation và 31 test. **Tiếp theo:** rà ba hồ sơ còn lại của lô và theo lượt hiệu chỉnh Iris đã xếp hàng. [Review](evidence/dataset-v2-dec01-seaborn2979-review.json).
+
+- **01/12/2026 — 322 mẫu V5:** Marshmallow đạt 2/2 và xuất hai train. Kho gồm 269 train, 22 validation và 31 test. **Tiếp theo:** rà Xarray 7147 và mở lô held-out bốn nguồn từ cache. [Review](evidence/dataset-v2-dec01-marshmallow-two-review.json).
+
+- **01/12/2026 — 320 mẫu V5:** Xarray 2022.03 đạt 1/2 và xuất một test. Kho gồm 267 train, 22 validation và 31 test. **Tiếp theo:** rà Marshmallow, theo Xarray 7147 và sàng lọc nguồn có sẵn cục bộ. [Review](evidence/dataset-v2-dec01-xarray6461-review.json).
+
+- **01/12/2026 — 319 mẫu V5:** thêm ba train AIDev qua biên dịch. Kho gồm 267 train, 22 validation, 30 test. **Tiếp theo:** đọc kết quả Xarray 2022.03 và theo chuyển giao Marshmallow. [Mốc tạm](evidence/dataset-v2-checkpoint-2026-12-01.md).
+
+- **01/12/2026 — 316 mẫu V5:** cả hai hồ sơ Xarray 2022.09 hiệu chỉnh đều đạt và đã xuất test. Kho gồm 264 train, 22 validation, 30 test. **Tiếp theo:** theo AIDev và lượt chuyển giao hai hồ sơ Xarray 2022.03. [Review](evidence/dataset-v2-dec01-xarray-optional-review.json).
+
+- **01/12/2026 — 314 mẫu V5:** lô năm hồ sơ đạt thực thi 5/5, xuất bốn mẫu và giữ ngoài V5 một thay đổi phạm vi hiển thị. Kho gồm 264 train, 22 validation, 28 test. **Tiếp theo:** theo hai lượt Xarray hiệu chỉnh, rồi lô ba nguồn train AIDev đã ghim.
+
+- **01/12/2026 — 310 mẫu V5:** hai Seaborn đạt và đã xuất validation. Hai Xarray tái hiện test mục tiêu, còn thiếu 10 P2P mỗi hồ sơ vì dependency tùy chọn. Tạm dừng công thức Xarray 2022.09 tương ứng. **Tiếp theo:** theo lô năm hồ sơ held-out và kiểm tra plan hiệu chỉnh đã ghim. [Review](evidence/dataset-v2-dec01-seaborn-two-review.json).
+
+- **01/12/2026 — Seaborn/Xarray:** bốn trong bảy hồ sơ đã ghim đang chạy trên một worker ẩn. Giữ role, test và phụ thuộc của công thức đã đo. **Tiếp theo:** rà kết quả lô và xác minh thêm công thức Xarray/Requests.
+
+- **30/11/2026 — audit kho 308 mẫu:** đủ 308 danh tính nguồn chính xác, 0 nhóm repo/commit cắt split, 2 cặp gần trùng cần xử lý khi tuyển chọn. Quét song song theo ổ chậm hơn cấu hình hiện hành và đã bỏ phương án. **Tiếp theo:** ghim lô held-out có provenance và test đầy đủ, ưu tiên dependency/configuration. [Audit](evidence/dataset-v2-v5-real-pool-308-audit-summary.json).
+
+- **30/11/2026 — 308 mẫu V5:** lô held-out 3 hồ sơ, 2 đạt và đã xuất validation. Kho có 264 train, 19 validation, 25 test. Intake SWE-bench-Live dừng sau bằng chứng danh tính chưa đủ và HTTP 403. **Tiếp theo:** đọc kết quả đo quét ổ đĩa và mở nguồn held-out có recipe phù hợp. [Review](evidence/dataset-v2-aidev-nov30-heldout-fstrings-review.json).
+
+- **30/11/2026 — ba hồ sơ held-out sẵn sàng:** hồ sơ test trước dừng lúc chuẩn bị cây nguồn ở Windows. Đã ghim thêm hai validation và một test sau kiểm tra commit, giấy phép và sổ đã thử. **Tiếp theo:** xác nhận chuyển giao ẩn rồi rà kết quả.
+
+- **30/11/2026 — tạm dừng nhóm Patroni:** 1 profile hiệu chỉnh, 0 đạt, 0 V5. Hai phía hết 300 giây. Sàng lọc thêm 18 định danh AIDev, tổng 4.368/5.000. Một ứng viên test đã qua provenance và giấy phép. **Tiếp theo:** theo chuyển giao ẩn sang ứng viên này, ghim các hồ sơ validation và cấu hình còn bằng chứng.
+
+- **30/11/2026 — chuyển sang Patroni validation:** lô sáu profile dừng trước khi chạy vì nhóm ghép có nguồn đã thử dưới profile khác. Chỉ còn một hiệu chỉnh Patroni đủ cổng, đã khởi chạy ẩn. **Tiếp theo:** theo dõi lượt này và sàng lọc nguồn held-out mới theo danh tính nguồn.
+
+- **30/11/2026 — lô AIDev đủ 3 hồ sơ:** 2 tái hiện đạt và đã xuất, kho cục bộ 306 mẫu. Đã chuyển giao ẩn sang một worker cho lô sáu profile. **Tiếp theo:** xác nhận các kết quả held-out trước, rồi rà train.
+
+- **30/11/2026 — 305 mẫu V5, đã đẩy mốc tạm:** Tablib đạt sau hiệu chỉnh và AIDev POS đạt kiểm tra biên dịch. Mốc phân tích và hash đã xác minh trên nhánh codex tại `8dc8558`. **Tiếp theo:** rà các lượt AIDev còn lại và theo lô sáu profile đã ghim. [Mốc tạm](evidence/dataset-v2-checkpoint-2026-11-30.md).
+
+- **30/11/2026 — 304 mẫu V5, điều phối Windows chạy ẩn:** hiệu chỉnh Tablib đạt và đã xuất. Ba profile AIDev đã ghim chờ tiếp quản khi lô Tablib/Patroni kết thúc. **Tiếp theo:** kiểm tra biên nhận chuyển giao và theo worker AIDev.
+
+- **30/11/2026 — 303 mẫu V5:** lô AIDev train đạt 4/4, cả bốn lỗi cú pháp đã xuất. Lô Tablib/Patroni đã chuyển giao tự động sau khi worker AIDev kết thúc. **Tiếp theo:** theo dõi worker 6524 và chỉ xuất mẫu đủ cổng. [Review](evidence/dataset-v2-aidev-train-seven-nov30-review.json).
+
+- **30/11/2026 — AIDev train đang chạy:** bốn hồ sơ đã qua xác minh, ba hồ sơ bị gián đoạn khi chờ khóa metadata. Tablib 613 dừng trước thu thập test vì thiếu pytest-cov. **Tiếp theo:** theo worker 24644, rồi chạy lô đã ghim gồm một hiệu chỉnh Tablib và hai hồ sơ Patroni validation. [Plan](../data-manifests/dataset-v2-swe-live-tablib-patroni-followup-plan.json).
+
+- **30/11/2026 — real v2 hoạt động lại:** áp dụng ngưỡng 20 GiB trên mỗi ổ theo goal mới. Nova đã xuất, nâng kho lên 299 V5. Worker 17256 đang chạy Tablib 613. **Tiếp theo:** theo lô Tablib và xác minh commit, giấy phép cho bảy ứng viên train. [Biên nhận đổi ngưỡng](evidence/dataset-v2-storage-floor-20gib.json).
+
+- **30/11/2026 — real v2 tạm dừng ở cổng dung lượng:** ổ C còn 39,01 GiB, thiếu 0,99 GiB. Lô held-out đạt 2/4, một mẫu Nova đã có review chờ xuất. Tablib 613 đã ghim. **Tiếp theo khi C đạt 40 GiB:** xuất Nova từ evidence đã lưu và mở Tablib 613, sau đó chuẩn bị tiếp Patroni. [Snapshot](../data-manifests/dataset-v2-status.json). Đã lưu thêm [bảy ứng viên train](evidence/dataset-v2-aidev-train-seven-nov30-shortlist.json) chờ đối chiếu commit và giấy phép.
+
+- **30/11/2026 — 298 mẫu V5:** AIDev đạt 5/7, xuất 3 mẫu syntax train, 1 syntax test và 1 dependency/configuration test. Kho hiện có 257 train, 17 validation, 24 test. Lô mới bốn case held-out đã khởi chạy. **Tiếp theo:** theo worker 27924, rà kết quả và sàng lọc ID pytest đầy đủ trước khi mở recipe SWE-bench-Live. [Review](evidence/dataset-v2-aidev-rare-real-cohort-nov30-review.json) · [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 — lô 7 hồ sơ lỗi hiếm:** worker 16656 nhận bốn case train và ba case test. Một case kiểm tra cấu hình backend, sáu case kiểm tra cú pháp. Python-control 1104 có test đích chuyển fail→pass nhưng còn 144 P2P lệch mỗi phía. **Tiếp theo:** theo worker 16656, rà và xuất các case đủ cổng. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 — 293 mẫu V5:** lô AIDev train đạt 2/2 và xuất cả hai mẫu syntax. Kho có 254 train, 17 validation và 22 test. Attrs và PyJWT có test đích fail→pass nhưng còn tham chiếu P2P lệch. **Tiếp theo:** theo worker 16192 của python-control 1104, audit nếu qua cổng, bổ sung nguồn held-out và hai lớp hiếm. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 — 291 mẫu V5:** lô Xarray/Seaborn tái hiện đạt 5/6 trong 679 giây. Xuất thêm Seaborn 2946 và 3190 vào validation, Xarray 7229 vào test. Kho có 252 train, 17 validation và 22 test. Dataset chưa khóa. **Tiếp theo:** theo lượt attrs có ghim `editables` và profile cha chính xác, rồi chạy lô hai nguồn syntax AIDev train đã ghim. [Review](evidence/dataset-v2-measured-heldout-followup-review.json) · [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 — điều phối Windows:** gọi lệnh thu thập trực tiếp bằng Python ở chế độ ẩn. Đọc log và trạng thái từ stdout/stderr. Tiếp tục theo dõi lô 17320 và mở attrs khi worker đã kết thúc. Worker 17320 đã xong 6 lượt, 5 lượt tái hiện đạt. Worker 19212 chạy attrs 1417 trong nền. **Tiếp theo:** theo dõi attrs và rà ba lượt đạt mới của lô held-out.
+
+- **30/11/2026 05:35 — thêm hai V5 từ lô held-out:** Seaborn 2846 validation và Xarray 7233 test đều đạt và đã xuất. Kho 252 train, 15 validation và 21 test. Profile attrs 1417 train đã ghim. **Tiếp theo:** hoàn tất lô worker 17320, audit và mở attrs khi Docker rảnh. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 05:30 — thêm V5 validation Django:** 16067 đạt sau hiệu chỉnh Pillow. Lô sáu hồ sơ Xarray/Seaborn tiếp theo đang chạy qua worker 17320. Đã hỗ trợ đối chiếu JUnit YAML cho attrs của release đã ghim. **Tiếp theo:** kiểm tra biên nhận chuẩn bị attrs, theo lô held-out và audit các lượt đạt. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 05:24 — hết lô Xarray/Seaborn, 3 V5:** tái hiện đạt 4/6, xuất 3 V5 sau review. Kho có 252 train, 13 validation, 20 test. Worker 28652 chạy hiệu chỉnh Pillow cho Django 16067. **Tiếp theo:** audit validator nếu đạt, mở sáu case Xarray/Seaborn đã ghim và mở thêm nguồn train. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 05:17 — thêm hai V5 held-out:** Seaborn 3010 đạt và xuất cho validation, Xarray 7150 đạt và xuất cho test. Kho 252 train, 13 validation, 19 test. Đã ghim sáu nguồn tiếp theo dùng recipe vừa kiểm chứng. **Tiếp theo:** theo worker 24320 hết lô, audit lượt đạt và giữ lịch tuần tự. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 05:11 — thêm một V5 cú pháp test:** kho có 252 train, 12 validation và 18 test. Sáu nguồn Xarray/Seaborn đang chạy tuần tự qua worker 24320. Đã ghim một hiệu chỉnh Pillow cho Django validator riêng. **Tiếp theo:** rà các lượt Xarray/Seaborn đủ cổng và chỉ mở lượt validator khi Docker rảnh. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 05:08 — Django hết lô, chuyển sang nguồn held-out khác:** 6/6 profile Django kết thúc, 0 strict. Tạm ngừng cấp lượt Django cần thiết lập app cho recipe này. Worker 20032 đang chạy case cú pháp test AIDev. **Tiếp theo:** audit nếu lượt hiện hành đạt, rồi mở sáu profile Xarray test và Seaborn validation đã ghim khi Docker rảnh. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 04:45 — thêm hai V5 cú pháp validation:** cả hai case AIDev đạt biên dịch base fail/fixed pass. Kho có 252 train, 12 validation và 17 test. Lô sáu nguồn Django 4.2 đã ghim đang chạy qua worker 27292. **Tiếp theo:** lấy kết quả Django, audit các lượt đạt và đọc kết quả sàng lọc nhóm AIDev 33–38. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 04:38 — hai profile Kubernetes hiệu chỉnh đều đạt:** xuất thêm 2 V5 test, nâng kho lên 252 train, 10 validation và 17 test. Case validation cú pháp AIDev đang chạy trên worker 26736. **Tiếp theo:** rà verdict và audit nếu đạt, mở case validation thứ hai đã ghim, rồi lấy kết quả index các nhóm cuối AIDev. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 04:35 — thêm một prototype test Kubernetes:** 2187 đạt 2 F2P và 243 P2P sau hiệu chỉnh, đã kiểm và xuất V5. Kho có 252 train, 10 validation, 16 test. Sàng lọc đủ 36 hồ sơ ưu tiên mới, tổng 4.200/5.000. **Tiếp theo:** theo 2340 đến verdict, rồi chạy lô cú pháp đã ghim khi Docker rảnh. Linkding còn cần recipe cô lập.
+
+- **30/11/2026 04:28 — thêm hai prototype cú pháp train:** lô AIDev 17–24 có 2/2 strict và xuất 2/2 V5 sau audit. Tổng kho 252 train, 10 validation, 15 test. Lô metadata 25–32 sàng lọc đủ 36/36, tổng 4.164/5.000. **Tiếp theo:** theo worker 25248 chạy hai lượt hiệu chỉnh Kubernetes, rà các lượt đạt, rồi lấy kết quả xác minh nguồn của case validation AIDev. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 04:22 — lô cú pháp đang chạy:** Kubernetes gốc kết thúc 2/2, chưa có strict. Hai profile hiệu chỉnh đã ghim: tmpfs riêng cho fixture TLS ở cả hai case, thêm gói `durationpy` theo requirements gốc của 2340. Worker 13076 chạy hai profile cú pháp train. Một lô metadata nhóm AIDev 25–32 đang chạy. **Tiếp theo:** rà và xuất V5 cho các lượt strict nếu có, rồi mở lô Kubernetes hiệu chỉnh khi Docker rảnh.
+
+- **30/11/2026 04:17 — 36 hồ sơ AIDev đã qua sàng lọc:** ghim hai profile cú pháp train có diff rõ. Kubernetes 2187 vướng hai P2P ở nguồn chỉ đọc. **Tiếp theo:** theo worker 27132 đến hết lô, đối chiếu kết quả 2340 và mở [lô cú pháp đã ghim](../data-manifests/dataset-v2-aidev-train-rare-compile-groups17-24-plan.json) khi worker Docker đã thoát.
+
+- **30/11/2026 04:13 — mở thêm nguồn test và hai lớp hiếm:** lô demistifAI validation kết thúc 1/1. Cả base và fixed đều biên dịch được, nên không xuất V5. Hai case Kubernetes test đã ghim toàn bộ tham chiếu và chạy tuần tự trên worker 27132. Đối chiếu AIDev nhóm 17–24 cho 298 ứng viên metadata. Đang sàng lọc một lô hữu hạn cho cả ba vai trò. **Tiếp theo:** lấy hai checkpoint, audit các lượt strict nếu có và chọn profile mới từ các nguồn đã đối chiếu hồ sơ và test. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **30/11/2026 04:06 — worker Windows chạy ẩn:** các lệnh Git, Docker và truy vấn Windows do worker gọi ghi log như trước và chạy không mở console mới. Lô hiệu chỉnh trước đó đã kết thúc 3/3, chưa có strict. **Tiếp theo:** đọc checkpoint chuẩn bị nguồn rồi mở lô mới từ các profile đã ghim bằng `Start`, theo dõi bằng `Status`.
+
+- **30/11/2026 03:58 — lô ba profile hiệu chỉnh đang chạy:** lô Faker/SQLLineage gốc kết thúc 3/3, chưa có strict. Faker thiếu plugin đã khai báo trong source. SQLLineage tạo DB SQLite tương đối dưới source chỉ đọc. Lô hiệu chỉnh dùng plugin gốc và thư mục `/work` có sẵn, giữ test tham chiếu. Sàng lọc 24 nguồn held-out AIDev, chuẩn bị được thêm một profile cú pháp validation. **Tiếp theo:** đọc checkpoint lô hiệu chỉnh rồi thử nguồn validation đã ghim và hoàn thành bằng chứng cho cohort test. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 20:25 — lô Faker/SQLLineage đang chạy:** ghim 2 profile train và 1 validation, lưu đầy đủ node tham chiếu. Worker PID 8100. Trần metadata đã ghim đạt 654 train, 160 validation và 165 test. **Tiếp theo:** đọc checkpoint lô đã mở, rà và xuất các strict nếu đủ cổng, chuẩn bị thêm nguồn test và hai lớp hiếm. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 20:20 — 275 prototype, audit pool và mở nguồn held-out:** audit xong toàn bộ 147 ứng viên v1 đã ghim và xuất Dynaconf sau khi đủ 1 F2P, 27 P2P. Pool có 250 train, 10 validation, 15 test. Rà hai họ trùng Astroid; 0 nhóm repo/commit cắt split trong phép audit. Tablib và Twine đều chưa đạt sau đúng một hiệu chỉnh. **Tiếp theo:** đọc checkpoint chuẩn bị recipe cho 5 nguồn train Faker/Babel và 2 nguồn validation PyJWT/SQLLineage, rồi mở lô một worker. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 20:03 — 249 prototype, hai bước đang chạy nền:** lô audit v1 thứ ba xuất 40 và audit syntax AIDev xuất 2. Lô v1 còn lại đang xử lý 27 đề xuất. Dynaconf đã qua F2P nhưng hụt một P2P ở cả hai phía do dotenv. Profile hiệu chỉnh dùng fixture gốc đã ghim đang chạy. **Tiếp theo:** đối chiếu đúng hai checkpoint hiện hành rồi chuẩn bị recipe Tablib, Twine và Smart Open từ bằng chứng nguồn đã xác minh. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 19:54 — mở nguồn bổ sung:** lô AIDev 4 profile có 2 strict, 2 lỗi môi trường. Hiệu chỉnh appium từ cache commit đã xác minh đạt strict, giữ nguyên lần lỗi gốc. Hai đề xuất syntax chờ audit sau lô v1 thứ ba. Từ SWE-bench-Live đã ghim, sàng lọc cấu trúc 1.319 định danh và lập shortlist 27 train. Dynaconf là trường hợp đầu đã xác minh commit và giấy phép. **Tiếp theo:** chốt và chạy recipe Dynaconf đã ghim, tiếp tục audit v1, rồi sàng lọc nguồn bổ sung theo các vai trò đã khóa. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 19:43 — 205 prototype V5, lô cú pháp tiếp theo đang chạy:** lô 15 profile đạt 12 tái hiện trong 1.371 giây. Rà và xuất 4 trường hợp gồm 2 syntax và 2 logic/value. Audit thêm 40 mẫu v1 train đã xong. Tổng 180 train, 10 validation và 15 test ở vòng prototype. **Tiếp theo:** theo dõi 4 profile AIDev đã ghim, đối chiếu nguồn Python bổ sung và mở rộng audit v1. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 13:19 — 161 prototype V5 và lô 15 đang chạy:** xuất 40 mẫu train v1 và 7 mẫu Sphinx từ evidence đã có, tổng prototype 136 train, 10 validation, 15 test. Lô 15 chạy nền với một worker, PID 12880. **Tiếp theo:** theo dõi checkpoint của job hiện hành, rà strict và mở rộng nguồn vượt trần 645 metadata train. Khoảng thiếu tối thiểu 55 định danh metadata train trước lọc. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 13:16 — mở rộng train và ghim lô tiếp:** 40 nguồn AIDev mới đã qua bước metadata, 35 còn ứng viên cần proof. Chuẩn bị được 2 profile train theo harness biên dịch, loại 1 vì thiếu giấy phép ở base. [Lô 15 profile](../data-manifests/dataset-v2-nov29-next-serial-train15-plan.json) bắt đầu với 2 profile này rồi 13 Sphinx, dùng một worker. **Tiếp theo:** chờ audit v1 train hiện hành kết thúc và đối chiếu checkpoint, xử lý 7 đề xuất Sphinx, chạy lô đã ghim nếu còn qua cổng. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 13:09 — audit v1 train đang chạy:** C đã trở lại trên 40 GiB. Audit V5 có checkpoint cho từng mẫu, PID 6352, 40 ứng viên đã ghim. **Tiếp theo:** đọc checkpoint và đối chiếu tiến trình; khi audit kết thúc thì xử lý 7 đề xuất Sphinx và tiếp tục với một worker nếu còn qua cổng tài nguyên. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 13:02 — chốt lô đo, giữ một worker:** 5/8 strict trong 549 giây với hai worker, 32,79 strict/giờ (+8,68%). Hai lượt cuối dừng trước test khi C xuống dưới 40 GiB. Không còn job hay reservation mở. Tổng cộng 366 case nguồn, 375 profile, 175 strict và 114 prototype V5 (89/10/15). **Tiếp theo:** mở lại cổng C, audit 40 ứng viên v1 train và 7 đề xuất Sphinx đã rà, rồi tiếp tục 13 profile train đã ghim bằng một worker. Ưu tiên xác minh nguồn và giấy phép cho ứng viên AIDev syntax riêng. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 12:52 — xong lô một worker:** 6/8 strict trong 716 giây, 30,17 strict/giờ, không lỗi môi trường. Đã kiểm thử bộ điều phối hai worker và bắt đầu lô đối chiếu. **Next:** theo dõi checkpoint lô hai worker, xem cleanup và guard rồi so với ngưỡng cải thiện 25%. Hàng audit v1 train đã ghim 40 ứng viên đầu trong 147. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **29/11/2026 12:40 — đo một worker đang chạy:** Lô cũ dừng sạch sau 8 lượt, 4 đạt, 4 lỗi môi trường. Đã chuyển case context mới sang đường dẫn ngắn trên D, giữ baseline cũ. Hai patch từng lỗi qua kiểm tra chỉ đọc với `core.longpaths`. Quét bốn luồng khớp byte và giảm từ khoảng 22 xuống 16 giây. **Next:** đọc checkpoint lô 8 profile đang chạy. Chờ lô kết thúc trước khi sửa mã worker. Sau đó kiểm thử và chạy lô đối chiếu hai worker nếu lô đầu ổn, rồi audit các đề xuất cũ. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **28/11/2026 15:15 — audit V5 xong, chờ pilot:** 33/33 đề xuất đạt audit đầy đủ và đã xuất, 0 bị chặn, giữ nguyên 81 mẫu cũ. V5 hiện có 114 prototype gồm 89 train, 10 validation và 15 test. Khâu tạm của audit và thư mục dựng case mới nằm trên D, cổng áp dụng cho cả C và D. **Next:** đọc `collect.ps1 Status` và theo dõi lô tối đa 20 profile Sphinx do người dùng khởi chạy. So với mốc cùng repo 18/23 trong 2.465 giây và báo thời gian theo bước. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **28/11/2026 14:41 — cổng lưu trữ v2 đã mở:** Ổ C còn 43,67 GiB sau khi sao lưu model 3B sang D và dọn bản trên C theo yêu cầu. Docker đã dọn cache build riêng cũ, số image giữ nguyên. Audit 33 đề xuất V5 và lô đo vẫn chờ. Khi tiếp tục goal, chạy audit đã ghim và đọc `collect.ps1 Status` để theo dõi pilot do người dùng khởi chạy. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **28/11/2026 06:22 — audit và pilot v2 chờ dung lượng:** Ổ C còn 33,80 GiB, thiếu 6,20 GiB để đạt 40 GiB. Đã kiểm tra lại hash của biên nhận 33 đề xuất và công cụ audit. Worker idle. Sau khi đủ chỗ, dùng công cụ đã ghim để audit và xuất các mẫu đạt. Đọc `collect.ps1 Status` để theo dõi pilot do người dùng khởi chạy. [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **28/11/2026 06:19 — current, thu thập real v2:** Sổ có 342 case nguồn, 351 profile đã đóng gồm 350 có kết quả và 1 `unknown` sau reboot, 160 lượt tái hiện đạt, 81 prototype V5. Trong [review 61 lượt](evidence/dataset-v2-collection-backlog-nov28-review.json), cả 33 đề xuất giữ đã qua đối chiếu hash trực tiếp, trạng thái theo test nguồn và binding V5. Audit toàn bộ cây source và export còn chờ cổng lưu trữ. Đã kiểm tra hash recipe/patch của 20 profile tiếp theo, đều Sphinx thuộc train. **Next:** đọc `collect.ps1 Status`. Khi ổ C đạt 40 GiB, audit/xuất 33 đề xuất, theo dõi lô người dùng tự khởi chạy và đối chiếu với 23 lượt Sphinx cũ đạt 18/23 trong 2.465 giây. [Lệnh chạy](demo-runbook.md#thu-thập-real-v2-trong-phiên-windows) · [Snapshot](../data-manifests/dataset-v2-status.json).
+
+- **2026-11-24T13:27:00+07:00 — current:**6057f53đãpushcodex, main289ddea khôngđổi;80V5prototype,178tests177pass/1skip. **Live14779:**final86sourceworker; **96431:**metadata tốiđa40 từgroups9–16 mới, logs.cache/dataset-v2-provided-reference-final86-reproduction-live.txt và.cache/dataset-v2-aidev-groups9-16-screen40-live.txt. Index23786terminal0:1.6mrows/2015titlesignals; repojoin92565terminal0:254Python/licensehints(90dependency/164syntax), chưaeligible. **Next:** follow2handles; ghimrareclassproofs vàchạyhelperDjango16046source/settings/license sau khi cóslotmetadata, chưatrial. Django cầnflagSQLite+mappingunittestIDsangPytest(nodeharnessreuse), phảiđợiworkerterminal/cleanboundarytrướcsửa runner; genericenvironmentadapterkhôngđổi retrievalV5 theoheldout. Không3B/train/modeltest/mainmerge.
+
 - **2026-11-24T13:03:25+07:00 — current:**31669marshmallow1524r1terminal0 strict, review8169terminal0→1logic/valueexport, tổng80prototypeV5; emailclassconstantlocationghi rõcoarse.20526prep86terminal0, old7rawverdictgiữ nguyên/86unexecutedrecipes superseded trướcfirsttrial.178tests177pass/1skip; V4/V5source/helperbinding khôngđổi. **Live14779:**planfinal86, log.cache/dataset-v2-provided-reference-final86-reproduction-live.txt, doctor055831335731Zpass. **Next:** follow14779; review34cũ+newstrict, ghim nguồn/lớp hiếm từmixed23(19candidate/4HTTPerror) vàmởmetadataindexvìthiếu17dependencycandidates. Khôngresumeold93 hoặc sửa importedcode, không3B/train/testmodel/mainmerge.
 
 - **2026-11-24T12:56:36+07:00 — current:**17786migrationterminal0:78input/reference/assessmentbyte-identical,312fileV4giữhash;79prototypeV5(syntax9/dependency1/API17/logic52).99174dừngsạchởranhgiớisau7/93lượt,1strict, khôngpartialcase;86recipechưachạyđangthaymatchingmetadata. BộresolverwhitespacetheoSWEofficialđạt178tests177pass/1skip, frozenV4/V5khôngđổi. **Live31669:**solemarshmallow1524r1, log.cache/dataset-v2-marshmallow1524-r1-reproduction-live.txt; **20526:**prep86, log.cache/dataset-v2-provided-final86-preparation-live.txt. Mixed23screen:19cầnreview/4HTTPerror,khôngretry;thiếu17ứngviênsovớiýđịnh40. **Next:** follow2handles, reviewr1rồichạyplanfinal86(khôngresumeold93), review34vàmởlớphiếm. Khôngsửaimplementationđanglive, không3B/train/testmodel/mainmerge.

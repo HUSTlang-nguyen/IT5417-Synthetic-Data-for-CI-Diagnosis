@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-01T02:19:59+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-6386",
+      "run_id": "reproduce-20261130T191723222716Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        999
+      ],
+      "patch_sha256": "7988f4f777ef2fa7ccdd852bf7d371ced458edeabe5b2d0fcb9b4d6d513feb4e",
+      "test_patch_sha256": "dbba16c067f8810514df00881c6c324dc80981bf8c86c02fab9c4603f7c1be55",
+      "assessment": {
+        "run_id": "reproduce-20261130T191723222716Z",
+        "evidence_hashes": {
+          "manifest.json": "bd6bb2fd28245ac976188959eb2161f1c19aa67443c75f281f9ea62220c62c41",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "f47e9e7f42a83cfa260803bb8e511c9ab8969b67273e5fe366f75a61e20964ae",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "ce5df64fb9ab31764611fbfdd53feaaeb9001058050af87bd90d4378926ad355",
+          "historical-fixed.stdout.txt": "88beb0425576b19d32857910d618d41e919f5aa4e7ae0bb6a07a7460cabf4c4d",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "c6a74e28f6ea3c76b6cee02adf6a69fb9fca40779ba3bcff2935a7fafb31da4d"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/groupby.py",
+            "function": "DatasetGroupByBase._combine"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "DatasetGroupByBase._combine can receive a DataArray result when mapping over a dataset. It invokes _overwrite_indexes with variables as a keyword, which DataArray does not accept. The fix supplies the index variables positionally, matching both result implementations.",
+        "evidence_reason": "The target fails with the unexpected variables keyword at base line 999, passes after repair, and all 101 PASS_TO_PASS references match in both phases.",
+        "limitations": "Local reproduction with the pinned groupby suite. Gold and training use remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

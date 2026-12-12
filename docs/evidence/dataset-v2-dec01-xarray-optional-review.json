@@ -1,0 +1,99 @@
+{
+  "checked_at": "2026-12-01T01:56:01+07:00",
+  "records": [
+    {
+      "sample_id": "pydata__xarray-7347",
+      "run_id": "reproduce-20261130T185136790272Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        564
+      ],
+      "patch_sha256": "2170dfdedc2e635fef5b59b00f62192d2c182022f10c3ac9137b255b302dc18b",
+      "test_patch_sha256": "4fe99fb763a1e32762b1cb47856fc106405def43033303613619451c948f83a4",
+      "assessment": {
+        "run_id": "reproduce-20261130T185136790272Z",
+        "evidence_hashes": {
+          "manifest.json": "75fbca7fafdcd7cb670aac5e743fc232ba70501f91882e732948ae88869c6e91",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "e6a5a9efa176a721aabbdeac100b1732af7acf22cfca1c9d65aaa425b269788d",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "95b0700fa5ea26102cbf9aa8c32d8970683e8c23955d6946d739d97b17fadf0d",
+          "historical-fixed.stdout.txt": "3d83837113460722ade49e0f4e0951db1d2648a20a65be5ac4411eb93e629861",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "48f2d8e5920438681e16ab354b02c75a7bdd9a4809c1e5541e9d412305267456"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/merge.py",
+            "function": "merge_coords"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "merge_coords aligns variables with the caller-provided indexes but omits that mapping when collecting the aligned coordinates. A custom index is then replaced with an implicit PandasIndex. The repair passes the mapping through and stops per-array collection from overwriting it.",
+        "evidence_reason": "The target test_assign_coords_custom_index_side_effect fails on base and passes on fixed, with all 385 pinned PASS_TO_PASS test references passing on both sides after the environment correction.",
+        "limitations": "The original repair changes two routines. The first omitted mapping is the primary proposed location. The combination achieved the observed restoration.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "pydata__xarray-7391",
+      "run_id": "reproduce-20261130T185411865769Z",
+      "role": "test",
+      "repo": "pydata/xarray",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        6594,
+        6595
+      ],
+      "patch_sha256": "91b04ef8e7753990782f9d2b6cf576aebce35c94a4eba33d3816aa20d41a5a73",
+      "test_patch_sha256": "ed38715f43990972a61f50fedff42f87e83fc0d400506070fc60c4acd152d9b5",
+      "assessment": {
+        "run_id": "reproduce-20261130T185411865769Z",
+        "evidence_hashes": {
+          "manifest.json": "719aac8072ec11085ca07c4945632d7b45118a004c6efe7677c4d3abc9095c33",
+          "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+          "historical-base.stdout.txt": "2ac79ba3fe8be9fd47b3fb1fe80253265fbea3b5b84e7af27729985cc813800a",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "a789c3e17f1458b76796161def60fbe7ff5952fd525e935085a5a851a9f5a4c6",
+          "historical-fixed.stdout.txt": "52e6e4250be8acd69c72f666f9a9c1401eeedddeabdf5aff265a528034e769fc",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "ff6ca938606f38d1b1db9f8a4fd74f771b74b271af8c5195744d9440d8f20618"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/dataset.py",
+            "function": "Dataset._binary_op"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Dataset._binary_op returns the computed dataset without applying the keep_attrs option. With keep_attrs enabled, original attributes are lost. The repair assigns the source attributes to the computed result when requested.",
+        "evidence_reason": "The target test_binary_ops_keep_attrs fails on base and passes on fixed, with all 388 pinned PASS_TO_PASS test references passing on both sides after the environment correction.",
+        "limitations": "The observed scope is dataset arithmetic under keep_attrs=True.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

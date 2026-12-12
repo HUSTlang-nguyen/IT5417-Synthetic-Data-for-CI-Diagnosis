@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-11-30T05:13:21+07:00",
+  "records": [
+    {
+      "sample_id": "mwaskom__seaborn-3010",
+      "run_id": "reproduce-20261129T221033475994Z",
+      "role": "validation",
+      "repo": "mwaskom/seaborn",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_line": 41,
+      "reason": "PolyFit.__call__ sends rows with missing x or y to the polynomial fitter. The supplied missing-data case reaches NumPy least squares and raises LinAlgError. The repair drops rows missing either coordinate before grouped fitting.",
+      "patch_sha256": "2d282a78db2b88dc42330fea5dc78b0551629b7d15c6d5b22f20c57a2ee3d1d7",
+      "test_patch_sha256": "1ba4f740fddbe1d3e1b82f09cf4dc724bd0d65eeed3a108f0892519b0ec8761b",
+      "assessment": {
+        "run_id": "reproduce-20261129T221033475994Z",
+        "evidence_hashes": {
+          "manifest.json": "f199ac90fe678c9313fec84e898f92b18baeca9623e525abe845fe7e7cd3dce2",
+          "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+          "historical-base.stdout.txt": "b27845a52bd49e8be871c55f14bb428854abe987487438695395c50b6a82cfec",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "1113a93b9ec8978e2deca17a12139ee7ec65f1e9791b4fb3afa3e307191dfede",
+          "historical-fixed.stdout.txt": "a7deedee70f2bce3be1c726129be787bec364d2945241dedf20cd4d2cfa36a37",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "b361bad5bcdbd833b091c112586404fe1f50f6bcfee28b3c8601952449f30f10"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "seaborn/_stats/regression.py",
+            "function": "PolyFit.__call__"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "PolyFit.__call__ sends rows with missing x or y to the polynomial fitter. The supplied missing-data case reaches NumPy least squares and raises LinAlgError. The repair drops rows missing either coordinate before grouped fitting.",
+        "evidence_reason": "The supplied missing-data case fails on base and passes after the pinned repair. Both original P2P references pass on both trees.",
+        "limitations": "Local reconstruction under the pinned Seaborn recipe.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Validation prototype. Gold and training eligibility remain pending."
+}

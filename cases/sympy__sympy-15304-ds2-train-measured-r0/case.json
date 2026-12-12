@@ -1,0 +1,85 @@
+{
+  "case_id": "sympy__sympy-15304-ds2-train-measured-r0",
+  "source_case_id": "sympy__sympy-15304",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "record_id": "sympy__sympy-15304",
+  "repo_url": "https://github.com/sympy/sympy",
+  "base": "5997e30a33f92e6b4b4d351e835feb7379a0e31d",
+  "head": "base+repair:56eeffe1675e0a1a5ac14f6e37fe4180c9dd44dac1125fc771cd3238c532c148",
+  "allowed_file": "sympy/physics/continuum_mechanics/beam.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "runner_kind": "python-source-v2",
+  "repair_patch": ".cache/dataset-v2-source/cases/sympy__sympy-15304-ds2-train-measured-r0/repair.patch",
+  "repair_patch_sha256": "56eeffe1675e0a1a5ac14f6e37fe4180c9dd44dac1125fc771cd3238c532c148",
+  "test_patch": ".cache/dataset-v2-source/cases/sympy__sympy-15304-ds2-train-measured-r0/test.patch",
+  "test_patch_sha256": "386e2f249df8498f32691421214271b512c931547bbb6fb9cd2ee86165c22fcd",
+  "source_record_sha256": "48c9114a349645d1dc08c9cbca101320a96698815f7e4b7efff2f8d588c456e2",
+  "fail_to_pass": [
+    "test_Beam"
+  ],
+  "pass_to_pass": [
+    "test_insufficient_bconditions",
+    "test_statically_indeterminate",
+    "test_beam_units",
+    "test_variable_moment",
+    "test_composite_beam",
+    "test_point_cflexure",
+    "test_remove_load",
+    "test_apply_support",
+    "test_max_bmoment",
+    "test_max_deflection",
+    "test_Beam3D"
+  ],
+  "test_targets": [
+    "test_Beam",
+    "test_insufficient_bconditions",
+    "test_statically_indeterminate",
+    "test_beam_units",
+    "test_variable_moment",
+    "test_composite_beam",
+    "test_point_cflexure",
+    "test_remove_load",
+    "test_apply_support",
+    "test_max_bmoment",
+    "test_max_deflection",
+    "test_Beam3D"
+  ],
+  "frozen_test_files": [
+    "sympy/physics/continuum_mechanics/tests/test_beam.py"
+  ],
+  "source_id_matching": "exact_unique_function_name",
+  "generation_protocol": "single-line-site-v3",
+  "focus_line": 1,
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Source tests fail on base, pass with frozen reference repair; local reconstruction only",
+  "dependencies": [
+    "mpmath==1.2.1"
+  ],
+  "python_paths": [
+    ".",
+    "src"
+  ],
+  "pytest_plugins": [],
+  "install_project": false,
+  "python_image": "python:3.9-slim-bookworm",
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "dataset_protocol": "dataset-v2",
+  "recipe_parent_case_id": "sympy__sympy-15225-ds1",
+  "source_version": "1.4",
+  "recipe_basis": {
+    "template_case_id": "sympy__sympy-15345-ds2-heldout-measured-r0",
+    "template_manifest_sha256": "e117aa935c1a59a63a48cffb2139cf554423697c2794b2db70f0fad9f8bacc5f",
+    "template_run_id": "reproduce-20261201T123914466159Z"
+  }
+}

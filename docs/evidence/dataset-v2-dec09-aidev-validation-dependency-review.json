@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-09T17:28:11+07:00",
+  "source_proof": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec09-aidev-validation-dependency-source-proof/checkpoint.json",
+    "sha256": "ccecf165bc30c9e4c563df9e76c8096d887e29ed8a6a1eca67165ce9f5d6e9f6",
+    "proved": 1
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3120908793",
+      "role": "validation",
+      "status": "runtime_candidate",
+      "import_lines": {
+        "5": "from tqdm import tqdm",
+        "7": "from dateutil.parser import parse as date_parse",
+        "11": "import pandas as pd"
+      },
+      "source_git_blob": "f8959f6ca800d97c6a96f1f542272bef637a2e7f",
+      "qualification": "The unchanged program imports tqdm, dateutil and pandas. Verify which requirements are already satisfied transitively before defining a guard-compatible runtime test."
+    },
+    {
+      "source_case_id": "aidev-3116401639",
+      "role": "validation",
+      "status": "held_multi_file_revision",
+      "observed_changed_files": [
+        "main.py",
+        "requirements.txt",
+        "scheduler.py"
+      ],
+      "qualification": "The exact base/head pair changes source and requirements. It does not meet the single configuration-file profile."
+    }
+  ]
+}

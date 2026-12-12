@@ -20,18 +20,18 @@ def provenance(case):
     return source_provenance(case, POLICY, 'local_compilation_check', 'compilation')
 
 
-def source_provenance(case, policy, flag, prefix):
+def source_provenance(case, policy, flag, prefix, *, pinned_dependencies=()):
     """Bind a declared owned local check to one original AIDev file change."""
     if (case.get(flag) is not True or case.get('source_kind') != 'aidev'
             or case.get('dataset_protocol') != 'dataset-v2' or case.get('frozen_test_files') != []
             or case.get('experiment_role') not in {'train', 'validation', 'test'}
             or case.get('test_targets') != [case['allowed_file']]
             or case.get('fail_to_pass') != [] or case.get('pass_to_pass') != []
-            or case.get('install_project', True) or case.get('dependencies')
+            or case.get('install_project', True) or case.get('dependencies', []) != list(pinned_dependencies)
             or case.get('pytest_plugins') or case.get('test_workdir') != 'work'
             or case.get('source_id_matching', 'exact') != 'exact'
             or case.get('test_reference_policy') is not None):
-        raise ValueError('Owned local checks require a separate dependency-free v2 AIDev recipe')
+        raise ValueError('Owned local checks require a separate v2 AIDev recipe with its declared dependencies')
     info = read_json(cached_file(case[prefix + '_provenance'], case[prefix + '_provenance_sha256']))
     row = read_json(cached_file(info['source_record'], info['source_record_sha256']))
     pr = read_json(cached_file(info['pr_metadata'], info['pr_metadata_sha256']))

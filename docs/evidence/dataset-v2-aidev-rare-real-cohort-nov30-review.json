@@ -1,0 +1,253 @@
+{
+  "checked_at": "2026-11-30T14:32:02+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3911691614",
+      "run_id": "reproduce-20261130T072012873966Z",
+      "role": "train",
+      "repo": "R-afk2550/discord-bot-gaming",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        25,
+        28
+      ],
+      "patch_sha256": "146097d66da54db0d7f242c8a9d98ab3e378199193ea33ff391b62ef8f9e4961",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T072012873966Z",
+        "evidence_hashes": {
+          "manifest.json": "609a82de13f6ac04411bb442c8cae182cc73fd35a3c98fc2e7b283e590e8a0f5",
+          "license-evidence.json": "fac246b435dbc5ae855992bff483d71e8649afe0e38d83c25b01d36bafcecd40",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "daa1f5eefbfeb16dce98a9a74e5d530e0f2349c02f10281d9e26d886231da26e",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "fa9a80d0ebdfab553197cbe721bbc194de3cdfdb38c3f7f03471053834036b62",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "4117a582a5d38eb1194b12be780235037b9a4a15c739473200244fc7b5a059bd"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "cogs/economy.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The constructor is dedented out of EconomyCog; the indented statements that follow no longer have the intended class nesting. Re-indenting the constructor restores the class suite.",
+        "evidence_reason": "The base compile smoke reports IndentationError on the following decorator at line 28. The repair only indents the constructor signature and the fixed single-file compile smoke passes.",
+        "limitations": "The cause is the class/module scope boundary. The base contains no valid qualified constructor. Local compilation only; no historical CI or runtime verification.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3975423807",
+      "run_id": "reproduce-20261130T072137044051Z",
+      "role": "test",
+      "repo": "Amirmansi/egypt-cheques",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        3
+      ],
+      "patch_sha256": "a54479de44485502e9eb416819aa73a2cdd9bfee4d22d92d50c6ecfda12920bf",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T072137044051Z",
+        "evidence_hashes": {
+          "manifest.json": "1f606d6043a6be09856fa41cf96aaa7aba601b1c130856e7e94bafa010522f09",
+          "license-evidence.json": "1ea7f0daafb06f2b5afb4f6a4dd39f7bed39f35c93c657c9b9996ab3ee27e0c0",
+          "configuration-harness.json": "b95456196ff9c4d83a35ce31762e6453f9f722f06cb75cb70caa375e5c1d8983",
+          "historical-base.stdout.txt": "2ecd8fabb9200c74836f4f6f08a19ad137b333f766f6e490c21274272910032b",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "39ea110bde8d18f15e0869f283097f226dfd6afb173e666aae09d2f446c66db6",
+          "historical-fixed.stdout.txt": "dabdd4bcd3a71e1bc8b0cdb8e10b0799543fad24f9d248ac0849e48f054b47c3",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "3ade4e8342701b6ca35e578827cf30d437a536b044e781aa91104e33668246f9"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The configuration requests setuptools.backends.legacy:build. The pinned bootstrap cannot import setuptools.backends. The repair points the build backend at setuptools.build_meta, whose build_wheel hook is detected in the same isolated runtime.",
+        "evidence_reason": "Base raises ModuleNotFoundError for setuptools.backends; the fixed backend passes the owned backend resolution check. Both sides used the same setuptools and wheel bootstrap.",
+        "limitations": "The local check resolves the backend and tests hook presence. It does not build a wheel or prove original CI failure.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3123439008",
+      "run_id": "reproduce-20261130T072316809900Z",
+      "role": "train",
+      "repo": "Nerd1029/Lamb",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        3
+      ],
+      "patch_sha256": "626de05ff7ef6b2d947e84b913988fe865d2d3e289bb947f3e9aec9b6d27cba5",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T072316809900Z",
+        "evidence_hashes": {
+          "manifest.json": "0be3a7c388d1b7af152169d8a7d8fcec7689399b64590b3a95b97608d63fdc9d",
+          "license-evidence.json": "551fa01a2a5e67a960505c9bc8a03254fe537de89e5de185114e5a269ef71749",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "857158ed1d5b8d63e41bdced47ff0af88c0e75f54f55d6d31c6ff9573b63d3ed",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "05eb00900510b1b3a78f1c81f6b37271225a8506b90ddc31c98a4c62b361d70c",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "91261d6fa598332b23ca12fc8ef729e378091ca057c6c001970791153cb357ce"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "lamb.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The module tries to use a function call as an assignment target. Python rejects that syntax before it can run the platform guard. The fix removes the assignment and leaves the platform check.",
+        "evidence_reason": "Base compilation raises SyntaxError at platform.system() = \"Linux\" on line 3. The same compile smoke passes for fixed.",
+        "limitations": "Compilation evidence only. It does not evaluate operating-system support or historical CI.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3656494642",
+      "run_id": "reproduce-20261130T072455792282Z",
+      "role": "test",
+      "repo": "krinkuto11/streamflow",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        69,
+        70
+      ],
+      "patch_sha256": "b27da8e9dc586dede3a6782a2fac07745b18585f4f0e1d24aff87c27aafbe61c",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T072455792282Z",
+        "evidence_hashes": {
+          "manifest.json": "75561f13b9c99ca6b7443e6b8486ad93eff4078b9a66770b88ba09b9c3d262b9",
+          "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "41c44f39876152d51d245de484d65029575f9be69bbe6eb3f3fda7a797a04e51",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "929d20f97ad445a787ca07b396da4c9b8a10ea71708e67286df5a07af1fb688c",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "6a95df2a9044543349383f963edf4ebbd140947a960a081d34daa98767ed8124"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "backend/automated_stream_manager.py",
+            "function": "ChangelogManager._load_changelog"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "backend/automated_stream_manager.py",
+            "function": "ChangelogManager._load_changelog"
+          }
+        ],
+        "mechanism": "A normally quoted f-string crosses a source line within its replacement field. Python 3.11 rejects that form. The fix puts that f-string on one line and repairs similar sites.",
+        "evidence_reason": "The base compile smoke stops at the unterminated literal on line 69. The same compile smoke passes on the fixed file.",
+        "limitations": "Line 69 is the first observed parser stop. The log does not distinguish the other similar edits. The result is for the frozen Python 3.11 compile harness.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3324965602",
+      "run_id": "reproduce-20261130T072947956243Z",
+      "role": "train",
+      "repo": "blakinio/thesslagreen",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        166
+      ],
+      "patch_sha256": "eb889e9556f3bfc0dca34039f5739073560645bd08060facc52522a98acaac62",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T072947956243Z",
+        "evidence_hashes": {
+          "manifest.json": "d7dd0287d520b46b297c4a2b4276a33a6775b60554a1d31a1aae2fb00f545775",
+          "license-evidence.json": "f24907f568fcfefb3c301969422362b71fde1d861bde07103d50d9b092b01d88",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "feb110092e96bfc40d5c26f43e851a342c6aa649404ddf5158dda5ec45425827",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "b4ac14c1f204d79cf0f7dc5ca5a7ab9697b9868b2e0b3217e6bdba07faff048c",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "09277b846e5a7a7c2c7b78fefb3c8d7f7f87bab9cc479ed1d9b92801e7209d18"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "custom_components/thessla_green_modbus/config_flow.py",
+            "function": "ConfigFlow.async_step_confirm"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "custom_components/thessla_green_modbus/config_flow.py",
+            "function": "ConfigFlow.async_step_confirm"
+          }
+        ],
+        "mechanism": "A duplicate method call has a stray run of backticks immediately after its closing parentheses. The parser rejects that token sequence. The fix removes the malformed duplicate and preserves the previous valid call.",
+        "evidence_reason": "The base compile smoke points to the backticks on line 166. The fixed version passes exactly the same compile smoke.",
+        "limitations": "Local compilation only. The result does not establish protocol integration, network behavior, or historical CI.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

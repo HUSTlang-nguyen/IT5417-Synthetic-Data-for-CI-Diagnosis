@@ -1,0 +1,130 @@
+{
+  "case_id": "pyvista__pyvista-4853-ds2-vtk91-validation-r0",
+  "source_case_id": "pyvista__pyvista-4853",
+  "record_id": "pyvista__pyvista-4853",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "dev",
+  "repo_url": "https://github.com/pyvista/pyvista",
+  "base": "4a44e4c63c6b8d6a3f1db0aa193f4ccb631ed698",
+  "head": "base+repair:90bfd34af27cd8a113f2dbcf9ceb9d738dc398cc548174ae52f6654fb0b2cdd2",
+  "allowed_file": "pyvista/core/utilities/geometric_objects.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "runner_kind": "python-source-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "0.43",
+  "fail_to_pass": [
+    "tests/core/test_parametric_geometry.py::test_direction"
+  ],
+  "pass_to_pass": [
+    "tests/core/test_parametric_geometry.py::test_spline",
+    "tests/core/test_parametric_geometry.py::test_kochanek_spline",
+    "tests/core/test_parametric_geometry.py::test_ParametricBohemianDome",
+    "tests/core/test_parametric_geometry.py::test_ParametricBour",
+    "tests/core/test_parametric_geometry.py::test_ParametricBoy",
+    "tests/core/test_parametric_geometry.py::test_ParametricCatalanMinimal",
+    "tests/core/test_parametric_geometry.py::test_ParametricConicSpiral",
+    "tests/core/test_parametric_geometry.py::test_ParametricCrossCap",
+    "tests/core/test_parametric_geometry.py::test_ParametricDini",
+    "tests/core/test_parametric_geometry.py::test_ParametricEllipsoid",
+    "tests/core/test_parametric_geometry.py::test_ParametricEnneper",
+    "tests/core/test_parametric_geometry.py::test_ParametricFigure8Klein",
+    "tests/core/test_parametric_geometry.py::test_ParametricHenneberg",
+    "tests/core/test_parametric_geometry.py::test_ParametricKlein",
+    "tests/core/test_parametric_geometry.py::test_ParametricKuen",
+    "tests/core/test_parametric_geometry.py::test_ParametricMobius",
+    "tests/core/test_parametric_geometry.py::test_ParametricPluckerConoid",
+    "tests/core/test_parametric_geometry.py::test_ParametricPseudosphere",
+    "tests/core/test_parametric_geometry.py::test_ParametricRandomHills",
+    "tests/core/test_parametric_geometry.py::test_ParametricRoman",
+    "tests/core/test_parametric_geometry.py::test_ParametricSuperEllipsoid",
+    "tests/core/test_parametric_geometry.py::test_ParametricSuperToroid",
+    "tests/core/test_parametric_geometry.py::test_ParametricTorus"
+  ],
+  "test_targets": [
+    "tests/core/test_parametric_geometry.py::test_direction",
+    "tests/core/test_parametric_geometry.py::test_spline",
+    "tests/core/test_parametric_geometry.py::test_kochanek_spline",
+    "tests/core/test_parametric_geometry.py::test_ParametricBohemianDome",
+    "tests/core/test_parametric_geometry.py::test_ParametricBour",
+    "tests/core/test_parametric_geometry.py::test_ParametricBoy",
+    "tests/core/test_parametric_geometry.py::test_ParametricCatalanMinimal",
+    "tests/core/test_parametric_geometry.py::test_ParametricConicSpiral",
+    "tests/core/test_parametric_geometry.py::test_ParametricCrossCap",
+    "tests/core/test_parametric_geometry.py::test_ParametricDini",
+    "tests/core/test_parametric_geometry.py::test_ParametricEllipsoid",
+    "tests/core/test_parametric_geometry.py::test_ParametricEnneper",
+    "tests/core/test_parametric_geometry.py::test_ParametricFigure8Klein",
+    "tests/core/test_parametric_geometry.py::test_ParametricHenneberg",
+    "tests/core/test_parametric_geometry.py::test_ParametricKlein",
+    "tests/core/test_parametric_geometry.py::test_ParametricKuen",
+    "tests/core/test_parametric_geometry.py::test_ParametricMobius",
+    "tests/core/test_parametric_geometry.py::test_ParametricPluckerConoid",
+    "tests/core/test_parametric_geometry.py::test_ParametricPseudosphere",
+    "tests/core/test_parametric_geometry.py::test_ParametricRandomHills",
+    "tests/core/test_parametric_geometry.py::test_ParametricRoman",
+    "tests/core/test_parametric_geometry.py::test_ParametricSuperEllipsoid",
+    "tests/core/test_parametric_geometry.py::test_ParametricSuperToroid",
+    "tests/core/test_parametric_geometry.py::test_ParametricTorus"
+  ],
+  "frozen_test_files": [
+    "tests/core/test_parametric_geometry.py"
+  ],
+  "source_id_matching": "exact",
+  "repair_patch": ".cache/dataset-v2-source/cases/pyvista__pyvista-4853-ds2-vtk91-validation-r0/repair.patch",
+  "test_patch": ".cache/dataset-v2-source/cases/pyvista__pyvista-4853-ds2-vtk91-validation-r0/test.patch",
+  "repair_patch_sha256": "90bfd34af27cd8a113f2dbcf9ceb9d738dc398cc548174ae52f6654fb0b2cdd2",
+  "test_patch_sha256": "7c7077c21ac8da558a56729d8b248fb8f8197ce834760f87fa809df0a147df89",
+  "source_record_sha256": "f231c2ed4b8c8db14c345cf64fa8233d5f402578e2c6914b0a090b3671a76c14",
+  "dependencies": [
+    "vtk==9.1.0",
+    "numpy==1.23.5",
+    "matplotlib==3.6.2",
+    "pillow==9.3.0",
+    "imageio==2.22.4",
+    "pooch==1.6.0",
+    "scooby==0.7.0"
+  ],
+  "system_tools": [
+    "libx11-6",
+    "libgl1",
+    "libxrender1"
+  ],
+  "pytest_version": "6.2.5",
+  "pytest_plugins": [],
+  "python_paths": [
+    "."
+  ],
+  "python_image": "python:3.9-slim-bookworm",
+  "install_project": false,
+  "test_workdir": "work",
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "actor": "unknown",
+  "historical_hypothesis": "The source test compares the rotated ellipsoid coordinates across perpendicular directions.",
+  "recipe_basis": {
+    "upstream_source_proof": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-pyvista-new-validation-source-proof/checkpoint.json",
+      "sha256": "95eb9855fd4737669243f3c22be226d5a739abe1980f89feb02e403ece77b471"
+    },
+    "runtime_probes": {
+      "runtime": {
+        "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-pyvista3710-vtk-runtime-probe/result.json",
+        "sha256": "b5ef343abf7583b95a73f1ce5dc8f3eb1c1b148a3622120a83d215aac34518c6"
+      },
+      "opengl": {
+        "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-pyvista3710-vtk-opengl-probe/result.json",
+        "sha256": "ee368cee413d509f0a3d76e8781fb5527d42c7867c6dfad4d13d90b6d15f75fb"
+      }
+    }
+  }
+}

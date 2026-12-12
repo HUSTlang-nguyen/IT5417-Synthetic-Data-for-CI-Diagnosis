@@ -1,0 +1,141 @@
+{
+  "checked_at": "2026-11-29T19:48:06+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3512436147",
+      "run_id": "reproduce-20261129T124239610821Z",
+      "role": "train",
+      "repo": "hzw82623/evotl",
+      "status": "environment_error",
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "disposition": "environment_failure",
+      "stage": "docker-build",
+      "exit_code": 3221225786,
+      "reason": "No certified compile verdict. The interrupted Docker build has empty logs.",
+      "evidence_hashes": {
+        "manifest.json": "7d8e020389854ebc0e13b3b2f82557ea4880ce0e4712c4e69069890ee9b78f81",
+        "docker-build.json": "880f2325bc08d07c4e9c98471d7be89a53a07b422a47e69b4e4897800284c868",
+        "docker-build.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "docker-build.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sample_id": "aidev-3551437367",
+      "run_id": "reproduce-20261129T124323637209Z",
+      "role": "train",
+      "repo": "cowboydaniel/hunt-pro",
+      "status": "hypothesis_supported_locally",
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "compiler_observation": "  File \"/source/base/keyboard.py\", line 45\n    ['_', '\\', '|', '~', '<', '>', 'EUR', 'GBP', 'JPY', '*'],\n                                                          ^\nSyntaxError: unterminated string literal (detected at line 45)",
+      "disposition": "keep_for_silver_export",
+      "reason": "A literal backslash in KeyboardLayout.SYMBOLS_EXTRA escapes the intended closing quote, making the string unterminated. The fixed literal escapes the backslash itself and compiles. The causal site is class data at module import scope.",
+      "assessment": {
+        "run_id": "reproduce-20261129T124323637209Z",
+        "evidence_hashes": {
+          "manifest.json": "99ac24047bbc2b8ca484c6302feb74bd1f1a89dc954dcaa1b48bf6030e68c589",
+          "license-evidence.json": "0d4ee964f801a0ef9399684b284f1c84aa2a7c2447f5f4da411eacf4284938ee",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "9881ad4027b9ed54d8182d8a450da71c8914a246c0d45ab20f687760c03f40c6",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "23f0ff222bc0eccc1d5268ab2cad544dc95026545454e302bce7eafac8d51421",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "20459217a613018c34766a6de71e8c33c12279a0a4152c5ce641ebf74221ae7a"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "keyboard.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "A literal backslash in KeyboardLayout.SYMBOLS_EXTRA escapes the intended closing quote, making the string unterminated. The fixed literal escapes the backslash itself and compiles. The causal site is class data at module import scope.",
+        "evidence_reason": "Same local compile-only harness fails on pinned base and passes fixed, with source patch and output hashes checked.",
+        "limitations": "Local grammar only; validates no application behavior or CI history.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "training_eligibility": "pending",
+        "human_confirmation": "pending"
+      },
+      "evidence_hashes": {
+        "manifest.json": "99ac24047bbc2b8ca484c6302feb74bd1f1a89dc954dcaa1b48bf6030e68c589",
+        "license-evidence.json": "0d4ee964f801a0ef9399684b284f1c84aa2a7c2447f5f4da411eacf4284938ee",
+        "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+        "historical-base.stdout.txt": "9881ad4027b9ed54d8182d8a450da71c8914a246c0d45ab20f687760c03f40c6",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "23f0ff222bc0eccc1d5268ab2cad544dc95026545454e302bce7eafac8d51421",
+        "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "20459217a613018c34766a6de71e8c33c12279a0a4152c5ce641ebf74221ae7a"
+      }
+    },
+    {
+      "sample_id": "aidev-3135401083",
+      "run_id": "reproduce-20261129T124442129768Z",
+      "role": "train",
+      "repo": "kimkitae/appium-mcp",
+      "status": "environment_error",
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "disposition": "environment_failure",
+      "stage": "head-fetch",
+      "exit_code": 3221225786,
+      "reason": "Git unpack failed during head fetch. The independently verified exact head is present in the provenance store, enabling one cache-only correction.",
+      "evidence_hashes": {
+        "manifest.json": "763a3ab60e6d6867811b9a1249befe87622dce011d8fcf6ac1f581fdcf02b30b",
+        "head-fetch.json": "b4d785493f048df2b5d770247f55a7d9e4d6995924cd22bc5604deb705675c8a",
+        "head-fetch.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "head-fetch.stderr.txt": "40928c429deb5e8508bbfce7762e3c0ea48830218182ba845f57571855d4ed17"
+      }
+    },
+    {
+      "sample_id": "aidev-3316023832",
+      "run_id": "reproduce-20261129T124534542795Z",
+      "role": "train",
+      "repo": "KleinerBaum/cognitivestaffing",
+      "status": "hypothesis_supported_locally",
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "compiler_observation": "  File \"/source/base/wizard.py\", line 45\n    st.markdown(\n                ^\nIndentationError: unindent does not match any outer indentation level",
+      "disposition": "defer_v5_function_anchor",
+      "proposed_cause_type": "syntax",
+      "proposed_location": {
+        "file": "wizard.py",
+        "function": "apply_global_styling"
+      },
+      "reason": "The first statement in the function has eight spaces, followed by a four-space statement at line 45, which the compiler rejects. The fix also changes the function header and inserts an earlier import; the unchanged-prefix V5 anchor is unavailable. Retain the local causal evidence without weakening the locator or relabeling the function as global.",
+      "evidence_hashes": {
+        "manifest.json": "fc1665366c614d0d3fea3613701ea7c6ce1ad687606c75e10fb794f6a2046a12",
+        "license-evidence.json": "e8ddc128dca279fc24e416bab084ef2e99dac0a5104911104263c0a04abb8262",
+        "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+        "historical-base.stdout.txt": "cc2cf79443f274bfcf6eafa2d61d394fdf41298b836817dba38b56b21af8c6ea",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "c672d9e27fb7765257fbb21d43eb8bd0bcafeee46f341de2b7627f61e63e953e",
+        "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "e3356ed9d7a1b1acc470035445aaf73c1fc292c06757451421e0238b1a0d375b"
+      }
+    }
+  ],
+  "input_protocol": {
+    "path": "data-manifests/dataset-v2-input-protocol-v5.json",
+    "sha256": "277eb3b58bcb0278e6c7e45ebcd373ac0e03714155fcc4dd19b827b238a6a0cd"
+  },
+  "summary": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/d60215ae4a0f4340b19f181ed5254931-summary.json",
+    "sha256": "ad5ec43e8f85d03538f570f20ed4d9c65216fbac58396e5f65f70d421e47556b"
+  },
+  "qualification": "Local compilation of saved immutable source only, no upstream CI or causal actor assertion."
+}

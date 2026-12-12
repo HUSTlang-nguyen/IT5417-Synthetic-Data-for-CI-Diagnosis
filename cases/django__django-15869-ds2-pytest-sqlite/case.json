@@ -1,0 +1,91 @@
+{
+  "case_id": "django__django-15869-ds2-pytest-sqlite",
+  "source_case_id": "django__django-15869",
+  "record_id": "django__django-15869",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "2fac0a18081dcc77fc860c801e5d727dc90435b3",
+  "head": "base+repair:5e013e800816b20cecb8d303379ac3cca225742fd3e55051ce285a411af4f994",
+  "allowed_file": "django/template/defaultfilters.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "test_targets": [
+    "tests/template_tests/filter_tests/test_length_is.py::DeprecationTests::test_length_is_warning",
+    "tests/template_tests/filter_tests/test_length_is.py::FunctionTests::test_empty_list",
+    "tests/template_tests/filter_tests/test_length_is.py::FunctionTests::test_string",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is01",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is02",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is03",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is04",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is05",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is06",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is07",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is08",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is09",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is10",
+    "tests/template_tests/filter_tests/test_length_is.py::LengthIsTests::test_length_is11"
+  ],
+  "frozen_test_files": [
+    "tests/template_tests/filter_tests/test_length_is.py"
+  ],
+  "fail_to_pass": [
+    "test_length_is_warning (template_tests.filter_tests.test_length_is.DeprecationTests)"
+  ],
+  "pass_to_pass": [
+    "test_empty_list (template_tests.filter_tests.test_length_is.FunctionTests)",
+    "test_string (template_tests.filter_tests.test_length_is.FunctionTests)",
+    "test_length_is01 (template_tests.filter_tests.test_length_is.LengthIsTests)",
+    "test_length_is02 (template_tests.filter_tests.test_length_is.LengthIsTests)",
+    "test_length_is03 (template_tests.filter_tests.test_length_is.LengthIsTests)",
+    "test_length_is04 (template_tests.filter_tests.test_length_is.LengthIsTests)",
+    "test_length_is05 (template_tests.filter_tests.test_length_is.LengthIsTests)",
+    "test_length_is06 (template_tests.filter_tests.test_length_is.LengthIsTests)",
+    "test_length_is07 (template_tests.filter_tests.test_length_is.LengthIsTests)",
+    "test_length_is08 (template_tests.filter_tests.test_length_is.LengthIsTests)",
+    "test_length_is09 (template_tests.filter_tests.test_length_is.LengthIsTests)",
+    "test_length_is10 (template_tests.filter_tests.test_length_is.LengthIsTests)",
+    "test_length_is11 (template_tests.filter_tests.test_length_is.LengthIsTests)"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "django_sqlite": true,
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-15869-ds2-pytest-sqlite/repair.patch",
+  "repair_patch_sha256": "5e013e800816b20cecb8d303379ac3cca225742fd3e55051ce285a411af4f994",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-15869-ds2-pytest-sqlite/test.patch",
+  "test_patch_sha256": "1840603268e99a928d7e9c9b5aa3a089c1b68eab5ee33463b7cac0cf54512f93",
+  "source_record_sha256": "0948f1f334817e7f93e947c4f5ea94f5dc2974d07dfa6dd6935724352ddf8900",
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "test_workdir": "work",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "historical_hypothesis": "Run same immutable upstream Django unittest nodes through Pytest-Django with original SQLite test settings; compare every supplied F2P/P2P. Not complete Django runtests.py or historical CI logs; no source cause label before execution.",
+  "actor": "unknown",
+  "recipe_template_case_id": "django__django-16046-ds2-pytest-sqlite",
+  "recipe_template_case_sha256": "51f7aec876c596a6d7a575a1f9d8002ff7b2971f2c6dee26d09002f0209c3661",
+  "recipe_template_passing_run": "reproduce-20261124T064323069077Z"
+}

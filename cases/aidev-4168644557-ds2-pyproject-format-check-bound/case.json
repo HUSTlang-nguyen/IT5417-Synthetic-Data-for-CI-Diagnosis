@@ -1,0 +1,55 @@
+{
+  "case_id": "aidev-4168644557-ds2-pyproject-format-check-bound",
+  "source_case_id": "aidev-4168644557",
+  "record_id": 4168644557,
+  "source_kind": "aidev",
+  "dataset": "hao-li/AIDev",
+  "dataset_revision": "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+  "revision": "v5",
+  "table": "all_pull_request",
+  "repo_url": "https://github.com/adamtheturtle/openapi-mock",
+  "base": "80a817ddc75f963432e86acbbedf18ef2e4f0468",
+  "head": "b7408f98497179bbacb85223e6a3df6135eb5c42",
+  "allowed_file": "pyproject.toml",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "local_configuration_check": true,
+  "configuration_recipe": "pyproject_format_check",
+  "frozen_test_files": [],
+  "fail_to_pass": [],
+  "pass_to_pass": [],
+  "test_targets": [
+    "pyproject.toml"
+  ],
+  "test_workdir": "work",
+  "python_image": "python:3.11-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "install_project": false,
+  "dependencies": [
+    "pyproject-fmt==2.20.0",
+    "toml-fmt-common==1.2.0"
+  ],
+  "pytest_plugins": [],
+  "resources": {
+    "memory_mb": 1024,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "repair_patch": ".cache/dataset-v2-source/cases/aidev-4168644557-ds2-pyproject-format-check-bound/repair.patch",
+  "repair_patch_sha256": "260bf6c460d54140c90838c3d911b8a03dc7422ef8f8b5fefc6bb7a954f1c5a5",
+  "test_patch": ".cache/dataset-v2-source/cases/aidev-4168644557-ds2-pyproject-format-check-bound/test.patch",
+  "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_record_sha256": "4c5e6439f7d5667fb4248fe1c342773874a97a762e95f560e69ae42895644e34",
+  "configuration_provenance": ".cache/dataset-v2-source/cases/aidev-4168644557-ds2-pyproject-format-check-bound/configuration-provenance.json",
+  "configuration_provenance_sha256": "44c1e16e2c7b53413cb59faf926f6dbe7ff2befec08d664773fac16edab93348",
+  "historical_hypothesis": "The original pyproject.toml section order fails the formatter declared by the repository's lint hook.",
+  "actor": "unknown"
+}

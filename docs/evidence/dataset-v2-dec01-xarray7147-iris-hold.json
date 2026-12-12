@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-12-01T02:14:40+07:00",
+  "run_id": "reproduce-20261130T191109224472Z",
+  "manifest_sha256": "1deb3d53f0e2586f7e701bd018389c777135237740ce24d3a891dbe9e1b60004",
+  "repair_patch_sha256": "ac845762a795558c9a8a1957a5a89d4b681954927415f13be6c3825346515345",
+  "test_patch_sha256": "7f5b2a3cfa82e3bc119b3fc6dc1aa673cfd4ac1885548d638ca0e1fd96974236",
+  "observed_mismatches": [
+    {
+      "role": "base",
+      "set": "PASS_TO_PASS",
+      "source_id": "xarray/tests/test_conventions.py::TestCFEncodedDataStore::test_coordinate_variables_after_iris_roundtrip",
+      "resolved_class": "xarray/tests/test_conventions/TestCFEncodedDataStore",
+      "resolved_name": "test_coordinate_variables_after_iris_roundtrip",
+      "resolved_names": [
+        "test_coordinate_variables_after_iris_roundtrip"
+      ],
+      "resolution": "swebench_canonical_group",
+      "expected": "pass",
+      "observed": "skip"
+    },
+    {
+      "role": "head",
+      "set": "PASS_TO_PASS",
+      "source_id": "xarray/tests/test_conventions.py::TestCFEncodedDataStore::test_coordinate_variables_after_iris_roundtrip",
+      "resolved_class": "xarray/tests/test_conventions/TestCFEncodedDataStore",
+      "resolved_name": "test_coordinate_variables_after_iris_roundtrip",
+      "resolved_names": [
+        "test_coordinate_variables_after_iris_roundtrip"
+      ],
+      "resolution": "swebench_canonical_group",
+      "expected": "pass",
+      "observed": "skip"
+    }
+  ],
+  "disposition": "hold_without_export",
+  "reason": "The target reference changes from fail to pass. The Iris roundtrip reference is skipped on both phases, so the PASS_TO_PASS contract is incomplete.",
+  "gold": "pending",
+  "training_eligibility": "pending"
+}

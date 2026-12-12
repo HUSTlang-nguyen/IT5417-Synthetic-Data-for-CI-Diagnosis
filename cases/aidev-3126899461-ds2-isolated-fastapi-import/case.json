@@ -1,0 +1,59 @@
+{
+  "case_id": "aidev-3126899461-ds2-isolated-fastapi-import",
+  "source_case_id": "aidev-3126899461",
+  "record_id": 3126899461,
+  "source_kind": "aidev",
+  "dataset": "hao-li/AIDev",
+  "dataset_revision": "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+  "revision": "v5",
+  "table": "all_pull_request",
+  "repo_url": "https://github.com/fuzzylabs/capsule-mcp",
+  "base": "734a123a7ce8995fae881497d574f694f5c2683d",
+  "head": "2323b63308ced456350a164ef7a173586c4ac4cd",
+  "allowed_file": "pyproject.toml",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "test",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "local_configuration_check": true,
+  "configuration_recipe": "role_isolated_fastapi_import",
+  "frozen_test_files": [],
+  "fail_to_pass": [],
+  "pass_to_pass": [],
+  "test_targets": [
+    "pyproject.toml"
+  ],
+  "test_workdir": "work",
+  "python_image": "python:3.10-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "install_project": false,
+  "dependencies": [
+    "fastmcp==2.2.5",
+    "mcp==1.6.0",
+    "httpx==0.28.1",
+    "python-dotenv==1.1.0",
+    "uvicorn[standard]==0.34.2",
+    "pydantic==2.11.5"
+  ],
+  "pytest_plugins": [],
+  "resources": {
+    "memory_mb": 1024,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "repair_patch": ".cache/dataset-v2-source/cases/aidev-3126899461-ds2-isolated-fastapi-import/repair.patch",
+  "repair_patch_sha256": "963b8e844ca3144c13c817ea04d50651447efec51b3565a95f2458afae2310ff",
+  "test_patch": ".cache/dataset-v2-source/cases/aidev-3126899461-ds2-isolated-fastapi-import/test.patch",
+  "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_record_sha256": "3ad1e7e1f40da419b732947b216edd80e7f40dcdb25607036242115bae6660db",
+  "configuration_provenance": ".cache/dataset-v2-source/cases/aidev-3126899461-ds2-isolated-fastapi-import/configuration-provenance.json",
+  "configuration_provenance_sha256": "b91599f328f1ce3c1da2a5fb5bd6212104839a151996c411ee21eb17b3125d42",
+  "historical_hypothesis": "The declared baseline dependencies leave FastAPI unavailable to the unchanged server import.",
+  "actor": "unknown"
+}

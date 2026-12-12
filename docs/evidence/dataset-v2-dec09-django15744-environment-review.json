@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-09T02:54:26+07:00",
+  "run_id": "reproduce-20261208T195051559442Z",
+  "parent_manifest_sha256": "51255e1ee63fb62f37987750f3def0750a6c2ab16a51f3c0365c6691330b5cb0",
+  "logs_sha256": {
+    "historical-base.stdout.txt": "a0b21d0abc51cbc2cb0bd7691daedc7445aaea1e0b753e696e6e855840e40326",
+    "historical-fixed.stdout.txt": "af775d8d8eaf750a264afd7b6556dfa14b1425b150fc904849da5ae772afca70",
+    "historical-base.junit.xml": "f08774bf0c2b7cd0d891f9d642657dc0c9c27f7a2daa35dbc5706fe6fa842647",
+    "historical-fixed.junit.xml": "9a321fe4bc6e725ffca6fa4f623de1cd828ce220b6dee1e912e0a698d6ff73bc"
+  },
+  "source_case_id": "django__django-15744",
+  "app_label": "asgi",
+  "evidence": "Base regression closes the request body before the view reads it and returns 500. Fixed passes the POST regression. Both revisions fail the same two control tests because the response lacks Content-Length. Upstream runtests configures CommonMiddleware, which adds Content-Length; the directly loaded test_sqlite settings do not initialize upstream middleware.",
+  "disposition": "allow_one_environment_correction",
+  "gold": "pending",
+  "training_eligibility": "pending"
+}

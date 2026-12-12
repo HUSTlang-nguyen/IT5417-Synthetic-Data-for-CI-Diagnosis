@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-12-01T02:18:01+07:00",
+  "records": [
+    {
+      "sample_id": "mwaskom__seaborn-2979",
+      "run_id": "reproduce-20261130T191511354202Z",
+      "role": "validation",
+      "repo": "mwaskom/seaborn",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        946,
+        133
+      ],
+      "patch_sha256": "6566cc1f4a6f8392f4b530bec06efd6371394df92195fee56cb6c4cf149aa1e2",
+      "test_patch_sha256": "fd4600ed39d0e4013ba6b361a9ab516a3d9b94dd0eecff50caa3060cab614d8b",
+      "assessment": {
+        "run_id": "reproduce-20261130T191511354202Z",
+        "evidence_hashes": {
+          "manifest.json": "3e7d74b0b97ef75f84942d4a2e18b55a81b4a038124b42b92179933e85d27b90",
+          "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+          "historical-base.stdout.txt": "3d7429408f056a3be6890f2283b724625cb4d148f6aacda9734ef1fbe2763329",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "f7ff8adc76a08f3330dacdd2f8776003449089c7ed04205f231c1f031715a27e",
+          "historical-fixed.stdout.txt": "4bae384e1aa4c6c660dc3839bf6dac50821b9b49603a0b66fb3be8d21e4457cb",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "c084624353c42801829ec57d314f5b26ebc00efdc119c8504f5a26b618d49a80"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "seaborn/_core/plot.py",
+            "function": "Plotter._setup_figure"
+          },
+          {
+            "file": "seaborn/_core/subplots.py",
+            "function": "Subplots._determine_axis_sharing"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The axis label visibility condition probes the top-level pair spec even though paired axes are stored in structure, so interior labels disappear in wrapped grids. Separately, wrapping to one row is treated like no wrap, so repeated y-axes share a row scale. The repair uses the nested structure and limits automatic sharing to unwrapped plots.",
+        "evidence_reason": "Both x and y wrapping tests see an invisible label on the base; the subplot test observes sharey=row in place of False. All three source regressions pass after repair, and all 127 PASS_TO_PASS references pass on both sides.",
+        "limitations": "The candidate covers the local pinned wrapped grid test cases. Gold and training-use approval remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

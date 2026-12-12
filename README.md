@@ -1,6 +1,8 @@
 # IT5417 — Synthetic Data for CI Diagnosis
 
-Dataset pilot portable: [research-data/v1.1](research-data/README.md),351mẫu silver (~15.23MB), đọc/validate không cần raw runs, model hay Docker. [Goal dữ liệu v2](docs/dataset-v2-plan.md) và [snapshot tiến độ](data-manifests/dataset-v2-status.json) tách riêng; v2 chưa khóa đầy đủ.
+Dataset pilot portable: [research-data/v1.1](research-data/README.md),351mẫu silver (~15.23MB), đọc/validate không cần raw runs, model hay Docker. [Goal dữ liệu v2](docs/dataset-v2-plan.md) và [snapshot tiến độ](data-manifests/dataset-v2-status.json) tách riêng; v2 chưa khóa đầy đủ. Checkpoint 12/12: **372 prototype real V5 (291 train / 40 validation / 41 test)**; gold và quyền train còn pending.
+
+Chạy và theo dõi thu thập real v2 trong PowerShell bằng `scripts/collect.ps1`. Xem [các lệnh thu thập nền v2](docs/demo-runbook.md#thu-thập-real-v2-trong-phiên-windows).
 
 Sinh dữ liệu tổng hợp có kiểm chứng hỗ trợ chẩn đoán lỗi CI trong quy trình cộng tác người–agent.
 

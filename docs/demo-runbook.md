@@ -131,6 +131,28 @@ Nếu Ollama/PC chưa sẵn sàng, reproduce vẫn chạy riêng. Không dùng p
 - Chưa có fine-tuning, interceptor, đối chứng pass/fail hoặc test độc lập cuối cùng.
 
 
+## Thu thập real v2 trong phiên Windows
+
+Chạy từ worktree đã có study v2, Git, Python và Docker Desktop ở chế độ Linux. Mở PowerShell của bạn để điều khiển tiến trình độc lập với Codex.
+
+```powershell
+.\scripts\collect.ps1 Status
+.\scripts\collect.ps1 Start -Plan data-manifests\dataset-v2-provided-reference-final86-plan.json -Limit 20
+.\scripts\collect.ps1 Stop
+.\scripts\collect.ps1 Resume
+```
+
+- `Start` ghim manifest và tối đa 20 profile chưa có trong sổ chạy khi dùng `-Limit 20`. Worker vẫn chạy khi đóng Codex. Windows tắt hoặc khởi động lại sẽ làm gián đoạn tiến trình. Sau khi máy sẵn sàng, dùng `Resume` để tiếp tục cùng hàng chờ.
+- Trên Windows, worker mới và các lệnh Git/Docker của nó chạy ẩn. Dùng `Status` và log của lô để theo dõi. Khi Codex điều phối, gọi Python trực tiếp qua tiến trình ẩn và thu stdout/stderr, tránh mở một cửa sổ lệnh riêng. Lệnh chạy thủ công vẫn hiển thị trong PowerShell đang mở.
+- `Stop` yêu cầu dừng ở ranh giới case. Dùng `Status` để thấy khi nào worker đã thoát. Output trạng thái có case, bước, log, số lượt đạt/giờ của job, ngân sách và ổ đĩa. Khi sổ đang bận, trạng thái vẫn trả checkpoint của worker.
+- Nếu `Start` bị chặn trước khi tạo job, xử lý blocker rồi gọi lại `Start`. Nếu worker báo plan hoặc mã đã đổi qua một lần dừng, khôi phục đúng phiên bản đã ghim để `Resume`, hoặc dùng `Start` với plan đã xác nhận. Sổ chạy luôn loại profile đã có kết quả hoặc trạng thái chưa xác định.
+- Nếu máy khởi động lại giữa case, `RecoverAfterReboot` kiểm chứng mốc reboot từ System log, sau đó ghi chi phí theo cận trên và đóng profile dở là `unknown`. Tài khoản cần quyền đọc System log. Lệnh từ chối khi worker còn sống, bằng chứng mới hơn mốc reboot hoặc artifact đã có verdict cần đối chiếu riêng. Profile dở giữ nguyên và không được chạy lại.
+- `ReviewQueue` cập nhật hàng chờ từ sổ chạy, assessment và biên nhận review. Nó báo riêng case đã được đề xuất giữ nhưng còn chờ xuất V5. Đầu ra vận hành nằm trong `runs/<study>/collection/`. Mỗi lượt chạy nền có log riêng và mỗi case hoàn tất có số đo riêng cho build, test và các kiểm tra trước bước.
+
+Hai cổng lưu trữ của study là 20 GiB trống trên các ổ ghi artifact/Docker và 100 GiB tăng trưởng tối đa. Lệnh báo số GiB còn thiếu. Theo dõi bằng `Status` khi Codex quay lại, rồi đọc log/artifact của case mới hoặc bị chặn.
+
+Study hiện hành đặt thư mục dựng case mới và thư mục tạm audit V5 trên ổ D. Sổ chạy, prototype V5 và đĩa Docker giữ đường dẫn hiện có trên C. `Status` kiểm tra cả hai ổ. Giữ thư mục dựng case trên D để kiểm tra lại hash và đọc evidence của các lượt mới.
+
 ### Fresh-generation quality-r3 — before its first request
 
 `single-line-site-v3-quality-r3` replaces the always-near-line1 site preference for fresh workers. It prefers statically test-named source functions/classes, then chooses at most18 sites by SHA256(case identity,line), with whole-file fallback. Each attempt shows its own bounded source neighborhoods. This is a diversity heuristic, not measured test coverage; no gold repair, review/reference labels or heldout model feedback enter it. Model/options/seeds5417–5419, schema,180s requests and global600 cap stay fixed. The existing40-seed quality-r2 worker continues its loaded code; raw per-attempt prompts/revision and hash-verified implementation snapshots distinguish cohorts even when its on-disk implementation hash observes the newer file. New R3 requests are not yet measured. Software105tests:104pass/1skip.

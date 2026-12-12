@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-11T03:54:28+07:00",
+  "sample_id": "aidev-3789555756",
+  "role": "train",
+  "base": "b5aa85c610180f13f96286cae7994ca49bb564cf",
+  "head": "97b86884589366db0543d5f06cb2aa149617d028",
+  "artifacts": [
+    {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec11-lpm-layout-inspection/src/config.py",
+      "sha256": "725a9debc865de361f32c63c6da632fc80858bd70544b52e9cf21cc2b00b27b6"
+    },
+    {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec11-lpm-layout-inspection/src/lpm/config.py",
+      "sha256": "0e313cf277dd287c81af6e352e5d0e1aa7e1d65e8ba55581e82bce951476a765"
+    },
+    {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec11-lpm-layout-inspection/pyproject.toml",
+      "sha256": "0366efbf9a1772905d560a5b5a5433f0924020c68dc875ecfa21398326395be8"
+    },
+    {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec11-lpm-layout-inspection/tests/test_buildpkg_no_deps.py",
+      "sha256": "ccb330850a1f271cd5fae5c6ec614e773cd871be461768c6c9311b1bbc5aca7f"
+    }
+  ],
+  "disposition": "held_no_demonstrated_failure_in_declared_layout",
+  "observations": [
+    "Top-level config shim forwards to lpm.config.",
+    "Packaging metadata includes config as a top-level module.",
+    "An upstream test explicitly places src on the import path before importing lpm.app."
+  ],
+  "reason": "The patch changes absolute imports to relative imports. The declared package layout already supplies the absolute config shim. A valid failing environment has not been demonstrated. Removing that shim or its import path could manufacture the failure.",
+  "profiles_executed": 0
+}

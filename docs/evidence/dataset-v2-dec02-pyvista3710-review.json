@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-02T00:51:33+07:00",
+  "records": [
+    {
+      "sample_id": "pyvista__pyvista-3710",
+      "run_id": "reproduce-20261201T174903062747Z",
+      "role": "validation",
+      "repo": "pyvista/pyvista",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        1293
+      ],
+      "patch_sha256": "916da342a6242146fd5428c42f797366f656fff49499011bede1835fbddbb401",
+      "test_patch_sha256": "24e6b1b3cceb5c88d9a51d1e7fa5f60e2773678b8eb75499d622c028a4ff9976",
+      "assessment": {
+        "run_id": "reproduce-20261201T174903062747Z",
+        "evidence_hashes": {
+          "manifest.json": "7baf4f564a286cda15614c11fd67e3eb57aeeee9d89153d5c1a51cb4bc9fef4c",
+          "license-evidence.json": "86d0d4ee7ecbc1cd3fd661599395c3c2c9787c91ff4571ae1f1d22007bb31e95",
+          "historical-base.stdout.txt": "e909a9f0c56fe82cec16c2432c4e27f322d6fe4b0b86b3cd3523200acd176b3f",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "209494c1412febf76b87f18c0e0a3e160e9efa0b6f8af0da1885ef9c56410071",
+          "historical-fixed.stdout.txt": "3234c6e9e85fa3e9394b365073ad0bbbe36c54c690d1671061a91849e65593c4",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "160838fdfaf62c27c3fa765a970bf506605f322045ac34817df9a8b760baaebf"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyvista/utilities/geometric_objects.py",
+            "function": "Circle"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The angle linspace includes both zero and 2π. They denote the same geometric point, leaving a nearly zero edge when the polygon closes. Excluding the endpoint supplies equally spaced distinct vertices.",
+        "evidence_reason": "The exact Circle reference fails at tests/test_geometric_objects.py:282 with a closing edge near 2.45e-16 and remaining edges near 0.0635 on base, then passes after repair. All 36 exact regression references pass on both sides.",
+        "limitations": "The evidence comes from a local pinned reproduction of the source test. Gold and training eligibility remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

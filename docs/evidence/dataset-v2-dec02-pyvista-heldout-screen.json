@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-02T00:55:04+07:00",
+  "source_proof": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec02-pyvista-new-validation-source-proof/checkpoint.json",
+    "sha256": "95eb9855fd4737669243f3c22be226d5a739abe1980f89feb02e403ece77b471",
+    "proved": 2
+  },
+  "screening": [
+    {
+      "source_case_id": "pyvista__pyvista-3747",
+      "status": "hold",
+      "reason": "An exact PASS_TO_PASS test calls download_backward_facing_step and lacks a verified local fixture."
+    },
+    {
+      "source_case_id": "pyvista__pyvista-4311",
+      "status": "hold",
+      "reason": "Issue asks to extend cell-data passing behavior. Shares both F2P test identities with subsequent regression 4406."
+    },
+    {
+      "source_case_id": "pyvista__pyvista-4406",
+      "status": "hold",
+      "reason": "Both source F2P references call new pass_data keyword on a base with pass_cell_data. These references can fail before reaching the reported active-scalars behavior. Preserve the supplied patch and tests."
+    },
+    {
+      "source_case_id": "pyvista__pyvista-4853",
+      "status": "admitted",
+      "reason": "One numeric geometry assertion plus all 23 exact regression references. Pinned workflow lists CPython 3.9 and VTK 9.1."
+    }
+  ]
+}

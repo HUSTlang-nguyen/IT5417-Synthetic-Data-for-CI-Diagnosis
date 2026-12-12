@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-12-01T01:45:47+07:00",
+  "records": [
+    {
+      "sample_id": "mwaskom__seaborn-2853",
+      "run_id": "reproduce-20261130T184106986274Z",
+      "role": "validation",
+      "repo": "mwaskom/seaborn",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        398
+      ],
+      "patch_sha256": "730b8283c9f6c205e69d5ac522e3be712880c9911bc22aabb255bf36e2266a6b",
+      "test_patch_sha256": "0c1665f56b1766b6be5f75646e54ce792225a7359866c01233587e0b70da2bea",
+      "assessment": {
+        "run_id": "reproduce-20261130T184106986274Z",
+        "evidence_hashes": {
+          "manifest.json": "069c2a7317f622669764d53c171e50ebc24190f830c7d51a7c025aa43332693f",
+          "license-evidence.json": "d4facd85a61476bf512b436037f861fe8c4964965c8537e47950136f76545265",
+          "historical-base.stdout.txt": "466e28ea21be7a2fb73c5c0b05d730195d0fe51c8d4767af6b2f68d35bf65d89",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "08b6824282dded7a434d698330c4528af31b85efd8e1bfb4a36f9d9ab0f6c099",
+          "historical-fixed.stdout.txt": "5d31010181a0e9c640fcde71776f6a12ece29825d5cfbcd4db7ae93fc77dc9b2",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "7b4bda1ec6bfacdbaa93c0fbb1fde92ff3eb557b917f7d911e2e78ade04b1965"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "seaborn/regression.py",
+            "function": "_RegressionPlotter.scatterplot"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The confidence-interval artist receives a fresh kwargs dictionary containing color and line width. That dictionary omits the caller-supplied scatter alpha, so the interval artist keeps its default opacity. The repair propagates alpha when supplied.",
+        "evidence_reason": "The original scatter alpha test observes None instead of 0.3. It passes on the fixed tree with all 46 pinned PASS_TO_PASS tests.",
+        "limitations": "Applies to the tested scatter confidence-interval rendering path and local plotting environment.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "psf__requests-4106",
+      "run_id": "reproduce-20261130T184309409539Z",
+      "role": "test",
+      "repo": "psf/requests",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        7
+      ],
+      "patch_sha256": "6bfffac5f989abac33fe801c79534c42e70507eda260db68f6df47a1c85dbb50",
+      "test_patch_sha256": "6c2fd5b4f5939ec2d78faed2d4084dc69a51e413d71272d2f12bfa9905185034",
+      "assessment": {
+        "run_id": "reproduce-20261130T184309409539Z",
+        "evidence_hashes": {
+          "manifest.json": "e304536c3456281bc1db7fdfb9c8e26b6ff4bd65be7f09df56405795f746737b",
+          "license-evidence.json": "d32e526e8eb4c42696914c22aad1c50094496a4381c013ac9045f10dd55f3662",
+          "historical-base.stdout.txt": "cd63ce5b99f274e8cd3a9bdc87dcbe0a9bb3ce6d8d2ac5d8e0a896511545cb09",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "0909a24bf837d364462eb910291c903c5cb4814f7384a3a22a15226d54381534",
+          "historical-fixed.stdout.txt": "78a8a7bc1401beba3f0c54cc386a8f9f4fe360049f28bf9f7f89ee4ff24c3b13",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "0d404449a49fe30c262d28206aa70e39bd557040afa5ef7919f8a6cf5d274447"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "requests/packages.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The module imports each installed dependency and creates fully qualified aliases in sys.modules. It omits binding the imported modules to attributes of requests.packages. The repair stores each module in the containing module namespace.",
+        "evidence_reason": "All three original attribute access tests raise AttributeError on base and pass on fixed. The dataset supplies no PASS_TO_PASS references for this case.",
+        "limitations": "Only the three supplied package attribute checks were reproduced. The dependency versions were present in both phases.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

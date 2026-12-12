@@ -1,0 +1,102 @@
+{
+  "checked_at": "2026-11-30T14:08:03+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-4060392403",
+      "run_id": "reproduce-20261130T070356045452Z",
+      "role": "train",
+      "repo": "RabbitFarmer/fermentatorium",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        428,
+        431
+      ],
+      "patch_sha256": "e2e74dc6dc268f1f90f379e80da196b7a4e5d1eb58f32c68c62fc6dee6d55942",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T070356045452Z",
+        "evidence_hashes": {
+          "manifest.json": "6adf9454184cd6dfb62854ff9f53b63588f24954b90187b1a97b54d78a13768f",
+          "license-evidence.json": "498566461b89de0f2dcc8f6babe0c267c78a21eb7afad0be330efe4e098e5288",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "aa49aad70c54a7394376430a0b3e7e886fb1602a9cf5f55c36f37ea97425006e",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "96635a710cb6d48a62fb6f05999d75b58df9fad9e5c0db745a832d744d4dd0cf",
+          "historical-fixed.stdout.txt": "02660f8e5e82f4eb20239ca60f20f30f7fff51cb8c99a8dbe1c0c4ae0170baae",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "4f75dec1ff50c188d8457601ebfdb58ac6006bf20502039624c2ff6eeef81247"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "app.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "A module-level if suite contains only a comment, and the following except suite also has no statement. The repair provides an explicit pass for the if suite and a diagnostic statement for the except suite.",
+        "evidence_reason": "The base compile smoke reports IndentationError at except on line 431 and names the empty if suite on line 428. The fixed file passes the identical compile smoke.",
+        "limitations": "Compilation only. The runs do not exercise startup, process management or historical CI.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3771144807",
+      "run_id": "reproduce-20261130T070509540618Z",
+      "role": "train",
+      "repo": "gdsanger/KManager",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        333,
+        338
+      ],
+      "patch_sha256": "9afdc3fe4ff6c96c42384699a0928e7876341cd2c38107a716b54449fa59f769",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261130T070509540618Z",
+        "evidence_hashes": {
+          "manifest.json": "7297c101d372f79b52e45b475a15d3533be42b15a47599306c55f8ec8027254f",
+          "license-evidence.json": "0e50870e8136c0537ef7ef31d3598470654646e053563bfdf5951f8b74322fc0",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "b7c200787e423ca544bbfcae3b15bfff63600c15e7c80fbf122c978de214dc40",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "4f7a2c1f7bbd91997feb337d2a9a0b68cbff52cf8e4d510234767d36e9dc845f",
+          "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "c8da7843d88f5995ad2cc30169ba10196ba622e184bc853de94c4e14fde5fc42"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "vermietung/models.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The CharField declaration for umsatzsteuer_satz in the Vertrag class body starts a call without a matching closing parenthesis. The repair closes it before the next field declaration.",
+        "evidence_reason": "The base compile smoke reports that the opening parenthesis on line 333 was never closed. The fixed file passes the identical compile smoke.",
+        "limitations": "The fault is in a class body outside a method. The file/function schema encodes this as module scope. Compilation does not establish Django model behavior or historical CI.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

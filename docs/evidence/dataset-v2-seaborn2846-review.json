@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-11-30T05:31:58+07:00",
+  "records": [
+    {
+      "sample_id": "mwaskom__seaborn-2846",
+      "run_id": "reproduce-20261129T222902118924Z",
+      "role": "validation",
+      "repo": "mwaskom/seaborn",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        954,
+        975
+      ],
+      "reason": "relplot loses the distinction between an absent facet role and a present unnamed NumPy/list facet vector, leaving the grid without the expected facets. Wide-form plotting also leaves an internal y placeholder as the visible label. The repair gives unnamed facet dimensions internal names while explicitly setting displayed axis labels from the original variables.",
+      "patch_sha256": "dae5518a3f3a1b46d59985baad491fef50fcff83f0d172fc93e27828a0582c1a",
+      "test_patch_sha256": "c2c0b579da4049d368e52f137313d51b19114cb97c9f6dcc6d983bbc1326dde9",
+      "assessment": {
+        "run_id": "reproduce-20261129T222902118924Z",
+        "evidence_hashes": {
+          "manifest.json": "1b770660a515cc3ca967ba0f22b9d0a5fb5cf2396173f4edfe5aa35c17e0cb06",
+          "license-evidence.json": "d4facd85a61476bf512b436037f861fe8c4964965c8537e47950136f76545265",
+          "historical-base.stdout.txt": "58fced6da970203d414887bedc6fdcb4662aff896819442136f0fb4de7fc6ecb",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "4520a1910c5b69b9df3abd43c497ebf640b24a44d9863bc72689981563cd392f",
+          "historical-fixed.stdout.txt": "9c8329662f014c0bc766c2b74bb9d0e9a2c9ec71edf43744e5e3c317e8bbdf31",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "8233aa8b11a17a2428dc809b3c0b8da685d0bec0b403c8a4d727877465659d73"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "seaborn/relational.py",
+            "function": "relplot"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "relplot loses the distinction between an absent facet role and a present unnamed NumPy/list facet vector, leaving the grid without the expected facets. Wide-form plotting also leaves an internal y placeholder as the visible label. The repair gives unnamed facet dimensions internal names while explicitly setting displayed axis labels from the original variables.",
+        "evidence_reason": "The supplied NumPy/list tests show an empty axes_dict rather than two facets, and the wide-form target shows an unwanted y label. All three pass fixed and all 47 original P2P pass on both trees.",
+        "limitations": "Local reconstruction with the supplied test patch. The production patch also simplifies equivalent dict.get calls in displot, separate from the observed failures.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Validation prototype. Gold and training eligibility remain pending."
+}

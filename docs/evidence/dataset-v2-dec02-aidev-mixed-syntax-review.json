@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-12-02T07:33:14+07:00",
+  "records": [
+    {
+      "run_id": "reproduce-20261201T182311048020Z",
+      "sample_id": "aidev-3114428606",
+      "disposition": "hold_unanchored_method_header",
+      "proposed_class": "syntax",
+      "observed_line": 22,
+      "proposed_function": "HierarchicalEditor.__init__",
+      "reason": "Base fails with IndentationError at the constructor header. The patch changes that exact header indentation before any valid AST can anchor it; the frozen function-location verifier requires an unchanged prefix. No file-level fallback was substituted.",
+      "evidence_hashes": {
+        "manifest.json": "c265bc4cfa42752638624f938912bee6568b4f77a58eccfa37a4f1b057fecebe",
+        "license-evidence.json": "3a1b38d54e0a1b5aab92a928d7d370604aa595f8e56ae67f4fc328d2cb604302",
+        "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+        "historical-base.stdout.txt": "15922ffb6520ce7599263af08e1a4c0e4cfe85c8bd7380ef6e731605b6794176",
+        "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-base.junit.xml": "40452e40b178c39a4a80156faa1062452f273be33812664e315b3e99eda91345",
+        "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+        "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical-fixed.junit.xml": "4d7f83317a92674dbed34ec139b01042a603b5786b7ca8316dc0603116256952"
+      },
+      "gold": "pending",
+      "training_eligibility": "pending"
+    }
+  ],
+  "other_outcomes": [
+    {
+      "sample_id": "aidev-3080370373",
+      "disposition": "hold_windows_archive_path",
+      "reason": "The pinned Git archive rejects the filename docs/triantafyllidis/index.html?C=D;O=A."
+    },
+    {
+      "sample_id": "aidev-3128474889",
+      "disposition": "hold_base_already_compiles"
+    },
+    {
+      "sample_id": "aidev-3246319461",
+      "disposition": "hold_base_already_compiles"
+    }
+  ]
+}

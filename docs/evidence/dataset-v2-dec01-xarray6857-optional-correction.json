@@ -1,0 +1,116 @@
+{
+  "checked_at": "2026-12-01T13:16:56+07:00",
+  "cases": [
+    {
+      "parent_profile": "pydata__xarray-6857-ds2-heldout-measured-r0",
+      "run_id": "reproduce-20261201T061441798400Z",
+      "manifest_sha256": "619b136a70c6280b861415b19027c38f31fa03709c710464cc1a15dafdc71d30",
+      "sides": {
+        "base": {
+          "checked_skips": [
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_unstack_sparse",
+              "reason": "requires sparse"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_from_dataframe_sparse",
+              "reason": "requires sparse"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_rank",
+              "reason": "requires bottleneck"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_query[numpy-numexpr-pandas]",
+              "reason": "requires numexpr"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_query[numpy-numexpr-python]",
+              "reason": "requires numexpr"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_query[dask-numexpr-pandas]",
+              "reason": "requires numexpr"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_query[dask-numexpr-python]",
+              "reason": "requires numexpr"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestNumpyCoercion::test_from_pint",
+              "reason": "requires pint"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestNumpyCoercion::test_from_sparse",
+              "reason": "requires sparse"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestNumpyCoercion::test_from_pint_wrapping_dask",
+              "reason": "requires pint"
+            }
+          ],
+          "junit_sha256": "fa30cae7e93691866895a1d5802ad6c6b090bac8dd839b22c0dadb32052eb5e3"
+        },
+        "fixed": {
+          "checked_skips": [
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_unstack_sparse",
+              "reason": "requires sparse"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_from_dataframe_sparse",
+              "reason": "requires sparse"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_rank",
+              "reason": "requires bottleneck"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_query[numpy-numexpr-pandas]",
+              "reason": "requires numexpr"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_query[numpy-numexpr-python]",
+              "reason": "requires numexpr"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_query[dask-numexpr-pandas]",
+              "reason": "requires numexpr"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestDataset::test_query[dask-numexpr-python]",
+              "reason": "requires numexpr"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestNumpyCoercion::test_from_pint",
+              "reason": "requires pint"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestNumpyCoercion::test_from_sparse",
+              "reason": "requires sparse"
+            },
+            {
+              "source_id": "xarray/tests/test_dataset.py::TestNumpyCoercion::test_from_pint_wrapping_dask",
+              "reason": "requires pint"
+            }
+          ],
+          "junit_sha256": "3cab644238a8f41709f985aeb1559e3ead3c7d29e600702e04f83073f6e5a1c0"
+        }
+      }
+    }
+  ],
+  "parent_plan_sha256": "57ae3b47e05b8f971d86860bbae522159346f6becfd89c7e78d81b25391daa2c",
+  "reason": "Both original phases match the target but source PASS_TO_PASS tests are skipped for missing sparse, bottleneck, numexpr and pint. Pin the optional test dependencies and compatible numba under the same Python/NumPy recipe. Keep the original test patch and reference IDs.",
+  "pins": [
+    "sparse==0.13.0",
+    "bottleneck==1.3.7",
+    "numba==0.57.1",
+    "numexpr==2.8.4",
+    "pint==0.20.1"
+  ],
+  "references": {
+    "pint": "https://pypi.org/project/Pint/0.20.1/",
+    "numexpr": "https://pypi.org/project/numexpr/2.8.4/",
+    "prior_sparse_recipe": "pydata__xarray-2905-ds2-optional-r1"
+  }
+}

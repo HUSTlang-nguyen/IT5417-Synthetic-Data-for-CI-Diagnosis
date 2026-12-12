@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-11-30T20:06:26+07:00",
+  "cases": [
+    {
+      "run_id": "reproduce-20261130T125641774783Z",
+      "case_id": "patroni__patroni-2998-ds2-swe-live-r0",
+      "case_sha256": "49e5243a5e103980ce3b5bdc6027351c36545cf5a28b518b1565b958a3debc6c",
+      "reason": "Both original test phases failed before collection because ydiff no longer exports PatchStream. Pin the released ydiff 1.2 for the old Patroni checkout as documented by upstream.",
+      "evidence_sha256": {
+        "manifest.json": "4bd30a84cac60b75152f607dd0584beafa7cd54a91dcbc614c5235825cd55689",
+        "historical-base.stdout.txt": "b4064e8f15120b499387674b4c00f6180fa2fc436e4baf7661a314ad25b5d1af",
+        "historical-fixed.stdout.txt": "f0724d5549739c53d311786d543989adb10f1f613bfec4c7115a57f70a9ce08b"
+      }
+    }
+  ],
+  "upstream_compatibility": "https://github.com/patroni/patroni/blob/master/docs/releases.rst#version-330",
+  "pinned_release": "https://pypi.org/pypi/ydiff/1.2/json"
+}

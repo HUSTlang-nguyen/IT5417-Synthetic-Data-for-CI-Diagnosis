@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-06T12:02:10+07:00",
+  "records": [
+    {
+      "sample_id": "pypa__twine-1188",
+      "run_id": "reproduce-20261206T050002903445Z",
+      "role": "train",
+      "repo": "pypa/twine",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        130
+      ],
+      "patch_sha256": "5b87a20417e8f38cad2b252b52bfd0a0abbef32f00a7889a8e5a9e4217605380",
+      "test_patch_sha256": "6cf2232b8d1f8ff4d7d44fa350bb10f5af8fce76e05368b85846184b41e09539",
+      "assessment": {
+        "run_id": "reproduce-20261206T050002903445Z",
+        "evidence_hashes": {
+          "manifest.json": "ce689900d81f04edf71d4c022967bc6ecfef3d20f6f29eebfb0a359aac379d8c",
+          "license-evidence.json": "b566061dd790dbaa914e50d962e3a61252a4b8597d453d7fee4290b452715de6",
+          "historical-base.stdout.txt": "4449e7462cd1f7eeeaec00b996712d2dec9025f21e6bb5fff64e35301801c499",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "0ed967ce497b1634d253590f710244ff3e912602cb919448ca24e958b0f62e36",
+          "historical-fixed.stdout.txt": "7c7c54fd5b3e3ae225cd44ab74f53491127658540df740e4371175eabf43c1a0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "9f87b582e61a41c6d78373919cb7178d73d881cd410ab0744da9304c836bdcca"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "twine/commands/check.py",
+            "function": "check"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "check sends the unexpanded distribution arguments directly to _split_inputs. A wildcard reaches the checker as a single literal path instead of the matching distributions.",
+        "evidence_reason": "The base regression's stub records one call with the literal fixtures/* and the assertion fails. With the repair's _find_dists call before _split_inputs, fixed passes the regression and the pinned PASS_TO_PASS references.",
+        "limitations": "Saved local Docker results with the pinned reference set. The earlier build-only profile ended at the storage gate. Human approval and selection remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

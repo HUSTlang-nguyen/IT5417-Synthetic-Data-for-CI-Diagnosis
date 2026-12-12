@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-01T19:28:13+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3803310684",
+      "run_id": "reproduce-20261201T122559034790Z",
+      "role": "train",
+      "repo": "Abisena/IMOGI-FINANCE",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        335
+      ],
+      "patch_sha256": "6658439ca2cd331cd20e69c6a8a474923181b415d5af0ae50985d77c44481f58",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261201T122559034790Z",
+        "evidence_hashes": {
+          "manifest.json": "f8a5dfa5a2778644edfdb39a9434a397b22e6f63cd7db9aded849b88911fdc13",
+          "license-evidence.json": "fe6973aa4ecdc93724b666af5d9f1e73be54f23a27391b3366a884adb8cbe333",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "5e6ffee46ea9db9748d856ffc573a4faf5a444a94304f16fb969ba4031786fdc",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "97bc57761e3c61e63bc00b8c063fda17b1a0a921c8dcfe9afb9a83d2c0cc69a2",
+          "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "b18d2bfb77787bc4574eb55debfa6eb602fe7b8bb7c636589da6163367e05a03"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "imogi_finance/imogi_finance/doctype/expense_request/expense_request.py",
+            "function": "ExpenseRequest.before_submit"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "imogi_finance/imogi_finance/doctype/expense_request/expense_request.py",
+            "function": "ExpenseRequest.before_submit"
+          }
+        ],
+        "mechanism": "The before_submit body mixes tabs and spaces at the same logical level. Python cannot parse the file at the call to _ensure_route_ready. The repair uses consistent space indentation.",
+        "evidence_reason": "The Docker compilation check raises TabError at base line 335. The same check passes on the fixed file.",
+        "limitations": "Compilation verifies the grammar defect. No behavioral claim is made about changes in the repair. Gold and training approval remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

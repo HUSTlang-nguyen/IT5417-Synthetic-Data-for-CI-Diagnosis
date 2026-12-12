@@ -1,0 +1,115 @@
+{
+  "case_id": "pydata__xarray-7203-ds2-heldout-version-r0",
+  "source_case_id": "pydata__xarray-7203",
+  "record_id": "pydata__xarray-7203",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/pydata/xarray",
+  "base": "9951491e0b849834c369de522de2df8172a2e298",
+  "head": "base+repair:be32057cc41805bfe71d50219ba4b9f794b0ed087b306d74066dbcd662cebab6",
+  "allowed_file": "xarray/core/formatting.py",
+  "license": "Apache-2.0",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "test",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "2022.09",
+  "test_targets": [
+    "xarray/tests/test_formatting.py"
+  ],
+  "frozen_test_files": [
+    "xarray/tests/test_formatting.py"
+  ],
+  "fail_to_pass": [
+    "xarray/tests/test_formatting.py::test_lazy_array_wont_compute"
+  ],
+  "pass_to_pass": [
+    "xarray/tests/test_formatting.py::TestFormatting::test_get_indexer_at_least_n_items",
+    "xarray/tests/test_formatting.py::TestFormatting::test_first_n_items",
+    "xarray/tests/test_formatting.py::TestFormatting::test_last_n_items",
+    "xarray/tests/test_formatting.py::TestFormatting::test_last_item",
+    "xarray/tests/test_formatting.py::TestFormatting::test_format_item",
+    "xarray/tests/test_formatting.py::TestFormatting::test_format_items",
+    "xarray/tests/test_formatting.py::TestFormatting::test_format_array_flat",
+    "xarray/tests/test_formatting.py::TestFormatting::test_pretty_print",
+    "xarray/tests/test_formatting.py::TestFormatting::test_maybe_truncate",
+    "xarray/tests/test_formatting.py::TestFormatting::test_format_timestamp_invalid_pandas_format",
+    "xarray/tests/test_formatting.py::TestFormatting::test_format_timestamp_out_of_bounds",
+    "xarray/tests/test_formatting.py::TestFormatting::test_attribute_repr",
+    "xarray/tests/test_formatting.py::TestFormatting::test_index_repr",
+    "xarray/tests/test_formatting.py::TestFormatting::test_diff_array_repr",
+    "xarray/tests/test_formatting.py::TestFormatting::test_diff_attrs_repr_with_array",
+    "xarray/tests/test_formatting.py::TestFormatting::test_diff_dataset_repr",
+    "xarray/tests/test_formatting.py::TestFormatting::test_array_repr",
+    "xarray/tests/test_formatting.py::TestFormatting::test_array_repr_variable",
+    "xarray/tests/test_formatting.py::TestFormatting::test_array_repr_recursive",
+    "xarray/tests/test_formatting.py::TestFormatting::test_array_scalar_format",
+    "xarray/tests/test_formatting.py::test_inline_variable_array_repr_custom_repr",
+    "xarray/tests/test_formatting.py::test_set_numpy_options",
+    "xarray/tests/test_formatting.py::test_short_numpy_repr",
+    "xarray/tests/test_formatting.py::test_large_array_repr_length",
+    "xarray/tests/test_formatting.py::test_repr_file_collapsed",
+    "xarray/tests/test_formatting.py::test__mapping_repr[50-40-30]",
+    "xarray/tests/test_formatting.py::test__mapping_repr[35-40-30]",
+    "xarray/tests/test_formatting.py::test__mapping_repr[11-40-30]",
+    "xarray/tests/test_formatting.py::test__mapping_repr[1-40-30]",
+    "xarray/tests/test_formatting.py::test__mapping_repr_recursive",
+    "xarray/tests/test_formatting.py::test__element_formatter"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "repair_patch": ".cache/dataset-v2-source/cases/pydata__xarray-7203-ds2-heldout-version-r0/repair.patch",
+  "repair_patch_sha256": "be32057cc41805bfe71d50219ba4b9f794b0ed087b306d74066dbcd662cebab6",
+  "test_patch": ".cache/dataset-v2-source/cases/pydata__xarray-7203-ds2-heldout-version-r0/test.patch",
+  "test_patch_sha256": "140eae2d250d49a4090a8d8d9f105535c16fa605de49b8e93503dac4aaadec66",
+  "source_record_sha256": "419a94657dd152b647d17aa4e8bba26a93fc96950675b258efa1345ae644f610",
+  "dependencies": [
+    "numpy==1.23.0",
+    "packaging==23.1",
+    "pandas==1.5.3",
+    "python-dateutil==2.8.2",
+    "pytz==2023.3",
+    "six==1.16.0",
+    "scipy==1.11.1",
+    "dask==2022.8.1",
+    "netCDF4==1.6.5",
+    "cftime==1.6.3"
+  ],
+  "python_image": "python:3.10-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "pytest_plugins": [],
+  "install_project": false,
+  "test_workdir": "work",
+  "resources": {
+    "memory_mb": 4096,
+    "cpus": 2
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "actor": "unknown",
+  "historical_hypothesis": "Evaluate all immutable F2P/P2P references in an isolated local run.",
+  "recipe_basis": {
+    "receipts": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/heldout-xarray-seaborn-version-recipes-v1/checkpoint.json",
+      "sha256": "84ecd3ece666b796ad85bc1989b89d2f5fc665da971fbd54ba277a10fe591ae0",
+      "proved": 6
+    },
+    "version_recipe_files": {
+      "LICENSE": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+      "conftest.py": "956129fdcf63e291c07f1a570770e7b084d887a906ac5cac8627f9fa360d86f6",
+      "pyproject.toml": "b632f3a5a819769284c9cd3877caac3615178711fa6f1f7b63220ed5e476234e",
+      "requirements.txt": "080e7cd2026ac08f381a622e08b32850db0490a33e7754f15ad63ffcb035aa0a",
+      "setup.cfg": "f571a5e22839da23918cd09516e65ad2975c5c88323d9b809482d7aae096acd1",
+      "setup.py": "65f0bc76e1c9b1320b8df9f6bdd7d9edd5679193c3415e03ec776eecd697a66d",
+      "xarray/tests/conftest.py": "bfc7c39019973ed0b3f62ff61a78da073d0d4de396a33f4a81b3d6f6fb8b8b6f",
+      "xarray/tests/test_formatting.py": "d467f9a21595fc90e375e74ea8d84fd9eee6bf607b71d8c2fba547a1437c8cfb"
+    },
+    "environment_template": "pydata__xarray-3114-ds2-provided-final",
+    "qualification": "Python and scientific dependency bounds from pinned commits. Use pandas 1.5 for old Seaborn and include Xarray NetCDF/cftime test dependencies."
+  }
+}
