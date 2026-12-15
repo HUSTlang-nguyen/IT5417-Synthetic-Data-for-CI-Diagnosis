@@ -87,6 +87,36 @@ DSA_IMPORT_HARNESS = '''def test_table_import():
 
     assert callable(PrettyTable)
 '''
+PODONOS_IMPORT_POLICY = 'local_role_isolated_filetype_import_v1'
+PODONOS_IMPORT_TARGET = 'test_filetype_import.py::test_filetype_import'
+PODONOS_IMPORT_QUALIFICATION = 'Local Python 3.11 import check against the original filetype dependency omission, confirmed by Linux container dependency resolution; no audio operation, SDK call or historical CI result'
+PODONOS_IMPORT_FIXED_DEPENDENCIES = ('filetype==1.2.0',)
+PODONOS_IMPORT_HARNESS = '''def test_filetype_import():
+    import filetype
+
+    assert callable(filetype.guess)
+'''
+AGP_IMPORT_POLICY = 'local_role_isolated_excel_engine_import_v1'
+AGP_IMPORT_TARGET = 'test_excel_import.py::test_excel_import'
+AGP_IMPORT_QUALIFICATION = 'Local Python 3.11 Excel-engine import availability check for the PEP 621 dependency delta; requirements.txt already declares both engines. No patient data, spreadsheet read, complete application replay or historical CI result'
+AGP_IMPORT_FIXED_DEPENDENCIES = ('defusedxml==0.7.1',
+    'odfpy @ https://files.pythonhosted.org/packages/97/73/8ade73f6749177003f7ce3304f524774adda96e6aaab30ea79fd8fda7934/odfpy-1.4.1.tar.gz#sha256=db766a6e59c5103212f3cc92ec8dd50a0f3a02790233ed0b52148b70d3c438ec',
+    'xlrd==2.0.2')
+AGP_IMPORT_HARNESS = '''def test_excel_import():
+    import xlrd
+    from odf.opendocument import load
+
+    assert callable(xlrd.open_workbook) and callable(load)
+'''
+VIDEO_IMPORT_POLICY = 'local_role_isolated_rich_import_v1'
+VIDEO_IMPORT_TARGET = 'test_console_import.py::test_console_import'
+VIDEO_IMPORT_QUALIFICATION = 'Local Python 3.11 console import check from the declared dependency delta, with Linux wheel closure verified; no CLI/filesystem operation, complete application replay or historical CI claim'
+VIDEO_IMPORT_FIXED_DEPENDENCIES = ('markdown-it-py==4.3.0', 'mdurl==0.1.2', 'pygments==2.21.0', 'rich==15.0.0')
+VIDEO_IMPORT_HARNESS = '''def test_console_import():
+    from rich.console import Console
+
+    assert callable(Console)
+'''
 TWODO_IMPORT_POLICY = 'local_role_isolated_croniter_import_v1'
 TWODO_IMPORT_TARGET = 'test_scheduler_import.py::test_scheduler_import'
 TWODO_IMPORT_QUALIFICATION = 'Local Python 3.11 import check against the PEP 621 dependency declaration delta; setup.py and requirements.txt already declare these dependencies. No complete application install, scheduler execution or historical CI claim'
@@ -184,6 +214,22 @@ def recipe(case):
         return POLICY, TARGET, QUALIFICATION, HARNESS
     if (case['configuration_recipe'], case.get('source_case_id'), case.get('repo_url'), case.get('base'),
             case.get('head'), case.get('experiment_role')) == (
+            'role_isolated_filetype_import', 'aidev-4125407103', 'https://github.com/podonos/podonos-pysdk',
+            '1d74f7ab0779395c9ad8db7d12d181e6fdbbae1b', 'af7552b6f09765cead2756ffec0539d0b543497b', 'test'):
+        return PODONOS_IMPORT_POLICY, PODONOS_IMPORT_TARGET, PODONOS_IMPORT_QUALIFICATION, PODONOS_IMPORT_HARNESS
+    if (case['configuration_recipe'], case.get('source_case_id'), case.get('repo_url'), case.get('base'),
+            case.get('head'), case.get('experiment_role')) == (
+            'role_isolated_excel_import', 'aidev-3971396388', 'https://github.com/daedalus/agp_tool',
+            'fd3872523a2cf3aaaf0172d7488ee82a66af1c57', '90cc976300cfd34806a4cce338477fedaf64ca5d', 'validation'):
+        return AGP_IMPORT_POLICY, AGP_IMPORT_TARGET, AGP_IMPORT_QUALIFICATION, AGP_IMPORT_HARNESS
+
+    if (case['configuration_recipe'], case.get('source_case_id'), case.get('repo_url'), case.get('base'),
+            case.get('head'), case.get('experiment_role')) == (
+            'role_isolated_rich_import', 'aidev-3904038329', 'https://github.com/colinmakerofthings/video-sweep',
+            '48f6795f683202cbc22258a4851435af6b1ea7a9', 'ecc76f59572eafc134adf67d51f656822c84ae6b', 'validation'):
+        return VIDEO_IMPORT_POLICY, VIDEO_IMPORT_TARGET, VIDEO_IMPORT_QUALIFICATION, VIDEO_IMPORT_HARNESS
+    if (case['configuration_recipe'], case.get('source_case_id'), case.get('repo_url'), case.get('base'),
+            case.get('head'), case.get('experiment_role')) == (
             'role_isolated_croniter_import', 'aidev-3291576766', 'https://github.com/STAFE-GROUP-AB/2do-developer',
             '773ba8081b16b83d0dbfa2f9f87791391f7e526c', 'e48faed1bd98a08e3ac08b716c8ae3675747a139', 'train'):
         return TWODO_IMPORT_POLICY, TWODO_IMPORT_TARGET, TWODO_IMPORT_QUALIFICATION, TWODO_IMPORT_HARNESS
@@ -225,7 +271,17 @@ def recipe(case):
     return METADATA_POLICY, METADATA_TARGET, METADATA_QUALIFICATION, METADATA_HARNESS
 
 
+def fixed_install_options(case):
+    return ('--no-binary=odfpy',) if recipe(case)[0] == AGP_IMPORT_POLICY else ()
+
+
 def isolated_fixed_dependencies(case):
+    if case.get('configuration_recipe') == 'role_isolated_filetype_import':
+        return PODONOS_IMPORT_FIXED_DEPENDENCIES
+    if case.get('configuration_recipe') == 'role_isolated_excel_import':
+        return AGP_IMPORT_FIXED_DEPENDENCIES
+    if case.get('configuration_recipe') == 'role_isolated_rich_import':
+        return VIDEO_IMPORT_FIXED_DEPENDENCIES
     if case.get('configuration_recipe') == 'role_isolated_croniter_import':
         return TWODO_IMPORT_FIXED_DEPENDENCIES
     if case.get('configuration_recipe') == 'role_isolated_prettytable_import':

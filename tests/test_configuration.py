@@ -12,6 +12,40 @@ from tests import test_compilation
 
 
 class ConfigurationTests(unittest.TestCase):
+    def test_dependency_import_scopes_and_sdist_exception(self):
+        entries = [
+            ('role_isolated_filetype_import', 'aidev-4125407103', 'podonos/podonos-pysdk', 'test',
+             '1d74f7ab0779395c9ad8db7d12d181e6fdbbae1b', 'af7552b6f09765cead2756ffec0539d0b543497b', ()),
+            ('role_isolated_excel_import', 'aidev-3971396388', 'daedalus/agp_tool', 'validation',
+             'fd3872523a2cf3aaaf0172d7488ee82a66af1c57', '90cc976300cfd34806a4cce338477fedaf64ca5d', ('--no-binary=odfpy',)),
+        ]
+        for name, sid, repo, role, base, head, options in entries:
+            case = dict(configuration_recipe=name, source_case_id=sid, repo_url='https://github.com/'+repo,
+                        experiment_role=role, base=base, head=head)
+            with self.subTest(source=sid):
+                self.assertEqual(configuration.fixed_install_options(case), options)
+                self.assertTrue(configuration.isolated_fixed_dependencies(case))
+                for change in ({'experiment_role':'train'}, {'head':'1'*40}, {'repo_url':'https://github.com/example/other'}):
+                    with self.assertRaises(ValueError):
+                        configuration.fixed_install_options({**case, **change})
+        fixed = configuration.AGP_IMPORT_FIXED_DEPENDENCIES
+        self.assertTrue(any(x.startswith('odfpy @ https://files.pythonhosted.org/') and '#sha256=' in x for x in fixed))
+        self.assertEqual(configuration.fixed_install_options({'configuration_recipe':'role_isolated_croniter_import',
+            'source_case_id':'aidev-3291576766','repo_url':'https://github.com/STAFE-GROUP-AB/2do-developer',
+            'experiment_role':'train','base':'773ba8081b16b83d0dbfa2f9f87791391f7e526c','head':'e48faed1bd98a08e3ac08b716c8ae3675747a139'}), ())
+
+    def test_console_import_is_pinned_to_validation_and_exact_source(self):
+        case = dict(configuration_recipe='role_isolated_rich_import', source_case_id='aidev-3904038329',
+                    repo_url='https://github.com/colinmakerofthings/video-sweep', experiment_role='validation',
+                    base='48f6795f683202cbc22258a4851435af6b1ea7a9', head='ecc76f59572eafc134adf67d51f656822c84ae6b')
+        policy, target, _, harness = configuration.recipe(case)
+        self.assertEqual((policy, target), (configuration.VIDEO_IMPORT_POLICY, configuration.VIDEO_IMPORT_TARGET))
+        self.assertIn('from rich.console import Console', harness)
+        self.assertIn('rich==15.0.0', configuration.isolated_fixed_dependencies(case))
+        for override in ({'experiment_role': 'train'}, {'head': '1'*40}, {'repo_url': 'https://github.com/example/other'}):
+            with self.subTest(override=override), self.assertRaises(ValueError):
+                configuration.recipe({**case, **override})
+
     def test_twodo_import_recipe_is_bound_to_train_and_preserves_source_import(self):
         case = {'configuration_recipe': 'role_isolated_croniter_import', 'source_case_id': 'aidev-3291576766',
                 'repo_url': 'https://github.com/STAFE-GROUP-AB/2do-developer', 'experiment_role': 'train',

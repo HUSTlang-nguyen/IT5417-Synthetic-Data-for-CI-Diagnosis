@@ -403,7 +403,8 @@ def pinned_license(base, declared):
                "MIT": "Permission is hereby granted", "GPL-2.0-or-later": "GNU GENERAL PUBLIC LICENSE",
                "LGPL-2.1-or-later": "GNU LESSER GENERAL PUBLIC LICENSE", "Apache-2.0": "Apache License",
                "Unlicense": "This is free and unencumbered software released into the public domain",
-               "GPL-3.0": "GNU GENERAL PUBLIC LICENSE"}
+               "GPL-3.0": "GNU GENERAL PUBLIC LICENSE", "CC0-1.0": "CC0 1.0 Universal",
+               "AGPL-3.0": "GNU AFFERO GENERAL PUBLIC LICENSE"}
     if markers.get(declared, "<unrecognized>").lower() not in text.lower():
         raise ValueError("Pinned license does not match declared family; manual review required")
     return {"path": license_file.relative_to(base).as_posix(), "sha256": sha256(license_file),
@@ -502,7 +503,7 @@ def prepare_case(case, evidence, guard=None, *, context_root=None):
     configuration_harness = None
     fixed_dependencies = ()
     if case.get('local_configuration_check'):
-        from .configuration import isolated_fixed_dependencies, prepare
+        from .configuration import isolated_fixed_dependencies, fixed_install_options, prepare
         configuration_harness = prepare(case, work, evidence)
         fixed_dependencies = isolated_fixed_dependencies(case)
     dependencies = bootstrap_dependencies(case) + case.get("dependencies", [])
@@ -530,7 +531,7 @@ def prepare_case(case, evidence, guard=None, *, context_root=None):
     if configuration_harness:
         dockerfile += 'COPY configuration-harness /configuration-harness\n'
         if fixed_dependencies:
-            fixed_install = ['/opt/venv-fixed/bin/pip', *install[1:], *fixed_dependencies]
+            fixed_install = ['/opt/venv-fixed/bin/pip', *install[1:], *fixed_install_options(case), *fixed_dependencies]
             dockerfile += 'RUN python -m venv /opt/venv-fixed\n'
             dockerfile += 'RUN ' + json.dumps(fixed_install) + '\n'
             dockerfile += 'RUN ["/opt/venv-fixed/bin/pip","freeze","--all"]\n'

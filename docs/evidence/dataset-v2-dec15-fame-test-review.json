@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-15T06:15:38+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3368354833",
+      "run_id": "reproduce-20261214T230529806939Z",
+      "role": "test",
+      "repo": "botlhale/Fame2PyGen",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        180,
+        188
+      ],
+      "patch_sha256": "134a58c384f05a9afac8091c116264663a8624b3d56f03349c3f81105bdceb5d",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261214T230529806939Z",
+        "evidence_hashes": {
+          "manifest.json": "4722c62e5a625e48c26a28fb5b5b9ef28c6b166f4c976387906aa1018f3177e8",
+          "license-evidence.json": "8422e7c3eb5d35b0ce509c1b6d43bd9e6c887d7eeb28a053a717d16611b486d0",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "4caa83e2b00429267eb39df481364c7b732fbeb279d4a249ad2ed798f21ddd14",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "5d2e672b61f205de7c4075e1e8f97397536d5618b4eeb094f9626112e0d9b50a",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "5894d0541171f75fd94f1eb53f79bae772c741f77acb09d23e9b618da3eee687"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "fame2pygen/generators.py",
+            "function": "generate_pipeline_script"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "fame2pygen/generators.py",
+            "function": "generate_pipeline_script"
+          }
+        ],
+        "mechanism": "Two attempted f-string literals include a literal backslash before the opening/closing quote in Python source. At line 180 the compiler treats the backslash as a line-continuation character followed by an unexpected quote. The patch removes these external quote escapes and uses valid delimiters.",
+        "evidence_reason": "Base compilation reports SyntaxError: unexpected character after line continuation character at 180; fixed passes the identical frozen harness. The function header and entire prefix are unchanged. Original source/repair/test hashes verified.",
+        "limitations": "Only the generator module was compiled; the generator function, generated scripts, Polars pipeline and model code were not executed. No historical CI log claim. Comment/metadata leakage is judged from the actual code/log input; compiler line hints are legitimate evidence. Gold, human confirmation and training eligibility pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

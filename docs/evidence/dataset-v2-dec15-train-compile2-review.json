@@ -1,0 +1,110 @@
+{
+  "checked_at": "2026-12-15T06:05:14+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3533632238",
+      "run_id": "reproduce-20261214T225848841951Z",
+      "role": "train",
+      "repo": "N1nj4lxl/Sims4ModSorter",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        5902,
+        5903,
+        5907
+      ],
+      "patch_sha256": "1649f73eb352c9db49e464c8d4e1ec6b609853538b933e193ee0976cdc2480a2",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261214T225848841951Z",
+        "evidence_hashes": {
+          "manifest.json": "c86b4fb4b42cf00401d2709d287aace39bcd1c0e068421092ee406792ed0ecd6",
+          "license-evidence.json": "1598c1def68fa5f8ee1a6a958679b8bffeb194b201e7127e364342e5dce3f8b6",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "e56e6a87215b03f011d8272a65e3a5870f438869e9ea69231bbe4e61cfa1d003",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "16f5119b9af4f7a5dfb309e8974ff8937355617cd49876903d55261fab2ba3d5",
+          "historical-fixed.stdout.txt": "286cab9bb46d6df3a043380caa7281a1040fbf4808991516efb4579719a52b13",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "33e5c61cf45ca3f792c7b2bb32f8c6e2a403b3ae5304bbffa71fed78872c7d06"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "Sims4ModSorter.py",
+            "function": "Sims4ModSorterApp.on_scan.worker"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [
+          {
+            "file": "Sims4ModSorter.py",
+            "function": "Sims4ModSorterApp.on_scan.worker"
+          }
+        ],
+        "mechanism": "The items.sort call opens an outer parenthesis at line 5902 and an inner tuple for its key lambda at line 5903. The old code closes only the tuple. The repair adds the missing outer close and a tuple trailing comma, making the source parseable.",
+        "evidence_reason": "Saved base compilation reports SyntaxError: opening parenthesis never closed at 5902; fixed passes the same frozen harness. The qualified worker header and entire preceding prefix match across the original base and fixed. Patch/test/source hashes checked.",
+        "limitations": "Compile-only evidence, not a GUI scan or sorting result. No application imports or plugins executed. The original repository source is real, but these are owned local logs, not historical CI. Gold, human confirmation and training eligibility pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "sample_id": "aidev-3599938161",
+      "run_id": "reproduce-20261214T230229854239Z",
+      "role": "train",
+      "repo": "melecajou/conanserverstatus",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        179,
+        180,
+        227,
+        228
+      ],
+      "patch_sha256": "9f1054ef201f0c75e0c113708a8e98c9abd4e61363e0981acaaa00fe411ce3c3",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "assessment": {
+        "run_id": "reproduce-20261214T230229854239Z",
+        "evidence_hashes": {
+          "manifest.json": "74e059c3030d9b44d043f7678f36507fdcd233a7dae00e198c86d65e218d1045",
+          "license-evidence.json": "794a74e830ac351e0a19faceb9575bc86bd818a796ccef5e1a8f54948099f3b0",
+          "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+          "historical-base.stdout.txt": "4adc1edbe4adb648987bfd165fe29948f1ffb9eacbe0376e59f692df823159d0",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "2ff8de144cdaf7053b8f55df96c0e3bd823dcf8a1c261ba3f7bd15a6d6a9f44c",
+          "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "d7950d9ed96bab8514591ec2a1f1f68f0ad3a2aa398ba4f8bf65d264f4474ce9"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "cogs/status.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "A duplicate player_lines assignment appears directly inside an open return list at 179-180, and orphaned logging/closing-parenthesis lines remain at 227-228. The compiler reports the mismatched close at 228 referring back to the open list at 179. The patch removes the duplicate and orphaned fragments.",
+        "evidence_reason": "Saved base compiler log reports SyntaxError: closing parenthesis does not match opening bracket on 179; fixed passes identical compilation. Original source/patch/test evidence hashes match. The detection line 228 is distinguished from the earlier malformed return-list construction.",
+        "limitations": "The patch also removes duplicated behavior, but only grammar is measured, not Discord/RCON or server status correctness. Earlier edits and moved method boundaries prevent the frozen mapper from establishing an unchanged qualified causal header, so <module> is retained. Local logs are not historical CI; approval fields remain pending.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "qualification": "Silver prototype only. Gold and training eligibility remain pending."
+}

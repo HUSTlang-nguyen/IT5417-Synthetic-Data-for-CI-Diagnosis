@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-12-15T06:41:26+07:00",
+  "source_proof": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec15-heldout-dependency-source-proof/checkpoint.json",
+    "sha256": "581039d50c109299c4ca2e6775ce925886d661e4f99a7cabf2c341b8f06ca628"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3904038329",
+      "operation": "dec15-video-rich-linux-resolution",
+      "receipt": {
+        "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec15-video-rich-linux-resolution/resolution-summary.json",
+        "sha256": "838b26c1ccf95d46281604c92349630199dc4464451c49148435ae4b5cc738d9"
+      },
+      "base_packages": 6,
+      "fixed_packages": 10,
+      "unchanged_common_versions": true,
+      "added": {
+        "markdown-it-py": "4.3.0",
+        "mdurl": "0.1.2",
+        "pygments": "2.21.0",
+        "rich": "15.0.0"
+      },
+      "qualification": "Wheel-only resolution of direct dependencies. No installation or execution of source."
+    },
+    {
+      "source_case_id": "aidev-4125407103",
+      "operation": "dec15-container-metadata-aidev-4125407103-buildkit1",
+      "receipt": {
+        "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec15-container-metadata-aidev-4125407103-buildkit1/resolution-summary.json",
+        "sha256": "8f0451e6b4440d65769ac2de69a4b9a41b16e62023ced22408e67e3fdbff694f"
+      },
+      "base_packages": 14,
+      "fixed_packages": 15,
+      "unchanged_common_versions": true,
+      "added": {
+        "filetype": "1.2.0"
+      },
+      "qualification": "PEP dependency resolution only. Third-party sdist metadata may execute exclusively during Docker build; no project source copied, installed or run. No historical CI or passing seed claimed. Extraction container is never started."
+    },
+    {
+      "source_case_id": "aidev-3971396388",
+      "operation": "dec15-container-metadata-aidev-3971396388-buildkit1",
+      "receipt": {
+        "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec15-container-metadata-aidev-3971396388-buildkit1/resolution-summary.json",
+        "sha256": "26100dede9afbc1de2fb42230cebb57376b99c9886eaf5db5829f8363d44593f"
+      },
+      "base_packages": 14,
+      "fixed_packages": 17,
+      "unchanged_common_versions": true,
+      "added": {
+        "defusedxml": "0.7.1",
+        "odfpy": "1.4.1",
+        "xlrd": "2.0.2"
+      },
+      "qualification": "PEP dependency resolution only. Third-party sdist metadata may execute exclusively during Docker build; no project source copied, installed or run. No historical CI or passing seed claimed. Extraction container is never started."
+    }
+  ],
+  "software_tests_passed": 70,
+  "failed_metadata_stages_preserved": [
+    "dec15-podonos-filetype-linux-resolution",
+    "dec15-container-metadata-aidev-4125407103"
+  ],
+  "failure_explanation": "Wheel-only resolver cannot resolve glog/python-gflags; first container helper assumed a separately tagged base image and failed before build. New BuildKit operation follows normal parent resolution. No case, model or application was run in these metadata stages.",
+  "approval": "No labels or training eligibility approved."
+}

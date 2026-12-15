@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T11:41:22+07:00",
-  "status": "real_collection_running",
+  "updated_at": "2026-12-15T07:24:18.6735126+07:00",
+  "status": "real_collection_checkpoint_ready_next_batch",
   "goal_complete": false,
   "plan": "docs/dataset-v2-plan.md",
   "specification": "data-manifests/dataset-v2.json",
@@ -27,40 +27,68 @@
   "new_case_attempts": 438,
   "new_generator_requests": 0,
   "live_worker": {
+    "study_id": "dataset-v2-20261122T190232092876Z",
     "worker_live": false,
-    "status": "completed",
-    "pid": 22788,
-    "job": "21a3bbfaecd744ef8bda9d5df7be332a",
-    "attempt": "50b4e702fd194326904c53d3440582be",
-    "log": "runs/dataset-v2-20261122T190232092876Z/collection/50b4e702fd194326904c53d3440582be.log",
-    "plan": "data-manifests/dataset-v2-dec09-parsehealthlog-import-validation-plan.json",
-    "plan_sha256": "fa53c4fa35fcbac789c50e33d210f15ca0e4a9a17af4d9f8ab370ff4b7beee8e",
-    "last_progress": {
+    "progress": {
       "status": "completed",
       "stage": "case_finished",
-      "pid": 22788,
-      "run_id": "reproduce-20261209T103247098311Z",
-      "updated_at": "2026-12-09T17:34:37+07:00"
+      "pid": 10404,
+      "skipped": [],
+      "case_id": "aidev-3971396388-ds2-isolated-agp-excel-import",
+      "run_id": "reproduce-20261214T234634023632Z",
+      "last_finished": {
+        "case_id": "aidev-3971396388-ds2-isolated-agp-excel-import",
+        "run_id": "reproduce-20261214T234634023632Z",
+        "duration_seconds": 95.579,
+        "admission_and_guards_seconds": 73.685,
+        "source_preparation_and_other_seconds": 4.769,
+        "docker_command_seconds": {
+          "docker-build": 15.562,
+          "historical-base": 0.829,
+          "historical-fixed": 0.734
+        }
+      },
+      "summary": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\runs\\dataset-v2-20261122T190232092876Z\\collection\\2231d791d9264f32a8b50191ee41e4e3-summary.json",
+      "updated_at": "2026-12-15T06:47:51+07:00"
     },
-    "attempted": 1,
-    "strict": 1,
-    "exports": 1,
-    "execution_seconds": 128.0,
-    "strict_per_hour": 28.12,
-    "execution_and_audit_seconds": 146.0,
-    "v5_per_hour": 24.66,
-    "target_retrieved": false,
-    "summary": {
-      "path": "runs/dataset-v2-20261122T190232092876Z/collection/50b4e702fd194326904c53d3440582be-summary.json",
-      "sha256": "d5c4b82b84aefb3092156cea3807ddff0069eccb908ed80c02f51dbde812a46e"
+    "stop_requested": false,
+    "plan": "data-manifests/dataset-v2-dec15-dependency-trio-plan.json",
+    "log": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\runs\\dataset-v2-20261122T190232092876Z\\collection\\2231d791d9264f32a8b50191ee41e4e3.log",
+    "job_profiles": 3,
+    "job_finished": 3,
+    "job_strict_reproduced": 3,
+    "job_seconds": 303.0,
+    "job_strict_per_hour": 35.64,
+    "job_pending": 0,
+    "study_terminal_profiles": 584,
+    "study_profiles_by_status": {
+      "finished": 583,
+      "unknown": 1
     },
-    "audit": {
-      "path": "runs/dataset-v2-20261122T190232092876Z/collection/audit-dec09-parsehealthlog-v5-20261209T103535955815Z/audit-results.json",
-      "sha256": "5eceb213b640022da1f5fa3095e6606a6eebbd10fe5b65c1ed5c99dd75e379eb"
-    }
+    "study_strict_profiles": 304,
+    "review_pending": 43,
+    "review_index_at": "2026-12-02T00:58:53+07:00",
+    "review_awaiting_export": 0,
+    "silver_prototype_exports": 378,
+    "charged_seconds": 85050.674996,
+    "execution_limit_seconds": 172800,
+    "unsettled_reservations": [],
+    "volumes": {
+      "C:\\": {
+        "free_bytes": 27454242816,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      },
+      "D:\\": {
+        "free_bytes": 56561250304,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      }
+    },
+    "blockers": []
   },
   "collection_budget_initialized": true,
-  "next_task": "Check the completed Django batch, review and audit strict samples, and verify the serial handoff for the next three cases.",
+  "next_task": "Continue source intake from frozen splits after this Git checkpoint; prioritize missing dependency/configuration and API/type groups, use one hidden Docker worker and Docker-only V5 audit, and retain all existing holds. Target 700/150/150 is not complete.",
   "qualification": "Prototype exports and additional saved assessments are not final selected v2 or approved training data. Fixed pass includes heldout/compile/config-only sources, not generator eligibility. New7B/3B/train/modeltest0; no mainmerge.",
   "study_run_id": "dataset-v2-20261122T190232092876Z",
   "execution_enabled": true,
@@ -130,7 +158,7 @@
     "gold": "pending"
   },
   "new_cases_strict_reproduced": 266,
-  "new_real_silver_prototype_exports": 372,
+  "new_real_silver_prototype_exports": 378.0,
   "first_batch": {
     "status": "finished",
     "plan": "data-manifests/dataset-v2-first-recipes-ready.json",
@@ -257,8 +285,8 @@
   },
   "eligibility_screen_count": {
     "swebench": 2562,
-    "aidev": 579,
-    "total": 4460,
+    "aidev": 659,
+    "total": 4540,
     "limit": 5000,
     "swebench_live": 1319
   },
@@ -816,7 +844,7 @@
         "event_record_id": "55125",
         "boot_time": "2026-11-24T07:49:33.8701325Z"
       },
-      "charged_until_upper_bound": "2026-11-24T07:49:34+00:00",
+      "charged_until_upper_bound": "2026-11-24T14:49:34+07:00",
       "recorded_at": "2026-11-28T01:43:33+07:00",
       "charged_seconds_upper_bound": 90,
       "raw_artifact_count": 32
@@ -6505,6 +6533,203 @@
         "path": "docs/evidence/dataset-v2-dec12-next40-syntax2-review.json",
         "sha256": "19c9dff98725f90f17a2da27c8d298611bc0cd5a24c43609cc1ffef4bc4afee2"
       }
+    },
+    "dec15_sims_cc0": {
+      "status": "completed",
+      "worker_live": false,
+      "summary": {
+        "path": "runs/dataset-v2-20261122T190232092876Z/collection/ea3963002f2a4d519cd975ff16e8c102-summary.json",
+        "sha256": "614c316965cd606062f52f34b824125f3aadaa4c8bb4505310973c985e564c40"
+      },
+      "attempted": 1,
+      "strict": 1,
+      "exports": 1,
+      "review": "docs/evidence/dataset-v2-dec15-train-compile2-review.json",
+      "execution_seconds": 95.0,
+      "strict_per_hour": 37.89
+    },
+    "dec15_status_services": {
+      "status": "completed",
+      "job_id": "1825b1c7464b4ec2a7d3d5c8d7a65889",
+      "pid": 26592,
+      "plan": "data-manifests/dataset-v2-dec15-status-services-plan.json",
+      "prepared": 1,
+      "held_missing_pinned_license": 1,
+      "worker_live": false,
+      "attempted": 1,
+      "strict": 1,
+      "exports": 1,
+      "review": "docs/evidence/dataset-v2-dec15-train-compile2-review.json",
+      "summary": {
+        "path": "runs/dataset-v2-20261122T190232092876Z/collection/e0259a9a6cfd49ac8805c85f6a8037da-summary.json",
+        "sha256": "f863217e4dc663fa3e2d5155fc7414cf7975e4ac1478383d8976dc4f62eb8036"
+      },
+      "execution_seconds": 84.0,
+      "strict_per_hour": 42.86
+    },
+    "dec15_heldout40_metadata": {
+      "status": "completed",
+      "pid": 29772,
+      "worklist": "data-manifests/dataset-v2-dec15-aidev-heldout40-worklist.json",
+      "results_expected": "data-manifests/dataset-v2-dec15-aidev-heldout40-results.json",
+      "worker_live": false,
+      "attempted": 40,
+      "results": {
+        "path": "data-manifests/dataset-v2-dec15-aidev-heldout40-results.json",
+        "sha256": "bc1dcce4ecc11353593de572ed63145541cb2626fce0b3a9579bddaf1d145f49"
+      },
+      "decisions": {
+        "candidate_requires_causal_harness_and_pinned_license_review": 32,
+        "metadata_http_error": 6,
+        "exclude_license_unresolved": 1,
+        "defer_large_patch": 1
+      },
+      "triage": {
+        "path": "docs/evidence/dataset-v2-dec15-heldout40-triage.json",
+        "sha256": "006914929910aa27deb9a610b805ddc6b09f1ea9442486f27089fd7e4a9ca85b"
+      }
+    },
+    "dec15_train_compile2_v5_audit": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec15-train-compile2-v5-worklist.json",
+      "sha256": "46e779ca2d0f2ce5f45743a5445da81d64ce36a95674cc052557bb368db8d0ac",
+      "review": {
+        "path": "docs/evidence/dataset-v2-dec15-train-compile2-review.json",
+        "sha256": "a316f97a286ec4f3e24405853c3707f1b0507320d544433848878c0e72268b52"
+      }
+    },
+    "dec15_validation_pair": {
+      "status": "completed",
+      "pid": 25144,
+      "job_id": "6ba574d258cc41e2a7b9a81a76856613",
+      "plan": "data-manifests/dataset-v2-dec15-validation-pair-plan.json",
+      "scope": 2,
+      "worker_live": false,
+      "summary": {
+        "path": "runs/dataset-v2-20261122T190232092876Z/collection/27a58074dad5447cbd2492a261cbd274-summary.json",
+        "sha256": "60c10a02166ea1c5e1c464f2a11dfe79f0db863d6cc080548ff8435aa348bdc5"
+      },
+      "attempted": 2,
+      "strict": 0,
+      "exports": 0,
+      "execution_seconds": 236.0,
+      "strict_per_hour": 0.0,
+      "reviews": [
+        "docs/evidence/dataset-v2-dec15-agpl-no-regression-review.json",
+        "docs/evidence/dataset-v2-dec15-stranske-no-regression-review.json"
+      ]
+    },
+    "dec15_fame_test_v5_audit": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/dec15-fame-test-v5-worklist.json",
+      "sha256": "6c89bbb103e98b2dbcb1d07d85329c870306f4f8c7632e03272e9809d1e3b8a5",
+      "review": {
+        "path": "docs/evidence/dataset-v2-dec15-fame-test-review.json",
+        "sha256": "e69a6f114efb83b4ee7c07b1a04b7cd24b9ba49d1626063dc717dd9c4574301e"
+      }
+    },
+    "dec15_test_next2": {
+      "status": "completed",
+      "pid": 28628,
+      "job_id": "375bbafc2c3d472fb2eff1cfd79481bc",
+      "plan": "data-manifests/dataset-v2-dec15-test-next2-plan.json",
+      "scope": 2,
+      "worker_live": false,
+      "attempted": 2,
+      "strict": 0,
+      "exports": 0,
+      "summary": {
+        "path": "runs/dataset-v2-20261122T190232092876Z/collection/456023342a5e4be8bc3881cf2d39d8b5-summary.json",
+        "sha256": "46abb487857a99884d455aee6f47af3500bfefa165d60d52ff41a547da8df26b"
+      },
+      "execution_seconds": 125.0,
+      "strict_per_hour": 0.0
+    },
+    "dec15_fame_test": {
+      "status": "completed",
+      "worker_live": false,
+      "attempted": 1,
+      "strict": 1,
+      "exports": 1,
+      "review": "docs/evidence/dataset-v2-dec15-fame-test-review.json",
+      "summary": {
+        "path": "runs/dataset-v2-20261122T190232092876Z/collection/ea434c016b3541f7af02dbcc3cb3d06f-summary.json",
+        "sha256": "eb2a708031d6bfb36dacedaf81000845e05764ec3497d31741b73a85b5da483c"
+      },
+      "execution_seconds": 101.0,
+      "strict_per_hour": 35.64
+    },
+    "dec15_heldout_next40_metadata": {
+      "status": "completed",
+      "pid": 24616,
+      "worklist": "data-manifests/dataset-v2-dec15-aidev-heldout-next40-worklist.json",
+      "results_expected": "data-manifests/dataset-v2-dec15-aidev-heldout-next40-results.json",
+      "priority": "dependency/configuration title signals before syntax; not causal labels",
+      "worker_live": false,
+      "attempted": 40,
+      "results": {
+        "path": "data-manifests/dataset-v2-dec15-aidev-heldout-next40-results.json",
+        "sha256": "90161d63d90a2e94a594536eef26a0aab3ddb9902ea503fe290effe7a41f8518"
+      },
+      "decisions": {
+        "candidate_requires_causal_harness_and_pinned_license_review": 30,
+        "defer_large_patch": 4,
+        "metadata_http_error": 6
+      }
+    },
+    "windows_fulltree_export": {
+      "status": "incompatible_trees_held_after_diagnosis",
+      "receipt": {
+        "path": "docs/evidence/dataset-v2-dec15-windows-export-diagnosis.json",
+        "sha256": "ae3bc1c5c244d944afaae2162bd0c4a25c7302b3442d9e1d8dc7c01e7455be84"
+      },
+      "retry": false,
+      "next_preparation_template": ".cache/prepare_dec15_windows_checked_template.py"
+    },
+    "dec15_heldout_dependency_source_proof": {
+      "status": "completed",
+      "pid": 20584,
+      "operation": "dec15-heldout-dependency-source-proof",
+      "script": ".cache/probe_dec15_heldout_dependencies.py",
+      "stdout": ".cache/dec15-heldout-dependencies-proof.stdout.txt",
+      "stderr": ".cache/dec15-heldout-dependencies-proof.stderr.txt",
+      "scope": [
+        {
+          "source_case_id": "aidev-3904038329",
+          "role": "validation",
+          "dependency_signal": "rich"
+        },
+        {
+          "source_case_id": "aidev-3971396388",
+          "role": "validation",
+          "dependency_signal": "xlrd/odfpy"
+        },
+        {
+          "source_case_id": "aidev-4125407103",
+          "role": "test",
+          "dependency_signal": "filetype"
+        }
+      ],
+      "qualification": "Source/license/path/import proof pending; title signals are not confirmed labels. No Docker or models."
+    },
+    "dec15_dependency_trio": {
+      "status": "completed_exported_via_isolated_audit",
+      "worker_live": false,
+      "attempted": 3,
+      "strict": 3,
+      "exports": 3,
+      "execution_seconds": 303.0,
+      "strict_per_hour": 35.64,
+      "summary": "runs/dataset-v2-20261122T190232092876Z/collection/2231d791d9264f32a8b50191ee41e4e3-summary.json",
+      "export_constraint": "Resolved through constrained Docker audit; host Python audit did not execute.",
+      "gold": "pending",
+      "training_eligibility": "pending",
+      "technical_review": "docs/evidence/dataset-v2-dec15-dependency-trio-review.json",
+      "review_document": "docs/dependency-trio-review.md",
+      "publication": "docs/evidence/dataset-v2-dec15-isolated-audit-publication.json",
+      "visibility": {
+        "retrieved": 0,
+        "references": 3,
+        "qualification": "Kept under locked V5, no exclusion solely for retrieval miss."
+      }
     }
   },
   "groups9_16_train_rare_metadata_screen": {
@@ -6548,9 +6773,9 @@
     "requested": 40
   },
   "new_real_silver_prototype_exports_by_role": {
-    "validation": 40,
-    "train": 291,
-    "test": 41
+    "train": 293,
+    "validation": 42,
+    "test": 43
   },
   "verified_git_checkpoint": {
     "at": "2026-12-02T08:38:05+07:00",
@@ -6571,61 +6796,61 @@
     "requested": 6
   },
   "new_real_silver_prototype_exports_by_role_class": {
-    "validation": {
-      "dependency/configuration": 4,
-      "syntax": 8,
-      "logic/value": 27,
-      "API/type": 1
-    },
     "train": {
-      "syntax": 30,
-      "dependency/configuration": 4,
       "API/type": 65,
-      "logic/value": 192
+      "dependency/configuration": 4,
+      "logic/value": 192,
+      "syntax": 32
+    },
+    "validation": {
+      "logic/value": 27,
+      "dependency/configuration": 6,
+      "API/type": 1,
+      "syntax": 8
     },
     "test": {
-      "syntax": 4,
-      "dependency/configuration": 2,
       "logic/value": 25,
-      "API/type": 10
+      "dependency/configuration": 3,
+      "API/type": 10,
+      "syntax": 5
     }
   },
   "current_real_execution_totals": {
-    "terminal_profiles": 574,
-    "distinct_terminal_sources": 537,
-    "strict_profiles": 298,
+    "terminal_profiles": 584,
+    "distinct_terminal_sources": 547,
+    "strict_profiles": 304,
     "unknown_profiles": 1
   },
   "v5_pool_bounds_by_repo_cap": {
-    "checked_at": "2026-12-12T11:39:28+07:00",
+    "checked_at": "2026-12-15T07:20:09.5234213+07:00",
     "maximum_current_pool_by_role": {
-      "validation": 40,
-      "train": 286,
-      "test": 41
+      "train": 288,
+      "validation": 42,
+      "test": 43
     },
     "minimum_shortfall_against_target": {
-      "validation": 110,
-      "train": 414,
-      "test": 109
+      "train": 412,
+      "validation": 108,
+      "test": 107
     },
     "raw_class_counts_by_role": {
-      "validation": {
-        "dependency/configuration": 4,
-        "syntax": 8,
-        "logic/value": 27,
-        "API/type": 1
-      },
       "train": {
-        "syntax": 30,
-        "dependency/configuration": 4,
         "API/type": 65,
-        "logic/value": 192
+        "dependency/configuration": 4,
+        "logic/value": 192,
+        "syntax": 32
+      },
+      "validation": {
+        "logic/value": 27,
+        "dependency/configuration": 6,
+        "API/type": 1,
+        "syntax": 8
       },
       "test": {
-        "syntax": 4,
-        "dependency/configuration": 2,
         "logic/value": 25,
-        "API/type": 10
+        "dependency/configuration": 3,
+        "API/type": 10,
+        "syntax": 5
       }
     },
     "qualification": "Current V5 pool only, before near-duplicate, class and final approval checks."
@@ -6680,5 +6905,14 @@
     "receipt": "data-manifests/dataset-v2-dec11-aidev-train-fresh-next40-results.json",
     "attempted": 40,
     "requested": 40
+  },
+  "heldout_rare_metadata_screen": {
+    "receipt": "data-manifests/dataset-v2-dec15-aidev-heldout-next40-results.json",
+    "attempted": 40,
+    "requested": 40
+  },
+  "strict_unexported_review_index": {
+    "path": "docs/evidence/dataset-v2-dec15-strict-unexported-index.json",
+    "sha256": "7d77a4be9ecbfade0c477a43044cd765d4d69c55bbd86ba1f7396c0abc8b860f"
   }
 }

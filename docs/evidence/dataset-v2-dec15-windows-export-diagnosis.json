@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-15T06:20:16+07:00",
+  "records": [
+    {
+      "run_id": "reproduce-20261210T212101265931Z",
+      "source_case_id": "aidev-3291576766",
+      "base": "773ba8081b16b83d0dbfa2f9f87791391f7e526c",
+      "tree_entries": 80,
+      "incompatible_entries": [
+        {
+          "path": "\\.2do/bin/Activate.ps1",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/bin/activate",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/bin/activate.csh",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/bin/activate.fish",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/bin/pip",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/bin/pip3",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/bin/pip3.12",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/bin/python",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/bin/python3",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/bin/python3.12",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/lib64",
+          "reason": "Invalid repository-relative path"
+        },
+        {
+          "path": "\\.2do/pyvenv.cfg",
+          "reason": "Invalid repository-relative path"
+        }
+      ],
+      "disposition": "hold_windows_fulltree_export_no_retry",
+      "source_modified": false
+    },
+    {
+      "run_id": "reproduce-20261214T231659411579Z",
+      "source_case_id": "aidev-3152049055",
+      "base": "26e9e40a59a0445ba274036b762f0f28b03cadb5",
+      "tree_entries": 129,
+      "incompatible_entries": [
+        {
+          "path": "Backup/🎼 感情マップ & モード : コードテンション解説.pdf",
+          "reason": "Invalid repository-relative path"
+        }
+      ],
+      "disposition": "hold_windows_fulltree_export_no_retry",
+      "source_modified": false
+    }
+  ],
+  "conclusion": "Both archive failures are pinned source-tree filename incompatibilities with the current Windows full-tree export, before Docker. Do not rename/drop source files, relax path safety, or retry these profiles.",
+  "next_gate": "Check full base/head tree path compatibility during metadata preparation before future case admission.",
+  "scope": "Pause native full-tree export for incompatible source trees; compatible source recipes remain available.",
+  "experiments_replayed": 0
+}

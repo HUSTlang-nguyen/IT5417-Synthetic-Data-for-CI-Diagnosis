@@ -341,3 +341,21 @@ Năm lượt base fail và fixed pass qua harness đã ghim. Ba lỗi cú pháp 
 | Pierwszy 3569300314 | Method chèn sai và dòng 195 thụt lề bất ngờ; base IndentationError, fixed compile pass. | Header method di chuyển trong patch; mapper lưu `<module>`. Chưa kiểm giá trị tính toán. | Giữ prototype silver train. |
 
 [Review và hash](evidence/dataset-v2-dec12-next40-syntax2-review.json). Hai lượt dùng cùng harness compile-only giữa base/fixed, tổng 147 giây. Kho 372 V5: 291 train, 40 validation, 41 test. Gold và quyền train chưa được duyệt. [Bàn giao](evidence/dataset-v2-dec12-batch-handoff.json).
+
+
+## Lô tiếp tục ngày 15/12 — 7 profile, 3 V5
+
+| Nguồn | Split | Kết quả quan sát | Kiến nghị |
+|---|---|---|---|
+| Sims4ModSorter 3533632238 | train | Thiếu dấu đóng items.sort, base SyntaxError tại 5902, fixed pass; định vị Sims4ModSorterApp.on_scan.worker có prefix bất biến. | Giữ prototype silver. |
+| conanserverstatus 3599938161 | train | List mở ở 179 bị chèn assignment và đoạn logging rơi rớt; compiler báo mismatch tại 228; fixed pass. Mapper giữ module do header thay đổi. | Giữ prototype silver. |
+| Fame2PyGen 3368354833 | test | Backslash ngoài dấu quote của f-string ở 180/188 làm SyntaxError; fixed pass, hàm generate_pipeline_script có prefix bất biến. | Giữ prototype silver. |
+| Limbuswiki 3739532069 và Portable-Alpha 3377518139 | validation | Cả base/fixed đều compile pass trong môi trường ghim. | Không xuất từ các profile này; không suy nhãn từ title. |
+| Runyoro 3262259849 | test | Base/fixed đều compile pass, không chạy script train. | Không xuất, không retry. |
+| Composer2 3152049055 | test | Git archive không xuất được tên PDF có colon trên Windows, chưa build/test. | Giữ hold compatibility; không rename/drop source. |
+
+[Review train](evidence/dataset-v2-dec15-train-compile2-review.json), [Fame test](evidence/dataset-v2-dec15-fame-test-review.json), [milestone/log/hash](evidence/dataset-v2-dec15-collection-milestone.json). Chỉ kiểm grammar bằng harness local, chưa chứng minh behavior ứng dụng hoặc CI lịch sử. Kho 375 V5 gồm 293 train, 40 validation, 42 test; gold và quyền train chưa duyệt. Triage và chỉ mục review cũ giúp tiếp tục từ checkpoint, không thay kết luận đã ghi.
+
+## Ba nguồn dependency — hoàn tất ngày 15/12
+
+Thêm 2 validation và 1 test từ video-sweep, agp_tool và podonos; cả ba base fail/fixed pass qua import harness local. Đã audit/export bằng Docker, kho hiện 378 V5 (293/42/43). Vị trí config không được retrieval V5 chọn trong cả ba input; giữ hạn chế này và không thay retrieval theo heldout. Gold, xác nhận người dùng và quyền train vẫn pending. [Phân tích và giới hạn](dependency-trio-review.md), [publication/hash](evidence/dataset-v2-dec15-isolated-audit-publication.json).

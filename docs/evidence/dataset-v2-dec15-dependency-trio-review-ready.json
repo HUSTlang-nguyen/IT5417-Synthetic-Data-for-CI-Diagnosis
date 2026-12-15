@@ -1,0 +1,61 @@
+{
+  "status": "technical_review_ready_export_not_executed",
+  "source_role_scope": {"validation": 2, "test": 1},
+  "execution_summary": "runs/dataset-v2-20261122T190232092876Z/collection/2231d791d9264f32a8b50191ee41e4e3-summary.json",
+  "attempted": 3,
+  "strict": 3,
+  "new_v5_exports": 0,
+  "existing_v5_pool": 375,
+  "records": [
+    {
+      "run_id": "reproduce-20261214T234305730577Z",
+      "source_case_id": "aidev-3904038329",
+      "role": "validation",
+      "manifest_sha256": "9eebdbd3ffe1f16834ec006d2d35ec178e8c303d63a708dba4944251fff8cdc0",
+      "proposed_cause_type": "dependency/configuration",
+      "proposed_location": {"file": "pyproject.toml", "function": "<module>"},
+      "base_causal_lines": [10, 11, 12, 13, 14],
+      "observed": "Base import fails with ModuleNotFoundError for rich; the identical fixed import passes.",
+      "reasoning": "The unchanged CLI imports rich.console.Console, but the original PEP 621 dependencies omit rich. Linux closure adds rich/markdown-it-py/mdurl/pygments without changing common versions.",
+      "limitations": "Isolated console import only; no CLI/filesystem operation or historical CI claim. Frozen V5 does not select pyproject for this import-error signal, limiting localization visibility.",
+      "recommendation": "Keep as a silver prototype proposal with the visibility limitation; do not infer training eligibility.",
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending"
+    },
+    {
+      "run_id": "reproduce-20261214T234503698846Z",
+      "source_case_id": "aidev-4125407103",
+      "role": "test",
+      "manifest_sha256": "19d530d965ae389319fbfb9f428a0793ae15e447768ad3f8e8f3c48522cbeb54",
+      "proposed_cause_type": "dependency/configuration",
+      "proposed_location": {"file": "pyproject.toml", "function": "<module>"},
+      "base_causal_lines": [18, 19, 20, 21, 22, 23, 24, 25],
+      "observed": "Base import fails with ModuleNotFoundError for filetype; the identical fixed import passes.",
+      "reasoning": "Unchanged podonos/core/file.py imports filetype at line 7. Package metadata omits it before repair. Linux metadata reports 14 unchanged common packages and filetype 1.2.0 as the only addition.",
+      "limitations": "No audio operation, SDK network request or historical CI claim. Frozen V5 does not select the dependency declaration for this signal.",
+      "recommendation": "Keep as a silver prototype proposal with the visibility limitation; do not infer training eligibility.",
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending"
+    },
+    {
+      "run_id": "reproduce-20261214T234634023632Z",
+      "source_case_id": "aidev-3971396388",
+      "role": "validation",
+      "manifest_sha256": "66c5dcb211d90215b88b77a32fba8f45f8db11368c8cf4e243ddf67b5b8265cd",
+      "proposed_cause_type": "dependency/configuration",
+      "proposed_location": {"file": "pyproject.toml", "function": "<module>"},
+      "base_causal_lines": [12, 13, 14, 15, 16, 17],
+      "observed": "Base fails at the first xlrd import. Fixed imports both xlrd and odf successfully.",
+      "reasoning": "PEP 621 dependencies omit the Excel engines referenced by unchanged agp/data.py. Resolved metadata lacks xlrd/odfpy before repair and adds xlrd/odfpy/defusedxml afterwards with unchanged common versions. Missing odfpy is metadata evidence; a separate base odf import was not executed.",
+      "limitations": "requirements.txt already declares the engines, so the omission concerns the PEP 621 path. No spreadsheet or patient data read, full application replay or historical CI claim. V5 localization visibility remains limited.",
+      "recommendation": "Keep as a silver prototype proposal with the visibility limitation; do not infer training eligibility.",
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending"
+    }
+  ],
+  "export_constraint": "Automatic approval rejected creating and running a new host audit script twice. No rejected action ran. This file is serialized review data only, not an executed audit or exported V5 dataset.",
+  "next_action": "Resolve permission for bounded host pipeline artifact auditing, or validate an isolated export path. Preserve V5, raw evidence, source, roles and approval status."
+}

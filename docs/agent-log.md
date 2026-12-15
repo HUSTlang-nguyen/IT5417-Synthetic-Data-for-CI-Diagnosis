@@ -1849,3 +1849,56 @@ Append entries in chronological order. Timezone: Asia/Bangkok. Record facts, evi
 - Worker kết thúc 2 strict/2 trong 147 giây. Rà compiler log/source/hash; xuất 2 train syntax. Kho 372 (291/40/41), trần repo 286/40/41; 574 profile, 537 nguồn, 298 strict, unknown 1. Hash toàn bộ 372 mẫu khớp; không có phê duyệt gold/train mới.
 - 97/97 kiểm thử liên quan đạt; không chạy lại Docker/model. Metadata fresh-next40 đã kết thúc. Chuẩn bị commit/push code, case metadata, manifest, review và docs; raw runs/cache/models ngoài Git. Các schema assessment cũ thiếu trường gold/training_eligibility không được coi là đã duyệt; human_gold vẫn pending.
 - **Tiếp theo:** tiếp tục thu thập split/lớp thiếu sau checkpoint, không coi 372 prototype là bộ 1.000 mẫu đã chốt. [Bàn giao](evidence/dataset-v2-dec12-batch-handoff.json).
+
+
+## 2026-12-15T05:58:27+07:00 — Khôi phục goal và mở nguồn chưa thử
+
+- Phiên trước có tiến độ: đã xuất/push checkpoint 372. Xác minh worker cũ kết thúc. Lệnh sandbox lỗi CreateProcessWithLogonW 1920; PowerShell Windows trực tiếp qua cơ chế escalation hoạt động. Không chạy trùng lệnh ghi. C/D còn 24,5/52,8 GiB lúc mở phiên, trên cổng 20.
+- CC0 của Sims4ModSorter được xác minh từ LICENSE commit gốc; bổ sung family marker và 53/53 kiểm thử đạt. Ghim profile mới (chưa trial trước đây), khởi worker ẩn job 4c284dbaf94d46b4b6f0b5cb97881020, một Docker worker. Hai nguồn status/services đang chuẩn bị metadata; một tác vụ metadata khác sàng lọc heldout40, PID 29772, không đổi split đã ghim.
+- Không chạy ba SymPy backlog: nhật ký xác nhận nhóm dừng sau hai lỗi py.test và pool đã vượt trần repo. **Tiếp theo:** đọc verdict Sims; chờ metadata trước cấp lô kế tiếp.
+
+
+## 2026-12-15T06:24:00+07:00 — Chốt 7 profile mới và chuyển cohort metadata
+
+- Thử 7 nguồn/profile mới trên 7 repo, strict 3, xuất 3 V5 (2 train/1 test): Sims4ModSorter, conanserverstatus và Fame2PyGen. Kho 375 = 293/40/42, trần repo 288/40/42. 581 profile kết thúc, 544 nguồn, strict 301, unknown 1. Hash input/reference/assessment của toàn bộ 375 khớp; gold và quyền train chưa được duyệt.
+- Validation AGPL/Portable-Alpha và test Runyoro đều base/fixed compile pass, nên không xuất. Composer Git archive lỗi trước build vì tên PDF chứa colon. Cùng lỗi compatibility đã gặp ở 2do; đọc full Git tree xác nhận 12 và 1 đường dẫn không hợp lệ tương ứng, giữ nguyên tree/raw evidence và giữ hold không retry. Template metadata mới kiểm base/head path inventory bằng safe_relative trước admission. Không rename/drop file để làm mẫu đạt.
+- Lượt đạt/giờ thực thi 16.85; V5/giờ thực thi+audit 16.85. Các mẫu số lấy từ reservation intervals, không gồm metadata/preparation trước trial; receipt giữ cách tính và các bảng từng lô. Software 53/53 runner/compile đạt sau thêm marker CC0/AGPL, không nới cổng license.
+- Heldout40 kết thúc: 40 sàng lọc, 32 cần rà, 6 HTTP, 1 license unresolved, 1 patch lớn. Tổng screening 4.500/5.000. Đã lưu triage một lần; 73 strict sources ngoài pool có tham chiếu review cũ, giữ các disposition/hold thay vì rà lại hoặc ép xuất. Index chỉ là tra cứu, không tự xác nhận đủ evidence.
+- Khởi cohort heldout-next40 ẩn PID 24616, ưu tiên title signals dependency/config trước syntax, source/split khóa trước outcome. Các worker Docker đã terminal; chỉ metadata mới còn chạy. Goal vẫn thiếu ít nhất 412/110/108 theo trần repo, chưa xét cổng trùng/lớp/phê duyệt. **Tiếp theo:** đọc đúng checkpoint/PID này; không khởi trùng hoặc chạy lại unknown.
+- Hai lỗi tiện ích đọc/ghi trong phiên (in Unicode với cp1252; helper ghi đè biến thư mục khi ghép snapshot) được sửa ở script local; không chạy lại model/Docker và không đổi raw evidence. [Milestone](evidence/dataset-v2-dec15-collection-milestone.json).
+
+
+## 2026-12-15T06:26:13+07:00 — Xác minh metadata terminal và chuyển proof dependency
+
+- Lần kiểm PID cuối cho thấy cohort heldout-next40 đã kết thúc: result và ledger đều terminal, 40/40 metadata; 30 cần rà, 4 patch lớn, 6 HTTP. Pointer running PID 24616 ở checkpoint trước được thay thế. Tổng screen hiện 4.540, còn 460 định danh trong cap.
+- Khởi source-proof ẩn PID 20584 cho video-sweep rich, agp_tool xlrd/odfpy và podonos-pysdk filetype, vai trò 2 validation/1 test đã có trước outcome. Kiểm full base/head pathname trước admission; source-proof chỉ đọc Git blobs, license và import references, chưa có recipe/runtime/label mới.
+- **Tiếp theo:** kiểm đúng PID 20584 và operation dec15-heldout-dependency-source-proof; dùng checkpoint nguồn trước mở raw files. Các worker Docker đã terminal; chưa chạy model, SFT hoặc replay. [Resume checkpoint](evidence/dataset-v2-dec15-resume-checkpoint.json).
+
+
+## 2026-12-15T06:41:26+07:00 — Ba closure dependency đã ghim, chưa tái hiện case
+
+- Phiên trước là progress: source-proof PID 20584 đã terminal với 3 nguồn, hash code/config/license khớp. Rich Linux wheel closure 6→10, thêm rich/markdown-it-py/mdurl/pygments. Podonos container closure 14→15, thêm filetype. AGP 14→17, thêm xlrd/odfpy/defusedxml. Common versions không đổi.
+- Wheel-only Podonos metadata lỗi do glog/python-gflags chỉ có sdist. Helper container đầu tiên lỗi trước build vì giả định base tag tồn tại trong image store; BuildKit operation mới đã thành công và giữ log riêng. Source của project không được copy/install/execute trong metadata images, container dùng lấy report không được start. Không lặp case hoặc model request.
+- Bổ sung 3 recipe có đúng commit/split (2 validation, 1 test), giữ qualifier import-only và approval pending. AGP chỉ cho phép sdist odfpy đã ghim URL+SHA trong Docker fixed env, các package khác wheel-only. 70/70 kiểm thử configuration/input/multicase/compilation đạt. **Tiếp theo:** chờ hai metadata preparation đóng, ghép lô 3 và chạy một Docker worker. [Closure receipt](evidence/dataset-v2-dec15-dependency-closure-check.json).
+
+## 15/12/2026 — Dependency trio đã kết thúc; export chờ quyền thực thi audit
+
+- Lô c2817e78824944feb6fef92c4492e5ad: thử 3/3 nguồn/profile, strict 3/3 trong 303 giây (35,64 strict/giờ thực thi). Hai validation (Rich/AGP), một test (filetype). Raw logs và manifest hashes đã đọc, code/metadata nguyên bản giữ nguyên. Chưa xuất thêm V5: kho vẫn 375 (293/40/42).
+- Tổng ledger 584 profile, 547 nguồn, 304 strict, unknown 1. V5 không chọn pyproject cho import-errors này; giữ retriever đã khóa và ghi visibility limitation, không tự loại mẫu chỉ vì retrieval miss theo kế hoạch v2.
+- Automatic approval đã từ chối hai lần bước tạo/chạy audit mới trên host, dẫn quy tắc Generated code chỉ chạy trong Docker của AGENTS.md. Sau từ chối lần đầu đã kiểm chỉ-đọc register_v5_review, dataset.export_real, diagnosis.functions và input_protocol_v5: chúng chỉ xử lý JSON/hash/AST, không exec/import candidate. Yêu cầu xét lại vẫn bị từ chối; không thực thi hành động bị chặn hoặc gián tiếp vượt chặn. Chỉ serialize snapshot trạng thái bằng cmdlet PowerShell.
+- Metadata Prism/tabulate đã đóng hold: exact base/head Git diff gồm 6 file, khác PR-files chỉ khai báo requirements.txt. Không đổi commit, không cherry-pick, không mở trial.
+- Tiếp theo: hoàn tất review dữ liệu và cần làm rõ quyền chạy riêng host audit điều phối, hoặc xác minh export cô lập tương thích đường dẫn Windows. Gold và quyền train vẫn pending; chấp thuận audit không phải duyệt dữ liệu. Goal chưa đủ 700/150/150, giữ active.
+
+## 15/12/2026 — Audit cô lập thành công, xuất ba dependency V5
+
+- Phiên trước là progress (3 strict/import đã có, chưa xuất). Không nhận được ngoại lệ host, không thử lại host audit. Kiểm call chain cho thấy có thể dùng nguyên pipeline stdlib trong Docker qua aliases read-only cho literal Windows context paths, không sửa manifest/source gốc.
+- Dùng CLI guard có sẵn `python -m ci_demo.data_study --check` trước admission; budget/disk/growth checks đạt. Thêm audit operation mới dưới cùng file lock và ledger, không reset budget. Container image cố định từ metadata AGP, network none, user 65534, root read-only, cap-drop ALL, CPU 1/RAM 1GiB/PID128, tmpfs giới hạn, alarm300s. Chỉ output mới được mount ghi; không mount Docker socket, model hoặc credentials.
+- Container a52e2b84c506fd7d368ebb82ac90655be1172d0ffc96ebc3ccb05424fc9423b0 exit0, 13,79 giây. real_evidence/source/test/JUnit/hash, frozen V5, approval fields và 375 old content hashes được kiểm trước/sau. Xuất 3 vào staging D, host chỉ cmdlet kiểm hash/identity và copy sang C staging rồi move trong workspace. Container đã remove, image/cache giữ nguyên.
+- Kho 378 = 293 train / 42 validation / 43 test; trần repo 288/42/43. 3 reference config không được V5 retrieve; giữ input policy và qualification, không loại chỉ vì retrieval miss. Gold/human confirmation/training eligibility pending. Không chạy candidate, test upstream, model hoặc SFT để audit.
+- Receipt review-ready giữ nguyên hash lịch sử. Trạng thái chờ quyền ở mục trước đã được giải bằng phương án Docker; không cần ngoại lệ host để hoàn tất lô này. Tiếp tục goal đầy đủ 700/150/150; final selected vẫn 0. Xem docs/evidence/dataset-v2-dec15-isolated-audit-publication.json và docs/dependency-trio-review.md.
+
+## 2026-12-15T07:24:18.6735126+07:00 — Chốt lô và chuẩn bị push theo yêu cầu
+
+- Kho 378 V5 (293/42/43), tăng 6 từ checkpoint Git 372; 584 terminal profile, 304 strict. Worker đã hoàn tất, không có reservation chưa quyết toán. 70/70 kiểm thử liên quan đã đạt theo receipt; không chạy lại thí nghiệm để chuẩn bị Git.
+- Sửa snapshot live_worker/next_task cũ và câu export chưa chạy trong review. Chỉ đưa code/test, metadata case/manifest, phân tích và tài liệu lên Git; prototype chưa tuyển chọn, raw/cache/models giữ ngoài theo kế hoạch publication. Gold/train pending, chưa hoàn tất mục tiêu 700/150/150.
+- Tiếp theo: push checkpoint nhánh codex hiện tại; sau đó tiếp tục intake các split/lớp thiếu từ checkpoint, không replay. Receipt: docs/evidence/dataset-v2-dec15-git-handoff.json.

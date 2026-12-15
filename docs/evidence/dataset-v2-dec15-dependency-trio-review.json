@@ -1,0 +1,165 @@
+{
+  "checked_at": "2026-12-15T07:20:09.0862013+07:00",
+  "records": [
+    {
+      "sample_id": "aidev-3904038329",
+      "run_id": "reproduce-20261214T234305730577Z",
+      "role": "validation",
+      "repo": "https://github.com/colinmakerofthings/video-sweep",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "assessment": {
+        "run_id": "reproduce-20261214T234305730577Z",
+        "evidence_hashes": {
+          "manifest.json": "9eebdbd3ffe1f16834ec006d2d35ec178e8c303d63a708dba4944251fff8cdc0",
+          "license-evidence.json": "faf0e3980a431e01deecf097f25b5fe3dfcff309d3f8ec535b751e488f9d2602",
+          "configuration-harness.json": "1fc514553cccbdb5f7d6c397902c65fdb444a6998fe5b3de4387fa575417c6c7",
+          "historical-base.stdout.txt": "36247744760b5379494009298c03286fc7f1a0c78d18cf9f4805aa478e655f78",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "bf208b78ab23deccd7bbb2b634743a3e5f6af70ff3c8cc6da4d97db428ecbbc2",
+          "historical-fixed.stdout.txt": "9738cf9653634116a8110d4ced9317b4537fef30632d1da926298182e3ca0abf",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "8cb3dfd35ea359a11b36b4c261cc6a16f01ef08ec4d6861f540e07ee81a2d9f9"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "The unchanged CLI imports rich.console.Console, but the original PEP 621 dependencies omit rich. Linux closure adds rich/markdown-it-py/mdurl/pygments without changing common versions.",
+        "evidence_reason": "Base import fails with ModuleNotFoundError for rich; the identical fixed import passes. Original source, patch, harness, JUnit and logs are hash verified.",
+        "limitations": "Isolated console import only; no CLI/filesystem operation or historical CI claim. Frozen V5 does not select pyproject for this import-error signal, limiting localization visibility.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "bea268f8ccb8c8b6f2151d22849984d840a52e8785bb620306a158180b7ede18",
+      "qualification": "Exported via isolated Linux audit, not host audit; full application not replayed."
+    },
+    {
+      "sample_id": "aidev-4125407103",
+      "run_id": "reproduce-20261214T234503698846Z",
+      "role": "test",
+      "repo": "https://github.com/podonos/podonos-pysdk",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "assessment": {
+        "run_id": "reproduce-20261214T234503698846Z",
+        "evidence_hashes": {
+          "manifest.json": "19d530d965ae389319fbfb9f428a0793ae15e447768ad3f8e8f3c48522cbeb54",
+          "license-evidence.json": "7568ad170b1ed5fa30ac8da450c96d7d95652b11c6a2cfd700e17bc38b9a1edd",
+          "configuration-harness.json": "7c55a07b679974c29416b78dfda87aee57074dfec32bb983b81764e30da5414d",
+          "historical-base.stdout.txt": "6d50d13f655001fff3b8109366a61c2cdeb42294dc9b07d84cd7bf61f93e76c2",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "217e64ca4f3c506bd56eea1c4b4e3f63b077cbac6ced848f7f7f90adbe0bd2dd",
+          "historical-fixed.stdout.txt": "d901267417662f5c36afcb00d92ff4610ddedc0a161bafe399e32bc8e6644a38",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "098583bc8fdd5891e637c82bc9e2be1f8203d57021532ffe840302d2a1988e8f"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "Unchanged podonos/core/file.py imports filetype at line 7. Package metadata omits it before repair. Linux metadata reports 14 unchanged common packages and filetype 1.2.0 as the only addition.",
+        "evidence_reason": "Base import fails with ModuleNotFoundError for filetype; the identical fixed import passes. Original source, patch, harness, JUnit and logs are hash verified.",
+        "limitations": "No audio operation, SDK network request or historical CI claim. Frozen V5 does not select the dependency declaration for this signal.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "ee0040c8b44e3d62263dba27348e2258d34e2cc92e295eeaf2cff091518d5840",
+      "qualification": "Exported via isolated Linux audit, not host audit; full application not replayed."
+    },
+    {
+      "sample_id": "aidev-3971396388",
+      "run_id": "reproduce-20261214T234634023632Z",
+      "role": "validation",
+      "repo": "https://github.com/daedalus/agp_tool",
+      "status": "hypothesis_supported_locally",
+      "disposition": "keep_for_silver_export",
+      "base_causal_lines": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "assessment": {
+        "run_id": "reproduce-20261214T234634023632Z",
+        "evidence_hashes": {
+          "manifest.json": "66c5dcb211d90215b88b77a32fba8f45f8db11368c8cf4e243ddf67b5b8265cd",
+          "license-evidence.json": "3344eb13596b16230d764ba8963e43afd871a59cc890d7f047bd97ac927431b8",
+          "configuration-harness.json": "7086bae30941ad0694df35fce49daf8ea3b16dc1c9b025c45311f88bcb2c4e14",
+          "historical-base.stdout.txt": "21aa056ea92f84a36d91728437bb903ba8ab1ca611ddb37691c93752c08d761e",
+          "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-base.junit.xml": "a90da490c33363c625a6255f94ab90e5e1507ced083d8ca86c75cf99f1f5c6ab",
+          "historical-fixed.stdout.txt": "cdaee51404fd0721c3d15e1efef3c5594dd2a00e3dda9b9d52d1a236489eb558",
+          "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical-fixed.junit.xml": "a3637ab1d7c9623d09c61e12827574061052d61313569793428a0e1bf2ae7409"
+        },
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "unparseable_definitions": [],
+        "mechanism": "PEP 621 dependencies omit the Excel engines referenced by unchanged agp/data.py. Resolved metadata lacks xlrd/odfpy before repair and adds xlrd/odfpy/defusedxml afterwards with unchanged common versions. Missing odfpy is metadata evidence; a separate base odf import was not executed.",
+        "evidence_reason": "Base fails at the first xlrd import. Fixed imports both xlrd and odf successfully. Original source, patch, harness, JUnit and logs are hash verified.",
+        "limitations": "requirements.txt already declares the engines, so the omission concerns the PEP 621 path. No spreadsheet or patient data read, full application replay or historical CI claim. V5 localization visibility remains limited.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "15a30469b3f2692cd229c20e41df428e31d888749d239996e9a0f74bf17fb27e",
+      "qualification": "Exported via isolated Linux audit, not host audit; full application not replayed."
+    }
+  ],
+  "prior_review": "docs/evidence/dataset-v2-dec15-dependency-trio-review-ready.json",
+  "publication": "docs/evidence/dataset-v2-dec15-isolated-audit-publication.json",
+  "qualification": "Silver prototypes only; Gold/human confirmation/training eligibility pending. V5 unchanged; reference configuration not retrieved for these three import logs."
+}

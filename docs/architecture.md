@@ -363,3 +363,16 @@ GitPython fixture preparation builds its self-contained bare repository in a sho
 
 
 The pinned 2do 3291576766 configuration recipe probes the missing croniter import from the PEP 621 dependency delta, with Linux-target resolution holding common packages fixed. setup.py and requirements.txt already declare the packages, so it cannot establish a failure of all installation paths. Its first local profile stopped at Git archive on an invalid committed Windows path, before build/test; no V5 sample was exported.
+
+
+The pinned license checker recognizes CC0-1.0 using the CC0 1.0 Universal marker in the full root license, alongside the existing families. A missing or mismatched family is still rejected. This permits provenance preparation for the previously untried Sims4ModSorter source; it does not approve labels or training use.
+
+AGPL-3.0 is recognized through the GNU AFFERO GENERAL PUBLIC LICENSE marker in the pinned full license. The recognition is tested against mismatching families; it does not establish redistribution permissions for a future packaged dataset.
+
+
+Two native Windows full-tree archive failures were traced to immutable nonportable filenames in the source commits. Those trees remain held without renaming or dropping entries. The next metadata preparation template checks both base/head Git path inventories with safe_relative before case admission; compatible source recipes continue. [Diagnosis](evidence/dataset-v2-dec15-windows-export-diagnosis.json).
+
+
+The pinned video-sweep (validation), podonos (test), and AGP (validation) import recipes isolate the declared dependency additions. Linux metadata confirms unchanged versions for common dependencies. The recipes check console/filetype/Excel-engine imports rather than complete application behavior. AGP requirements.txt already includes the Excel engines, so the omission concerns the PEP 621 installation path. Only AGP fixed installation permits the odfpy sdist, at its recorded URL and SHA-256; all other fixed imports keep wheel-only installation. Third-party sdist metadata/building occurs inside Docker, never on the host. [Closure checks](evidence/dataset-v2-dec15-dependency-closure-check.json).
+
+V5 artifact audit can run inside a restricted Linux container using read-only raw runs, context trees, provenance cache and frozen pipeline sources. Literal Windows context strings are aliased only within container tmpfs; original manifests and bytes stay unchanged. Python auditing runs exclusively in that container; the host uses the existing guard CLI and native metadata/hash/copy operations. Publication verifies cross-volume hashes and adds only previously absent records. Old ready-review snapshots remain immutable; current review/publication receipts supersede their pending status.

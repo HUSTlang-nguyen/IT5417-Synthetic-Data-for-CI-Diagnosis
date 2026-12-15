@@ -238,6 +238,14 @@ class CaseTests(unittest.TestCase):
             self.assertEqual(multicase.pinned_license(base, "BSD-3-Clause")["declared_license"], "BSD-3-Clause")
             license_file.write_text("This is free and unencumbered software released into the public domain.", encoding="utf-8")
             self.assertEqual(multicase.pinned_license(base, "Unlicense")["declared_license"], "Unlicense")
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                multicase.pinned_license(base, "CC0-1.0")
+            license_file.write_text("Creative Commons Legal Code\nCC0 1.0 Universal", encoding="utf-8")
+            self.assertEqual(multicase.pinned_license(base, "CC0-1.0")["declared_license"], "CC0-1.0")
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                multicase.pinned_license(base, "AGPL-3.0")
+            license_file.write_text("GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3", encoding="utf-8")
+            self.assertEqual(multicase.pinned_license(base, "AGPL-3.0")["declared_license"], "AGPL-3.0")
 
     def test_recovered_local_regression_uses_explicit_nodes_and_retains_dataset_reference_format(self):
         for recovered in [False,True]:
