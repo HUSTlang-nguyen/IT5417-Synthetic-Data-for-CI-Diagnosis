@@ -1,6 +1,6 @@
 {
   "schema": "goal-current-handoff-v1",
-  "updated_at": "2026-12-30T20:09:02+07:00",
+  "updated_at": "2026-12-30T20:23:02+07:00",
   "goal_state": "active_incomplete",
   "checkpoint": "data-manifests/dataset-v2-checkpoint.json",
   "pool": {
@@ -152,7 +152,7 @@
     "drive_folder": "https://drive.google.com/drive/folders/1FtKlyub5zcUEwYYw4wU1Q1Sw9ii1k9eC",
     "cleanup_authorized_in_this_handoff": false
   },
-  "next_action": "Restore and verify transfer on destination machine; finish pip offline wheel runtime qualification before any first source trial. Keep existing budgets, split and source-once constraints.",
+  "next_action": "Finish/verify remaining local transfer packages, obtain user-enabled Chrome file-upload access, then upload to authorized Drive and download/verify every package. No local cleanup. After transfer, restore mapped paths/ledger and qualify offline pip wheel runtime before first source trial.",
   "qualification": "Mutable compact context pointer. All original72h/20GiB/growth100GiB/source-once/roles/families/class/repo/raw/frozenV5/no-model/no-Git gates remain. Drive draft not approved.",
   "queued_review": {
     "status": "terminal_superseded",
@@ -377,9 +377,11 @@
     }
   },
   "active_job": {
-    "kind": "departure_transfer",
-    "status": "inventory_in_progress",
-    "experiment_worker_live": false
+    "kind": "departure_archive",
+    "status": "remaining_packages_in_progress",
+    "pid": 9112,
+    "creation_time": "2026-12-30T20:14:57.671218+07:00",
+    "script": ".cache/pack_transfer_20261230.py --mode remaining"
   },
   "prepared_next_campaign": {
     "path": "data-manifests/dataset-v2-real700-cached-grammar-next3-campaign.json",

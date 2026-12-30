@@ -18,6 +18,7 @@ Mỗi gói ZIP có `TRANSFER-MANIFEST.json`, kích thước và SHA-256 từng f
 
 | Prefix trong gói | Vị trí sau phục hồi |
 |---|---|
+| `workspace-files/` | repo mới (code, tài liệu và snapshot Git) |
 | `workspace-cache/` | `.cache/` ở repo mới |
 | `workspace-runs/` | `runs/` ở repo mới |
 | `drive-d/` | runtime root thay cho `D:\it5417-v2` |
@@ -45,3 +46,7 @@ Hỗ trợ offline pip wheel fixture đã qua67 kiểm thử phần mềm trong 
 **Chưa** tải ba wheel, chưa nghiệm thu fixture bằng môi trường runtime đầy đủ và chưa chạy case pip10459. Nhóm8functional-test candidate mới chỉ được đối chiếu metadata; không tính thành mẫu đạt. Tiếp tục phần này trên máy mới sau khi kiểm phục hồi, giữ nguyên tests và điều kiện cô lập.
 
 Không cleanup local trong lượt bàn giao này. Chỉ dọn sau khi các gói remote đã tải lại, kiểm đủ hash, kiểm khả năng đọc và xác nhận phạm vi.
+
+## Trạng thái publication
+
+Code và snapshot492đã push ở commit `74e3e7b`; [kiểm blob Git và remote](evidence/machine-handoff-git-snapshot-verification.json). Gói core local `it5417-20261230-core-001.zip`43,37MiB chứa15.593file, đã giải nén kiểm mọi hash. Chưa có receipt upload/remote restore. Chrome yêu cầu bật “Allow access to file URLs” cho tiện ích ChatGPT trước khi uploader dùng file chooser; không tự thay quyền. Phần archive còn lại đang được chuẩn bị; [biên bản bàn giao](../data-manifests/machine-handoff-20261230.json) lưu PID và output để kiểm thực tế, không suy trạng thái từ PID lịch sử.

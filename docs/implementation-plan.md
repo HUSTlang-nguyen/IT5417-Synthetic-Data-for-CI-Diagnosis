@@ -2,7 +2,7 @@
 
 ## Ưu tiên bàn giao rời máy —30/12/2026
 
-Mốc rời máy:492prototypeV5=346/80/66, finalselected0/all gold/training pending. Snapshot nguyên byte trong `data-packages/real-v2-prototypes-492/` đã kiểm1968payload hashes và input/reference boundary. [Hướng dẫn chuyển máy](machine-handoff.md), [biên bản trạng thái](../data-manifests/machine-handoff-20261230.json). Offline wheel fixture mới67/67software checks pass; chưa tải wheel/runtime qualification/source trial. Người dùng đã chỉ định Drive và yêu cầu push; upload/remote restore chưa được coi là đạt trước receipt. Không mở thí nghiệm mới/cleanup; giữ nguyên700/72h/budgets/roles/classes/holds/source-once/frozenV5. Next: hoàn tất publication và backup có hash, rồi kiểm phục hồi tại máy mới.
+Mốc rời máy:492prototypeV5=346/80/66, finalselected0/all gold/training pending. Snapshot nguyên byte trong `data-packages/real-v2-prototypes-492/` đã kiểm1968payload hashes và input/reference boundary. [Hướng dẫn chuyển máy](machine-handoff.md), [biên bản trạng thái](../data-manifests/machine-handoff-20261230.json). Offline wheel fixture mới67/67software checks pass; chưa tải wheel/runtime qualification/source trial. Người dùng đã chỉ định Drive và yêu cầu push; upload/remote restore chưa được coi là đạt trước receipt. Không mở thí nghiệm mới/cleanup; giữ nguyên700/72h/budgets/roles/classes/holds/source-once/frozenV5. Git publication74e3e7bđã xác minh remote; coreZIP43.37MiB/15593files verified local. Backup Drive chưa upload do thiếu quyền fileURLs của tiện ích; worker9112đóng gói phần còn lại, xem biên bản cho actualstatus/paths. Next: hoàn tất gói local, user bật quyền upload, tải Drive và kiểm tải lại trước mọi cleanup.
 
 ## Điểm tiếp tục hiện tại — original train test recovery
 

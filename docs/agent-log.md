@@ -2873,3 +2873,8 @@ All17upstream API probes terminal:8functional-test candidates,1macOS-only origin
 ## 2026-12-30T20:09:02+07:00 — Departure handoff authorized
 
 Mốc rời máy:492prototypeV5=346/80/66, finalselected0/all gold/training pending. Snapshot nguyên byte trong `data-packages/real-v2-prototypes-492/` đã kiểm1968payload hashes và input/reference boundary. [Hướng dẫn chuyển máy](machine-handoff.md), [biên bản trạng thái](../data-manifests/machine-handoff-20261230.json). Offline wheel fixture mới67/67software checks pass; chưa tải wheel/runtime qualification/source trial. Người dùng đã chỉ định Drive và yêu cầu push; upload/remote restore chưa được coi là đạt trước receipt. Không mở thí nghiệm mới/cleanup; giữ nguyên700/72h/budgets/roles/classes/holds/source-once/frozenV5. Next: hoàn tất publication và backup có hash, rồi kiểm phục hồi tại máy mới.
+
+
+## 2026-12-30T20:23:02+07:00 — Departure code pushed, Drive permission blocker
+
+Git74e3e7bremote ref matched;492prototypes/1968actual Git payload hashes verified, corruption copy refused.67ownedchecks pass. CoreZIP43.37MiB/15593files verified locally;186165file/16.615GiB inventory after excluding28GiBrebuildable contexts. Background remaining packerPID9112/creation20:14:57+07, output in .cache/handoff-20261230. Drive0uploads: Chrome file chooser blocked by missing Allow access to file URLs, native picker fallback could open but not enter path reliably; no permission changed, no cloud success claimed, no cleanup. Need user enable upload then verify real remote roundtrip; preserve700goal/allquality/budgets/pending approvals, no new experiment.
