@@ -106,42 +106,31 @@
     "code_commit": "74e3e7b668a24d8af4bfea32990284d7c1fdb50a"
   },
   "archive_upload": {
-    "status": "blocked_browser_file_upload_permission",
-    "folder_id": "1FtKlyub5zcUEwYYw4wU1Q1Sw9ii1k9eC",
-    "uploaded_files_verified": 0,
-    "required_user_step": "Chrome ChatGPT extension: enable Allow access to file URLs, or provide a connected Google Drive upload capability."
+    "status": "complete_observed_browser",
+    "files": 49,
+    "zip_parts": 46,
+    "zip_bytes": 14810758111,
+    "receipt": "docs/evidence/machine-transfer-drive-upload.json"
   },
-  "remote_restore": "not_started_no_upload",
+  "remote_restore": {
+    "index": "downloaded_sha256_verified",
+    "zip_payloads": "pending_destination_download_and_verification",
+    "cleanup_allowed": false
+  },
   "cleanup": "not_requested_in_departure_handoff",
-  "next_task": "Restore and verify transfer on destination machine; finish pip offline wheel runtime qualification before any first source trial. Keep existing budgets, split and source-once constraints.",
-  "updated_at": "2026-12-30T20:23:02+07:00",
+  "next_task": "On destination: pull latest codex branch, download all46ZIPs, run verify-transfer.py --index data-manifests/machine-transfer-index-20261230.json --directory <ZIP-dir>; restore path mapping/ledger, account transfer overhead separately before further experiments, and qualify pending pip fixture runtime. Do not cleanup source machine before restore gates pass.",
+  "updated_at": "2026-12-30T20:45:14+07:00",
   "local_archive": {
-    "core": [
-      {
-        "package_id": "it5417-20261230-core-001",
-        "filename": "it5417-20261230-core-001.zip",
-        "bytes": 45480671,
-        "sha256": "46e19c0901fc93f3edf68860f96ed68f4744781291b23d6f150e46f80d09c2d7",
-        "files": 15593,
-        "local_check": {
-          "status": "verified",
-          "package_id": "it5417-20261230-core-001",
-          "files": 15593,
-          "qualification": "ZIP decompressed and every payload hash checked; no source execution."
-        }
-      }
-    ],
-    "remaining_parts_verified_so_far": 13,
+    "status": "complete_payload_verified",
+    "zip_parts": 46,
     "inventory_files": 186165,
-    "inventory_bytes": 17840662837,
-    "excluded_rebuildable_contexts": "See transfer inventory skipped paths; about28GiB old build/source contexts not packaged. No local deletion."
+    "payloads_including_git": 193793,
+    "index": "data-manifests/machine-transfer-index-20261230.json",
+    "index_sha256": "b819a5797a94db0ecf4a573881beae0254aa3dd39a677845a6022fa7c59148e9"
   },
   "archive_worker": {
-    "pid": 9112,
-    "creation_time": "2026-12-30T20:14:57.671218+07:00",
-    "script": ".cache/pack_transfer_20261230.py --mode remaining",
-    "stdout": ".cache/handoff-20261230/remaining.stdout.txt",
-    "stderr": ".cache/handoff-20261230/remaining.stderr.txt",
-    "qualification": "Verify actual PID/creation/command before inferring live status; never restart completed parts."
+    "status": "terminal_actual_pid_missing",
+    "former_pid": 9112,
+    "qualification": "All45remaining parts completed, no partial files and actual PID missing observed at finalization."
   }
 }

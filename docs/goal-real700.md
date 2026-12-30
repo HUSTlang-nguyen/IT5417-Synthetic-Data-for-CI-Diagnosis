@@ -21,3 +21,8 @@ Sau mỗi lô, cập nhật checkpoint/snapshot và báo riêng case nguồn, pr
 Khi đủ cổng, đóng gói dataset portable có manifest/checksum/license/dataset card, kiểm tra đọc phục hồi không cần raw/Docker và giữ input/reference tách biệt. Mỗi file dưới10MiB, tổng v1.1+v2 dưới100MiB theo quy tắc hiện hành. Cập nhật roadmap/architecture/runbook/nhật ký. Không tự commit/push nếu không có ủy quyền phù hợp.
 
 Giai đoạn này chỉ làm dữ liệu real. Không gọi7B/3B, sinh synthetic, train/SFT hoặc chấm model trên test. Không tuyên bố giảm usage hoặc tăng tốc theo tỷ lệ chưa được đo.
+
+
+## Điểm tiếp tục sau bàn giao máy —30/12/2026
+
+Đọc docs/machine-handoff.md và data-manifests/machine-handoff-20261230.json trước mọi worker mới. Backup đã upload46ZIP+3control files; chỉ mục remote khớp hash, ZIP remote restore vẫn pending. Kiểm toàn bộ46ZIP bằng scripts/verify-transfer.py --index trước phục hồi. Giữ split/ledger/budget/terminal/unknown/holds, ánh xạ đường dẫn và đối soát riêng chi phí chuyển máy; không reset ngân sách hoặc chạy lại case. Không cleanup máy nguồn trước khi phục hồi đạt. Mục tiêu700 và các cổng hiện hành giữ nguyên.
