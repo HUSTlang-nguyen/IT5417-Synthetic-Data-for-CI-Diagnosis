@@ -27,6 +27,14 @@ Mỗi gói ZIP có `TRANSFER-MANIFEST.json`, kích thước và SHA-256 từng f
 python scripts/verify-transfer.py --archive <duong-dan-goi-da-tai.zip>
 ```
 
+Kiểm toàn bộ46gói bằng một lệnh, dùng chỉ mục đã ghim trong Git:
+
+```powershell
+python scripts/verify-transfer.py --index data-manifests/machine-transfer-index-20261230.json --directory <thu-muc-chua-ZIP>
+```
+
+Lệnh kiểm SHA-256 từng ZIP, giải nén đọc và kiểm hash mọi payload; dừng nếu thiếu/sai gói. `workspace-files/` là bản lưu code tại commit nguồn, dùng để tham chiếu; ưu tiên checkout Git mới nhất và không ghi đè checkout đó bằng code cũ trong archive.
+
 Kiểm từng gói trước khi giải nén vào thư mục trống. Giữ đường dẫn tương đối. Không ghi đè raw cũ, không chạy file Python từ archive để kiểm khôi phục. Chỉ mục chuyển máy ghi rõ phần nào không đóng gói; không suy rằng toàn bộ môi trường hoặc Docker image đi kèm.
 
 Giữ dataset v1.1, pool V5, source provenance, log/JUnit, review, ledger và checkpoint thu thập. Checkpoint training cần đủ adapter, optimizer, scheduler, RNG, Trainer state và lineage; kiểm hash không chứng minh resume GPU đã đạt. Môi trường Python và Docker image có thể dựng lại. Source/build context bị loại khỏi gói phải có Git revision, patch và inventory tương ứng; kiểm evidence lịch sử có thể cần khôi phục context, không được báo là đã kiểm lại khi chưa phục hồi.

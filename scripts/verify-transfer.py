@@ -82,10 +82,44 @@ def archive(path):
             'qualification': 'ZIP decompressed and every payload hash checked; no source execution.'}
 
 
+def transfer_index(index_path, directory):
+    index = json.loads(Path(index_path).read_text(encoding='utf-8-sig'))
+    if index.get('schema') != 'ci-diagnosis-transfer-index-v1' or not index.get('parts'):
+        raise ValueError('Unknown or empty transfer index')
+    directory = Path(directory).resolve()
+    names, packages, files = set(), set(), 0
+    for item in index['parts']:
+        name = item['filename']
+        if len(safe_name(name).parts) != 1 or name in names or item['package_id'] in packages:
+            raise ValueError('Duplicate or unsafe transfer part')
+        names.add(name)
+        packages.add(item['package_id'])
+        path = directory / name
+        if path.is_symlink() or not path.resolve().is_relative_to(directory):
+            raise ValueError('Linked transfer part')
+        if path.stat().st_size != item['bytes']:
+            raise ValueError('ZIP size mismatch: ' + name)
+        with path.open('rb') as stream:
+            if digest(stream) != item['sha256']:
+                raise ValueError('ZIP hash mismatch: ' + name)
+        result = archive(path)
+        if result['package_id'] != item['package_id'] or result['files'] != item['files']:
+            raise ValueError('Transfer index/part identity mismatch')
+        files += result['files']
+    return {'status': 'verified', 'parts': len(names), 'files': files,
+            'qualification': 'Every indexed ZIP and decompressed payload verified; no source/model run or automatic resume.'}
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--snapshot', type=Path)
     group.add_argument('--archive', type=Path)
+    group.add_argument('--index', type=Path)
+    parser.add_argument('--directory', type=Path, help='Folder containing indexed ZIP files')
     args = parser.parse_args()
-    print(json.dumps(snapshot(args.snapshot) if args.snapshot else archive(args.archive), ensure_ascii=False))
+    if args.index and not args.directory:
+        parser.error('--index requires --directory')
+    result = (snapshot(args.snapshot) if args.snapshot else
+              transfer_index(args.index, args.directory) if args.index else archive(args.archive))
+    print(json.dumps(result, ensure_ascii=False))
