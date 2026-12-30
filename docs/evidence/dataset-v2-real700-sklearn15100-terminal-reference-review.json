@@ -1,0 +1,124 @@
+{
+  "recorded_at": "2026-12-29T23:32:38+07:00",
+  "source_case_id": "scikit-learn__scikit-learn-15100",
+  "run_id": "reproduce-20261229T162056306722Z",
+  "manifest_sha256": "1662a35ad6d2d89a74c644a66b23b5159bb658975b5dca40475143f8b5c0cbd5",
+  "role": "test",
+  "status": "not_strict_no_export",
+  "results": [
+    {
+      "role": "base",
+      "original_f2p_references": 1,
+      "original_p2p_references": 93,
+      "supported_p2p_identifiers": 92,
+      "unresolved_original_reference": {
+        "source_id": "sklearn/feature_extraction/tests/test_text.py::test_callable_analyzer_error[file-AttributeError-'str'",
+        "resolved_class": "sklearn/feature_extraction/tests/test_text",
+        "resolved_name": "test_callable_analyzer_error[file-AttributeError-'str'",
+        "resolved_names": [
+          "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-CountVectorizer]",
+          "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-HashingVectorizer]",
+          "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-TfidfVectorizer]"
+        ],
+        "resolution": "swebench_canonical_group",
+        "expected": "pass",
+        "observed": "mixed"
+      },
+      "actual_matching_variants": [
+        {
+          "name": "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-CountVectorizer]",
+          "outcome": "pass",
+          "skip": null
+        },
+        {
+          "name": "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-TfidfVectorizer]",
+          "outcome": "pass",
+          "skip": null
+        },
+        {
+          "name": "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-HashingVectorizer]",
+          "outcome": "skipped_or_xfail",
+          "skip": {
+            "type": "pytest.xfail",
+            "message": "HashingVectorizer is not supported on PyPy"
+          }
+        }
+      ],
+      "whole_command_exit": 1,
+      "failures": 1,
+      "skips_or_xfails": 4,
+      "testcases": 111,
+      "logs": {
+        "stdout": "ac9562771bb92164a75da36877a8cd1abadca45bebe63be1403092a4f806bfb3",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "13739a4686f40da7ce9f56f8bd8d03d7b1ec947f4f49d1291f583cde4ce0d5a8"
+      }
+    },
+    {
+      "role": "head",
+      "original_f2p_references": 1,
+      "original_p2p_references": 93,
+      "supported_p2p_identifiers": 92,
+      "unresolved_original_reference": {
+        "source_id": "sklearn/feature_extraction/tests/test_text.py::test_callable_analyzer_error[file-AttributeError-'str'",
+        "resolved_class": "sklearn/feature_extraction/tests/test_text",
+        "resolved_name": "test_callable_analyzer_error[file-AttributeError-'str'",
+        "resolved_names": [
+          "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-CountVectorizer]",
+          "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-HashingVectorizer]",
+          "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-TfidfVectorizer]"
+        ],
+        "resolution": "swebench_canonical_group",
+        "expected": "pass",
+        "observed": "mixed"
+      },
+      "actual_matching_variants": [
+        {
+          "name": "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-CountVectorizer]",
+          "outcome": "pass",
+          "skip": null
+        },
+        {
+          "name": "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-TfidfVectorizer]",
+          "outcome": "pass",
+          "skip": null
+        },
+        {
+          "name": "test_callable_analyzer_error[file-AttributeError-'str' object has no attribute 'read'-HashingVectorizer]",
+          "outcome": "skipped_or_xfail",
+          "skip": {
+            "type": "pytest.xfail",
+            "message": "HashingVectorizer is not supported on PyPy"
+          }
+        }
+      ],
+      "whole_command_exit": 0,
+      "failures": 0,
+      "skips_or_xfails": 4,
+      "testcases": 111,
+      "logs": {
+        "stdout": "63816b70e0ce87374215c63114e0016ec2a74be7503825bb93cef647aa9edf74",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "42fe5e7cd053e4bb09184ba87e8d7765e5f9f98c9103b729451e2723022b605c"
+      }
+    }
+  ],
+  "original_test_source": {
+    "path": "D:\\it5417-v2\\case-contexts\\scikit-learn__scikit-learn-15100-ds2-real700-sklearn022-bootstrap1\\669aede3330bf647\\reproduce-20261229T162056306722Z\\base\\sklearn\\feature_extraction\\tests\\test_text.py",
+    "sha256": "ea5c7a99297f510255cf043b619d18a50de1f1a26eaeb9b65eb17783fefd8fdb"
+  },
+  "observed_intended_fault": "Already decomposed Unicode input is unchanged by NFKD normalization, so the equality shortcut returns before removing combining accents. Original regression at test_text.py:103 observes o plus combining diaeresis instead of o; repair uses ASCII fast-path and always removes combining marks for non-ASCII input.",
+  "proposed_intended_location": {
+    "file": "sklearn/feature_extraction/text.py",
+    "function": "strip_accents_unicode",
+    "cause_type": "logic/value",
+    "quality": "silver"
+  },
+  "blocker": "One original truncated PASS_TO_PASS identifier matches three Estimator variants: two pass, HashingVectorizer explicitly xfails in original test code. Whole fixed command is107passed/4xfailed/exit0, but all93original P2P identifiers are not proved pass. This is a reference ambiguity, not evidence that another Python version or another model call would fix it.",
+  "recommendation": "Retain immutable evidence only; no V5 export, no pruning a variant/reference, changing xfail to pass, remapping the source ID to a preferred passing variant, retrospective strict promotion or third source trial.",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "source_executions": 0,
+  "model_calls": 0
+}

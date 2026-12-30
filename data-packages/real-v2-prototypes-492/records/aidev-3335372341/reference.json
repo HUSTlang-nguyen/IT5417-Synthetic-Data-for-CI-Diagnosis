@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3335372341",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "app.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "At module scope, three nested HTML string expressions embed backslash-escaped quote sequences inside f-string expressions. The declared Python3.11compiler rejects this expression grammar. The original repair builds those optional HTML strings separately and interpolates only their variable names.",
+  "retrieved_locations": [
+    {
+      "file": "app.py",
+      "function": "<module>"
+    },
+    {
+      "file": "calc.py",
+      "function": "<module>"
+    },
+    {
+      "file": "ui_helpers.py",
+      "function": "yyyymm_to_label"
+    },
+    {
+      "file": "ui_helpers.py",
+      "function": "brl"
+    },
+    {
+      "file": "calc.py",
+      "function": "normalize_str"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

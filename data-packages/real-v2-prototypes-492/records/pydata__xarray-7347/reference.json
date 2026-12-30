@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-7347",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/merge.py",
+      "function": "merge_coords"
+    }
+  ],
+  "explanation": "merge_coords aligns variables with the caller-provided indexes but omits that mapping when collecting the aligned coordinates. A custom index is then replaced with an implicit PandasIndex. The repair passes the mapping through and stops per-array collection from overwriting it.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords.assign_coords"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords.where"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords.notnull"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords.isnull"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords._resample"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

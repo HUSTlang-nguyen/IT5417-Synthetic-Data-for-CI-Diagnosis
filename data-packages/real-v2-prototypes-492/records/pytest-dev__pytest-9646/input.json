@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.1.0.dev95+g71baf24b6, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base, configfile: pyproject.toml\ncollecting ... collected 18 items\n\ntesting/test_nodes.py::test_iterparentnodeids[-expected0] PASSED         [  5%]\ntesting/test_nodes.py::test_iterparentnodeids[a-expected1] PASSED        [ 11%]\ntesting/test_nodes.py::test_iterparentnodeids[aa/b-expected2] PASSED     [ 16%]\ntesting/test_nodes.py::test_iterparentnodeids[a/b/c-expected3] PASSED    [ 22%]\ntesting/test_nodes.py::test_iterparentnodeids[a/bbb/c::D-expected4] PASSED [ 27%]\ntesting/test_nodes.py::test_iterparentnodeids[a/b/c::D::eee-expected5] PASSED [ 33%]\ntesting/test_nodes.py::test_iterparentnodeids[::xx-expected6] PASSED     [ 38%]\ntesting/test_nodes.py::test_iterparentnodeids[a/b/c::D/d::e-expected7] PASSED [ 44%]\ntesting/test_nodes.py::test_iterparentnodeids[a/b::D:e:f::g-expected8] PASSED [ 50%]\ntesting/test_nodes.py::test_iterparentnodeids[a/b::c/d::e[/test]-expected9] PASSED [ 55%]\ntesting/test_nodes.py::test_node_from_parent_disallowed_arguments PASSED [ 61%]\ntesting/test_nodes.py::test_node_direct_construction_deprecated PASSED   [ 66%]\ntesting/test_nodes.py::test_subclassing_both_item_and_collector_deprecated FAILED [ 72%]\ntesting/test_nodes.py::test__check_initialpaths_for_relpath PASSED       [ 77%]\ntesting/test_nodes.py::test_node_warn_is_no_longer_only_pytest_warnings[DeprecationWarning-deprecated] PASSED [ 83%]\ntesting/test_nodes.py::test_node_warn_is_no_longer_only_pytest_warnings[PytestWarning-pytest] PASSED [ 88%]\ntesting/test_nodes.py::test_node_warning_enforces_warning_types PASSED   [ 94%]\ntesting/test_nodes.py::test_failure_with_changed_cwd PASSED              [100%]\n\n=================================== FAILURES ===================================\n_____________ test_subclassing_both_item_and_collector_deprecated ______________\n\nrequest = <FixtureRequest for <Function test_subclassing_both_item_and_collector_deprecated>>\ntmp_path = PosixPath('/tmp/pytest-of-nobody/pytest-0/test_subclassing_both_item_and0')\n\n    def test_subclassing_both_item_and_collector_deprecated(\n        request, tmp_path: Path\n    ) -> None:\n        \"\"\"\n        Verifies we warn on diamond inheritance as well as correctly managing legacy\n        inheritance constructors with missing args as found in plugins.\n        \"\"\"\n    \n        # We do not expect any warnings messages to issued during class definition.\n        with warnings.catch_warnings():\n            warnings.simplefilter(\"error\")\n    \n>           class SoWrong(nodes.Item, nodes.File):\n\ntesting/test_nodes.py:71: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncls = <class 'test_nodes.test_subclassing_both_item_and_collector_deprecated.<locals>.SoWrong'>\n\n    def __init_subclass__(cls) -> None:\n        problems = \", \".join(\n            base.__name__ for base in cls.__bases__ if issubclass(base, Collector)\n        )\n        if problems:\n>           warnings.warn(\n                f\"{cls.__name__} is an Item subclass and should not be a collector, \"\n                f\"however its bases {problems} are collectors.\\n\"\n                \"Please split the Collectors and the Item into separate node types.\\n\"\n                \"Pytest Doc example: https://docs.pytest.org/en/latest/example/nonpython.html\\n\"\n                \"example pull request on a plugin: https://github.com/asmeurer/pytest-flakes/pull/40/\",\n                PytestWarning,\n            )\nE           pytest.PytestWarning: SoWrong is an Item subclass and should not be a collector, however its bases File are collectors.\nE           Please split the Collectors and the Item into separate node types.\nE           Pytest Doc example: https://docs.pytest.org/en/latest/example/nonpython.html\nE           example pull request on a plugin: https://github.com/asmeurer/pytest-flakes/pull/40/\n\nsrc/_pytest/nodes.py:664: PytestWarning\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED testing/test_nodes.py::test_subclassing_both_item_and_collector_deprecated\n========================= 1 failed, 17 passed in 0.11s =========================\n",
+  "code": [
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Item.__init_subclass__",
+      "start_line": 659,
+      "end_line": 671,
+      "score": 1157.141428,
+      "text": "src/_pytest/nodes.py::Item.__init_subclass__ lines 659-671\n    def __init_subclass__(cls) -> None:\n        problems = \", \".join(\n            base.__name__ for base in cls.__bases__ if issubclass(base, Collector)\n        )\n        if problems:\n            warnings.warn(\n                f\"{cls.__name__} is an Item subclass and should not be a collector, \"\n                f\"however its bases {problems} are collectors.\\n\"\n                \"Please split the Collectors and the Item into separate node types.\\n\"\n                \"Pytest Doc example: https://docs.pytest.org/en/latest/example/nonpython.html\\n\"\n                \"example pull request on a plugin: https://github.com/asmeurer/pytest-flakes/pull/40/\",\n                PytestWarning,\n            )",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Collector.collect",
+      "start_line": 524,
+      "end_line": 527,
+      "score": 151.565248,
+      "text": "src/_pytest/nodes.py::Collector.collect lines 524-527\n    def collect(self) -> Iterable[Union[\"Item\", \"Collector\"]]:\n        \"\"\"Return a list of children (items and collectors) for this\n        collection node.\"\"\"\n        raise NotImplementedError(\"abstract\")",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Node.warn",
+      "start_line": 274,
+      "end_line": 309,
+      "score": 151.532065,
+      "text": "src/_pytest/nodes.py::Node.warn lines 274-309\n    def warn(self, warning: Warning) -> None:\n        \"\"\"Issue a warning for this Node.\n\n        Warnings will be displayed after the test session, unless explicitly suppressed.\n\n        :param Warning warning:\n            The warning instance to issue.\n\n        :raises ValueError: If ``warning`` instance is not a subclass of Warning.\n\n        Example usage:\n\n        .. code-block:: python\n\n            node.warn(PytestWarning(\"some message\"))\n            node.warn(UserWarning(\"some message\"))\n\n        .. versionchanged:: 6.2\n            Any subclass of :class:`Warning` is now accepted, rather than only\n            :class:`PytestWarning <pytest.PytestWarning>` subclasses.\n        \"\"\"\n        # enforce type checks here to avoid getting a generic type error later otherwise.\n        if not isinstance(warning, Warning):\n            raise ValueError(\n                \"warning must be an instance of Warning or subclass, got {!r}\".format(\n                    warning\n                )\n            )\n        path, lineno = get_fslocation_from_item(self)\n        assert lineno is not None\n        warnings.warn_explicit(\n            warning,\n            category=None,\n            filename=str(path),\n            lineno=lineno + 1,\n        )",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Item.__init__",
+      "start_line": 673,
+      "end_line": 698,
+      "score": 151.270001,
+      "text": "src/_pytest/nodes.py::Item.__init__ lines 673-698\n    def __init__(\n        self,\n        name,\n        parent=None,\n        config: Optional[Config] = None,\n        session: Optional[\"Session\"] = None,\n        nodeid: Optional[str] = None,\n        **kw,\n    ) -> None:\n        # The first two arguments are intentionally passed positionally,\n        # to keep plugins who define a node type which inherits from\n        # (pytest.Item, pytest.File) working (see issue #8435).\n        # They can be made kwargs when the deprecation above is done.\n        super().__init__(\n            name,\n            parent,\n            config=config,\n            session=session,\n            nodeid=nodeid,\n            **kw,\n        )\n        self._report_sections: List[Tuple[str, str, str]] = []\n\n        #: A list of tuples (name, value) that holds user defined properties\n        #: for this test.\n        self.user_properties: List[Tuple[str, object]] = []",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Item.runtest",
+      "start_line": 700,
+      "end_line": 707,
+      "score": 151.224745,
+      "text": "src/_pytest/nodes.py::Item.runtest lines 700-707\n    def runtest(self) -> None:\n        \"\"\"Run the test case for this item.\n\n        Must be implemented by subclasses.\n\n        .. seealso:: :ref:`non-python tests`\n        \"\"\"\n        raise NotImplementedError(\"runtest must be implemented by Item subclass\")",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T192423156690Z",
+  "evidence_hashes": {
+    "manifest.json": "2038c95e25d3dfd7ee3b61348a324df5bed1b288cc84fa525c66872440672a90",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "762eb1511a1a963e173086ddf14c0554b89f81e8aaa42022e6cb8ecddf02699e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "78a822db2b71d3d5ac597b2669bda780f80cf66a5d8a4165412f4745e5ea564b",
+    "historical-fixed.stdout.txt": "0edfc312d413ef613ad44136a801a38e6d48862a529d5e4d7e46a97ad68b8f2f",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "4663b1e6cb346425371e1534f24a55d356f5a302f835930c2e0d2cf2687a4fb0"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "GroupBy.__init__"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Null group labels are not removed consistently from grouping coordinates and source data. Group positions then refer to mismatched lengths during grouped application. The repair filters obj and group together before deriving unique groups.",
+  "evidence_reason": "Saved base raises IndexError index10 out of bounds for size9; fixed passes.",
+  "limitations": "The source issue uses a random example, but no new random experiment was run. Duplicate-coordinate rationale comes from the original where-based repair, not a separate measurement.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 observed source/log only. Repair, source issue and assessment remain outside input. Stacktrace and natural source comments are not automatic leakage."
+}

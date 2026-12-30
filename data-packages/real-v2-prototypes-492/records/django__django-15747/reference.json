@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15747",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet.update"
+    }
+  ],
+  "explanation": "QuerySet.update clones the query and clears annotation definitions while leaving annotation aliases in order_by. Later SQL expression resolution treats those aliases as ordinary model fields and raises FieldError. The repair substitutes annotation expressions into ordering before clearing annotations and explicitly rejects unsupported aggregate ordering.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/models/sql/query.py",
+      "function": "Query.names_to_path"
+    },
+    {
+      "file": "django/db/models/sql/query.py",
+      "function": "Query.setup_joins"
+    },
+    {
+      "file": "django/db/models/sql/compiler.py",
+      "function": "SQLCompiler.find_ordering_name"
+    },
+    {
+      "file": "django/db/models/sql/compiler.py",
+      "function": "SQLCompiler.get_order_by"
+    },
+    {
+      "file": "django/db/models/sql/compiler.py",
+      "function": "SQLUpdateCompiler.as_sql"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

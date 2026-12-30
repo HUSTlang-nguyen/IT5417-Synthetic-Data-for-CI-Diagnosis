@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3838162284",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "backend/prediction_engine/ensemble/stacking.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "A dataclass decorator and StackingEnsemble class declaration begin with four spaces at module scope without an enclosing block. Python rejects the decorator at10 as unexpected indent. The original repair moves the class/decorator to module indentation and adjusts its classmethod body; the unchanged source-compilation harness then passes.",
+  "retrieved_locations": [
+    {
+      "file": "backend/prediction_engine/ensemble/stacking.py",
+      "function": "<module>"
+    },
+    {
+      "file": "backend/data_providers/web_scraper.py",
+      "function": "WebScraperProvider._get_cache_path"
+    },
+    {
+      "file": "backend/models.py",
+      "function": "_empty_fixture_list"
+    },
+    {
+      "file": "backend/prediction_engine/__init__.py",
+      "function": "_identity"
+    },
+    {
+      "file": "backend/ml_predict.py",
+      "function": "_load_model"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

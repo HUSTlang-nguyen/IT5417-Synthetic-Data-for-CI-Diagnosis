@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base\nconfigfile: pyproject.toml\ncollecting ... collected 13 items\n\ntests/unittest_raw_building.py::RawBuildingTC::test_attach_dummy_node PASSED [  7%]\ntests/unittest_raw_building.py::RawBuildingTC::test_build_class PASSED   [ 15%]\ntests/unittest_raw_building.py::RawBuildingTC::test_build_from_import PASSED [ 23%]\ntests/unittest_raw_building.py::RawBuildingTC::test_build_function PASSED [ 30%]\ntests/unittest_raw_building.py::RawBuildingTC::test_build_function_args PASSED [ 38%]\ntests/unittest_raw_building.py::RawBuildingTC::test_build_function_deepinspect_deprecation PASSED [ 46%]\ntests/unittest_raw_building.py::RawBuildingTC::test_build_function_defaults PASSED [ 53%]\ntests/unittest_raw_building.py::RawBuildingTC::test_build_function_kwonlyargs PASSED [ 61%]\ntests/unittest_raw_building.py::RawBuildingTC::test_build_function_posonlyargs PASSED [ 69%]\ntests/unittest_raw_building.py::RawBuildingTC::test_build_module PASSED  [ 76%]\ntests/unittest_raw_building.py::RawBuildingTC::test_io_is__io PASSED     [ 84%]\ntests/unittest_raw_building.py::RawBuildingTC::test_module_object_with_broken_getattr PASSED [ 92%]\ntests/unittest_raw_building.py::test_build_module_getattr_catch_output FAILED [100%]\n\n=================================== FAILURES ===================================\n____________________ test_build_module_getattr_catch_output ____________________\n\ncapsys = <_pytest.capture.CaptureFixture object at 0x703d76f64d30>\ncaplog = <_pytest.logging.LogCaptureFixture object at 0x703d76e08c10>\n\n    @pytest.mark.skipif(\n        \"posix\" not in sys.builtin_module_names, reason=\"Platform doesn't support posix\"\n    )\n    def test_build_module_getattr_catch_output(\n        capsys: pytest.CaptureFixture[str],\n        caplog: pytest.LogCaptureFixture,\n    ) -> None:\n        \"\"\"Catch stdout and stderr in module __getattr__ calls when building a module.\n    \n        Usually raised by DeprecationWarning or FutureWarning.\n        \"\"\"\n        caplog.set_level(logging.INFO)\n        original_sys = sys.modules\n        original_module = sys.modules[\"posix\"]\n        expected_out = \"INFO (TEST): Welcome to posix!\"\n        expected_err = \"WARNING (TEST): Monkey-patched version of posix - module getattr\"\n    \n        class CustomGetattr:\n            def __getattr__(self, name: str) -> Any:\n                print(f\"{expected_out}\")\n                print(expected_err, file=sys.stderr)\n                return getattr(original_module, name)\n    \n        def mocked_sys_modules_getitem(name: str) -> types.ModuleType | CustomGetattr:\n            if name != \"posix\":\n                return original_sys[name]\n            return CustomGetattr()\n    \n        with mock.patch(\"astroid.raw_building.sys.modules\") as sys_mock:\n            sys_mock.__getitem__.side_effect = mocked_sys_modules_getitem\n            builder = AstroidBuilder()\n            builder.inspect_build(os)\n    \n        out, err = capsys.readouterr()\n>       assert expected_out in caplog.text\nE       AssertionError: assert 'INFO (TEST): Welcome to posix!' in ''\nE        +  where '' = <_pytest.logging.LogCaptureFixture object at 0x703d76e08c10>.text\n\ntests/unittest_raw_building.py:161: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED tests/unittest_raw_building.py::test_build_module_getattr_catch_output\n========================= 1 failed, 12 passed in 0.48s =========================\n",
+  "code": [
+    {
+      "file": "astroid/raw_building.py",
+      "function": "InspectBuilder.inspect_build",
+      "start_line": 350,
+      "end_line": 378,
+      "score": 32.004459,
+      "text": "astroid/raw_building.py::InspectBuilder.inspect_build lines 350-378\n    def inspect_build(\n        self,\n        module: types.ModuleType,\n        modname: str | None = None,\n        path: str | None = None,\n    ) -> nodes.Module:\n        \"\"\"build astroid from a living module (i.e. using inspect)\n        this is used when there is no python source code available (either\n        because it's a built-in module or because the .py is not available)\n        \"\"\"\n        self._module = module\n        if modname is None:\n            modname = module.__name__\n        try:\n            node = build_module(modname, module.__doc__)\n        except AttributeError:\n            # in jython, java modules have no __doc__ (see #109562)\n            node = build_module(modname)\n        if path is None:\n            node.path = node.file = path\n        else:\n            node.path = [os.path.abspath(path)]\n            node.file = node.path[0]\n        node.name = modname\n        self._manager.cache_module(node)\n        node.package = hasattr(module, \"__path__\")\n        self._done = {}\n        self.object_build(node, module)\n        return node",
+      "truncated": false
+    },
+    {
+      "file": "astroid/bases.py",
+      "function": "Proxy.__getattr__",
+      "start_line": 132,
+      "end_line": 137,
+      "score": 32.0,
+      "text": "astroid/bases.py::Proxy.__getattr__ lines 132-137\n    def __getattr__(self, name):\n        if name == \"_proxied\":\n            return self.__class__._proxied\n        if name in self.__dict__:\n            return self.__dict__[name]\n        return getattr(self._proxied, name)",
+      "truncated": false
+    },
+    {
+      "file": "astroid/objects.py",
+      "function": "Super.getattr",
+      "start_line": 223,
+      "end_line": 224,
+      "score": 31.897367,
+      "text": "astroid/objects.py::Super.getattr lines 223-224\n    def getattr(self, name, context: InferenceContext | None = None):\n        return list(self.igetattr(name, context=context))",
+      "truncated": false
+    },
+    {
+      "file": "astroid/builder.py",
+      "function": "AstroidBuilder.module_build",
+      "start_line": 80,
+      "end_line": 107,
+      "score": 31.819017,
+      "text": "astroid/builder.py::AstroidBuilder.module_build lines 80-107\n    def module_build(\n        self, module: types.ModuleType, modname: str | None = None\n    ) -> nodes.Module:\n        \"\"\"Build an astroid from a living module instance.\"\"\"\n        node = None\n        path = getattr(module, \"__file__\", None)\n        loader = getattr(module, \"__loader__\", None)\n        # Prefer the loader to get the source rather than assuming we have a\n        # filesystem to read the source file from ourselves.\n        if loader:\n            modname = modname or module.__name__\n            source = loader.get_source(modname)\n            if source:\n                node = self.string_build(source, modname, path=path)\n        if node is None and path is not None:\n            path_, ext = os.path.splitext(modutils._path_from_filename(path))\n            if ext in {\".py\", \".pyc\", \".pyo\"} and os.path.exists(path_ + \".py\"):\n                node = self.file_build(path_ + \".py\", modname)\n        if node is None:\n            # this is a built-in module\n            # get a partial representation by introspection\n            node = self.inspect_build(module, modname=modname, path=path)\n            if self._apply_transforms:\n                # We have to handle transformation by ourselves since the\n                # rebuilder isn't called for builtin nodes\n                node = self._manager.visit_transforms(node)\n        assert isinstance(node, nodes.Module)\n        return node",
+      "truncated": false
+    },
+    {
+      "file": "astroid/bases.py",
+      "function": "UnboundMethod.getattr",
+      "start_line": 425,
+      "end_line": 428,
+      "score": 31.809068,
+      "text": "astroid/bases.py::UnboundMethod.getattr lines 425-428\n    def getattr(self, name, context: InferenceContext | None = None):\n        if name in self.special_attributes:\n            return [self.special_attributes.lookup(name)]\n        return self._proxied.getattr(name, context)",
+      "truncated": false
+    }
+  ]
+}

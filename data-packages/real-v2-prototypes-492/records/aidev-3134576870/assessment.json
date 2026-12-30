@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "app/main.py",
+      "function": "main.show_main_ui"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "app/main.py",
+      "function": "main.show_main_ui"
+    }
+  ],
+  "mechanism": "The nested show_main_ui function ends a nonlocal declaration with a trailing comma without parentheses or explicit continuation. Python rejects the declaration at line279. The original one-character repair removes that comma; the following nonlocal statement remains independent.",
+  "evidence_reason": "Read original full repair and base function headers: main at86, unchanged nested show_main_ui header at278. Saved owned Python3.11 compilation reports SyntaxError:invalid syntax at app/main.py:279, then the same immutable harness passes the fixed revision. Both isolated runs completed and containers were removed.",
+  "limitations": "Local syntax compilation only: no imports, NiceGUI UI, printing/login/device operations, application regression or historical CI reproduction. No supplied F2P/P2P. Compiler line is the detection site within the causal production function; reference patch/assessment are separate from diagnostic input. Natural comments are not automatic answer leakage. Raw V5 retrieval visibility remains to be measured after export; do not change retriever or input. Human/gold/training pending.",
+  "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T214418645482Z",
+  "evidence_hashes": {
+    "manifest.json": "ca66c0c9e0f353706e3b4f6b21a394d1e30bee6c6ade074c0932b02a689e8e15",
+    "license-evidence.json": "326d66eb0cb5abaa3b49848f95ed75b3bcce313baf426079899eee0b8599ef91",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "d59546a61b958eb4702f24d9e2687157c70470500a669bdaccff7ce7711cef19",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "60557f70bad7cd76400d850265915a5cef0b6885adcf4360784502a918643995",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "d8fda86bd9f009e93f9d00254f669368b38b53cc4bbcbef1c305c9f0952de0c3"
+  }
+}

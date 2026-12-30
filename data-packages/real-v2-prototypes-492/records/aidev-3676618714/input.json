@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/.github/scripts/context_chunker.py\", line 4\nE           cfg_file = Path(config_path)\nE       IndentationError: unexpected indent\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": ".github/scripts/context_chunker.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 78,
+      "score": 1100.579324,
+      "text": ".github/scripts/context_chunker.py::<module> lines 1-78\n\n[... source lines omitted ...]\nself.config: Dict = {}\n\n        # Load configuration if available\n        cfg_file = Path(config_path)\n        if cfg_file.exists():\n            try:\n                with cfg_file.open(\"r\", encoding=\"utf-8\") as f:\n                    self.config = yaml.safe_load(f) or {}\n            except Exception as e:\n                print(f\"Warning: failed to load config from {config_path}: {e}\", file=sys.stderr)\n                self.config = {}\n\n        # Read agent context settings with safe defaults\n        agent_cfg = (self.config.get(\"agent\") or {}).get(\"context\") or {}\n        self.max_tokens: int = int(agent_cfg.get(\"max_tokens\", 32000))\n        self.chunk_size: int = int(agent_cfg.get(\"chunk_size\", max(1, self.max_tokens - 4000)))\n        self.overlap_tokens: int = int(agent_cfg.get(\"overlap_tokens\", 2000))\n        self.summarization_threshold: int = int(agent_cfg.get(\"summarization_threshold\", int(self.max_tokens * 0.9)))\n\n        # Prepare priority order\n        limits_cfg = (self.config.get(\"limits\") or {}).get(\"fallback\") or {}\n        self.priority_order: List[str] = limits_cfg.get(\"priority_or",
+      "truncated": true
+    },
+    {
+      "file": "src/data/real_data_fetcher.py",
+      "function": "_load_from_cache",
+      "start_line": 531,
+      "end_line": 548,
+      "score": 0.718421,
+      "text": "src/data/real_data_fetcher.py::_load_from_cache lines 531-548\ndef _load_from_cache(path: Path) -> AssetRelationshipGraph:\n    \"\"\"\n    Load an AssetRelationshipGraph from a JSON cache file.\n    Parameters:\n        path (Path): Filesystem path to the cache JSON file to read.\n    Returns:\n        AssetRelationshipGraph: The graph reconstructed from the JSON payload.\n    Load a previously cached AssetRelationshipGraph from a JSON file.\n\n    Parameters:\n        path (Path): Path to the JSON cache file.\n\n    Returns:\n        AssetRelationshipGraph: The deserialized graph instance.\n    \"\"\"\n    with path.open(\"r\", encoding=\"utf-8\") as fp:\n        payload = json.load(fp)\n    return _deserialize_graph(payload)",
+      "truncated": false
+    },
+    {
+      "file": "src/data/real_data_fetcher.py",
+      "function": "_save_to_cache",
+      "start_line": 551,
+      "end_line": 565,
+      "score": 0.70014,
+      "text": "src/data/real_data_fetcher.py::_save_to_cache lines 551-565\ndef _save_to_cache(graph: AssetRelationshipGraph, path: Path) -> None:\n    \"\"\"\n    Persist an AssetRelationshipGraph to a JSON file at the given filesystem path.\n\n    The function serialises the provided graph to JSON (UTF-8, pretty-printed with two-space indentation),\n    creates parent directories if necessary, and overwrites any existing file at the path.\n\n    Parameters:\n        graph (AssetRelationshipGraph): The graph to persist.\n        path (Path): Filesystem path where the JSON representation will be written.\n    \"\"\"\n    payload = _serialize_graph(graph)\n    path.parent.mkdir(parents=True, exist_ok=True)\n    with path.open(\"w\", encoding=\"utf-8\") as fp:\n        json.dump(payload, fp, indent=2)",
+      "truncated": false
+    },
+    {
+      "file": "src/logic/asset_graph.py",
+      "function": "AssetRelationshipGraph.__init__",
+      "start_line": 15,
+      "end_line": 16,
+      "score": 0.632456,
+      "text": "src/logic/asset_graph.py::AssetRelationshipGraph.__init__ lines 15-16\n    def __init__(self) -> None:\n        self.relationships: Dict[str, List[Tuple[str, str, float]]] = {}",
+      "truncated": false
+    },
+    {
+      "file": "src/analysis/formulaic_analysis.py",
+      "function": "FormulaicdAnalyzer._calculate_portfolio_variance_examples",
+      "start_line": 513,
+      "end_line": 514,
+      "score": 0.57735,
+      "text": "src/analysis/formulaic_analysis.py::FormulaicdAnalyzer._calculate_portfolio_variance_examples lines 513-514\n    def _calculate_portfolio_variance_examples(self, _graph: AssetRelationshipGraph) -> str:\n        return \"Portfolio variance: σ²p = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρ₁₂σ₁σ₂ (requires correlation data)\"",
+      "truncated": false
+    }
+  ]
+}

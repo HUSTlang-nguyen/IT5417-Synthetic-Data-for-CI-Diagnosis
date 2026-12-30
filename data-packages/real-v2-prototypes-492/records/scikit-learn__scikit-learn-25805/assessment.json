@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "medium",
+  "locations": [
+    {
+      "file": "sklearn/calibration.py",
+      "function": "CalibratedClassifierCV.fit"
+    }
+  ],
+  "mechanism": "CalibratedClassifierCV.fit unconditionally checks every forwarded fit parameter against the number of target samples. Some parameters accepted by an underlying estimator are not sample-aligned. An otherwise accepted parameter with length201 for200target samples is rejected before the estimator can receive it. The original repair removes this blanket length check; the existing _check_fit_params helper already preserves non-sample-aligned parameters rather than indexing them by the CV split.",
+  "evidence_reason": "Read the complete original repair and test patches, the base fit docstring promising forwarding to the underlying classifier, _fit_classifier_calibrator_pair and _check_fit_params. The immutable upstream TestClassifier accepts fit_param independently of the sample count and delegates actual fitting to LogisticRegression. Saved base traceback reaches calibration.py:312 and then validation.py:397 with lengths[200,201]; test_calibration.py:1051 is the detection callsite. Base1failed79passed, fixed80passed, no timeout, whole fixed exit0; every original1F2P/79P2P matches its required outcome in both roles. Native builds use both original source revisions. Base calibration.py hash matches the manifest inventory, and the full test file has the same a64143793e26e33b72739cfa6ab229eb4bececc8cb6fae376efef449363913c3 hash in base, fixed and manifest.",
+  "limitations": "Mechanism and production location are strongly supported; API/type is a provisional taxonomy choice for a wrapper rejecting a valid estimator interface. Logic/value for an over-restrictive validation rule is an alternative to resolve before gold. The upstream test patch also removes an old test that enforced the superseded blanket restriction; the exact same new test patch is applied to both source roles, with all supplied controls preserved. Evidence concerns this non-sample-aligned forwarding regression, not all estimators, ensemble=False, cross-validation settings or historical CI. Original test docstrings belong to reference evidence; inspect actual V5 input after export for visibility/leakage rather than treating any comment as disqualifying. No dataset membership, gold or training approval is inferred from strict reconstruction.",
+  "label_source": "agent_original_forwarding_contract_and_saved_length_rejection_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T090727748212Z",
+  "evidence_hashes": {
+    "manifest.json": "80cecce9f93bc99c0485e544057ddb531c13ec9ec0d4c1a0e7aef7450934ff16",
+    "license-evidence.json": "919cd3e6011f109fa4eda7f6a69992b0e0dbeb961ad4dda1e8f6873e2ce4a11a",
+    "historical-base.stdout.txt": "c3415187a6420aa49791ed3760e0a5eec58512fbbb844ab534a2dc5a536e96d9",
+    "historical-base.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-base.junit.xml": "6d64ddd81f02c2c511a8db3d99b608be6a9d7a6982d860e0eb4f0dbac2309549",
+    "historical-fixed.stdout.txt": "3a23e5449e04c72c06e7aff60f70ca73288467e7cc4ec704fc37b3d49edcce59",
+    "historical-fixed.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-fixed.junit.xml": "d44e682919f604340b2b0a1080895f161977da6d19bbd8e14675cf2523e3bfc5"
+  }
+}

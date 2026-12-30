@@ -1,0 +1,208 @@
+{
+  "recorded_at": "2026-12-25T20:27:12.5403382+07:00",
+  "goal_complete": false,
+  "pool": {
+    "prototypes": 449,
+    "by_role": {
+      "train": 327,
+      "validation": 70,
+      "test": 52
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 37,
+        "dependency/configuration": 5,
+        "API/type": 66,
+        "logic/value": 219
+      },
+      "validation": {
+        "dependency/configuration": 8,
+        "syntax": 13,
+        "API/type": 4,
+        "logic/value": 45
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 6,
+        "logic/value": 30,
+        "API/type": 11
+      }
+    },
+    "repos_per_role": {
+      "train": 53,
+      "validation": 22,
+      "test": 16
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          31
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 327,
+      "validation": 70,
+      "test": 52
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 163,
+      "validation": 35,
+      "test": 53
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 25,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 2,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 4,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "source_campaign": {
+    "attempt": "89314e24a9cf4d24a1de6e58ee58c463",
+    "status": "queue_completed",
+    "total_profiles": 5,
+    "strict_profiles": 3,
+    "v5_publications_from_this_campaign_so_far": 0,
+    "pytests": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/47c5723194fd48b5abd58624495283d9-summary.json",
+      "sha256": "729bd02f0351ce5296c915debb2b1694724a083b38526d23fcbed401a80dadc6"
+    },
+    "scikit": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/b712d33ce4244b899f8ce8bf0c2aa221-summary.json",
+      "sha256": "aa8e959df2754634a3bc671d8e86538a72642e8c0dcbc336488d72bb70d9fc2c"
+    },
+    "scikit_execution_seconds": 1302,
+    "scikit_strict_per_execution_hour": 8.29,
+    "qualification": "Source execution only, not V5 end-to-end speed or a matched speedup. Five attempted source cases, three new reviewed technical candidates; neither tests nor reference counts are separate cases."
+  },
+  "assessments": [
+    {
+      "path": "docs/evidence/dataset-v2-real700-sklearn25500-review-request.json",
+      "sha256": "161721f198fc5a9950b2be377e3fa892b117dc878242908f46b688e3380c2e4e"
+    },
+    {
+      "path": "docs/evidence/dataset-v2-real700-sklearn-constraint2-review-request.json",
+      "sha256": "8315e75d1c5c81aa912802fc5d4be5dfe580327bc03006e55d226ba3cd577f3b"
+    }
+  ],
+  "software_check": {
+    "path": "docs/evidence/dataset-v2-real700-complete-core-probe-software-check.json",
+    "sha256": "620694b13f4f5c92c66922a7e3de326f3e0b1b534569ac59f3eca99be01995e3"
+  },
+  "new_git_contracts": [
+    {
+      "source_case_id": "aidev-3125859928",
+      "repo": "scottfalconer/compact-memory",
+      "role": "test",
+      "inspection": {
+        "path": ".cache/dataset-v2-source-inspections/aidev-3125859928/inspection.json",
+        "sha256": "33fef0cd464e2a0e05d939a7c2f829b151668eea2cc39dbae2d0f13ca349b394"
+      },
+      "base": "62711bc6954874cf307f06a61e314a6bc8288fea",
+      "head": "5bb772091627a7f295e39c67d50d620383da19a5",
+      "pinned_license": {
+        "name": "LICENSE",
+        "family": "MIT",
+        "sha256": "2cd1e72559e61716799ac6b4505f73b62264f51a94f4dd07666ff5d53b0cb4db"
+      },
+      "note": "Original plugin_loader.py:14 unconditionally imports platformdirs.user_data_dir and uses it for a default plugin path; full core proof is running, not yet a source verdict. README refers to requirements.txt, but that path is absent from the pinned base; do not invent its contents or claim that procedure ran. Do not import plugin_loader/engines/entry points or any application/model."
+    },
+    {
+      "source_case_id": "aidev-3149725410",
+      "repo": "VimsRocz/Smart_Sensor_Fusion_for_Robust_initialization_and_Accurate_Trajectory_Estimation",
+      "role": "train",
+      "inspection": {
+        "path": ".cache/dataset-v2-source-inspections/aidev-3149725410/inspection.json",
+        "sha256": "a765dfeb61a10bbb4338aed308b916ff62bede99d3283b079a93005a17e05cd2"
+      },
+      "base": "2e60185ec54448914c40116a9df9aadcdfc6f3e7",
+      "head": "d0c04d9439afc3eb2418e9e1537084fb097c9aaa",
+      "pinned_license": {
+        "name": "LICENSE",
+        "family": "MIT",
+        "sha256": "f07fe8dd4298fc1106aae8bcc0e0bfd27f8204b539bfdd0ce447c77f90f57958"
+      },
+      "note": "Original run_all_datasets.py calls ensure_dependencies at import, which can run pip install -r requirements.txt, then imports tabulate/tqdm and defines dataset/log subprocess work. Read as text only; no script/data/installer executed. Full baseline closure and a bounded oracle still needed; the requirements addition alone is not an accepted fault."
+    }
+  ],
+  "ordered_successors": [
+    {
+      "script": {
+        "path": ".cache/real700-core2-probes-after-proof2-20261225.ps1",
+        "sha256": "88917b80b83c6ce9f4892825a1be305793055b06e9f924989620a701265fda46"
+      },
+      "checkpoint": ".cache/real700-core2-probes-after-proof2-20261225-checkpoint.json",
+      "pid": 25980,
+      "phase": "complete-core-3934148075",
+      "status": "running",
+      "child_pid": 26556
+    },
+    {
+      "script": {
+        "path": ".cache/real700-reviewed25500-after-core2-20261225.ps1",
+        "sha256": "c934d69e50c83ea96b2c3a86319bce6a194fec8c2f0d8c310aa47e85d272c6f2"
+      },
+      "checkpoint": ".cache/real700-reviewed25500-after-core2-20261225-checkpoint.json",
+      "pid": 25360,
+      "phase": "following_existing_core2_chain",
+      "status": "waiting",
+      "child_pid": 25980
+    },
+    {
+      "script": {
+        "path": ".cache/real700-sql3-after-reviewed25500-20261225.ps1",
+        "sha256": "e3a91f457ee9c86bdacf1edf6697aac32d7ebb60d7bd238d960e51dd78892f43"
+      },
+      "checkpoint": ".cache/real700-sql3-after-reviewed25500-20261225-checkpoint.json",
+      "pid": 21608,
+      "phase": "following_exact_reviewed_audit_chain",
+      "status": "waiting",
+      "child_pid": 25360
+    },
+    {
+      "script": {
+        "path": ".cache/real700-constraint2-after-sql3-20261225.ps1",
+        "sha256": "351c7270dbea85a982206d2d19943d1f498bf3cf203bbdd0835250f6bcfcfc19"
+      },
+      "checkpoint": ".cache/real700-constraint2-after-sql3-20261225-checkpoint.json",
+      "pid": 5108,
+      "phase": "following_sql3_handoff_chain",
+      "status": "waiting",
+      "child_pid": 21608
+    }
+  ],
+  "next_action": "Read the final constraint2 waiter5108 state first, then the SQL handoff21608 and actual campaign-active pointer. If source SQL3 runs, follow its exact actual owner and prepare causal reviews from packets. If actual pre-reviewed audits completed, independently verify4+8published JSON hashes, chained oldpool invariance and raw V5 presence before updating counts. Do not restart old source controller24988/worker24380 or completed Git waiter3912. Actual dependency probes remain metadata-only until their reports and causal scope are reviewed.",
+  "qualification": "Full goal490/105/105 and class/repo/dedup/portable gates remain. No automatic gold/human/training approval, source replay, models, training, cleanup or Git operations. Module-level reference granularity for two class-constraint causes is explicitly coarse and pending refinement before gold."
+}

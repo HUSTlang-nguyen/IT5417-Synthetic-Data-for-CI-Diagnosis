@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 import subprocess
 import time
+import tempfile
 from datetime import datetime, timezone, timedelta
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,9 +25,29 @@ def read_json(path):
 def write_json(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(path)
+    content = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    # A unique sibling prevents independent writers from sharing/truncating .tmp.
+    with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', newline=None,
+                                     dir=path.parent, prefix=path.name + '.', suffix='.tmp',
+                                     delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(content)
+        except BaseException:
+            stream.close()
+            temporary.unlink(missing_ok=True)
+            raise
+    try:
+        for attempt in range(6):
+            try:
+                temporary.replace(path)
+                break
+            except OSError as exc:
+                if getattr(exc, 'winerror', None) not in {5, 32, 33} or attempt == 5:
+                    raise
+                time.sleep(0.025 * 2 ** attempt)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()

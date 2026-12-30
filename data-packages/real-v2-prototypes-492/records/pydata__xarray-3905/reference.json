@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-3905",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/formatting.py",
+      "function": "short_data_repr"
+    }
+  ],
+  "explanation": "The array-function/dask branch returns repr(array.data) without the shortening used by other branches. A narrow multidimensional array can expand to hundreds of lines instead of the compact representation.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/pdcompat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/dask_array_compat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/dask_array_compat.py",
+      "function": "_validate_pad_output_shape"
+    },
+    {
+      "file": "xarray/core/dask_array_compat.py",
+      "function": "pad"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/src/app/services/index_service.py\", line 449\nE           image_slide_ids.append(f\\\"{file_id}#{slide.page}\\\")\nE                                    ^\nE       SyntaxError: unexpected character after line continuation character\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "src/app/services/index_service.py",
+      "function": "IndexService.rebuild_for_files",
+      "start_line": 146,
+      "end_line": 449,
+      "score": 1100.612056,
+      "text": "src/app/services/index_service.py::IndexService.rebuild_for_files lines 146-449\n    def rebuild_for_files(\n[... source lines omitted ...]\n                    if render_elapsed > 0 and fd.slide_count > 0:\n                        render_time += render_elapsed\n                        render_pages += fd.slide_count\n                    for slide in fd.slides:\n                        thumb_path = str(thumbs[slide.page - 1]) if slide.page - 1 < len(thumbs) else None\n                        slide.thumb_path = thumb_path\n                        if update_image_vectors and thumb_path:\n                            image_paths.append(Path(thumb_path))\n                            image_slide_ids.append(f\\\"{file_id}#{slide.page}\\\")\n",
+      "truncated": true,
+      "scope_header_lines": [
+        66,
+        146
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "src/app/services/render_service.py",
+      "function": "RenderService._thumb_path",
+      "start_line": 360,
+      "end_line": 363,
+      "score": 1.25,
+      "text": "src/app/services/render_service.py::RenderService._thumb_path lines 360-363\n    def _thumb_path(self, file_id: str, page: int) -> Path:\n        target_dir = self.thumbs_dir / file_id\n        target_dir.mkdir(parents=True, exist_ok=True)\n        return target_dir / f\"{page}.png\"",
+      "truncated": false
+    },
+    {
+      "file": "src/app/services/search_service.py",
+      "function": "SearchService._build_slide_views",
+      "start_line": 184,
+      "end_line": 209,
+      "score": 1.166667,
+      "text": "src/app/services/search_service.py::SearchService._build_slide_views lines 184-209\n    def _build_slide_views(\n        slides_map: Dict[str, Any],\n        files: Dict[str, Any],\n    ) -> List[Dict[str, Any]]:\n        slides: List[Dict[str, Any]] = []\n        for slide_id, slide in slides_map.items():\n            if not isinstance(slide, dict):\n                continue\n            file_id = slide.get(\"file_id\")\n            file_entry = files.get(file_id, {}) if isinstance(files.get(file_id), dict) else {}\n            slides.append(\n                {\n                    \"slide_id\": slide_id,\n                    \"file_id\": file_id,\n                    \"file_path\": file_entry.get(\"path\", \"\"),\n                    \"filename\": file_entry.get(\"name\", \"\"),\n                    \"page\": slide.get(\"slide_no\"),\n                    \"title\": slide.get(\"title\", \"\"),\n                    \"text_for_bm25\": slide.get(\"text_for_bm25\", \"\"),\n                    \"all_text\": slide.get(\"text_for_bm25\", \"\"),\n                    \"bm25_tokens\": slide.get(\"bm25_tokens\", []),\n                    \"thumb_path\": slide.get(\"thumbnail_path\"),\n                    \"flags\": slide.get(\"flags\", {}),\n                }\n            )\n        return slides",
+      "truncated": false
+    },
+    {
+      "file": "src/app/services/catalog_service.py",
+      "function": "CatalogService._normalize_dir",
+      "start_line": 35,
+      "end_line": 36,
+      "score": 1.06066,
+      "text": "src/app/services/catalog_service.py::CatalogService._normalize_dir lines 35-36\n    def _normalize_dir(self, dir_path: str) -> str:\n        return str(Path(dir_path).resolve())",
+      "truncated": false
+    },
+    {
+      "file": "src/app/ui/tabs/chat_tab.py",
+      "function": "ChatTab._append_user",
+      "start_line": 200,
+      "end_line": 201,
+      "score": 1.06066,
+      "text": "src/app/ui/tabs/chat_tab.py::ChatTab._append_user lines 200-201\n    def _append_user(self, text: str) -> None:\n        self.transcript.append(f\"\\n使用者：{text}\\n\")",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "collection-campaign-v1",
+  "study_run_id": "dataset-v2-20261122T190232092876Z",
+  "created_at": "2026-12-21T11:30:56.1351894+07:00",
+  "batch_size": 8,
+  "plans": [],
+  "intakes": [
+    {
+      "name": "real700-heart-metadata1",
+      "recipe": "setuptools-metadata",
+      "path": "data-manifests/dataset-v2-real700-heart-metadata-results.json",
+      "sha256": "c5a9ba63b4fb30fc290d34df8c899f188319200fb7a15278233b7084ca4de721",
+      "limit": 1
+    },
+    {
+      "name": "real700-django-explicit8",
+      "sha256": "c5c13e8804331590b29e726d6554792615ed498e522967f4017cdaf8b22473b7",
+      "limit": 8,
+      "path": "data-manifests/dataset-v2-real700-django-explicit8-intake.json",
+      "recipe": "django-reference"
+    },
+    {
+      "name": "real700-pytest52-pilot2",
+      "sha256": "7db333df4b0f8a1c46b40aaff6235c771761dca5bb74e2c97e08bf6b13131953",
+      "limit": 2,
+      "path": "data-manifests/dataset-v2-real700-pytest52-pilot2-intake.json",
+      "recipe": "swe-reference"
+    }
+  ],
+  "qualification": "Serial metadata1 then explicit8validation then bounded2-source pytest5.2pilot. Start only after current validation2 audit terminal. One Docker worker, original per-source F2P/P2P/provenance gates and resource/budget/infra holds unchanged. No auto labels/gold/training/models. Own configuration check is explicitly local metadata validity, not full application/CI.",
+  "supersedes_unlaunched": {
+    "reason": "Prioritize one additional supported validation configuration hypothesis from saved backlog before the same unlaunched source intakes.",
+    "sha256": "52742c70f7715ea5b9487a73c9573a43466fe903d359dfdff52951105188b649",
+    "path": "data-manifests/dataset-v2-real700-explicit8-pytest52-campaign.json"
+  }
+}

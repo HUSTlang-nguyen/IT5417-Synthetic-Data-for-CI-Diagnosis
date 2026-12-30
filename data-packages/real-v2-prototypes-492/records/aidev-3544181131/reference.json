@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3544181131",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "libs/aifts-mcp-manager/src/aifts_mcp_manager/cli.py",
+      "function": "serve"
+    }
+  ],
+  "explanation": "A console.print call is left open in serve. The parser then encounters the following function declaration inside the unfinished expression. The repair closes this call and two analogous later ones.",
+  "retrieved_locations": [
+    {
+      "file": "libs/aifts-mcp-manager/src/aifts_mcp_manager/cli.py",
+      "function": "serve"
+    },
+    {
+      "file": "src/aift/logging.py",
+      "function": "setup_logging"
+    },
+    {
+      "file": "src/aift/logging.py",
+      "function": "<module>"
+    },
+    {
+      "file": "libs/aifts-mcp-manager/src/aifts_mcp_manager/config.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/aift/cli.py",
+      "function": "main"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

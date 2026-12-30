@@ -1,0 +1,41 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/main.py\", line 236\nE           logging.info(f\"Redirecting to: {next_url}\")\nE       SyntaxError: expected 'except' or 'finally' block\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "main.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 1248,
+      "score": 1100.347425,
+      "text": "main.py::<module> lines 1-1248\n\n[... source lines omitted ...]\nGecko) Chrome/91.0.4472.124 Safari/537.36\"}\n\n    async with httpx.AsyncClient(follow_redirects=False, timeout=10.0) as client:\n        current_url = url\n        for _ in range(3):\n            try:\n                await validate_url(current_url)\n                resp = await client.get(current_url, headers=headers)\n\n                if resp.is_redirect:\n                    next_url = resp.headers.get(\"Location\")\n                    if not next_url:\n                        return FetchResult(\n                            status=\"redirect_error\",\n                            content=\"Redirect response missing Location header.\",\n                        )\n                    next_url = urljoin(current_url, next_url)\n\nlogging.info(f\"Redirecting to: {next_url}\")\n                    await validate_url(next_url)\n\n                    current_url = next_url\n                    continue\n\n                if resp.status_code == 200:\n                    soup = BeautifulSoup(resp.text, \"html.parser\")\n                    for script in soup([\"script\", \"style\", \"nav\", \"footer\", \"header\"]):\n                        script.decompose()\n\n                    text = soup.get_text()\n                    lines = (line.strip() for line in text.splitlines())\n                    chunks = (phrase.strip() for line in lines for phrase in line.split(\"  \"))\n                    text = \"\\n\".join(chunk for chunk in chunks if chunk)\n                    retur",
+      "truncated": true
+    },
+    {
+      "file": "keywords.py",
+      "function": "_keywords",
+      "start_line": 15,
+      "end_line": 24,
+      "score": 0.852803,
+      "text": "keywords.py::_keywords lines 15-24\ndef _keywords(block: str) -> List[str]:\n    \"\"\"Return unique, ordered keywords from a newline-separated block.\"\"\"\n    seen = []\n    for line in block.strip().splitlines():\n        term = line.strip()\n        if not term:\n            continue\n        if term not in seen:\n            seen.append(term)\n    return seen",
+      "truncated": false
+    },
+    {
+      "file": "keywords.py",
+      "function": "generate_broad_scan_queries",
+      "start_line": 842,
+      "end_line": 871,
+      "score": 0.363803,
+      "text": "keywords.py::generate_broad_scan_queries lines 842-871\ndef generate_broad_scan_queries(source_keywords: List[str], num_signals: int = 5) -> List[str]:\n    \"\"\"Generates specific Google Search queries in a single batch call.\"\"\"\n    if num_signals > len(source_keywords):\n        selected = source_keywords\n    else:\n        selected = random.sample(source_keywords, num_signals)\n\n    topics_str = \", \".join(selected)\n    system_msg = (\n        \"Generate exactly \"\n        f\"{len(selected)} high-intent Google Search queries for innovations related \"\n        \"to these topics. Output as a JSON list of strings (e.g. [\\\"query1\\\", \\\"query2\\\"]). \"\n        \"No markdown.\"\n    )\n\n    try:\n        response = CLIENT.chat.completions.create(\n            model=QUERY_GENERATION_MODEL,\n            messages=[\n                {\"role\": \"system\", \"content\": system_msg},\n                {\"role\": \"user\", \"content\": f\"Topics: {topics_str}\"},\n            ],\n        )\n        content = response.choices[0].message.content.strip()\n        if content.startswith(\"```json\"):\n            content = content[7:-3]\n        return json.loads(content)\n    except json.JSONDecodeError as e:\n        print(f\"Query Gen JSON Error: {e}\")\n        return [f\"latest innovations in {topic}\" for topic in selected]",
+      "truncated": false
+    },
+    {
+      "file": "keywords.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 839,
+      "score": 0.153619,
+      "text": "keywords.py::<module> lines 1-839\n\"\"\"Plain keyword lists for Nesta mission-aligned horizon scanning.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport os\nimport random\nfrom typing import Dict, List\n\nfrom openai import OpenAI\n\nCLIENT = OpenAI(api_key=os.getenv(\"OPENAI_API_KEY\"))\n\n\ndef _keywords(block: str) -> List[str]:\n    \"\"\"Return unique, ordered keywords from a newline-separated block.\"\"\"\n    seen = []\n    for line in block.strip().splitlines():\n        term = line.strip()\n        if not term:\n            continue\n        if term not in seen:\n            seen.append(term)\n    return seen\n\n\nMISSION_KEYWORDS: Dict[str, List[str]] = {\n    \"A Sustainable Future\": _keywords(\n        \"\"\"\n        bioenergy\n        biomass boiler\n        biomass heat\n        decarbon, build\n        decarbon, built\n        decarbon, built environment\n        decarbon, home\n        decarbon, house\n        low carbon, build\n        low carbon, built\n        low carbon, built environment\n        low carbon, home\n        low carbon, house\n        carbon capture\n        carbon capture, storage\n        climate tech\n        green tech\n        net zero material\n        sustainability\n        great british energy\n        gb energy\n        district, heat\n        heat network\n        energy efficiency, build\n        energy efficiency, built\n        energy efficiency, home\n        energy efficiency, house\n        energy management\n       \n[... source lines omitted ...]\nessment\n    questionnaire\n    survey\n    randomised controlled trial\n    colonialism\n    cultural diversity\n    diversity\n    equality\n    equity\n    ethnicity\n    inclusion\n    multiculturalism\n    race\n    racism\n    inequality\n    social disparities\n    child development policy\n    early childhood education policy\n    government policy\n    policies\n    policy\n    social services\n    support programs\n    augmented reality\n    immersive technology\n    virtual reality\n    data collection\n    data platform\n    database\n    ai\n    artificial intelligence\n    computer vision\n    convolutional neural network\n    data analysis\n    data science\n    machine learning\n    speech recognition\n    digital literacy\n    internet\n    internet coverage\n    internet usage\n    online learning\n    online safety\n    media influence\n    media literacy\n    news media\n    screen time\n    app\n    mobile device\n    mobile learning\n    tablet\n    robot\n    robotics\n    facebook\n    instagram\n    online communities\n    snapchat\n    social media\n    social networking\n    tiktok\n    smart watch\n    wearable device\n    wearable technology\n    retention\n    shift work\n    shiftwork\n    well being\n    wellbeing\n    wellness\n    agencies\n    agency\n    recruitment\n    talent\n    talent aqcuisition\n    apprenticeships\n    development\n    performance\n    skill\n    skills\n    teacher training\n    training\n    \"\"\"\n)",
+      "truncated": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3920130094",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "app.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "A duplicated entrypoint prefix closes the module docstring at4, before the intended descriptive text at14-15. The triple quote at16 therefore opens a new string that never closes before EOF27. Python reports that unterminated triple-quoted string; the original repair removes the duplicated11-line prefix, so the original opening quote2 and remaining quote (fixed5) delimit one valid module docstring. The unchanged subsequent imports and main guard then compile. Both malformed prose placement and dangling quote belong to the same duplicated top-level header.",
+  "retrieved_locations": [
+    {
+      "file": "app.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/utils/logger.py",
+      "function": "get_timestamp"
+    },
+    {
+      "file": "src/web/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/database/models.py",
+      "function": "DatabaseManager.auto_backup_watchlist"
+    },
+    {
+      "file": "src/gui/main_window.py",
+      "function": "run_app"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

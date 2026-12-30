@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-27T17:11:41.5755131+07:00",
+  "execution_proof": {
+    "sha256": "b20817bbb4e7de8f3e4ad951d2ab4c13f4026d77c93ffabcec5bf7e4ddeac686",
+    "path": "docs/evidence/dataset-v2-real700-swaplayer-hatch1-execution-review.json"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3804234364",
+      "run_id": "reproduce-20261227T100845085850Z",
+      "manifest_sha256": "f3327ffdfc5e8ee91bf83865d17de84ebcf02b639ffe7915fdc258193b755517",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "The dependencies array follows [project.urls], so TOML assigns it as a URL-table value instead of project.dependencies. Hatch1.27 raises TypeError: URL dependencies of field project.urls must be a string. The original one-file repair moves the same array above [project.urls], into [project]; the identical Hatch static-metadata consumer then passes.",
+        "evidence_reason": "Original complete root pyproject repair, actual Hatch TypeError and fixed1pass manually reviewed. Saved proof b20817bbb4e7de8f3e4ad951d2ab4c13f4026d77c93ffabcec5bf7e4ddeac686 checks full source/test inventories, original Git blobs/provenance/license/PR/patches, immutable Hatch1.27 harness/image and one rootless no-network read-only test per role, all six log/XML hashes, no errors/skips/timeouts and removed containers. Causal config placement is module-level; test/Hatch frame is detector.",
+        "limitations": "Local Hatch1.27/Python3.11 static metadata validation with original Hatch backend and Python>=3.10 contract. Valid SPDX metadata supported; no dynamic hooks/custom backend used. No wheel build, full application/dependency install, Django/provider/payment/email/SMS/cloud/SDK/model/network/GPU execution, functional regression, historical CI or generator seed claim. Similar table-placement cause to another prototype is retained for final semantic-family curation, not proof of independent train/test eligibility. Original input/reference/role/patch unchanged; no source replay, partial-patch ablation or user/gold/train approval. Report actual raw retrieval presence separately.",
+        "label_source": "agent_original_toml_patch_and_saved_hatch_metadata_consumer_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

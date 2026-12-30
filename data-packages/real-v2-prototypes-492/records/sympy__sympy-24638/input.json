@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /source/base\nconfigfile: pytest.ini\ncollecting ... collected 11 items\n\nsympy/matrices/expressions/tests/test_derivatives.py::test_one_matrix FAILED [  9%]\nsympy/matrices/expressions/tests/test_derivatives.py::test_matrix_derivative_by_scalar PASSED [ 18%]\nsympy/matrices/expressions/tests/test_derivatives.py::test_matrix_derivative_non_matrix_result PASSED [ 27%]\nsympy/matrices/expressions/tests/test_derivatives.py::test_matrix_derivative_trivial_cases PASSED [ 36%]\nsympy/matrices/expressions/tests/test_derivatives.py::test_matrix_derivative_with_inverse PASSED [ 45%]\nsympy/matrices/expressions/tests/test_derivatives.py::test_matrix_derivative_vectors_and_scalars PASSED [ 54%]\nsympy/matrices/expressions/tests/test_derivatives.py::test_matrix_derivatives_of_traces PASSED [ 63%]\nsympy/matrices/expressions/tests/test_derivatives.py::test_derivatives_of_complicated_matrix_expr PASSED [ 72%]\nsympy/matrices/expressions/tests/test_derivatives.py::test_mixed_deriv_mixed_expressions PASSED [ 81%]\nsympy/matrices/expressions/tests/test_derivatives.py::test_derivatives_matrix_norms PASSED [ 90%]\nsympy/matrices/expressions/tests/test_derivatives.py::test_derivatives_elementwise_applyfunc PASSED [100%]\n\n=================================== FAILURES ===================================\n_______________________________ test_one_matrix ________________________________\n\n    def test_one_matrix():\n>       assert MatMul(x.T, OneMatrix(k, 1)).diff(x) == OneMatrix(k, 1)\n\nsympy/matrices/expressions/tests/test_derivatives.py:89: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsympy/core/expr.py:3586: in diff\n    return _derivative_dispatch(self, *symbols, **assumptions)\nsympy/core/function.py:1911: in _derivative_dispatch\n    return ArrayDerivative(expr, *variables, **kwargs)\nsympy/tensor/array/array_derivatives.py:19: in __new__\n    obj = super().__new__(cls, expr, *variables, **kwargs)\nsympy/core/function.py:1440: in __new__\n    obj = cls._dispatch_eval_derivative_n_times(expr, v, count)\nsympy/tensor/array/array_derivatives.py:118: in _dispatch_eval_derivative_n_times\n    result = cls._call_derive_default(expr, v)\nsympy/tensor/array/array_derivatives.py:77: in _call_derive_default\n    return _matrix_derivative(expr, v)\nsympy/matrices/expressions/matexpr.py:538: in _matrix_derivative\n    diff_array_expr = array_derive(array_expr, x)\n/usr/local/lib/python3.9/functools.py:888: in wrapper\n    return dispatch(args[0].__class__)(*args, **kw)\nsympy/tensor/array/expressions/arrayexpr_derivatives.py:149: in _\n    fd = array_derive(expr.expr, x)\n/usr/local/lib/python3.9/functools.py:888: in wrapper\n    return dispatch(args[0].__class__)(*args, **kw)\nsympy/tensor/array/expressions/arrayexpr_derivatives.py:36: in _\n    darg = array_derive(arg, x)\n/usr/local/lib/python3.9/functools.py:888: in wrapper\n    return dispatch(args[0].__class__)(*args, **kw)\nsympy/tensor/array/expressions/arrayexpr_derivatives.py:139: in _\n    return array_derive(cg, x)\n/usr/local/lib/python3.9/functools.py:888: in wrapper\n    return dispatch(args[0].__class__)(*args, **kw)\nE   RecursionError: maximum recursion depth exceeded in comparison\n!!! Recursion detected (same locals & position)\n------------------- generated xml file: /results/results.xml -------------------\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/matrices/expressions/tests/test_derivatives.py::test_one_matrix\n========================= 1 failed, 10 passed in 4.71s =========================\n",
+  "code": [
+    {
+      "file": "sympy/tensor/array/array_derivatives.py",
+      "function": "ArrayDerivative.__new__",
+      "start_line": 18,
+      "end_line": 22,
+      "score": 1132.773501,
+      "text": "sympy/tensor/array/array_derivatives.py::ArrayDerivative.__new__ lines 18-22\n    def __new__(cls, expr, *variables, **kwargs):\n        obj = super().__new__(cls, expr, *variables, **kwargs)\n        if isinstance(obj, ArrayDerivative):\n            obj._shape = obj._get_shape()\n        return obj",
+      "truncated": false
+    },
+    {
+      "file": "sympy/core/function.py",
+      "function": "_derivative_dispatch",
+      "start_line": 1904,
+      "end_line": 1912,
+      "score": 1132.599735,
+      "text": "sympy/core/function.py::_derivative_dispatch lines 1904-1912\ndef _derivative_dispatch(expr, *variables, **kwargs):\n    from sympy.matrices.common import MatrixCommon\n    from sympy.matrices.expressions.matexpr import MatrixExpr\n    from sympy.tensor.array import NDimArray\n    array_types = (MatrixCommon, MatrixExpr, NDimArray, list, tuple, Tuple)\n    if isinstance(expr, array_types) or any(isinstance(i[0], array_types) if isinstance(i, (tuple, list, Tuple)) else isinstance(i, array_types) for i in variables):\n        from sympy.tensor.array.array_derivatives import ArrayDerivative\n        return ArrayDerivative(expr, *variables, **kwargs)\n    return Derivative(expr, *variables, **kwargs)",
+      "truncated": false
+    },
+    {
+      "file": "sympy/matrices/expressions/matexpr.py",
+      "function": "_matrix_derivative",
+      "start_line": 524,
+      "end_line": 540,
+      "score": 1132.373464,
+      "text": "sympy/matrices/expressions/matexpr.py::_matrix_derivative lines 524-540\ndef _matrix_derivative(expr, x, old_algorithm=False):\n\n    if isinstance(expr, MatrixBase) or isinstance(x, MatrixBase):\n        # Do not use array expressions for explicit matrices:\n        old_algorithm = True\n\n    if old_algorithm:\n        return _matrix_derivative_old_algorithm(expr, x)\n\n    from sympy.tensor.array.expressions.from_matrix_to_array import convert_matrix_to_array\n    from sympy.tensor.array.expressions.arrayexpr_derivatives import array_derive\n    from sympy.tensor.array.expressions.from_array_to_matrix import convert_array_to_matrix\n\n    array_expr = convert_matrix_to_array(expr)\n    diff_array_expr = array_derive(array_expr, x)\n    diff_matrix_expr = convert_array_to_matrix(diff_array_expr)\n    return diff_matrix_expr",
+      "truncated": false
+    },
+    {
+      "file": "sympy/core/expr.py",
+      "function": "Expr.diff",
+      "start_line": 3584,
+      "end_line": 3586,
+      "score": 1132.213594,
+      "text": "sympy/core/expr.py::Expr.diff lines 3584-3586\n    def diff(self, *symbols, **assumptions):\n        assumptions.setdefault(\"evaluate\", True)\n        return _derivative_dispatch(self, *symbols, **assumptions)",
+      "truncated": false
+    },
+    {
+      "file": "sympy/tensor/array/array_derivatives.py",
+      "function": "ArrayDerivative._call_derive_default",
+      "start_line": 75,
+      "end_line": 79,
+      "score": 1131.666667,
+      "text": "sympy/tensor/array/array_derivatives.py::ArrayDerivative._call_derive_default lines 75-79\n    def _call_derive_default(expr: Expr, v: Expr) -> Expr | None:\n        if expr.has(v):\n            return _matrix_derivative(expr, v)\n        else:\n            return None",
+      "truncated": false
+    }
+  ]
+}

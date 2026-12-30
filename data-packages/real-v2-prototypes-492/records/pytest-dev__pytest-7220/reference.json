@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-7220",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Node._repr_failure_py"
+    }
+  ],
+  "explanation": "The failure renderer always requests relative paths when getcwd succeeds, although a fixture may have changed cwd from invocation_dir. That produces misleading ../ paths in a report consumed relative to the original invocation. The repair uses absolute paths whenever cwd differs from invocation_dir.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.makefile"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getmodulecol"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getnode"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "testdir"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "LineMatcher.fnmatch_lines"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

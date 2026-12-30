@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sklearn/feature_selection/_sequential.py",
+      "function": "SequentialFeatureSelector._get_best_new_feature_score"
+    }
+  ],
+  "mechanism": "Each candidate feature invokes cross_val_score with the same original self.cv generator. check_cv wraps an iterable by materializing list(cv); the first evaluation consumes its folds, and later candidate evaluations receive an empty split list. Their scores list is empty and the downstream aggregator indexes scores[0], raising IndexError. The original repair normalizes cv once in SequentialFeatureSelector.fit and passes that reusable splitter into _get_best_new_feature_score rather than repeatedly forwarding the one-shot generator.",
+  "evidence_reason": "Read full original product/test patches, the documented cv iterable contract, fit and its candidate loop, _get_best_new_feature_score, check_cv and _CVIterableWrapper storing list(cv). Saved base trace runs from test_sequential.py:336 through _sequential.py:277/:308 to _validation.py:309/:1950 with scores=[] and IndexError. The immutable upstream test uses LeaveOneGroupOut().split and KNeighborsClassifier locally. Base1failed72passed, fixed73passed, full fixed exit0, no timeout; every original1F2P/72P2P matches expected outcomes in both roles. Native builds use original base/fixed subject sources. Product hash e51d5c9dbf801ad7ba8a2e5ffa59738d01462c455dec9b15cba5684a6c15a418 matches base inventory. Full test hash49e03f6cdf444bed9eac47a80a3fb137128ca99c8600a54c8582a12324835be1 matches base, fixed and manifest.",
+  "limitations": "The failing aggregator is detection rather than the production caller responsible for reusing the consumed generator. Primary location is the repeated cv=self.cv callsite; the repair also changes fit to create a reusable splitter. Logic/value denotes iterator lifetime/control flow, not invalid Python syntax, missing package or an index label inferred solely from IndexError. The original test covers this forward selection with five features and LeaveOneGroupOut, not every estimator, backward selection or arbitrary stateful splitter. This local estimator regression is not training the project's diagnosis model and uses no GPU/model service. V5 input visibility/leakage and normal semantic dedup still require inspection; gold/human/training remain pending and no historical CI or actor attribution is made.",
+  "label_source": "agent_original_cv_iterable_contract_and_saved_empty_scores_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T092722656426Z",
+  "evidence_hashes": {
+    "manifest.json": "42d300ff5f882ddbfc9915f3abd9f0aa142d86bd34822fbf09942d09cc18f766",
+    "license-evidence.json": "93b9a4ca1929c55a6176ccd263193d105afb5b40e64f0500cd93c251f1fffa10",
+    "historical-base.stdout.txt": "e6b879131bf30354a1833ae6855693c9f4af8769e068e3e883c36a3763969bd6",
+    "historical-base.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-base.junit.xml": "8355b9db7d5f27a473961027fb6d20114db6c7c4735d4e967baadf777ea137ae",
+    "historical-fixed.stdout.txt": "738c3ac6a693b386e6b882a181db4e4ed1250622709763430a0cfd48e59fd8d9",
+    "historical-fixed.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-fixed.junit.xml": "86b0a63d9d50c7dc35e401e19b4df68361a55078ba5520e393ce9f46c2fa6a92"
+  }
+}

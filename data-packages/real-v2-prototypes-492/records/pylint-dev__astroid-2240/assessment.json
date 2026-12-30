@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T214303901581Z",
+  "evidence_hashes": {
+    "manifest.json": "13ddb47d9264767fbb4606ad63a74482f7403ebb0946b566e79fee07001671bc",
+    "license-evidence.json": "33c381e6fd544e86ee047b9063265bcdd4bacf287b0282bb2e0001e7a8afd21a",
+    "historical-base.stdout.txt": "403453a73df3f47b5dd2b19912689437c02c96c1884bd501e11e6d2d3c0eadc4",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4d19112465d78c0521518f4f5077c5cc769288de4172720ac23bf416cb1b0d16",
+    "historical-fixed.stdout.txt": "ef5643808a57b46c2d7fce251ac4306b33fff5c0b54478f1cce9cc5d57225730",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "c37dbf1683aaefebe6509abb8a816e562e9d4de7518a58820fbace119cc62f1c"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "medium",
+  "locations": [
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Arguments.arguments"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The aggregate argument property chains only positional-only and positional nodes. Keyword-only and vararg/kwarg names exist in other fields but are omitted from this node list, so consumers requesting all names receive an incomplete set.",
+  "evidence_reason": "Saved test_arguments_contains_all gets only fruit instead of fruit,args,b,c,kwargs. Repair extends argument aggregation and supplies variadic AssignName nodes during rebuilding;187tests pass fixed with9skips.",
+  "limitations": "The repair spans constructor/rebuilder/inference/default-index logic. The saved failure isolates incomplete aggregate output, not every changed branch; old doc enumerates positional categories, so scope of the all-arguments contract merits human review. No forced API/type or unobserved inference crash.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 failing source/log only; repair, source issue, test patch and causal review stay outside diagnosis input. Natural comments/tracebacks not automatically leakage."
+}

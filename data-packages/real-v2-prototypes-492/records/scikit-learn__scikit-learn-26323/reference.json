@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-26323",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "ColumnTransformer.set_output"
+    }
+  ],
+  "explanation": "set_output propagates the requested pandas mode to named transformers but omits an estimator supplied as remainder. That branch still returns an ndarray. Downstream _hstack consequently misses its all-DataFrame branch and uses np.hstack, coercing the boolean column into int64 before final DataFrame wrapping. The original repair also configures a non-string remainder estimator, allowing pandas concatenation to preserve column types.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/pipeline.py",
+      "function": "Pipeline.set_output"
+    },
+    {
+      "file": "sklearn/pipeline.py",
+      "function": "FeatureUnion.set_output"
+    },
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "ColumnTransformer.set_output"
+    },
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "make_column_transformer"
+    },
+    {
+      "file": "sklearn/utils/_set_output.py",
+      "function": "_SetOutputMixin.set_output"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

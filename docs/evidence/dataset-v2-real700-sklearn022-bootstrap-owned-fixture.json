@@ -1,0 +1,102 @@
+{
+  "recorded_at": "2026-12-29T23:05:53+07:00",
+  "image_id": "sha256:b78cce7226aa1469f092dc6fe8fb7e178d76ae554720f1f6e6b7c5a953320bac",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "it5417-probe-sklearn022-bootstrap-legacy-v1",
+    "--network",
+    "bridge",
+    "--read-only",
+    "--user",
+    "65534:65534",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--cpus",
+    "1",
+    "--memory",
+    "1g",
+    "--pids-limit",
+    "128",
+    "--tmpfs",
+    "/tmp:rw,nosuid,size=512m",
+    "--mount",
+    "type=bind,source=D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1,target=/out",
+    "--mount",
+    "type=bind,source=C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\.cache\\real700-tests\\probe_sklearn022_bootstrap_v1.py,target=/owned/probe.py,readonly",
+    "--workdir",
+    "/tmp",
+    "-e",
+    "PIP_NO_CACHE_DIR=1",
+    "-e",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "sha256:b78cce7226aa1469f092dc6fe8fb7e178d76ae554720f1f6e6b7c5a953320bac",
+    "/usr/local/bin/python",
+    "-I",
+    "/owned/probe.py",
+    "--container"
+  ],
+  "seconds": 5.51600000000326,
+  "owned_checks_passed": 2,
+  "artifacts": {
+    "bootstrap-install.json": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\bootstrap-install.json",
+      "sha256": "eb9ad2d220049346d43db0b307698f8a2fc37d117904ad0b44ac0af134d1d134"
+    },
+    "container.log": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\container.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "create-venv.stderr.txt": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\create-venv.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "create-venv.stdout.txt": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\create-venv.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixture-result.json": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\fixture-result.json",
+      "sha256": "c2f0018a9512ad31a42a3391dc0433227840f7e9ca09a84e0270a244febe9f7f"
+    },
+    "legacy-bootstrap.stderr.txt": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\legacy-bootstrap.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "legacy-bootstrap.stdout.txt": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\legacy-bootstrap.stdout.txt",
+      "sha256": "359be13b7ce6dd156f2e1e83450153ff027fe63dff1b2973e4e07d730a3ee816"
+    },
+    "legacy-metadata.stderr.txt": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\legacy-metadata.stderr.txt",
+      "sha256": "4cf41b8bba453e6c0dc8bc9a6140dc6d774a71f94263e1c8baa2630e999d93a6"
+    },
+    "legacy-metadata.stdout.txt": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\legacy-metadata.stdout.txt",
+      "sha256": "a73f5f6fd19a11507baf8ba642dd05dee80a8a88e04ae82b33c0304693d79d8e"
+    },
+    "modern-metadata.stderr.txt": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\modern-metadata.stderr.txt",
+      "sha256": "a46995704c6a1db063cd3ec611703328271220d6b0a6172f99f11356c9cc1551"
+    },
+    "modern-metadata.stdout.txt": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\modern-metadata.stdout.txt",
+      "sha256": "f12ca3d5d7cc6c349b1e1eb035e32a5437856395947dd00521d1fb30d2c5b469"
+    },
+    "versions.stderr.txt": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\versions.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "versions.stdout.txt": {
+      "path": "D:\\it5417-v2\\audit-staging\\probe-sklearn022-bootstrap-legacy-v1\\versions.stdout.txt",
+      "sha256": "865d4ede25cab82a70120e6aa8172ad299fc33e11f6af379d1b2df483de363df"
+    }
+  },
+  "source_executions": 0,
+  "model_calls": 0,
+  "qualification": "Owned package-layout fixture only. Confirms modern auto-discovery failure versus declared legacy toolchain metadata success, not an upstream source build/test result."
+}

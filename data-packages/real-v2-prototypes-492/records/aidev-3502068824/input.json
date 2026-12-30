@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/streamlit_app.py\", line 5441\nE           safe_examples.append(row)\nE           ^^^^^^^^^^^^^\nE       IndentationError: expected an indented block after 'elif' statement on line 5440\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.05s ===============================\n",
+  "code": [
+    {
+      "file": "demistifai/modeling.py",
+      "function": "_fmt_pct",
+      "start_line": 177,
+      "end_line": 178,
+      "score": 0.894427,
+      "text": "demistifai/modeling.py::_fmt_pct lines 177-178\ndef _fmt_pct(v: float) -> str:\n    return f\"{v:.2%}\"",
+      "truncated": false
+    },
+    {
+      "file": "demistifai/modeling.py",
+      "function": "combine_text",
+      "start_line": 511,
+      "end_line": 512,
+      "score": 0.816497,
+      "text": "demistifai/modeling.py::combine_text lines 511-512\ndef combine_text(title: str, body: str) -> str:\n    return (title or \"\") + \"\\n\" + (body or \"\")",
+      "truncated": false
+    },
+    {
+      "file": "demistifai/dataset.py",
+      "function": "lint_dataset",
+      "start_line": 707,
+      "end_line": 720,
+      "score": 0.755929,
+      "text": "demistifai/dataset.py::lint_dataset lines 707-720\ndef lint_dataset(rows: List[Dict[str, str]]) -> Dict[str, int]:\n    counts = {\"credit_card\": 0, \"iban\": 0, \"email\": 0}\n    for row in rows:\n        if row.get(\"label\") != \"safe\":\n            continue\n        combined = f\"{row.get('title', '')}\\n{row.get('body', '')}\"\n        spans = lint_text_spans(combined)\n        for span in spans:\n            span_type = span.get(\"type\")\n            if span_type == \"card16\":\n                counts[\"credit_card\"] += 1\n            elif span_type in {\"iban\", \"email\"}:\n                counts[span_type] += 1\n    return counts",
+      "truncated": false
+    },
+    {
+      "file": "demistifai/modeling.py",
+      "function": "_combine_text",
+      "start_line": 515,
+      "end_line": 516,
+      "score": 0.755929,
+      "text": "demistifai/modeling.py::_combine_text lines 515-516\ndef _combine_text(title: str, body: str) -> str:\n    return combine_text(title, body)",
+      "truncated": false
+    },
+    {
+      "file": "demistifai/dataset.py",
+      "function": "starter_dataset_copy",
+      "start_line": 677,
+      "end_line": 680,
+      "score": 0.727607,
+      "text": "demistifai/dataset.py::starter_dataset_copy lines 677-680\ndef starter_dataset_copy() -> List[Dict[str, str]]:\n    \"\"\"Return a deep-ish copy of the starter labeled dataset.\"\"\"\n\n    return [row.copy() for row in STARTER_LABELED]",
+      "truncated": false
+    }
+  ]
+}

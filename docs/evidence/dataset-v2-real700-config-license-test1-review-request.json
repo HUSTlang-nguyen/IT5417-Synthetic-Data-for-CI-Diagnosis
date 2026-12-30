@@ -1,0 +1,33 @@
+{
+  "scope": "One original test-role version-specific configuration compatibility fault",
+  "records": [
+    {
+      "source_case_id": "aidev-3898250971",
+      "role": "test",
+      "run_id": "reproduce-20261221T221433298127Z",
+      "manifest_sha256": "67f25e8e34741570e7720aaa06a1ef418c4cb69bdfdbb272f3ff5da63671d039",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "The original project uses a plain string license value under a declared Setuptools backend. The explicitly pinned legacy Setuptools75.6 validator expects a file/text inline table for this field, so it rejects the string. The original sole repair uses the text table and passes the same checker.",
+        "evidence_reason": "Read original sole Git diff and both build-system contracts: setuptools.build_meta with setuptools>=61/Python>=3.8 admits local75.6/3.11. The owned harness asserts exact Setuptools75.6.0. Saved base raises ValueError for project.license, exactly-one-definition with2matches; fixed passes the identical one-test metadata validation. No Python grammar failure.",
+        "limitations": "Version-specific local metadata compatibility check only. SPDX license strings can be supported by newer tooling; this does not establish universally invalid TOML/license metadata or validate the PR body deprecated-format claim. No wheel build, installation, application/SQL execution, historical CI fetch or original F2P/P2P. Setuptools internal raise is detection, pyproject.license is causal configuration. Patch/PR explanation/assessment are outside input. Human/gold/training pending.",
+        "label_source": "agent_original_configuration_patch_runtime_contract_and_saved_local_validation_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "runtime_proof": "docs/evidence/dataset-v2-real700-config-license-test1-runtime-proof.json",
+  "confirmation": "Technical silver recommendation only; no human/gold/training approval"
+}

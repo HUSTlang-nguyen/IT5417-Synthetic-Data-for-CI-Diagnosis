@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3217094971",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "genesis_engine/core/orchestrator.py",
+      "function": "GenesisOrchestrator.shutdown"
+    }
+  ],
+  "explanation": "GenesisOrchestrator.shutdown calls _cleanup_persistence then unexpectedly indents the final logger.info at1348 despite no new suite. The parser rejects the module. Repair aligns that logging statement with the surrounding async method body, and compilation passes.",
+  "retrieved_locations": [
+    {
+      "file": "genesis_engine/core/orchestrator.py",
+      "function": "GenesisOrchestrator.shutdown"
+    },
+    {
+      "file": "genesis_engine/mcp/agent_base.py",
+      "function": "GenesisAgent.stop"
+    },
+    {
+      "file": "genesis_engine/agents/deploy.py",
+      "function": "DeployAgent._setup_backup"
+    },
+    {
+      "file": "genesis_engine/agents/backend.py",
+      "function": "BackendAgent._generate_sqlalchemy_config"
+    },
+    {
+      "file": "genesis_engine/agents/backend.py",
+      "function": "BackendAgent._setup_alembic_migrations"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

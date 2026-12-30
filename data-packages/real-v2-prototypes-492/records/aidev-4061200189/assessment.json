@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261130T190102825825Z",
+  "evidence_hashes": {
+    "manifest.json": "b476e4f72b829501cdfbafae4925c7f0a7df17cfeb53d4ff1f813944bed58bd3",
+    "license-evidence.json": "770ae5fcfe219228268acb923000fdd66dd7b9d1b7948951306a773538dcdd6a",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "9ca106822dd3f7fe912797c5553cdf43ef5801429212222dd3fb2e0313c52bf7",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "e52bd5a254667625bede7e41a02cd45e44c72752311b28fb6e2a6c91654b1d52",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e27795e89e722e03ead0ba068211ae66d2ab0c653aa84a24841d75dcf5a7f3c9"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "scripts/meshcore_advert_server.py",
+      "function": "Datenbank._event_schluessel"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "scripts/meshcore_advert_server.py",
+      "function": "Datenbank._event_schluessel"
+    }
+  ],
+  "mechanism": "The f-string reuses its surrounding double quote for empty-string literals inside the replacement fields. The pinned Python 3.11 parser rejects the expression. The repair uses single quotes for the two inner literals.",
+  "evidence_reason": "The original file fails the pinned Docker compilation test at line 325. The fixed file passes the same test.",
+  "limitations": "This local check verifies parsing. It does not verify the event handling or network behavior.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

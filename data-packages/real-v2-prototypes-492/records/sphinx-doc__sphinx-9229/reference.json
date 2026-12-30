@@ -1,0 +1,39 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9229",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "ClassDocumenter.get_doc"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "ClassDocumenter.add_content"
+    }
+  ],
+  "explanation": "Class aliases go through the generic alias rendering branch even when explicit variable documentation exists. The branch supplies alias boilerplate alongside the intended comment.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/transforms/__init__.py",
+      "function": "SphinxTransform.app"
+    },
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "status"
+    },
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

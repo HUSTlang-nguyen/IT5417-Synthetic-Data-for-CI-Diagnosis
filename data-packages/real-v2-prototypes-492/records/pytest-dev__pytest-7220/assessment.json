@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Node._repr_failure_py"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The failure renderer always requests relative paths when getcwd succeeds, although a fixture may have changed cwd from invocation_dir. That produces misleading ../ paths in a report consumed relative to the original invocation. The repair uses absolute paths whenever cwd differs from invocation_dir.",
+  "evidence_reason": "Original test_failure_with_changed_cwd changes cwd to ddd and induces a deliberate inner AssertionError. The outer regression fails at testing/test_nodes.py:87 because the base output uses ../test_failure_with_changed_cwd.py:14 rather than the expected absolute path. Fixed original outer regression passes; deliberate inner failure remains part of test data. Base1failure/11passes; fixed12passes, complete1F2P/11P2P.",
+  "limitations": "Saved local Python3.9 regression, not original historical CI. Same source/test/reference bytes on both roles; common5.4 recipe with explicit SCM build metadata5.4.0. Original repair/assessment excluded from diagnosis input; stack traces are valid evidence and comments assessed against actual input, not rejected by keyword. Path-reporting cases require semantic-family review; no independent-family claim. Retrieval visibility pending export, human/gold/training pending.",
+  "label_source": "agent_original_patch_code_and_saved_local_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T040429875891Z",
+  "evidence_hashes": {
+    "manifest.json": "3a75fd1bc2e0356e46aecb3b625332955e1d8e7da291b0430ddc6f0880151a07",
+    "license-evidence.json": "a7c8402b355e8467dae2d0417e20c2aae3e5049ee653fe7dc375c8709b987173",
+    "historical-base.stdout.txt": "590b97b17c16050e4af3eeab539c44ba3747e9ed664b000c7cf8a0ecf03fd83d",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "c3993c2446c73e7bb1d59311733f709b386f5ddcbbb29bbd47c11f8082380b0f",
+    "historical-fixed.stdout.txt": "e34b5d882859ed2cfd7b55a8cc0e64c370ac9fafc221099262ff5d0e08304044",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fce8380e67160bd35bc1df6e24cc0f5ac32358893157aa3d657b77fd9bb5763d"
+  }
+}

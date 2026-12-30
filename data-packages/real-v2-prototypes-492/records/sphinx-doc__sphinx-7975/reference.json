@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-7975",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/environment/adapters/indexentries.py",
+      "function": "IndexEntries.create_index.keyfunc"
+    }
+  ],
+  "explanation": "An ASCII DEL prefix attempts to sort all non-letter symbols together, but higher Unicode symbols can fall after the letter group. The later grouping can therefore emit Symbols twice.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/testing/restructuredtext.py",
+      "function": "parse"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__"
+    },
+    {
+      "file": "sphinx/transforms/__init__.py",
+      "function": "SphinxTransform.app"
+    },
+    {
+      "file": "sphinx/environment/adapters/indexentries.py",
+      "function": "IndexEntries.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

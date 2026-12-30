@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3125859928",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "Original PEP621 project.dependencies has11requirements and omits platformdirs, but original src/compact_memory/plugin_loader.py:14 unconditionally imports user_data_dir and uses it to construct DEFAULT_PLUGIN_DIR. Full original-core resolution yields34distributions without platformdirs; fixed project metadata adds platformdirs4.16.0 and35distributions with all34baseline packages unchanged. The owned from platformdirs import user_data_dir fails ModuleNotFoundError base and succeeds fixed. The omission in pyproject.toml is the local root, not the owned test or production import site. No plugin loading, user-data-path function call, app or entrypoint was executed.",
+  "retrieved_locations": [
+    {
+      "file": "src/compact_memory/model_utils.py",
+      "function": "download_embedding_model"
+    },
+    {
+      "file": "src/compact_memory/package_utils.py",
+      "function": "import_module_from_path"
+    },
+    {
+      "file": "src/compact_memory/chunker.py",
+      "function": "AgenticChunker.chunk"
+    },
+    {
+      "file": "src/compact_memory/memory_creation.py",
+      "function": "AgenticMemoryCreator.create_all"
+    },
+    {
+      "file": "examples/sample_engine_package/engine.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

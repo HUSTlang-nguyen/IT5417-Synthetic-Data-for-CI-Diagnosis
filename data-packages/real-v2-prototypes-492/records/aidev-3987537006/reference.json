@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3987537006",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "src/amon/core.py",
+      "function": "AmonCore.call_mcp_tool"
+    }
+  ],
+  "explanation": "A leftover log_event( call opens parentheses without closing them before the subsequent result-processing statements. Removing the unfinished duplicated logging block restores Python grammar.",
+  "retrieved_locations": [
+    {
+      "file": "src/amon/core.py",
+      "function": "AmonCore.call_mcp_tool"
+    },
+    {
+      "file": "src/amon/logging.py",
+      "function": "log_event"
+    },
+    {
+      "file": "src/amon/chat/session_store.py",
+      "function": "_resolve_data_dir"
+    },
+    {
+      "file": "src/amon/commands/executor.py",
+      "function": "_resolve_graph_path"
+    },
+    {
+      "file": "src/amon/config.py",
+      "function": "ConfigLoader._resolve_data_dir"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

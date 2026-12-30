@@ -1,0 +1,155 @@
+{
+  "recorded_at": "2026-12-26T13:34:29.3549678+07:00",
+  "goal_state": "active_incomplete",
+  "pool": {
+    "prototypes": 461,
+    "by_role": {
+      "train": 329,
+      "validation": 72,
+      "test": 60
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 37,
+        "dependency/configuration": 6,
+        "API/type": 66,
+        "logic/value": 220
+      },
+      "validation": {
+        "dependency/configuration": 8,
+        "syntax": 13,
+        "logic/value": 47,
+        "API/type": 4
+      },
+      "test": {
+        "dependency/configuration": 7,
+        "syntax": 5,
+        "logic/value": 31,
+        "API/type": 17
+      }
+    },
+    "repos_per_role": {
+      "train": 54,
+      "validation": 22,
+      "test": 16
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          33
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 329,
+      "validation": 72,
+      "test": 60
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 161,
+      "validation": 33,
+      "test": 45
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 24,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 2,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 3,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "screened": {
+    "swebench": 2562,
+    "aidev": 1342,
+    "total": 5223,
+    "limit": 10000,
+    "swebench_live": 1319
+  },
+  "execution": {
+    "study_terminal_profiles": 705,
+    "study_strict_profiles": 392,
+    "study_profiles_by_status": {
+      "finished": 704,
+      "unknown": 1
+    },
+    "charged_seconds": 122587.547407,
+    "execution_limit_seconds": 259200,
+    "unsettled_reservations": [],
+    "volumes": {
+      "C:\\": {
+        "free_bytes": 97877594112,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      },
+      "D:\\": {
+        "free_bytes": 37955387392,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      }
+    },
+    "blockers": []
+  },
+  "verified_publications": {
+    "sha256": "0613e323d36f1dcda00de310d655d5dc16e4060b5e8e96ff1ae8a752d02a59be",
+    "records": 5,
+    "path": "docs/evidence/dataset-v2-real700-five-publications-verification.json",
+    "actual_json_hashes_checked": 20
+  },
+  "new_source": {
+    "controller_pid": 4424,
+    "attempt": "0e25514cdf3a4b78a5f077b64acaa84d",
+    "campaign": "data-manifests/dataset-v2-real700-cached-syntax1-campaign.json",
+    "role": "test",
+    "sha256": "73a38726ab12bcadc36e46f56d068a64488506c8e8133e4b6567f03becabfef9",
+    "scope": "Owned Python3.11 compilation only; original CI explicitly supports3.11. No application import/scanner/API/model call.",
+    "source_case_id": "aidev-3285301486"
+  },
+  "retired_queues": [
+    18384,
+    27260,
+    10104,
+    26032,
+    26724
+  ],
+  "metadata_hold": {
+    "automatic_retry": false,
+    "operation": "inspect-aidev-3308011086",
+    "status": "failed",
+    "reason": "Pinned regular root license unavailable",
+    "source_executions": 0,
+    "source_case_id": "aidev-3308011086"
+  },
+  "next_action": "Follow actual syntax1 campaign/controller and its packet, review original code and compiler log/hash before any publication. Never launch old two-row syntax2 envelope or retired observers. Continue missing-class and split sources at next free boundary.",
+  "qualification": "Five new local source cases published, not gold/approved training examples. Raw causal pair visible in1/5new input records, preserved limitation; do not substitute detector roots or change frozenV5. All old pool unchanged;72h cumulative/20GiB each volume/growth100GiB/roles/family/class/repo/no cleanup/no models/no Git gates remain."
+}

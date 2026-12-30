@@ -1,0 +1,43 @@
+{
+  "run_id": "reproduce-20261123T112846407762Z",
+  "evidence_hashes": {
+    "manifest.json": "d8015331f6dc697ea1e5fd89edf24d5ed39c20137160e435aacdf8d2a34ac9d0",
+    "license-evidence.json": "2cc04b8d6a5409eb21c075fc60daf87cff2dd5c6701d6e24531afbe02f958176",
+    "git-test-fixture.json": "588dc587ea8278e20c539d5a0d17fea668366c7f712234921a2202a1ece6c8c4",
+    "historical-base.stdout.txt": "0d721f12c4e41dcd660e7b91581b4d6292925024a8a73aa08ae398a6e3fcfb3a",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "8bd56f6d635490a51d841cd89549b7f6d38cf9ed90ab52ec41deb4f4b4764a89",
+    "historical-fixed.stdout.txt": "33aca91a8a77843dbea309fd6a882307d77d5fa52ff3740c5b8e87e3f9b8cc24",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0cc0c09e36dfd1140cb686af8f20db6890c67716288e1557a1b49a3e5bc0c0ee"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "git/objects/util.py",
+      "function": "tzoffset.__reduce__"
+    },
+    {
+      "file": "git/objects/util.py",
+      "function": "tzoffset.__init__"
+    }
+  ],
+  "missing_definitions": [
+    {
+      "file": "git/objects/util.py",
+      "function": "tzoffset.__reduce__"
+    }
+  ],
+  "mechanism": "tzoffset requires secs_west_of_utc at construction, but its inherited pickle reconstruction supplies no such argument. The missing custom reduction contract prevents deserialization. The repair supplies the constructor and preserved offset/name arguments through __reduce__.",
+  "evidence_reason": "Saved upstream test_pickle_tzoffset fails with missing required constructor argument during pickle.loads and passes after the unchanged original repair; the dashify control passes on both. Product bytes match pinned upstream head.",
+  "limitations": "This tests pickle reconstruction, not the full multiprocessing program in the source issue. The causal __reduce__ is absent from base: record reviewed causal absence, not an invented line or historical CI log.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

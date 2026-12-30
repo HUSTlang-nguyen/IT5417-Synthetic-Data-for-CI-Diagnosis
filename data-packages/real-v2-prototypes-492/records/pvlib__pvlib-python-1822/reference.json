@@ -1,0 +1,35 @@
+{
+  "sample_id": "pvlib__pvlib-python-1822",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "pvlib/singlediode.py",
+      "function": "_prepare_newton_inputs"
+    }
+  ],
+  "explanation": "The Newton input adapter uses size greater than one as a proxy for non-scalar input. A pandas Series of length one bypasses ndarray coercion and reaches SciPy as a Series instead of the expected numerical input.",
+  "retrieved_locations": [
+    {
+      "file": "pvlib/singlediode.py",
+      "function": "bishop88_i_from_v"
+    },
+    {
+      "file": "pvlib/iam.py",
+      "function": "schlick_diffuse"
+    },
+    {
+      "file": "pvlib/singlediode.py",
+      "function": "bishop88_i_from_v.fv"
+    },
+    {
+      "file": "pvlib/singlediode.py",
+      "function": "bishop88_mpp"
+    },
+    {
+      "file": "pvlib/singlediode.py",
+      "function": "bishop88_v_from_i"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

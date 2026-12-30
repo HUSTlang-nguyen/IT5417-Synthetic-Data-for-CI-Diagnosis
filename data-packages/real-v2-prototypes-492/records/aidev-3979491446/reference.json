@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3979491446",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "GaiaOptics/cli.py",
+      "function": "run_data_center"
+    }
+  ],
+  "explanation": "A second if fragment follows the comma terminating the room_temp_c entry. The result is not a valid dictionary item. The fix expresses the presence and nonempty checks as one conditional expression.",
+  "retrieved_locations": [
+    {
+      "file": "GaiaOptics/cli.py",
+      "function": "run_data_center"
+    },
+    {
+      "file": "GaiaOptics/core/types.py",
+      "function": "clamp"
+    },
+    {
+      "file": "GaiaOptics/core/output.py",
+      "function": "_write_text"
+    },
+    {
+      "file": "GaiaOptics/reporting/report_md.py",
+      "function": "_fmt_opt"
+    },
+    {
+      "file": "GaiaOptics/core/output.py",
+      "function": "_write_csv"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

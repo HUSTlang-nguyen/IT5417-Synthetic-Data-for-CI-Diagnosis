@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-28T05:56:54.9862518+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-openwebui3088786121-execution-review.json",
+    "sha256": "d1578cf32ec9a01c5230cb2f9965bba44a26f17fe2c4ca74d5a018c11885eacc"
+  },
+  "records": [
+    {
+      "run_id": "reproduce-20261227T225341219179Z",
+      "source_case_id": "aidev-3088786121",
+      "role": "test",
+      "manifest_sha256": "0ae4216ae288c7848799cc7571b9260eb9d3643892cced12965df3bae451b7c5",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "functions/pipes/openai_responses_api_pipeline.py",
+            "function": "save_base64_image"
+          }
+        ],
+        "mechanism": "save_base64_image receives an image payload mapping in the original added upstream regression. The original branch treats that mapping as encoded bytes and passes it to base64.b64decode, which raises TypeError. The repair extracts the b64_json/data member and delegates decoding to the shared helper; the same original mocked regression then returns the uploaded URL.",
+        "evidence_reason": "Read complete original production/test patch, original caller sites and unchanged conftest. Independent saved proof verifies full4681-file inventories for each role, original production/test Git blobs, one identical original regression per command, base1failure/fixed1pass with no errors/skips, same immutable image and rootless/read-only/no-network execution, six log/XML hashes and removed containers. Original PR describes an image upload TypeError; no label is inferred merely from that title. Initial pytest7 conftest failure was an environment error and is retained separately; one fixture-proven pytest8 correction only.",
+        "limitations": "Local added upstream regression for dict-style image payload support, not a recorded historical CI failure or proof of every external API payload shape. Original fixtures stub OpenWebUI/httpx and image decode/upload; no real service/model request or end-to-end integration. Original pytest-cov configuration produces module-not-imported/no-data warnings, so no statement-coverage claim. No whole-suite or direct actor attribution. Proposed silver label/location only; input/reference remain frozen and visibility must be reported after export. Existing source/test/patch and initial failure are immutable; no further source retry.",
+        "label_source": "agent_original_upstream_regression_code_patch_and_saved_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

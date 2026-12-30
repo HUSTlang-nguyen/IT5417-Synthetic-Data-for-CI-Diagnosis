@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydicom__pydicom-965",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "empty_value_for_VR"
+    }
+  ],
+  "explanation": "Decoded empty SQ values fall through the generic empty-VR logic and become None instead of an empty sequence. The repair handles SQ first and returns a fresh empty list independently of text-empty configuration.",
+  "retrieved_locations": [
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement.value"
+    },
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement.value"
+    },
+    {
+      "file": "pydicom/filebase.py",
+      "function": "DicomIO.is_implicit_VR"
+    },
+    {
+      "file": "pydicom/dataset.py",
+      "function": "Dataset.save_as"
+    },
+    {
+      "file": "pydicom/benchmarks/bench_handler_numpy.py",
+      "function": "TimeGetPixelData_LargeDataset.setup"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

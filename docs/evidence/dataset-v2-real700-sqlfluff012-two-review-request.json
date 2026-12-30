@@ -1,0 +1,36 @@
+{
+  "scope": "Two fresh SQLFluff0.12 train faults; original patches and saved local base/fixed logs reviewed, no rerun",
+  "records": [
+    {
+      "run_id": "reproduce-20261222T000911564084Z",
+      "source_case_id": "sqlfluff__sqlfluff-3220",
+      "role": "train",
+      "manifest_sha256": "a1515ebd337a7aaa58504b9098bd1e788f67d625dc33047702cb6da2d948af09",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "high",
+        "locations": [{"file": "src/sqlfluff/cli/commands.py", "function": "fix"}],
+        "mechanism": "The Click boolean flag supplies False even when absent. The fix command passes this value through get_config as an explicit override of the config-file fix_even_unparsable=True, so files with parsing errors are not fixed despite the configured opt-in. The original repair sets the flag default to None, allowing configuration fallback while retaining explicit CLI activation.",
+        "evidence_reason": "Original option help already promises both CLI and config-file activation; this is an existing behavior contract, not a newly invented option. Read original fix/get_config and FluffConfig override merge, complete repair and test patches. Saved base fails only test_cli_fix_even_unparsable[config-file-True] with SystemExit1 and no fixable changes; base1fail108pass, fixed109pass. All1F2P/103P2P and whole fixed command pass. The repair also adjusts help wording; the failing oracle concerns exit status and written SQL, not wording.",
+        "limitations": "Proposed logic/value because the defect is runtime precedence of a provided valid configuration value, not an absent package/runtime setup. The location includes the decorator of fix; no separate function-ablation experiment. Related CLI-default case3170 remains deferred for semantic deduplication. Local reconstruction only, not recovered historical CI. Gold/human/training pending.",
+        "label_source": "agent_original_option_contract_configuration_merge_and_saved_regression_review",
+        "actor": "unknown", "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    },
+    {
+      "run_id": "reproduce-20261222T001124381828Z",
+      "source_case_id": "sqlfluff__sqlfluff-3066",
+      "role": "train",
+      "manifest_sha256": "3c0970861cce7e58a13af9fdc750248b891f129effb395d314128078c8c2373b",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "high",
+        "locations": [{"file": "src/sqlfluff/core/templaters/slicers/tracer.py", "function": "JinjaAnalyzer.update_inside_set_or_macro"}],
+        "mechanism": "The analyzer assumes a standalone set assignment has an equals token at a fixed index. With the valid multi-target Jinja assignment set a, b = 1, 2, it instead enters opaque set/macro block state and suppresses slice breadcrumbs for subsequent template content. This leaves the final rendered slice boundary inconsistent with the rendered string. The repair uses the Jinja parser to distinguish a complete standalone tag from an unfinished block opener.",
+        "evidence_reason": "Read complete original repair/test patch and the analyzer state transition plus make_raw_slice_info. The original regression combines an echo macro and a multi-target set assignment. Saved base fails the rendered-slice stop equals rendered-length assertion at templaters/base.py:136; that is detection, while the changed analyzer method is the causal location. Base1fail62pass, fixed63pass; all1F2P/52P2P and whole fixed command pass.",
+        "limitations": "The supplied template is valid Jinja; no invalid Python grammar or observed uncaught TemplateSyntaxError is asserted. The repair catches a parser exception as an internal discriminator, not the original failure category. Only this local immutable test command is established. Gold/human/training pending.",
+        "label_source": "agent_original_analyzer_state_and_saved_slice_assertion_review",
+        "actor": "unknown", "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver recommendations only; fixed input V5 remains unchanged and reference/assessment stay separate. Publication requires the existing Docker hash/provenance/test verifier."
+}

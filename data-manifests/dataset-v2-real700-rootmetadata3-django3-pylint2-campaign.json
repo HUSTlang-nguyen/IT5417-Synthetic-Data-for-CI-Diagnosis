@@ -1,0 +1,33 @@
+{
+  "schema": "collection-campaign-v1",
+  "study_run_id": "dataset-v2-20261122T190232092876Z",
+  "created_at": "2026-12-21T18:53:13.2521457+07:00",
+  "batch_size": 8,
+  "plans": [],
+  "defer_intakes": true,
+  "intakes": [
+    {
+      "name": "real700-rootmetadata3-v4",
+      "path": "data-manifests/dataset-v2-real700-rootmetadata3-screen-subset.json",
+      "sha256": "3b0b0199095fa741e28e305fa8f81f98511a7606ab3cc43acbbff099aa551f2c",
+      "recipe": "setuptools-metadata",
+      "limit": 3
+    },
+    {
+      "sha256": "64577a32af66f7e1931bf952e8bf1e95e6fd71aadd6c4ccd4893468f8d4d6987",
+      "name": "real700-django-groups3-next",
+      "recipe": "django-reference",
+      "limit": 3,
+      "path": "data-manifests/dataset-v2-real700-django-groups3-next-intake.json"
+    },
+    {
+      "sha256": "06ef63df7c52c036994787f016410b0ceb17b0fe6ca4675109bc84f449ecbc0e",
+      "name": "real700-pylint215-pilot2",
+      "recipe": "swe-reference",
+      "limit": 2,
+      "path": "data-manifests/dataset-v2-real700-pylint215-pilot2-intake.json"
+    }
+  ],
+  "supersedes_unlaunched_campaign": "data-manifests/dataset-v2-real700-django3-pylint2-next-campaign.json",
+  "qualification": "At most8fresh source profiles:3root metadata hypotheses(test2/validation1),3Django validations,2Pylint train first environment trials. One Docker stage sequentially, no source retries, all immutable/provenance/quality/budget/storage gates. Metadata screen is not execution success. Superseded5profile campaign was never launched."
+}

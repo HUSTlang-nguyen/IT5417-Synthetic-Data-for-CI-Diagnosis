@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3699199899",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "lgff/eval_sc.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The module begins with two consecutive triple-quote lines, which close an empty docstring before the following English documentation. That prose is then parsed as Python, producing invalid decimal literal at the later <2cm description. Original repair removes the premature closing triple quote so the documentation remains a module docstring; compilation passes. The metric prose is a downstream detector, not the cause.",
+  "retrieved_locations": [
+    {
+      "file": "lgff/eval_sc.py",
+      "function": "<module>"
+    },
+    {
+      "file": "common/ffb6d_utils/basic_utils.py",
+      "function": "Basic_Utils.sv_lines"
+    },
+    {
+      "file": "lgff/utils/config.py",
+      "function": "_read_yaml"
+    },
+    {
+      "file": "lgff/utils/config.py",
+      "function": "LGFFConfig.save"
+    },
+    {
+      "file": "lgff/utils/logger.py",
+      "function": "setup_logger"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

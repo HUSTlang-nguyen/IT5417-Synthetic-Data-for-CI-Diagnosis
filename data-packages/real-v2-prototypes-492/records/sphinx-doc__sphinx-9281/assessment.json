@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T110747115219Z",
+  "evidence_hashes": {
+    "manifest.json": "fcad1391a4499f198dff7bf48ad566bac8a8c5521289ab4f3dc651af38ecf398",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "7d7faaf581c2574714075596c3b965da209d7570b96314d7840ea50fe7f7fba1",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f00c3377dab6acc23fd6835eef1b21145b5f6cdac2f863eb6cab71f6f56b715b",
+    "historical-fixed.stdout.txt": "602dfb2d0f7b476e5d67fefc951197df82da579fb220f8fc64d30a36a5052b2d",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "a9c7ff68d322ef014f8e369b06e6b30cf6730cab5b84563203bcb66e2af552a8"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "object_description"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Enum defaults fall through to generic repr, exposing the angle-bracket name/value form instead of the intended class.member signature representation. The original repair handles enum.Enum explicitly.",
+  "evidence_reason": "Saved assertion receives <MyEnum.FOO: 1> instead of MyEnum.FOO; fixed passes.",
+  "limitations": "This is a bounded representation defect, not a Python grammar or dependency failure; keep its low semantic severity explicit.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair, issue, references and assessment excluded. Natural comments and traceback locations are not automatic leakage."
+}

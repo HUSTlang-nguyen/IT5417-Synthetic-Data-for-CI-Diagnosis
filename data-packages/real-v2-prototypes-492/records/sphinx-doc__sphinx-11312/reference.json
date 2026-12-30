@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-11312",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "object_description"
+    }
+  ],
+  "explanation": "The old renderer tries to directly sort set members; if they are not comparable, it falls back to generic repr, exposing unordered raw enum representations.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "object_description"
+    },
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "evaluate_signature"
+    },
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "getslots"
+    },
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "evaluate_signature.evaluate"
+    },
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "isenumattribute"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

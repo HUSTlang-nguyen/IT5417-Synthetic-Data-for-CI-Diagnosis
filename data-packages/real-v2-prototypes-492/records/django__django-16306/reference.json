@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-16306",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/forms/forms.py",
+      "function": "BaseForm.__getitem__"
+    }
+  ],
+  "explanation": "BaseForm.__getitem__ returns a cached BoundField before checking the current self.fields mapping. After a field is removed, its stale cached value remains accessible instead of raising KeyError. The original repair checks self.fields first, then creates or reuses a cached BoundField only for a still-present field.",
+  "retrieved_locations": [
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "SetPasswordForm.__init__"
+    },
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "AdminPasswordChangeForm.__init__"
+    },
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "UserCreationForm.__init__"
+    },
+    {
+      "file": "django/contrib/flatpages/forms.py",
+      "function": "FlatpageForm.__init__"
+    },
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "ReadOnlyPasswordHashField.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

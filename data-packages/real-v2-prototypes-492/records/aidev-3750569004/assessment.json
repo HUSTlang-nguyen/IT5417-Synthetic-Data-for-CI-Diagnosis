@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/app/ui/tabs/dashboard_tab.py",
+      "function": "DashboardTab.__init__"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "src/app/ui/tabs/dashboard_tab.py",
+      "function": "DashboardTab.__init__"
+    }
+  ],
+  "mechanism": "The stylesheet f-string at line137 ends its CSS block with one literal closing brace. An f-string requires a literal brace to be doubled; the original repair changes that closing character to }} while retaining the color interpolation.",
+  "evidence_reason": "Read original full patch, base class/header and lines128-139. DashboardTab.__init__ header at72 precedes unchanged prefix. Saved base compiler reports f-string:single closing brace is not allowed at139 (the enclosing call end); same Python3.11 harness passes fixed. The malformed string at137 is the cause, not the owned compilation test.",
+  "limitations": "Local compilation only; no Qt imports/window/UI behavior or historical CI claim. No source-supplied F2P/P2P. Compiler reports enclosing call end rather than exact character; reference function remains the constructor. Repair and assessment are separate from diagnosis input; no automatic comment-based leakage decision. No model execution or retrieval changes. Human/gold/training pending.",
+  "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T214706336628Z",
+  "evidence_hashes": {
+    "manifest.json": "6869394e4d0f75f6fc0a16bc0710069054a5ab29ddb482161086636e744e1a2c",
+    "license-evidence.json": "0e0d048f229f69c01dbfe96ca2f16663f2347dc11ef32d0fbaee5412a289a832",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "2898a5eb3e2f4474aff4e53b062ec984fe662a8e2c0dd5bdf123a11af48cd92f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "215da41e71acf76b882b1ac1c73b0c57fed860ed8af3d6917029df4f75e84ed8",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "289e219b918fb5c8275cd4abf8b8a4785e066633062e44bfbb3c3b95ecb977db"
+  }
+}

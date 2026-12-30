@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T060250134297Z",
+  "evidence_hashes": {
+    "manifest.json": "c3f6a035a105f271225a0c4508f27f2115054550dc4c6bbe321b64892662fa13",
+    "license-evidence.json": "9e6ed4abc38b67c9592c928b4d2d20c8bb412586f450280b25a5eae6d647dfff",
+    "historical-base.stdout.txt": "0082bbd6def857152ff12c531445796d90f6bcbdfa38b83037b9e632ceca15eb",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "2e831b49fb1c44383555dd9aefb2949dbde02cbe2195fe438ef22f951466556e",
+    "historical-fixed.stdout.txt": "4ec2afe43b09160941d003acb1940b60a44585cc2fbf2f20a481ca751d09673c",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "28baa579e57eec3e1b27e7743979100aae65b035a446f7ec49d571e6e535f028"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pydicom/dataset.py",
+      "function": "Dataset.__getitem__"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Reading a sequence by index does not attach its parent dataset in the base code; that happens only in the attribute accessor. An ambiguous nested element then cannot inherit its parent PixelRepresentation.",
+  "evidence_reason": "test_ambiguous_element_in_sequence_implicit_using_index reads US where SS is expected after write/read. The repair attaches the parent from indexed access; it also changes the parent link to a weak reference.",
+  "limitations": "The saved test establishes the VR mismatch and indexed access path. The issue also mentions memory leaks, which the local test does not measure.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-6.2.5, py-1.11.0, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base, configfile: pytest.ini\ncollecting ... collected 3 items\n\n../source/base/tests/test_packages.py::test_can_access_urllib3_attribute FAILED [ 33%]\n../source/base/tests/test_packages.py::test_can_access_idna_attribute FAILED [ 66%]\n../source/base/tests/test_packages.py::test_can_access_chardet_attribute FAILED [100%]\n\n=================================== FAILURES ===================================\n______________________ test_can_access_urllib3_attribute _______________________\n\n    def test_can_access_urllib3_attribute():\n>       requests.packages.urllib3\nE       AttributeError: module 'requests.packages' has no attribute 'urllib3'\n\n/source/base/tests/test_packages.py:5: AttributeError\n________________________ test_can_access_idna_attribute ________________________\n\n    def test_can_access_idna_attribute():\n>       requests.packages.idna\nE       AttributeError: module 'requests.packages' has no attribute 'idna'\n\n/source/base/tests/test_packages.py:9: AttributeError\n______________________ test_can_access_chardet_attribute _______________________\n\n    def test_can_access_chardet_attribute():\n>       requests.packages.chardet\nE       AttributeError: module 'requests.packages' has no attribute 'chardet'\n\n/source/base/tests/test_packages.py:13: AttributeError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/test_packages.py::test_can_access_urllib3_attribute\nFAILED ../source/base/tests/test_packages.py::test_can_access_idna_attribute\nFAILED ../source/base/tests/test_packages.py::test_can_access_chardet_attribute\n============================== 3 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "requests/packages.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 14,
+      "score": 20.790569,
+      "text": "requests/packages.py::<module> lines 1-14\nimport sys\n\n# This code exists for backwards compatibility reasons.\n# I don't like it either. Just look the other way. :)\n\nfor package in ('urllib3', 'idna', 'chardet'):\n    __import__(package)\n    # This traversal is apparently necessary such that the identities are\n    # preserved (requests.packages.urllib3.* is urllib3.*)\n    for mod in list(sys.modules):\n        if mod == package or mod.startswith(package + '.'):\n            sys.modules['requests.packages.' + mod] = sys.modules[mod]\n\n# Kinda cool, though, right?",
+      "truncated": false
+    },
+    {
+      "file": "requests/exceptions.py",
+      "function": "<module>",
+      "start_line": 3,
+      "end_line": 9,
+      "score": 0.83205,
+      "text": "requests/exceptions.py::<module> lines 3-9\n\"\"\"\nrequests.exceptions\n~~~~~~~~~~~~~~~~~~~\n\nThis module contains the set of Requests' exceptions.\n\"\"\"\nfrom urllib3.exceptions import HTTPError as BaseHTTPError",
+      "truncated": false
+    },
+    {
+      "file": "requests/hooks.py",
+      "function": "<module>",
+      "start_line": 3,
+      "end_line": 14,
+      "score": 0.727607,
+      "text": "requests/hooks.py::<module> lines 3-14\n\"\"\"\nrequests.hooks\n~~~~~~~~~~~~~~\n\nThis module provides the capabilities for the Requests hooks system.\n\nAvailable hooks:\n\n``response``:\n    The response generated from a Request.\n\"\"\"\nHOOKS = ['response']",
+      "truncated": false
+    },
+    {
+      "file": "requests/help.py",
+      "function": "info",
+      "start_line": 58,
+      "end_line": 102,
+      "score": 0.617213,
+      "text": "requests/help.py::info lines 58-102\ndef info():\n    \"\"\"Generate information for a bug report.\"\"\"\n    try:\n        platform_info = {\n            'system': platform.system(),\n            'release': platform.release(),\n        }\n    except IOError:\n        platform_info = {\n            'system': 'Unknown',\n            'release': 'Unknown',\n        }\n\n    implementation_info = _implementation()\n    urllib3_info = {'version': urllib3.__version__}\n    chardet_info = {'version': chardet.__version__}\n\n    pyopenssl_info = {\n        'version': None,\n        'openssl_version': '',\n    }\n    if OpenSSL:\n        pyopenssl_info = {\n            'version': OpenSSL.__version__,\n            'openssl_version': '%x' % OpenSSL.SSL.OPENSSL_VERSION_NUMBER,\n        }\n    cryptography_info = {\n        'version': getattr(cryptography, '__version__', ''),\n    }\n\n    return {\n        'platform': platform_info,\n        'implementation': implementation_info,\n        'system_ssl': {\n            'version': '%x' % ssl.OPENSSL_VERSION_NUMBER,\n        },\n        'using_pyopenssl': pyopenssl is not None,\n        'pyOpenSSL': pyopenssl_info,\n        'urllib3': urllib3_info,\n        'chardet': chardet_info,\n        'cryptography': cryptography_info,\n        'requests': {\n            'version': requests_version,\n        },\n    }",
+      "truncated": false
+    },
+    {
+      "file": "requests/models.py",
+      "function": "Response.__getstate__",
+      "start_line": 635,
+      "end_line": 644,
+      "score": 0.612372,
+      "text": "requests/models.py::Response.__getstate__ lines 635-644\n    def __getstate__(self):\n        # Consume everything; accessing the content attribute makes\n        # sure the content has been fully read.\n        if not self._content_consumed:\n            self.content\n\n        return dict(\n            (attr, getattr(self, attr, None))\n            for attr in self.__attrs__\n        )",
+      "truncated": false
+    }
+  ]
+}

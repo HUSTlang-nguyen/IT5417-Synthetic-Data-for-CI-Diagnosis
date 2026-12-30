@@ -1,0 +1,19 @@
+{
+  "sample_id": "aidev-3644542903",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "custom_components/unit_conversions/__init__.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The dictionary entry uses \"c\" := celsius instead of key:value syntax. Python 3.11 rejects the file before async_setup executes; the repair uses a colon.",
+  "retrieved_locations": [
+    {
+      "file": "custom_components/unit_conversions/__init__.py",
+      "function": "async_setup"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

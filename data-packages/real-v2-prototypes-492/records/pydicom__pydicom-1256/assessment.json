@@ -1,0 +1,30 @@
+{
+  "run_id": "reproduce-20261122T192305300764Z",
+  "reviewed_at": "2026-11-23T02:30:21+07:00",
+  "quality": "silver",
+  "disposition": "include",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pydicom/jsonrep.py",
+      "function": "JsonDataElementConverter.get_sequence_item"
+    }
+  ],
+  "mechanism": "Sequence-item decoding calls DataElement.from_json without forwarding self.bulk_data_element_handler. Nested BulkDataURI elements therefore receive no callback and decode to None instead of the supplied reader result b'xyzzy'. Forwarding that existing handler restores the expected nested value.",
+  "evidence_reason": "Inspected failing-base get_sequence_item lines189-232, pinned repair adds the handler argument at recursive conversion, saved JUnit TestBinary.test_bulk_data_reader_is_called_within_SQ asserts b'xyzzy' versus None. Base exit1, fixed exit0; strict F2P/P2P and source/test inventory hashes verified by real_evidence.",
+  "limitations": "Local reconstruction, not historical CI. Callback is a supplied deterministic fixture; no remote BulkDataURI fetch is claimed. Coarse logic/value follows argument-propagation policy, not evidence of invalid call signature. Label remains silver; final v2 dedup/quota and uniform retrieval audit pending.",
+  "label_source": "v2_agent_code_patch_log_review_not_expert_gold",
+  "evidence_hashes": {
+    "manifest.json": "aa988769aa05bca5836c2b19c97538715a37af3c3e5e4125cfee239ebc4d9dca",
+    "license-evidence.json": "c73ca482d08d7b9e851883dea29ff7e9aeeb35ec5ab8f617f481c07eba3074e6",
+    "historical-base.stdout.txt": "4e579dbe452a31b50e8f9a611e3987efdc47cc4ffc30d6da5b7f6e7a0bda21ee",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "d599ca4fa33e6d07b53f844a1f6d8290ba66d872ec94d5158e4af527f2d85b47",
+    "historical-fixed.stdout.txt": "206e47d1a86406bf3b3477184e0a5dfbdded14036f74d8db71da957ff8fd37cb",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "24bfbe69e6aca6c59b3b0cbf0e749f551c359640694083e81729cc2ace06b94c"
+  }
+}

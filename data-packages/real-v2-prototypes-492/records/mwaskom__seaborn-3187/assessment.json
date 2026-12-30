@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261130T191910089042Z",
+  "evidence_hashes": {
+    "manifest.json": "542ad3752864129cc51b03e8b1c752d303773fd8cf4a54195ad230aff658968f",
+    "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+    "historical-base.stdout.txt": "e5a37deb3d56ae62394ea6cd00637c1f0be2f4a4665af4b747468497d690ad86",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "31407bcf440c4dc8b2585b12dde895ca8343b193a5e96cd4149936482ee9563a",
+    "historical-fixed.stdout.txt": "0ab0976729c41d8c469f17dda482cb8651b2f8f4d65aad647440efa2d3bcbd1e",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "d503f195604eb9b51977ed75649494d1b42a9efd262af22b153af463f7c8dfbc"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "seaborn/_core/scales.py",
+      "function": "ContinuousBase._setup"
+    },
+    {
+      "file": "seaborn/utils.py",
+      "function": "locator_to_legend_entries"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "Both legend paths use a formatter that can shorten large values with a separate scale or offset. The legend draws just the shortened tick strings, so the displayed values lose their magnitude. The repair disables offset and scientific formatting for those legend labels.",
+  "evidence_reason": "The base legend displays 1 and 2.5 instead of values above ten million in separate Objects and relational tests. Both target references pass after repair and all 248 PASS_TO_PASS references match on base and fixed.",
+  "limitations": "Local reference verification. The label describes behavior under the saved tests. Gold and training-use approval remain pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

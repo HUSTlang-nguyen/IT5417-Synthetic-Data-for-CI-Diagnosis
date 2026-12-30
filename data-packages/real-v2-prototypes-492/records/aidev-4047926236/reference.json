@@ -1,0 +1,19 @@
+{
+  "sample_id": "aidev-4047926236",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The original pyproject declares project.optional-dependencies twice. The second explicit table header before docs is invalid TOML even though the dependency-group lists themselves are valid. The repair removes only that redundant header, keeping docs inside the existing optional-dependencies table.",
+  "retrieved_locations": [
+    {
+      "file": "docs/source/conf.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

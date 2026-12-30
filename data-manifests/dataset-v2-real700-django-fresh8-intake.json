@@ -1,0 +1,19 @@
+{
+  "schema": "django42-reference-intake-v1",
+  "candidate_ids": [
+    "django__django-16254", "django__django-16139", "django__django-15925", "django__django-15799",
+    "django__django-16306", "django__django-16400", "django__django-16145", "django__django-15993"
+  ],
+  "audit_image": "sha256:86adf8dbadc3d6e82ee5dd2c74bec2e1c2467cdad47886280501df722372d2e1",
+  "fault_hypotheses": {
+    "django__django-16254": "SQLite add_field unnecessarily rebuilds the parent table for an implicit M2M field instead of creating only its intermediary table.",
+    "django__django-16139": "A relative password-reset URL derives the user identifier from the current admin URL segment instead of instance.pk; alternate to_field lookup yields a broken link.",
+    "django__django-15925": "Native SQLite DROP COLUMN is selected for an indexed field even though the existing index prevents that operation; rebuild path must handle the index.",
+    "django__django-15799": "SelectMultiple subclass with allow_multiple_selected=False still receives multiple-selection help text, contradicting widget behavior.",
+    "django__django-16306": "BaseForm.__getitem__ returns an already cached BoundField before checking whether the field still exists; deletion of a cached field is ignored.",
+    "django__django-16400": "Permission construction binds its content_type relation before setting the requested database alias, so multi-database permission creation can select the wrong database.",
+    "django__django-16145": "The runserver startup message prints the shorthand input address 0 instead of the effective bound address 0.0.0.0.",
+    "django__django-15993": "RenameModel exits when its own table name is unchanged and skips required related/M2M table handling."
+  },
+  "selection_basis": "Original cached repair patches and supplied F2P identities read before trial. Eight previously unrequested/unattempted 4.2 source identities, same pinned environment only. Hypotheses are not labels; full original controls and bootstrap proof remain required. No replay of the held BaseCacheTests mixin case."
+}

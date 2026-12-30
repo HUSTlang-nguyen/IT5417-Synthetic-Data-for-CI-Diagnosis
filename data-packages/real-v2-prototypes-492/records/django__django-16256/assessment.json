@@ -1,0 +1,39 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/db/models/fields/related_descriptors.py",
+      "function": "create_forward_many_to_many_manager"
+    },
+    {
+      "file": "django/db/models/fields/related_descriptors.py",
+      "function": "create_reverse_many_to_one_manager"
+    },
+    {
+      "file": "django/contrib/contenttypes/fields.py",
+      "function": "create_generic_related_manager"
+    }
+  ],
+  "mechanism": "The three existing related-manager factories implement relation-aware synchronous create/get_or_create/update_or_create but lack async overrides. Inherited generated manager methods dispatch to QuerySet async methods; QuerySet self.create/self.get_or_create is bound to QuerySet rather than the related manager. Rows can be created without the required relation metadata or join-table link. The repair adds async overrides inside each generated manager that wrap that manager's synchronous method. The three existing factory functions are the ranked causal sites of the absent overrides.",
+  "evidence_reason": "Nine original regressions observe missing related rows (DoesNotExist), relation counts0instead1 and NOT NULL IntegrityError for generic relation metadata. Base9fail/55pass; fixed64pass. All9F2P/53originalP2P match. Each of two duplicated P2P descriptions maps to2exact original methods and all4members pass on both roles. Original problem statement identifies existing unintentionally inherited async methods, not a newly requested operation.",
+  "limitations": "This demonstrates broken existing async relation behavior, not general support for new async features. Factory locations intentionally identify the three existing enclosing functions where overrides are absent; do not claim those method definitions existed on base. logic/value describes incorrect dispatch/relation state, with a possible API taxonomy boundary; class is proposed silver. Only local SQLite/Python3.11 evidence. Repair/test patch/review remain reference-only; traceback evidence legitimate; V5 visibility pending. Human/gold/training pending.",
+  "label_source": "agent_original_related_manager_dispatch_patch_and_nine_saved_regressions",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T112049247492Z",
+  "evidence_hashes": {
+    "manifest.json": "54b9b9fd7a01e53310c80041283783b1b5e63e5b20429a3a0a2ebc75e45aa85f",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "7104b693545abb94d7b486bfad998c35d813a4fdbb8b1003894323e83a94bc36",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "9ab34068dc169e30170952d5aa2d62167c0fdd824c2983e5c5c7d790836aa9b8",
+    "historical-fixed.stdout.txt": "1fc8fd966841ea5229551d45d3a725d3e56c0e7a86bbac5a405f10d1dc479faf",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9ee71efca9195d2987b594e8ac04527d1365d275be3b6f02b10d52f2f29b59b6"
+  }
+}

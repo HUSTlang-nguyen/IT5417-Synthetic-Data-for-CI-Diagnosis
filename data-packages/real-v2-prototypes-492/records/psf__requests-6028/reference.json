@@ -1,0 +1,35 @@
+{
+  "sample_id": "psf__requests-6028",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "requests/utils.py",
+      "function": "prepend_scheme_if_needed"
+    }
+  ],
+  "explanation": "The function unpacks parsed auth separately but builds urlunparse using parsed.netloc, which omits auth. Credentials disappear even when the URL already has a scheme. The repair rejoins auth and netloc before reconstructing the URL.",
+  "retrieved_locations": [
+    {
+      "file": "requests/utils.py",
+      "function": "prepend_scheme_if_needed"
+    },
+    {
+      "file": "requests/utils.py",
+      "function": "urldefragauth"
+    },
+    {
+      "file": "requests/utils.py",
+      "function": "atomic_open"
+    },
+    {
+      "file": "requests/utils.py",
+      "function": "parse_header_links"
+    },
+    {
+      "file": "requests/utils.py",
+      "function": "default_user_agent"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

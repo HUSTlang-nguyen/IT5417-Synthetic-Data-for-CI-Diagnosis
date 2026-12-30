@@ -1,0 +1,35 @@
+{
+  "sample_id": "mwaskom__seaborn-2848",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/_oldcore.py",
+      "function": "HueMapping._lookup_single"
+    }
+  ],
+  "explanation": "An omitted hue category is absent from the lookup table while the mapping has no numeric norm. The missing-category path nevertheless tries numeric interpolation and then applies isnan to the categorical string. The repair returns a transparent color for the categorical miss.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/relational.py",
+      "function": "scatterplot"
+    },
+    {
+      "file": "seaborn/relational.py",
+      "function": "_ScatterPlotter.plot"
+    },
+    {
+      "file": "seaborn/_oldcore.py",
+      "function": "HueMapping._lookup_single"
+    },
+    {
+      "file": "seaborn/_oldcore.py",
+      "function": "SemanticMapping.__call__"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "Grid.tight_layout"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

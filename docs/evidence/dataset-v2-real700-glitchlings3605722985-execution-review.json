@@ -1,0 +1,93 @@
+{
+  "recorded_at": "2026-12-29T20:54:11+07:00",
+  "run_id": "reproduce-20261229T135045530112Z",
+  "source_case_id": "aidev-3605722985",
+  "role": "validation",
+  "manifest_sha256": "f19245b4d5dd0da27c271aaa6704ce35fcf39c3e7beda0c6d588ada43a549ce7",
+  "policy": "local_role_isolated_full_core_import_v1",
+  "base": "ff3de09009832c316465e17fb22b11050925bbb7",
+  "head": "7c82441e20eb44b4c166eb86a99f929e00d95f15",
+  "python_image": "python:3.10-slim-bookworm",
+  "image_id": "sha256:835a689803e4f7c502f6f0e700ae3eb5092239d9797fb1dd9af8f16b8a0a480e",
+  "roles": [
+    {
+      "role": "base",
+      "testcases": 1,
+      "failures": 1,
+      "interpreter": "/opt/venv/bin/python",
+      "source_sha256": {
+        "pyproject.toml": "d8f8fd7c68f0f467d05792a6344e7879e1f3b1c3dc200c40385c985f6a6becce",
+        ".beads/issues.jsonl": "b906ed98bb48ecc7f36c9d8b0c1689a1d602d87a737517c9a3781e2f8d02cca8",
+        "src/glitchlings/zoo/assets/__init__.py": "29eaa0a3291edd8b629f20046411c6581a614a35a42180d2c51c677805b1caeb"
+      },
+      "logs": {
+        "stdout": {
+          "path": "runs/reproduce-20261229T135045530112Z/historical-base.stdout.txt",
+          "sha256": "469a1cdb880a865b4ef22c8abcc96f10e3c8db4808563cfb1fa08f3e92138035"
+        },
+        "stderr": {
+          "path": "runs/reproduce-20261229T135045530112Z/historical-base.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "junit": {
+          "path": "runs/reproduce-20261229T135045530112Z/historical-base.junit.xml",
+          "sha256": "df0ca0c1405497c714f8b5bf138e53fd165a48ffea4e66bff07e78ab1045e63d"
+        }
+      }
+    },
+    {
+      "role": "head",
+      "testcases": 1,
+      "failures": 0,
+      "interpreter": "/opt/venv-fixed/bin/python",
+      "source_sha256": {
+        "pyproject.toml": "6ac37465fa00656ef0bb4a357f5dadceab388a2738456e9565c1463ec6620bef",
+        ".beads/issues.jsonl": "a391975f402929adb16d6dd1135f661afc1f2e853a4ad277095e66c672b221d3",
+        "src/glitchlings/zoo/assets/__init__.py": "81ee56392cbfaa0398c19c4112ffa3398f70dd94ef8cfa85870532e700fc34ce"
+      },
+      "logs": {
+        "stdout": {
+          "path": "runs/reproduce-20261229T135045530112Z/historical-fixed.stdout.txt",
+          "sha256": "612e604597a4e2111f10f681514c79420107471d555348df5ea0bfb3a69e6910"
+        },
+        "stderr": {
+          "path": "runs/reproduce-20261229T135045530112Z/historical-fixed.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "junit": {
+          "path": "runs/reproduce-20261229T135045530112Z/historical-fixed.junit.xml",
+          "sha256": "4521e35d129d2f01d0161f34b627a95520741279a829ac5bd7fc140f4c7b2a99"
+        }
+      }
+    }
+  ],
+  "core_dependency_proof_sha256": "2171b7b7951118d1a9e2ce5f28beb81fb96be8417340d704159eb270165ba52f",
+  "source_blob_bindings": {
+    "primary": {
+      "base": "683a73f324330f85b2690e6e085c519e81bf02f8",
+      "head": "6dc9941abfdd1c0d7fc2221b80f051895465c6e3"
+    },
+    "auxiliary": {
+      ".beads/issues.jsonl": {
+        "base": "7546a8c87856180da293ce4d564ac1e209179584",
+        "head": "504b3eb419896f54e490a6d5f07334737be8538e"
+      },
+      "src/glitchlings/zoo/assets/__init__.py": {
+        "base": "36eb8e93222ac2de68aabfc36b4378fe622ec977",
+        "head": "a1774ccbd92a4b4456c6b2e9663da1ee4c8f180f"
+      }
+    }
+  },
+  "baseline_pins": [
+    "pyyaml @ https://files.pythonhosted.org/packages/52/10/9353718c84348188b7c5e1674630c8a0c93c4bdcdc92ea5558010468cce7/pyyaml-6.0.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl#sha256=b8af7b47814023c0a0be0a7d33e1d33100c02d11a3adbd77c04eb9e1d25c32b6",
+    "tomli @ https://files.pythonhosted.org/packages/60/3f/3e3f8fd0919249b0200c80fbc4f9a1e70be19f9883da71dfb7f8b9ab8aca/tomli-2.5.0-py3-none-any.whl#sha256=32a7b79ac57a2e83670ce329ccf675798bc5a2094783a63676866b70503f2e2b"
+  ],
+  "added_pins": [
+    "importlib-resources @ https://files.pythonhosted.org/packages/8a/db/55a262f3606bebcae07cc14095338471ad7c0bbcaa37707e6f0ee49725b7/importlib_resources-7.1.0-py3-none-any.whl#sha256=1bd7b48b4088eddb2cd16382150bb515af0bd2c70128194392725f82ad2c96a1"
+  ],
+  "license_sha256": "602bc68a9f8ba1a472bba8749cfa3bd6ae9e1c4933529b04d75a6c0c9388464c",
+  "harness_sha256": "996a97853bde9f580b0bf7e6a50e359e1f630bfb0f8df35eeca9d7a90c49f994",
+  "dockerfile_sha256": "1a5e364b23531b8291a24005a03cdee189a0c2ca6fce5441f58a74e1851ff556",
+  "observed_failure": "ModuleNotFoundError: No module named 'importlib_resources'",
+  "qualification": "Local Python3.10 import availability with the complete original marker-aware runtime core; no project import/installation, Rust build, asset/application/API/model operation, upstream regression or historical CI claim; subject bytes treated as data by this checker. Target/auxiliary blobs, inventories and saved logs checked; full frozen V5 audit still required. No source/test/model rerun or approval."
+}

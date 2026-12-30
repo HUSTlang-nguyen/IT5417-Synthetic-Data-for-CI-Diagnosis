@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3502068824",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "streamlit_app.py",
+      "function": "render_train_stage"
+    }
+  ],
+  "explanation": "render_train_stage contains an elif for safe labels at5440 whose safe_examples.append(row) at5441 is aligned with the elif instead of nested inside it. Python reports an empty elif suite. Original repair indents the append; same owned compiler harness passes.",
+  "retrieved_locations": [
+    {
+      "file": "demistifai/modeling.py",
+      "function": "_fmt_pct"
+    },
+    {
+      "file": "demistifai/modeling.py",
+      "function": "combine_text"
+    },
+    {
+      "file": "demistifai/dataset.py",
+      "function": "lint_dataset"
+    },
+    {
+      "file": "demistifai/modeling.py",
+      "function": "_combine_text"
+    },
+    {
+      "file": "demistifai/dataset.py",
+      "function": "starter_dataset_copy"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

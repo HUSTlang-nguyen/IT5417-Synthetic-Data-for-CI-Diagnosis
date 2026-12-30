@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T024650524729Z",
+  "evidence_hashes": {
+    "manifest.json": "2f284247c0ddbe6177b445b668411cb31b34a93de74bee0655b2fdb8b06905f9",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "b9f853b6b52a100d828a698120d2ebc35025f8d058cac64d5e77fda92ad27c9b",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4f74e974134e1f9e511533254845130ad0592cc395d67843ccd23c69e95854b6",
+    "historical-fixed.stdout.txt": "a8c04ff64628b443b28c7118b43cdf1106ce92ab0b5b34ca7de5c9443076ad75",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "1025665e4a160b2753e09a1f8295870ad7d1b7f0898c4f892858d5e0c4b966df"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/domains/python.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The class-level variable field assigns the generic obj cross-reference role to the variable name, causing names to become pending links rather than literal field identifiers.",
+  "evidence_reason": "test_info_field_list_var observes pending_xref where literal_strong is expected. The patch removes that role from the field definition.",
+  "limitations": "Schema uses module scope because the cause is in a class field declaration, outside a function.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

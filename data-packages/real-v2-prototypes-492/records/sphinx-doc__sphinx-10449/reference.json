@@ -1,0 +1,39 @@
+{
+  "sample_id": "sphinx-doc__sphinx-10449",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "merge_typehints"
+    },
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "modify_field_list"
+    }
+  ],
+  "explanation": "The class documentation path inserts the constructor return annotation as if the class directive were a method. For a constructor annotated None, that emits a return type where no output field belongs.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestAppWrapperForSkipBuilding.__init__"
+    },
+    {
+      "file": "sphinx/util/logging.py",
+      "function": "WarningSuppressor.__init__"
+    },
+    {
+      "file": "sphinx/util/logging.py",
+      "function": "WarningIsErrorFilter.__init__"
+    },
+    {
+      "file": "sphinx/util/logging.py",
+      "function": "SphinxLogRecordTranslator.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "aidev-4022379048",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "chatgpt_to_claude.py",
+      "function": "recover_assets"
+    }
+  ],
+  "explanation": "Two expressions in this method embed a nested f-string with escaped quotes. Python 3.11 rejects the backslash in the outer replacement field. The repair computes the asset stem once and uses it in both paths.",
+  "retrieved_locations": [
+    {
+      "file": "chatgpt_to_claude.py",
+      "function": "recover_assets"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

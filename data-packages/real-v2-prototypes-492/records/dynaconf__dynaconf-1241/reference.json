@@ -1,0 +1,35 @@
+{
+  "sample_id": "dynaconf__dynaconf-1241",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "dynaconf/utils/parse_conf.py",
+      "function": "Merge.__init__"
+    }
+  ],
+  "explanation": "For comma-delimited @merge values, Merge.__init__ only splits the text. Each item remains an unparsed string, with whitespace in subsequent tokens. The fixed loop sends each token through parse_conf_data with TOML parsing, yielding integer 7 rather than string 7 while preserving explicit quoted string inputs.",
+  "retrieved_locations": [
+    {
+      "file": "dynaconf/base.py",
+      "function": "Settings.set"
+    },
+    {
+      "file": "dynaconf/base.py",
+      "function": "LazySettings.__call__"
+    },
+    {
+      "file": "dynaconf/base.py",
+      "function": "LazySettings.configure"
+    },
+    {
+      "file": "dynaconf/base.py",
+      "function": "LazySettings.__getattr__"
+    },
+    {
+      "file": "dynaconf/base.py",
+      "function": "LazySettings._should_load_dotenv"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261214T230229854239Z",
+  "evidence_hashes": {
+    "manifest.json": "74e059c3030d9b44d043f7678f36507fdcd233a7dae00e198c86d65e218d1045",
+    "license-evidence.json": "794a74e830ac351e0a19faceb9575bc86bd818a796ccef5e1a8f54948099f3b0",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "4adc1edbe4adb648987bfd165fe29948f1ffb9eacbe0376e59f692df823159d0",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "2ff8de144cdaf7053b8f55df96c0e3bd823dcf8a1c261ba3f7bd15a6d6a9f44c",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "d7950d9ed96bab8514591ec2a1f1f68f0ad3a2aa398ba4f8bf65d264f4474ce9"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "cogs/status.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "A duplicate player_lines assignment appears directly inside an open return list at 179-180, and orphaned logging/closing-parenthesis lines remain at 227-228. The compiler reports the mismatched close at 228 referring back to the open list at 179. The patch removes the duplicate and orphaned fragments.",
+  "evidence_reason": "Saved base compiler log reports SyntaxError: closing parenthesis does not match opening bracket on 179; fixed passes identical compilation. Original source/patch/test evidence hashes match. The detection line 228 is distinguished from the earlier malformed return-list construction.",
+  "limitations": "The patch also removes duplicated behavior, but only grammar is measured, not Discord/RCON or server status correctness. Earlier edits and moved method boundaries prevent the frozen mapper from establishing an unchanged qualified causal header, so <module> is retained. Local logs are not historical CI; approval fields remain pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

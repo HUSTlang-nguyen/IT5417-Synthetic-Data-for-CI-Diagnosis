@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T111440332410Z",
+  "evidence_hashes": {
+    "manifest.json": "75756dcd5fb58b072f33422115c750d25c90f24848b451e4bb3213b260a55a9d",
+    "license-evidence.json": "0461de6c1deab23ff0012dbaa00505feb1d50e6e2be7ad7981234d71b38e4fb2",
+    "historical-base.stdout.txt": "8cca841d6d896788ca29f304e155a8bc0b6d7f3f6953d0ac30f4ab80da90e5f9",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "b3830828ccc34c30acade79d8c1d74100562ad314a4152107e187571ef948428",
+    "historical-fixed.stdout.txt": "118705204c108118872d3190a86150b26cb31dd9599dcd36aa94b2e6c788dfa8",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "7eb28b6fce5a724b695bf0ef4ed2be7ce2881ca09f63e69e716b90bae6a91d89"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "insert_missing_modules"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "When a parent module is absent from sys.modules, insert_missing_modules creates an empty ModuleType even if a real importable package exists. The placeholder shadows the package and lacks the subpackage import context. The repair tries the real import first.",
+  "evidence_reason": "Saved nested test collection reports tests.subpath missing because tests is not a package; its outer assertion cannot find one passed. Fixed passes after preferring actual imports.",
+  "limitations": "The local project package exists: ModuleNotFoundError here does not demonstrate a missing external dependency or config defect. Empty sys.meta_path handling is an additional repaired branch, not separately isolated by the cited failure.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair, issue, references and assessment excluded. Natural comments and traceback locations are not automatic leakage."
+}

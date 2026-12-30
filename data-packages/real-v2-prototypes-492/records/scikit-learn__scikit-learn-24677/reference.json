@@ -1,0 +1,39 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-24677",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "sklearn/metrics/cluster/_unsupervised.py",
+      "function": "silhouette_samples"
+    },
+    {
+      "file": "sklearn/metrics/cluster/_unsupervised.py",
+      "function": "_silhouette_reduce"
+    }
+  ],
+  "explanation": "silhouette_samples explicitly accepts CSR/CSC in its original check_X_y call but treats precomputed sparse distance matrices as dense arrays: np.diagonal(X) at _unsupervised.py:222 raises ValueError in NumPy before a silhouette value is computed. The reducer also uses len(D_chunk) and dense row weights; the original direct non-CSR fixtures expose ambiguous sparse length at135. The original repair uses X.diagonal(), takes row count from shape[0], and accumulates CSR stored values/column-label indices into dense cluster-distance totals. These are sparse/dense interface incompatibilities, not invalid Python or missing packages. Proposed primary root is silhouette_samples; reducer is a second causal site in the same repaired source file, not a separate dataset case.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/metrics/pairwise.py",
+      "function": "pairwise_distances"
+    },
+    {
+      "file": "sklearn/metrics/cluster/_unsupervised.py",
+      "function": "silhouette_samples"
+    },
+    {
+      "file": "sklearn/metrics/cluster/_unsupervised.py",
+      "function": "_silhouette_reduce"
+    },
+    {
+      "file": "sklearn/gaussian_process/kernels.py",
+      "function": "Sum.diag"
+    },
+    {
+      "file": "sklearn/gaussian_process/kernels.py",
+      "function": "Product.diag"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

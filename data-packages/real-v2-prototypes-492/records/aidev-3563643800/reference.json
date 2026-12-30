@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3563643800",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "plugins/autoresponder/plugin.py",
+      "function": "_build_message_payload"
+    }
+  ],
+  "explanation": "The fallback f-string interpolates a replace expression that contains a backslash escape. Python 3.11 rejects that expression. The repair computes the replacement on a separate line before formatting.",
+  "retrieved_locations": [
+    {
+      "file": "plugins/autoresponder/plugin.py",
+      "function": "_build_message_payload"
+    },
+    {
+      "file": "core/logging.py",
+      "function": "get_plugin_logger"
+    },
+    {
+      "file": "core/plugins.py",
+      "function": "PluginContext.get_logger"
+    },
+    {
+      "file": "plugins/modlog/utils.py",
+      "function": "_collapse_whitespace"
+    },
+    {
+      "file": "core/plugins.py",
+      "function": "PluginManager.register_all"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

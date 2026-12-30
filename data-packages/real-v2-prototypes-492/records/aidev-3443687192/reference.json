@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3443687192",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "mt5/backtest.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "A module-level try header is followed by an import at the same indentation, leaving the required suite empty. Python rejects the source before execution.",
+  "retrieved_locations": [
+    {
+      "file": "mt5/backtest.py",
+      "function": "<module>"
+    },
+    {
+      "file": "tuning/baseline_opt.py",
+      "function": "backtest"
+    },
+    {
+      "file": "mt5/state_manager.py",
+      "function": "_lock"
+    },
+    {
+      "file": "reports/run_history/__init__.py",
+      "function": "RunHistoryRecorder._relative"
+    },
+    {
+      "file": "data/versioning.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

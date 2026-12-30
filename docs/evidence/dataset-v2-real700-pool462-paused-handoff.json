@@ -1,0 +1,161 @@
+{
+  "recorded_at": "2026-12-26T14:04:03.9292421+07:00",
+  "goal_state": "paused_by_user",
+  "exact_live_owners": 0,
+  "reserved_operations": 0,
+  "pool": {
+    "prototypes": 462,
+    "by_role": {
+      "train": 329,
+      "validation": 73,
+      "test": 60
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 37,
+        "dependency/configuration": 6,
+        "API/type": 66,
+        "logic/value": 220
+      },
+      "validation": {
+        "dependency/configuration": 8,
+        "syntax": 14,
+        "logic/value": 47,
+        "API/type": 4
+      },
+      "test": {
+        "dependency/configuration": 7,
+        "syntax": 5,
+        "logic/value": 31,
+        "API/type": 17
+      }
+    },
+    "repos_per_role": {
+      "train": 54,
+      "validation": 23,
+      "test": 16
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          33
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 329,
+      "validation": 73,
+      "test": 60
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 161,
+      "validation": 32,
+      "test": 45
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 24,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 2,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 3,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "screened": {
+    "swebench": 2562,
+    "aidev": 1421,
+    "total": 5302,
+    "limit": 10000,
+    "swebench_live": 1319
+  },
+  "execution": {
+    "study_terminal_profiles": 709,
+    "study_strict_profiles": 395,
+    "study_profiles_by_status": {
+      "finished": 708,
+      "unknown": 1
+    },
+    "charged_seconds": 123737.547407,
+    "execution_limit_seconds": 259200,
+    "unsettled_reservations": [],
+    "volumes": {
+      "C:\\": {
+        "free_bytes": 97732792320,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      },
+      "D:\\": {
+        "free_bytes": 37927759872,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      }
+    },
+    "blockers": []
+  },
+  "stopped_campaign": {
+    "controller_pid": 19016,
+    "summary": {
+      "path": "runs/dataset-v2-20261122T190232092876Z/collection/e0db51e58c5641628d3c1edcd1845832-summary.json",
+      "sha256": "06ad7e0bf40952c853c2d9d68ec6c02df42c7f01d1fe522d505317a097e5c80b"
+    },
+    "v5_exports": 0,
+    "prepared_remaining": 4,
+    "attempted": 1,
+    "worker_pid": 17460,
+    "scope": 5,
+    "status": "stopped",
+    "worker_attempt": "e0db51e58c5641628d3c1edcd1845832",
+    "attempt": "d43d1a9b7b9744d49614ca4106fb607d",
+    "strict": 1
+  },
+  "unreviewed_current_source": {
+    "run_id": "reproduce-20261226T070123539736Z",
+    "status": "hypothesis_supported_locally",
+    "v5_export": "not_started",
+    "manifest_sha256": "5de196e2bdd6ca5dfd429c65b87a56827693c605bb4a71823c98d48d61db3ffb",
+    "source_case_id": "aidev-3271366868",
+    "causal_review": "pending"
+  },
+  "orchestrator": {
+    "future_waves_started": 0,
+    "raw_error": "Source campaign blocked; keep all outcomes and inspect",
+    "raw_terminal_status": "failed",
+    "live": false,
+    "interpreted_reason": "Expected user pause propagated through existing campaign stop; no infrastructure failure inferred",
+    "pid": 15764,
+    "stop_file": ".cache/real700-compile-backlog-loop-r1-stop.json",
+    "state": ".cache/real700-compile-backlog-loop-r1-checkpoint.json"
+  },
+  "next_action": "Remain paused until explicit user resume. Preserve five prepared source manifests and one terminal source, skip every terminal/unknown profile. On resume reconcile existing source campaign/plan and adopt existing campaign resume; do not replay orchestrator15764/4180 or Yolo audit. First RunePy source awaits separate causal/runtime/hash review before any V5 export. No new metadata/waves/audits/models/cleanup/Git while paused.",
+  "qualification": "Paused at safe case boundary, no process killed or raw evidence changed. Prototype462 is not selected700/gold/training-approved data."
+}

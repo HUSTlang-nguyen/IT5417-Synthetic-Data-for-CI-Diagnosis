@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261130T134409661765Z",
+  "evidence_hashes": {
+    "manifest.json": "7843e2028f2f393424e3b2c8de58e9195ede5ccd1f2446631a731e0d3d0664e6",
+    "license-evidence.json": "0e50870e8136c0537ef7ef31d3598470654646e053563bfdf5951f8b74322fc0",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "5199abfb4d97cab49a01e92c75ed9ddf4ffe9287911e54929e518aa603094bb2",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "82dd8a3f177cc1d2671c4345423752fe6a7233b22034017ffa0a4125de32fb83",
+    "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "1f7100259c8232cdb3962824636de7883f4a6f8ad348bdf7514527b09dd2a8ea"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "chatgpt_to_claude.py",
+      "function": "recover_assets"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "chatgpt_to_claude.py",
+      "function": "recover_assets"
+    }
+  ],
+  "mechanism": "Two expressions in this method embed a nested f-string with escaped quotes. Python 3.11 rejects the backslash in the outer replacement field. The repair computes the asset stem once and uses it in both paths.",
+  "evidence_reason": "The pinned Python 3.11 Docker compile harness fails in the original file at line 293 and succeeds on the fixed copy. The qualified function header before the problem is unchanged.",
+  "limitations": "Local syntax reproduction on Python 3.11. No historical CI result, application behavior or original fault author was verified.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

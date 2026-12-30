@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /source/base\nconfigfile: pytest.ini\ncollecting ... collected 47 items\n\nsympy/sets/tests/test_fancysets.py::test_imageset_intersect_real FAILED  [  2%]\nsympy/sets/tests/test_fancysets.py::test_naturals PASSED                 [  4%]\nsympy/sets/tests/test_fancysets.py::test_naturals0 PASSED                [  6%]\nsympy/sets/tests/test_fancysets.py::test_integers PASSED                 [  8%]\nsympy/sets/tests/test_fancysets.py::test_ImageSet PASSED                 [ 10%]\nsympy/sets/tests/test_fancysets.py::test_image_is_ImageSet PASSED        [ 12%]\nsympy/sets/tests/test_fancysets.py::test_halfcircle PASSED               [ 14%]\nsympy/sets/tests/test_fancysets.py::test_ImageSet_iterator_not_injective PASSED [ 17%]\nsympy/sets/tests/test_fancysets.py::test_inf_Range_len PASSED            [ 19%]\nsympy/sets/tests/test_fancysets.py::test_Range_set PASSED                [ 21%]\nsympy/sets/tests/test_fancysets.py::test_Range_symbolic PASSED           [ 23%]\nsympy/sets/tests/test_fancysets.py::test_range_range_intersection PASSED [ 25%]\nsympy/sets/tests/test_fancysets.py::test_range_interval_intersection PASSED [ 27%]\nsympy/sets/tests/test_fancysets.py::test_range_is_finite_set PASSED      [ 29%]\nsympy/sets/tests/test_fancysets.py::test_Integers_eval_imageset PASSED   [ 31%]\nsympy/sets/tests/test_fancysets.py::test_Range_eval_imageset PASSED      [ 34%]\nsympy/sets/tests/test_fancysets.py::test_fun PASSED                      [ 36%]\nsympy/sets/tests/test_fancysets.py::test_Reals PASSED                    [ 38%]\nsympy/sets/tests/test_fancysets.py::test_Complex PASSED                  [ 40%]\nsympy/sets/tests/test_fancysets.py::test_intersections PASSED            [ 42%]\nsympy/sets/tests/test_fancysets.py::test_infinitely_indexed_set_1 PASSED [ 44%]\nsympy/sets/tests/test_fancysets.py::test_infinitely_indexed_set_2 PASSED [ 46%]\nsympy/sets/tests/test_fancysets.py::test_imageset_intersect_interval PASSED [ 48%]\nsympy/sets/tests/test_fancysets.py::test_imageset_intersect_diophantine PASSED [ 51%]\nsympy/sets/tests/test_fancysets.py::test_infinitely_indexed_set_3 PASSED [ 53%]\nsympy/sets/tests/test_fancysets.py::test_ImageSet_simplification PASSED  [ 55%]\nsympy/sets/tests/test_fancysets.py::test_ImageSet_contains PASSED        [ 57%]\nsympy/sets/tests/test_fancysets.py::test_ComplexRegion_contains PASSED   [ 59%]\nsympy/sets/tests/test_fancysets.py::test_ComplexRegion_intersect PASSED  [ 61%]\nsympy/sets/tests/test_fancysets.py::test_ComplexRegion_union PASSED      [ 63%]\nsympy/sets/tests/test_fancysets.py::test_ComplexRegion_from_real PASSED  [ 65%]\nsympy/sets/tests/test_fancysets.py::test_ComplexRegion_measure PASSED    [ 68%]\nsympy/sets/tests/test_fancysets.py::test_normalize_theta_set PASSED      [ 70%]\nsympy/sets/tests/test_fancysets.py::test_ComplexRegion_FiniteSet PASSED  [ 72%]\nsympy/sets/tests/test_fancysets.py::test_union_RealSubSet PASSED         [ 74%]\nsympy/sets/tests/test_fancysets.py::test_issue_9980 PASSED               [ 76%]\nsympy/sets/tests/test_fancysets.py::test_issue_11732 PASSED              [ 78%]\nsympy/sets/tests/test_fancysets.py::test_issue_11730 PASSED              [ 80%]\nsympy/sets/tests/test_fancysets.py::test_issue_11938 PASSED              [ 82%]\nsympy/sets/tests/test_fancysets.py::test_issue_11914 PASSED              [ 85%]\nsympy/sets/tests/test_fancysets.py::test_issue_9543 PASSED               [ 87%]\nsympy/sets/tests/test_fancysets.py::test_issue_16871 PASSED              [ 89%]\nsympy/sets/tests/test_fancysets.py::test_issue_18050 PASSED              [ 91%]\nsympy/sets/tests/test_fancysets.py::test_Rationals PASSED                [ 93%]\nsympy/sets/tests/test_fancysets.py::test_NZQRC_unions PASSED             [ 95%]\nsympy/sets/tests/test_fancysets.py::test_imageset_intersection PASSED    [ 97%]\nsympy/sets/tests/test_fancysets.py::test_issue_17858 PASSED              [100%]\n\n=================================== FAILURES ===================================\n_________________________ test_imageset_intersect_real _________________________\n\n    def test_imageset_intersect_real():\n        from sympy import I\n        from sympy.abc import n\n>       assert imageset(Lambda(n, n + (n - 1)*(n + 1)*I), S.Integers).intersect(S.Reals) == FiniteSet(-1, 1)\nE       assert Complement(In...eSet((-1, 1))) == FiniteSet(-1, 1)\nE         Full diff:\nE         - FiniteSet(-1, 1)\nE         + Complement(Integers, FiniteSet((-1, 1)))\n\nsympy/sets/tests/test_fancysets.py:661: AssertionError\n=============================== warnings summary ===============================\n../../opt/venv/lib/python3.9/site-packages/_pytest/config/__init__.py:1373\n  /opt/venv/lib/python3.9/site-packages/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: doctestplus\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n------------------- generated xml file: /results/results.xml -------------------\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/sets/tests/test_fancysets.py::test_imageset_intersect_real - ass...\n=================== 1 failed, 46 passed, 1 warning in 3.39s ====================\n",
+  "code": [
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Complexes.sets",
+      "start_line": 1486,
+      "end_line": 1487,
+      "score": 51.632993,
+      "text": "sympy/sets/fancysets.py::Complexes.sets lines 1486-1487\n    def sets(self):\n        return ProductSet(S.Reals, S.Reals)",
+      "truncated": false
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "ComplexRegion.sets",
+      "start_line": 1165,
+      "end_line": 1184,
+      "score": 51.455214,
+      "text": "sympy/sets/fancysets.py::ComplexRegion.sets lines 1165-1184\n    def sets(self):\n        \"\"\"\n        Return raw input sets to the self.\n\n        Examples\n        ========\n\n        >>> from sympy import Interval, ComplexRegion, Union\n        >>> a = Interval(2, 3)\n        >>> b = Interval(4, 5)\n        >>> c = Interval(1, 7)\n        >>> C1 = ComplexRegion(a*b)\n        >>> C1.sets\n        ProductSet(Interval(2, 3), Interval(4, 5))\n        >>> C2 = ComplexRegion(Union(a*b, b*c))\n        >>> C2.sets\n        Union(ProductSet(Interval(2, 3), Interval(4, 5)), ProductSet(Interval(4, 5), Interval(1, 7)))\n\n        \"\"\"\n        return self.args[0]",
+      "truncated": false
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Integers.as_relational",
+      "start_line": 218,
+      "end_line": 220,
+      "score": 51.443376,
+      "text": "sympy/sets/fancysets.py::Integers.as_relational lines 218-220\n    def as_relational(self, x):\n        from sympy.functions.elementary.integers import floor\n        return And(Eq(floor(x), x), -oo < x, x < oo)",
+      "truncated": false
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Integers._boundary",
+      "start_line": 215,
+      "end_line": 216,
+      "score": 51.0,
+      "text": "sympy/sets/fancysets.py::Integers._boundary lines 215-216\n    def _boundary(self):\n        return self",
+      "truncated": false
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Integers._inf",
+      "start_line": 207,
+      "end_line": 208,
+      "score": 50.894427,
+      "text": "sympy/sets/fancysets.py::Integers._inf lines 207-208\n    def _inf(self):\n        return S.NegativeInfinity",
+      "truncated": false
+    }
+  ]
+}

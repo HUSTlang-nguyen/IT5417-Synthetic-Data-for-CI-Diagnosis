@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261124T033250810071Z",
+  "evidence_hashes": {
+    "manifest.json": "6c72f71d732e97822c2e4e81ed54a8f01eaa5a0baa322a128f95c3be80d7c2f5",
+    "license-evidence.json": "0461de6c1deab23ff0012dbaa00505feb1d50e6e2be7ad7981234d71b38e4fb2",
+    "historical-base.stdout.txt": "648a3c61b4e74f77460c5dadc65e1b47987af6a17119fac400dc0cb6c8debb90",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "e88708a83af984919d5167fda19279b958a24d87ff7ae61d2ee3f286fbfad26e",
+    "historical-fixed.stdout.txt": "91e413b390acc3deb8f702c169b851143d28dce4689fc5d628bdd88315ee71fa",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "d13a4b5540b4d01e14515670877b99caf8d7a57fa8fe8b6642b77c95bf010b91"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/pytester_assertions.py",
+      "function": "assert_outcomes"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "RunResult.assert_outcomes"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The assertion API defaults optional warnings and deselected counts to zero. Omitting those arguments still forces a zero check and breaks existing calls that only assert the requested outcomes.",
+  "evidence_reason": "Saved pytester assertions show mismatches in omitted outcome counts. The repair uses None to represent no check and still verifies explicit zero.",
+  "limitations": "This is a backward-compatibility repair of an existing API; the earlier additions in cases 8952 and 9133 are reviewed separately.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

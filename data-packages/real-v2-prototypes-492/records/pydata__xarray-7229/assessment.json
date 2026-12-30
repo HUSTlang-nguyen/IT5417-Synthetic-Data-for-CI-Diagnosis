@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261129T223524274574Z",
+  "evidence_hashes": {
+    "manifest.json": "4ff489c8bb67201c29a1e0e28f59c37da6630c4c00f9b5f63679f45def17291c",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "cec17c2b2c0a7e3183d26973cc018e63de138ff5703ed8d166f4d739e63a9f40",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "3e97384fd22c88a82f8186ff6059c8b2263d0d4029993bc91fe6684b3a5bcdfe",
+    "historical-fixed.stdout.txt": "f97fdd4225f7b309565a623685ae047a4294908cfb7df29717a4e95288c6fdbe",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "ed5d7724c9306c95f0034956a7710447ce386ef89464a7e67c38c1f6b6c1d5e1"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/computation.py",
+      "function": "where"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "With keep_attrs=True, where supplies the top-level attributes of x as a single merge callback, so the coordinate receives x's top-level value instead of its own attributes. The repair copies metadata from x separately for the result, variables and coordinates.",
+  "evidence_reason": "test_where_attrs compares expected then actual: coordinate a kept the correct values but its actual attr was x_da instead of x_coord. Base: 1 failed, 280 passed, 1 skipped. Fixed: 281 passed, 1 skipped.",
+  "limitations": "The first base assertion directly establishes the coordinate mismatch; the repair also covers variable and dataset metadata.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T221841883663Z",
+  "evidence_hashes": {
+    "manifest.json": "5555f975dba23e1af15ac92f21ac9779fca9b51ca8f3a7e0f32cc3b78fd62b76",
+    "license-evidence.json": "1dc81ef2466694f542d80581cc37ccc23383d32ccd5ea3078e2191bebbfe9077",
+    "historical-base.stdout.txt": "a189a72e90169e5e3305cf885401a3646ef6ba56864e6d8902366aef8cf39d4c",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "c5a8d5218e4fe1017964051a248909d8ca9ea1ba57fdcc60d8e3b92b6ec105fe",
+    "historical-fixed.stdout.txt": "1fcc436401d8125152189ffa50c517f81e8dec4c5185b630a5694c9b7d8d41bd",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "ae65007f181c1c97830bd5d4303cbac2829cebb098ef58bb8ec4e560440fb58d"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sympy/core/expr.py",
+      "function": "Expr.extract_multiplicatively"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "For an Add with a non-unit primitive coefficient, the old branch converts it into unevaluated Mul and recursively extracts the requested factor. Negative numerical factor extraction then returns None even for the divisible expression -2-4*I. Repair extracts the numerical coefficient with sign handling before reconstructing the additive quotient.",
+  "evidence_reason": "Saved test_extractions asserts None ==1+2*I for (-2-4*I).extract_multiplicatively(-2), while all72saved fixed tests pass. Existing source method is the causal location, not the test or newly imported helper.",
+  "limitations": "Execution stops at the first new assertion, so later symbolic/vector factor cases are patch/test intent rather than individually observed base failures. No independent algebra experiments or historical CI claim.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozenv4 failing source/log only; issue/repair/test patch/reference/assessment excluded. Natural source comments and tracebacks are not automatically answer leakage."
+}

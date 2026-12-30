@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15731",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/models/manager.py",
+      "function": "BaseManager._get_queryset_methods.create_method"
+    }
+  ],
+  "explanation": "The queryset-to-manager proxy factory manually copies only __name__ and __doc__, omitting the wrapped-callable link used by inspect.signature. The resulting manager method reports generic args/kwargs instead of the delegated queryset parameters. functools.wraps preserves the metadata and restores the original signature.",
+  "retrieved_locations": [
+    {
+      "file": "django/core/signing.py",
+      "function": "Signer.signature"
+    },
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet.bulk_create"
+    },
+    {
+      "file": "django/contrib/admin/templatetags/admin_list.py",
+      "function": "results"
+    },
+    {
+      "file": "django/utils/text.py",
+      "function": "Truncator.chars"
+    },
+    {
+      "file": "django/contrib/gis/gdal/srs.py",
+      "function": "SpatialReference.xml"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

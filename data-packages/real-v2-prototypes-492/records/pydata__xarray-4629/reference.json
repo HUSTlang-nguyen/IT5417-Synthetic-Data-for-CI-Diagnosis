@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-4629",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/merge.py",
+      "function": "merge_attrs"
+    }
+  ],
+  "explanation": "combine_attrs=override returns the first input attributes dictionary by reference. Mutating the merged dataset then mutates the source dataset. The repair returns a shallow dict copy to avoid aliasing the top-level mapping.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/pdcompat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/dask_array_compat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/pdcompat.py",
+      "function": "count_not_none"
+    },
+    {
+      "file": "xarray/core/dask_array_compat.py",
+      "function": "pad"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-4075",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/weighted.py",
+      "function": "Weighted._sum_of_weights"
+    }
+  ],
+  "explanation": "The data-validity mask and boolean weights are reduced without converting weights to an arithmetic dtype. A boolean dot reduction yields true rather than the number of valid weights, so normalization divides by one instead of two.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/dask_array_compat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/alignment.py",
+      "function": "align"
+    },
+    {
+      "file": "xarray/core/pdcompat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/formatting.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/formatting.py",
+      "function": "format_item"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

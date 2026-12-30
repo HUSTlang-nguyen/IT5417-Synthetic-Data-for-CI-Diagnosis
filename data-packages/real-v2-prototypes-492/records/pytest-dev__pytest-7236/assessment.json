@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/unittest.py",
+      "function": "TestCaseFunction.runtest"
+    }
+  ],
+  "mechanism": "With usepdb enabled, runtest unconditionally saves the unittest tearDown method for explicit later execution, even when the bound test has an original unittest.skip marker. This bypasses unittest normal skip lifecycle and calls teardown for a test whose setup/body never ran. The original repair guards deferral with not _is_skipped(self.obj).",
+  "evidence_reason": "Read original issue, complete repair/regression and production runtest208-233. The original regression runs in-process with tracked setup/teardown: base observes tearDown:test_pdb_teardown_skipped.MyTestCase.test_1 instead of an empty list. Base1failed/51passed/9skipped, fixed52passed/9skipped; all original1F2P/51P2P meet required transitions on both sides.",
+  "limitations": "Local original upstream regression under Python3.9/Pytest5.4, not historical CI or an interactive debugger session. Nine extra Twisted/asynctest-related tests are skipped outside all supplied reference IDs; no claim those integrations were tested. Repair also replaces two equivalent skip-marker lookups with a helper; observed causal fault is the missing runtest deferral gate. Diagnosis input excludes original test/repair patches and this assessment. Human/gold/training pending.",
+  "label_source": "agent_original_swe_issue_repair_source_and_saved_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T220405395391Z",
+  "evidence_hashes": {
+    "manifest.json": "989d7bb8dc9e5973a350c0432242693677aa861fc87b92e865cdd8960ac5d744",
+    "license-evidence.json": "a7c8402b355e8467dae2d0417e20c2aae3e5049ee653fe7dc375c8709b987173",
+    "historical-base.stdout.txt": "a4f7fc3ecf7b13ba2754d1ed2b26bf672a7a27c95ef3a66de7e5c11ca85fc232",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "c42e70fb4edd2e9a54ba642d40d4f1131a559d79002e30fa75b1a2c164fcfb68",
+    "historical-fixed.stdout.txt": "b3573f4dac69e6bb1ba79856aaa8c9e731a7849d4e6dd5bee3f1d7744a9f96cc",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "48e58591d876d2d302ffeb086390f8a3a7e5660a859cdbc733f909befd9368a9"
+  }
+}

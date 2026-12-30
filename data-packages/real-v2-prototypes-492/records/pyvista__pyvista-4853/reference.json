@@ -1,0 +1,35 @@
+{
+  "sample_id": "pyvista__pyvista-4853",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pyvista/core/utilities/geometric_objects.py",
+      "function": "translate"
+    }
+  ],
+  "explanation": "For an input direction parallel to the default Y reference, the fallback rolls that reference onto Z. The cross products then rotate the ellipsoid transverse axes differently from the X-direction convention. Choosing negative X as the fallback keeps the corresponding X/Y coordinate relation and preserves Z.",
+  "retrieved_locations": [
+    {
+      "file": "pyvista/plotting/themes.py",
+      "function": "_DepthPeelingConfig.__init__"
+    },
+    {
+      "file": "examples/03-widgets/checkbox-widget.py",
+      "function": "SetVisibilityCallback.__init__"
+    },
+    {
+      "file": "pyvista/core/utilities/observers.py",
+      "function": "VtkErrorCatcher.__init__"
+    },
+    {
+      "file": "pyvista/core/dataset.py",
+      "function": "ActiveArrayInfo.__init__"
+    },
+    {
+      "file": "pyvista/core/utilities/reader.py",
+      "function": "_GIFReader.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

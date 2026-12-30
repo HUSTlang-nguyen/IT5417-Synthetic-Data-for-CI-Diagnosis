@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T211826784984Z",
+  "evidence_hashes": {
+    "manifest.json": "1d9f901861141dcb5e42911b8cc6f38c2ac73e52e0616ee680aefeb38d79acd4",
+    "license-evidence.json": "c465c85d881677430ec7b192b676f3a23198de84da8a4146eff58b0d7fcea833",
+    "historical-base.stdout.txt": "624a3bb3653891d6e259ff1d857583abec4465287c7e78c4bab3d9012f947e09",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "2e1a434a14fe9e8251e3090d5d3c46135ee5bc7bd1ecd0594bd79874212ccfbd",
+    "historical-fixed.stdout.txt": "a44757b16a0185d808cabd8e10233c01d30c6731a528bc488103d193bd3e0bcd",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9679cd019c7a36727f2f72877a5dedc8345f2ce7265d3ed5c6c9b0dec0482a9b"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/preserve_defaults.py",
+      "function": "update_defvalue"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The signature-preservation path treats a bound classmethod like a writable function object. Direct __signature__ assignment is unsupported and caught by the broad AttributeError/TypeError handler, leaving evaluated defaults; a signature attached through the function dictionary also needs the bound cls parameter restored.",
+  "evidence_reason": "Saved test_preserve_defaults renders Class.clsmeth with evaluated foo/object/datetime/integer defaults instead of CONSTANT/SENTINEL/datetime.now()/0xFFFFFF. Repair handles bound method signature storage and cls, and the unchanged saved test passes.",
+  "limitations": "The saved outer failure is a rendered-text assertion, not an uncaught AttributeError traceback. The object-interface explanation follows base code and repair; both signature edits are combined, not independently measured. Existing ordinary-method/function outputs remain controls.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair/test patch, source issue and causal review remain outside diagnosis input. No automatic exclusion for natural comments or traceback."
+}

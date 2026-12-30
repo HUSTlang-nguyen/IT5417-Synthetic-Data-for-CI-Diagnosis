@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-8033",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/unittest.py",
+      "function": "_make_xunit_fixture.fixture"
+    }
+  ],
+  "explanation": "The generated unittest fixture calls class setup/teardown but never invokes registered class cleanups. Setup exceptions also escape before a cleanup path. Repair supplies the cleanup callback and runs it on setup failure or in a teardown finally block.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/config/__init__.py",
+      "function": "Config.rootdir"
+    },
+    {
+      "file": "src/_pytest/python.py",
+      "function": "PyobjMixin.cls"
+    },
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureRequest.cls"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.makeconftest"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.makeini"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

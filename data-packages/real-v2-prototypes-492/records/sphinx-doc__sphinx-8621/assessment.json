@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/builders/html/transforms.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "KeyboardTransform.pattern is a class-body regular-expression value that matches separators at string edges. KeyboardTransform.run splits the keyboard text with it and creates literal nodes for empty parts, producing empty nested kbd elements for a lone hyphen or a trailing caret. The repair requires characters on both sides of a separator; edge characters remain part of their key.",
+  "evidence_reason": "Saved base assertions show extra empty kbd nodes instead of expected literal keyboard markup. Both original F2P references fail on base and pass on fixed; all31original P2P references pass in both, with every source-parser group member checked.",
+  "limitations": "Local Sphinx3.5 reference tests only, no historical CI claim. The changed value is KeyboardTransform.pattern in the class body, so the function schema uses <module>; KeyboardTransform.run is the consumer, and tests/test_markup.py:102 is detection. The first exact-matcher parent stays unconfirmed; the single corrected profile is distinct and fully linked.",
+  "label_source": "agent_review_of_original_code_patch_and_saved_local_execution",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T002450839123Z",
+  "evidence_hashes": {
+    "manifest.json": "1aa36d5d7d337f63f8c12170c094b199272aa6c8b630460a719414d7b487cfb8",
+    "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+    "historical-base.stdout.txt": "85d1fd6fd75f3e83a9a78fb7d42a7776f7cb1f0d1e397eff436d6507b356fbf0",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "3eb69e29f55c7315b7a195df4ec5466c28b05155672c37551c1cdfb1c65b343b",
+    "historical-fixed.stdout.txt": "3c73824d09978dcfa23ca7c5e53b794258aee3b5ba87a91cde5af52d7872790e",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "357d76d404b716fb5b429b785627d9a2b03235fdf7f462f78e4c9823d4ba5db5"
+  }
+}

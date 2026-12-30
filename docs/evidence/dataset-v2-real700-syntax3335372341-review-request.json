@@ -1,0 +1,32 @@
+{
+  "records": [
+    {
+      "role": "validation",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "<module>",
+            "file": "app.py"
+          }
+        ],
+        "mechanism": "At module scope, three nested HTML string expressions embed backslash-escaped quote sequences inside f-string expressions. The declared Python3.11compiler rejects this expression grammar. The original repair builds those optional HTML strings separately and interpolates only their variable names.",
+        "evidence_reason": "Read full original changed blocks and surrounding source: module-level statements resume at287 and the HTML block at360is outside val_real despite the diff hunk header. Saved base reports SyntaxError:f-string expression part cannot include a backslash at the closing delimiter372; the offending expressions are364/367/370. Same owned compile test passes on fixed. Raw source/test/provenance/compiler hashes and local Python3.11recipe retained; no application import or execution.",
+        "limitations": "Local syntax-compilation smoke only, not Streamlit business behavior, repeated application tests or historical CI. RootREADME/requirements examined do not pin Python; do not assume an interpreter support range or claim universal invalidity across Python versions. The observed detector points at372, not a uniquely isolated single offending line. Suitability remains conditional on final platform policy, with human/gold/training pending. No generator label or actor attribution.",
+        "label_source": "agent_original_fstring_bytes_and_saved_local_python311_compiler_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "run_id": "reproduce-20261221T235410257418Z",
+      "manifest_sha256": "dee6cb9e138ee3ae4ef2b309c9cc85a1e09a9ca07999867558c860323b9078e2",
+      "source_case_id": "aidev-3335372341"
+    }
+  ],
+  "scope": "One fresh AIDev original module-level f-string syntax fault in declared local Python3.11",
+  "confirmation": "Technical silver proposal only; platform qualification/human/gold/training pending"
+}

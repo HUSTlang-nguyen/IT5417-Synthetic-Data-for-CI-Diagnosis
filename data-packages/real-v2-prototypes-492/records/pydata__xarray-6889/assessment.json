@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261130T184717598457Z",
+  "evidence_hashes": {
+    "manifest.json": "ef709438ea66b119eeb84fb397933f3bd566d5f17cc691d1d80a3a0c8fcec2cd",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "2449ce1da1b599c4be0c13def8028edb2292a1dec8d1fe90da2fc095cfdb1ade",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "08ee95ff0222310677e53dc003aaf313ce4c69025b3fe143d22c6d5f7c136f0c",
+    "historical-fixed.stdout.txt": "4afdce2f312d7fefabe3f68c23abed9bd788c2cc5abd5fa40a6591c7bac92ea8",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "d575ebce5fafb790347ef4e5cb71174957fea5df2f5486a11c2f7a2b55c0704c"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/concat.py",
+      "function": "_dataset_concat"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The merge candidate set removes every dimension name, even if it is a labeled index level that must be retained. Concatenating along a new dimension drops both component coordinates of the input MultiIndex. The repair excludes only unlabeled dimensions.",
+  "evidence_reason": "The base target retains only x, while the reference expects x with x_level_0 and x_level_1. The fixed target and all 80 pinned PASS_TO_PASS cases pass.",
+  "limitations": "Evidence covers the isolated shared MultiIndex concatenation path.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

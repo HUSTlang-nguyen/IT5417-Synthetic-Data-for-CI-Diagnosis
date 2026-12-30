@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base\nconfigfile: setup.cfg\ncollecting ... collected 13 items\n\n../source/base/tests/test_blueprints.py::test_unique_blueprint_names FAILED [  7%]\n../source/base/tests/test_blueprints.py::test_self_registration FAILED   [ 15%]\n../source/base/tests/test_blueprints.py::test_dotted_name_not_allowed PASSED [ 23%]\n../source/base/tests/test_blueprints.py::test_route_decorator_custom_endpoint_with_dots PASSED [ 30%]\n../source/base/tests/test_blueprints.py::test_template_filter PASSED     [ 38%]\n../source/base/tests/test_blueprints.py::test_add_template_filter PASSED [ 46%]\n../source/base/tests/test_blueprints.py::test_template_filter_with_name PASSED [ 53%]\n../source/base/tests/test_blueprints.py::test_add_template_filter_with_name PASSED [ 61%]\n../source/base/tests/test_blueprints.py::test_template_test PASSED       [ 69%]\n../source/base/tests/test_blueprints.py::test_add_template_test PASSED   [ 76%]\n../source/base/tests/test_blueprints.py::test_template_test_with_name PASSED [ 84%]\n../source/base/tests/test_blueprints.py::test_add_template_test_with_name PASSED [ 92%]\n../source/base/tests/test_blueprints.py::test_template_global PASSED     [100%]\n\n=================================== FAILURES ===================================\n_________________________ test_unique_blueprint_names __________________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_unique_blueprint_names(app, client) -> None:\n        bp = flask.Blueprint(\"bp\", __name__)\n        bp2 = flask.Blueprint(\"bp\", __name__)\n    \n        app.register_blueprint(bp)\n    \n        with pytest.warns(UserWarning):\n>           app.register_blueprint(bp)  # same bp, same name, warning\nE           Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.\nE           The list of emitted warnings is: [].\n\n/source/base/tests/test_blueprints.py:878: Failed\n____________________________ test_self_registration ____________________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_self_registration(app, client) -> None:\n        bp = flask.Blueprint(\"bp\", __name__)\n        with pytest.raises(ValueError):\n>           bp.register_blueprint(bp)\nE           Failed: DID NOT RAISE <class 'ValueError'>\n\n/source/base/tests/test_blueprints.py:891: Failed\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/test_blueprints.py::test_unique_blueprint_names\nFAILED ../source/base/tests/test_blueprints.py::test_self_registration - Fail...\n========================= 2 failed, 11 passed in 0.14s =========================\n",
+  "code": [
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_app_template_test.register_template",
+      "start_line": 453,
+      "end_line": 454,
+      "score": 51.897367,
+      "text": "src/flask/blueprints.py::Blueprint.add_app_template_test.register_template lines 453-454\n        def register_template(state: BlueprintSetupState) -> None:\n            state.app.jinja_env.tests[name or f.__name__] = f",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_app_template_filter.register_template",
+      "start_line": 417,
+      "end_line": 418,
+      "score": 51.581139,
+      "text": "src/flask/blueprints.py::Blueprint.add_app_template_filter.register_template lines 417-418\n        def register_template(state: BlueprintSetupState) -> None:\n            state.app.jinja_env.filters[name or f.__name__] = f",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_app_template_global.register_template",
+      "start_line": 489,
+      "end_line": 490,
+      "score": 51.581139,
+      "text": "src/flask/blueprints.py::Blueprint.add_app_template_global.register_template lines 489-490\n        def register_template(state: BlueprintSetupState) -> None:\n            state.app.jinja_env.globals[name or f.__name__] = f",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_url_rule",
+      "start_line": 363,
+      "end_line": 388,
+      "score": 51.264911,
+      "text": "src/flask/blueprints.py::Blueprint.add_url_rule lines 363-388\n    def add_url_rule(\n        self,\n        rule: str,\n        endpoint: t.Optional[str] = None,\n        view_func: t.Optional[t.Callable] = None,\n        provide_automatic_options: t.Optional[bool] = None,\n        **options: t.Any,\n    ) -> None:\n        \"\"\"Like :meth:`Flask.add_url_rule` but for a blueprint.  The endpoint for\n        the :func:`url_for` function is prefixed with the name of the blueprint.\n        \"\"\"\n        if endpoint and \".\" in endpoint:\n            raise ValueError(\"'endpoint' may not contain a dot '.' character.\")\n\n        if view_func and hasattr(view_func, \"__name__\") and \".\" in view_func.__name__:\n            raise ValueError(\"'view_func' name may not contain a dot '.' character.\")\n\n        self.record(\n            lambda s: s.add_url_rule(\n                rule,\n                endpoint,\n                view_func,\n                provide_automatic_options=provide_automatic_options,\n                **options,\n            )\n        )",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.register_blueprint",
+      "start_line": 250,
+      "end_line": 257,
+      "score": 51.224745,
+      "text": "src/flask/blueprints.py::Blueprint.register_blueprint lines 250-257\n    def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:\n        \"\"\"Register a :class:`~flask.Blueprint` on this blueprint. Keyword\n        arguments passed to this method will override the defaults set\n        on the blueprint.\n\n        .. versionadded:: 2.0\n        \"\"\"\n        self._blueprints.append((blueprint, options))",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9982",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/util/logging.py",
+      "function": "SphinxWarningLogRecord.prefix"
+    }
+  ],
+  "explanation": "The warning-output record class has a constant prefix='WARNING: ' even when record.levelno denotes ERROR or CRITICAL. The inherited getMessage method prepends that prefix to every such message, making different real severities all appear as warnings despite their existing distinct colors. The original repair replaces the constant with a property that selects CRITICAL, ERROR or WARNING from levelno.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/util/logging.py",
+      "function": "setup"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.create_builder"
+    },
+    {
+      "file": "doc/conf.py",
+      "function": "setup"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

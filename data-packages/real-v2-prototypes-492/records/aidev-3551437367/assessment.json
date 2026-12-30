@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261129T124323637209Z",
+  "evidence_hashes": {
+    "manifest.json": "99ac24047bbc2b8ca484c6302feb74bd1f1a89dc954dcaa1b48bf6030e68c589",
+    "license-evidence.json": "0d4ee964f801a0ef9399684b284f1c84aa2a7c2447f5f4da411eacf4284938ee",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "9881ad4027b9ed54d8182d8a450da71c8914a246c0d45ab20f687760c03f40c6",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "23f0ff222bc0eccc1d5268ab2cad544dc95026545454e302bce7eafac8d51421",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "20459217a613018c34766a6de71e8c33c12279a0a4152c5ce641ebf74221ae7a"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "keyboard.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "A literal backslash in KeyboardLayout.SYMBOLS_EXTRA escapes the intended closing quote, making the string unterminated. The fixed literal escapes the backslash itself and compiles. The causal site is class data at module import scope.",
+  "evidence_reason": "Same local compile-only harness fails on pinned base and passes fixed, with source patch and output hashes checked.",
+  "limitations": "Local grammar only; validates no application behavior or CI history.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending"
+}

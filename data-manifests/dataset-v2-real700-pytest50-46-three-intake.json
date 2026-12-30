@@ -1,0 +1,109 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-22T07:16:29.0556661+07:00",
+  "repositories": [
+    "pytest-dev/pytest"
+  ],
+  "candidate_ids": [
+    "pytest-dev__pytest-5356",
+    "pytest-dev__pytest-5555",
+    "pytest-dev__pytest-5631"
+  ],
+  "new_environment_recipes": [
+    {
+      "repository": "pytest-dev/pytest",
+      "source_version": "5.0",
+      "license": "MIT",
+      "dataset": "princeton-nlp/SWE-bench",
+      "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "evidence": {
+        "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+        "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+      },
+      "environment": {
+        "runner_kind": "python-source-v2",
+        "python_image": "python:3.9-slim-bookworm",
+        "python_paths": [
+          "src",
+          "."
+        ],
+        "pytest_plugins": [
+          "pytester"
+        ],
+        "install_project": true,
+        "scm_build_version": "5.0.0",
+        "test_workdir": "work",
+        "dependencies": [
+          "atomicwrites==1.4.1",
+          "attrs==23.1.0",
+          "more-itertools==10.1.0",
+          "packaging==23.1",
+          "pluggy==0.13.1",
+          "py==1.11.0",
+          "wcwidth==0.2.6",
+          "setuptools-scm==7.1.0",
+          "tomli==2.0.1",
+          "mock==4.0.3"
+        ],
+        "resources": {
+          "memory_mb": 2048,
+          "cpus": 1
+        },
+        "build_timeout": 1200,
+        "test_timeout": 300
+      },
+      "qualification": "Declared fresh local environment, not a passing recipe. Pinned original SWE harness declares Python3.9/editable source and version-specific core dependency pins at249-318. SCM version/build helpers and mock4.0.3 for upstream optional mock regression controls are explicit local environment choices. Full original F2P/P2P and whole fixed command required; no source/test/reference changes or inherited verdict."
+    },
+    {
+      "repository": "pytest-dev/pytest",
+      "source_version": "4.6",
+      "license": "MIT",
+      "dataset": "princeton-nlp/SWE-bench",
+      "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "evidence": {
+        "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+        "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+      },
+      "environment": {
+        "runner_kind": "python-source-v2",
+        "python_image": "python:3.9-slim-bookworm",
+        "python_paths": [
+          "src",
+          "."
+        ],
+        "pytest_plugins": [
+          "pytester"
+        ],
+        "install_project": true,
+        "scm_build_version": "4.6.0",
+        "test_workdir": "work",
+        "dependencies": [
+          "atomicwrites==1.4.1",
+          "attrs==23.1.0",
+          "more-itertools==10.1.0",
+          "packaging==23.1",
+          "pluggy==0.13.1",
+          "py==1.11.0",
+          "wcwidth==0.2.6",
+          "setuptools-scm==7.1.0",
+          "tomli==2.0.1",
+          "mock==4.0.3",
+          "six==1.16.0"
+        ],
+        "resources": {
+          "memory_mb": 2048,
+          "cpus": 1
+        },
+        "build_timeout": 1200,
+        "test_timeout": 300
+      },
+      "qualification": "Declared fresh local environment, not a passing recipe. Pinned original SWE harness declares Python3.9/editable source and version-specific core dependency pins at249-318. SCM version/build helpers and mock4.0.3 for upstream optional mock regression controls are explicit local environment choices. Full original F2P/P2P and whole fixed command required; no source/test/reference changes or inherited verdict."
+    }
+  ],
+  "fault_hypotheses": {
+    "pytest-dev__pytest-5356": "Parsing parametrization arguments consumes a generator before actual parameter expansion, leaving zero collected cases and an unintended skip.",
+    "pytest-dev__pytest-5555": "Stepwise ignores strict unexpected-pass failures because it treats every xfail-marked report as ignored, so execution continues instead of stopping.",
+    "pytest-dev__pytest-5631": "Mock argument detection uses equality membership against sentinels; a replacement object with non-scalar or raising equality aborts collection instead of using identity."
+  },
+  "qualification": "Three fresh train identities. Complete original repair/test patches read;5559 deferred as duplicate of5555 and multiple unrelated changes.5356 and5631 provide independent existing behavior regressions; no source execution or labels in this metadata. Read saved local outcomes before assessment. Other warning/format/feature-only candidates5404/5413/7314 deferred; no arbitrary exception synthesis."
+}

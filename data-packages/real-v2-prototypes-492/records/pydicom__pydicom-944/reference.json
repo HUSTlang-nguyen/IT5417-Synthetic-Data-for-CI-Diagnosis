@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydicom__pydicom-944",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_single_string"
+    }
+  ],
+  "explanation": "The string conversion removes at most one trailing space and does not strip trailing NULs. Repeated padding therefore remains in decoded text; the repair loops over both padding characters until no suffix remains.",
+  "retrieved_locations": [
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_single_string"
+    },
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_AE_string"
+    },
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_UR_string"
+    },
+    {
+      "file": "pydicom/values.py",
+      "function": "_DA_from_byte_string"
+    },
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_UI"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

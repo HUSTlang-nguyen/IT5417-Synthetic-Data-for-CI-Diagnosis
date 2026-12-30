@@ -1,0 +1,35 @@
+{
+  "sample_id": "pvlib__pvlib-python-1213",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pvlib/scaling.py",
+      "function": "_compute_wavelet"
+    }
+  ],
+  "explanation": "The smallest scale starts with an averaged signal instead of the original signal, losing the highest-frequency detail coefficient. Scale count and cropping/rolling alignment also omit or shift the expected detail structure.",
+  "retrieved_locations": [
+    {
+      "file": "pvlib/scaling.py",
+      "function": "wvm"
+    },
+    {
+      "file": "pvlib/scaling.py",
+      "function": "_compute_wavelet"
+    },
+    {
+      "file": "pvlib/scaling.py",
+      "function": "wvm.fn"
+    },
+    {
+      "file": "pvlib/_deprecation.py",
+      "function": "deprecated.deprecate"
+    },
+    {
+      "file": "pvlib/_deprecation.py",
+      "function": "deprecated"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

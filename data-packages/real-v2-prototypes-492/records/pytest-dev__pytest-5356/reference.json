@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-5356",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/mark/structures.py",
+      "function": "ParameterSet._parse_parametrize_args"
+    }
+  ],
+  "explanation": "The shared argument-name parser eagerly iterates argvalues to construct ParameterSets. Fixture discovery invokes it while collecting parameter names, consuming a single-use generator before actual parametrization invokes it again. The exhausted iterator then looks like an empty parameter set, so the generated test is skipped instead of executing its three values. The repair separates name/force_tuple parsing from value materialization and consumes values only during actual parametrization.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitem"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.makeconftest"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.inline_runsource"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitems"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.runpytest_subprocess"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

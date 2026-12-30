@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/backend/main.py\", line 39\nE           print(f\"DEBUG: Received search request - Title: {title}, Genre: {genre}\", flush=True)\nE                ^\nE       SyntaxError: invalid syntax\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "backend/main.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 50,
+      "score": 1101.792843,
+      "text": "backend/main.py::<module> lines 1-50\n\n[... source lines omitted ...]\n\n\n# Allow CORS for frontend\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"*\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n# Initialize Query Engine\n# Adjust path if running from root or backend folder. Assuming running from root.\nRDF_PATH = os.path.join(os.path.dirname(__file__), \"../data/wiki_db_cleaned.ttl\")\nengine = QueryEngine(RDF_PATH)\n\n@app.get(\"/\")\ndef read_root():\n    return {\"message\": \"Movie Explorer API is running\"}\n\n@app.get(\"/options\")\ndef get_filter_options():\n    return engine.get_options()\n\n@app.get(\"/search\")\ndef search_movies(\n    title: Optional[str] = None,\n    genre: Optional[str] = None,\n    actor: Optional[str] = None,\n    director: Optional[str] = None,\n    year_start: Optional[int] = None,\n    year_end: Optional[int] = None,\n    print(f\"DEBUG: Received search request - Title: {title}, Genre: {genre}\", flush=True)\n    limit: int = 50\n):\n    return engine.search_movies(\n        title=title,\n        genre=genre,\n        actor=actor,\n        director=director,\n        year_start=year_start,\n        year_end=year_end,\n        limit=limit\n    )",
+      "truncated": true
+    },
+    {
+      "file": "merge_csv_files.py",
+      "function": "main",
+      "start_line": 15,
+      "end_line": 41,
+      "score": 30.857143,
+      "text": "merge_csv_files.py::main lines 15-41\ndef main():\n    input_path = Path(INPUT_DIR)\n\n    if not input_path.exists():\n        raise FileNotFoundError(f\"Folder not found: {INPUT_DIR}\")\n\n    csv_files = sorted(input_path.glob(\"*.csv\"))\n\n    if not csv_files:\n        raise ValueError(\"No CSV files found in the folder\")\n\n    print(f\"Found {len(csv_files)} CSV files\")\n\n    dfs = []\n    for csv_file in csv_files:\n        genre = re.match(r\"^wiki_(.+)_5y\\.csv$\", csv_file.name).group(1)\n        print(f\"Reading {csv_file.name}\")\n        df = pd.read_csv(csv_file)\n        df[\"genre\"] = genre\n        dfs.append(df)\n\n    merged_df = pd.concat(dfs, ignore_index=True)\n\n    print(f\"Total rows after merge: {len(merged_df)}\")\n\n    merged_df.to_csv(OUTPUT_CSV, index=False)\n    print(f\"Saved merged CSV to: {OUTPUT_CSV}\")",
+      "truncated": false
+    },
+    {
+      "file": "wikidata_to_dbpedia_movies.py",
+      "function": "main.normalize_qid",
+      "start_line": 155,
+      "end_line": 158,
+      "score": 30.632456,
+      "text": "wikidata_to_dbpedia_movies.py::main.normalize_qid lines 155-158\n    def normalize_qid(value):\n        if isinstance(value, str) and value.startswith(\"http\"):\n            return value.rsplit(\"/\", 1)[-1]\n        return value",
+      "truncated": false
+    },
+    {
+      "file": "wikidata_to_dbpedia_movies.py",
+      "function": "main",
+      "start_line": 148,
+      "end_line": 197,
+      "score": 30.488678,
+      "text": "wikidata_to_dbpedia_movies.py::main lines 148-197\ndef main():\n    print(\"Loading CSV...\")\n    df = pd.read_csv(INPUT_CSV)\n\n    if \"movie\" not in df.columns:\n        raise ValueError(\"Input CSV must contain a 'movie' column\")\n\n    def normalize_qid(value):\n        if isinstance(value, str) and value.startswith(\"http\"):\n            return value.rsplit(\"/\", 1)[-1]\n        return value\n\n    df[\"qid\"] = df[\"movie\"].apply(normalize_qid)\n\n    qids = df[\"qid\"].dropna().unique().tolist()\n    print(f\"Found {len(qids)} QIDs\")\n\n    print(\"Querying Wikidata for DBpedia URIs...\")\n    qid_to_dbpedia = get_dbpedia_uris(qids)\n\n    df[\"dbpedia_uri\"] = df[\"qid\"].map(qid_to_dbpedia)\n\n    time.sleep(1)\n\n    dbpedia_uris = df[\"dbpedia_uri\"].dropna().unique().tolist()\n    print(f\"Found {len(dbpedia_uris)} DBpedia URIs\")\n\n    print(\"Querying DBpedia for movie data...\")\n    movie_data = get_movie_data(dbpedia_uris)\n\n    df[\"title_dbpedia\"] = df[\"dbpedia_uri\"].map(\n        lambda x: movie_data.get(x, {}).get(\"title_dbpedia\")\n    )\n    df[\"year_dbpedia\"] = df[\"dbpedia_uri\"].map(\n        lambda x: movie_data.get(x, {}).get(\"year_dbpedia\")\n    )\n    df[\"runtime_dbpedia\"] = df[\"dbpedia_uri\"].map(\n        lambda x: movie_data.get(x, {}).get(\"runtime\")\n    )\n    df[\"directors_dbpedia\"] = df[\"dbpedia_uri\"].map(\n        lambda x: movie_data.get(x, {}).get(\"directors\")\n    )\n    df[\"actors_dbpedia\"] = df[\"dbpedia_uri\"].map(\n        lambda x: movie_data.get(x, {}).get(\"actors\")\n    )\n\n    df = df.drop(columns=[\"dbpedia_uri\"])\n\n    df.to_csv(OUTPUT_CSV, index=False)\n    print(f\"Done, Output saved to: {OUTPUT_CSV}\")",
+      "truncated": false
+    },
+    {
+      "file": "merge_csv_files.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 44,
+      "score": 0.774597,
+      "text": "merge_csv_files.py::<module> lines 1-44\nimport re\n\nimport pandas as pd\nfrom pathlib import Path\n\n# =========================\n# Config\n# =========================\nINPUT_DIR = \"./data/wiki_5y\"\nOUTPUT_CSV = \"./data/wiki_5y/merged_2.csv\"\n\n# =========================\n# Main\n# =========================\ndef main():\n    input_path = Path(INPUT_DIR)\n\n    if not input_path.exists():\n        raise FileNotFoundError(f\"Folder not found: {INPUT_DIR}\")\n\n    csv_files = sorted(input_path.glob(\"*.csv\"))\n\n    if not csv_files:\n        raise ValueError(\"No CSV files found in the folder\")\n\n    print(f\"Found {len(csv_files)} CSV files\")\n\n    dfs = []\n    for csv_file in csv_files:\n        genre = re.match(r\"^wiki_(.+)_5y\\.csv$\", csv_file.name).group(1)\n        print(f\"Reading {csv_file.name}\")\n        df = pd.read_csv(csv_file)\n        df[\"genre\"] = genre\n        dfs.append(df)\n\n    merged_df = pd.concat(dfs, ignore_index=True)\n\n    print(f\"Total rows after merge: {len(merged_df)}\")\n\n    merged_df.to_csv(OUTPUT_CSV, index=False)\n    print(f\"Saved merged CSV to: {OUTPUT_CSV}\")\n\nif __name__ == \"__main__\":\n    main()",
+      "truncated": false
+    }
+  ]
+}

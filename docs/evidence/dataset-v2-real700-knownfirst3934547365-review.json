@@ -1,0 +1,38 @@
+{
+  "scope": "Original source/patch and saved local compilation evidence",
+  "records": [
+    {
+      "source_case_id": "aidev-3934547365",
+      "role": "validation",
+      "run_id": "reproduce-20261221T215230523523Z",
+      "manifest_sha256": "a2806b523e5c1f2cd0048d8d9414015f4dba836ce335461f69226364b04a7c56",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "backend/app/api/v1/zzp_time.py",
+            "function": "invoice_week"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "backend/app/api/v1/zzp_time.py",
+            "function": "invoice_week"
+          }
+        ],
+        "mechanism": "The invoice_week SQL-query expression closes execute/where before order_by and then includes another closing parenthesis at282 with no matching open delimiter. The original repair removes the extra delimiter while restructuring the surrounding invoice block.",
+        "evidence_reason": "Read full original source diff and unchanged invoice_week header at250, plus the original query at269-282. Saved Python3.11 compiler reports SyntaxError:unmatched closing parenthesis at282; the identical harness passes fixed. The cause is the production expression, not the owned test.",
+        "limitations": "Compilation-only evidence, no database/API/invoice behavior or historical CI claim. Repair also changes field names, row locking, rate fallback and invoice construction; none of those behavior changes are validated by this harness. No source-supplied F2P/P2P. Keep repair/assessment outside diagnosis input. No automatic leakage inference from comments. Human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Silver recommendation only; human/gold/training pending"
+}

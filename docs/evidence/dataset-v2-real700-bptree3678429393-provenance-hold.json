@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-12-28T06:00:43.6930272+07:00",
+  "source_case_id": "aidev-3678429393",
+  "role": "validation",
+  "base": "e1078588e75fa95efcb0d12a4d048e0e0700381d",
+  "head": "a7c4db517db0326248eb760b6244583fa2c88a68",
+  "screened_files": [
+    "requirements.txt",
+    "setup.py"
+  ],
+  "actual_git_changed_files": [
+    "setup.py"
+  ],
+  "original_pr": {
+    "path": ".cache/dataset-v2-screen/real700-config-unhinted-third40/3678429393/pr.json",
+    "sha256": "19124c087586ca2e0756430287471fec23a683f1962da32525fcb275dce42d66"
+  },
+  "original_files": {
+    "path": ".cache/dataset-v2-screen/real700-config-unhinted-third40/3678429393/files.json",
+    "sha256": "0cd6f12176b5f3430074a6c25d3ebae552c837957cbdcb1695a1f1b59eedaab2"
+  },
+  "disposition": "hold_original_delta_mismatch_before_source_trial",
+  "assessment": "Screen lists requirements.txt and setup.py, but exact original pinned base-to-head Git delta only changes setup.py. The requirements whitespace hypothesis is not established by these revisions. Do not drop mismatched provenance, substitute commits or reconstruct an unprovided missing regression.",
+  "source_executions": 0,
+  "model_calls": 0,
+  "gold": "pending",
+  "training_eligibility": "pending"
+}

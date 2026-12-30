@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\ndjango: version: 4.2, settings: test_sqlite (from env)\nrootdir: /source/base\ncollecting ... collected 10 items\n\n../source/base/tests/template_tests/filter_tests/test_floatformat.py::FloatformatTests::test_floatformat01 PASSED [ 10%]\n../source/base/tests/template_tests/filter_tests/test_floatformat.py::FloatformatTests::test_floatformat02 PASSED [ 20%]\n../source/base/tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_float_dunder_method PASSED [ 30%]\n../source/base/tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_force_grouping PASSED [ 40%]\n../source/base/tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_infinity PASSED [ 50%]\n../source/base/tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_inputs FAILED [ 60%]\n../source/base/tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_low_decimal_precision PASSED [ 70%]\n../source/base/tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_negative_zero_values PASSED [ 80%]\n../source/base/tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_unlocalize PASSED [ 90%]\n../source/base/tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_zero_values PASSED [100%]\n\n=================================== FAILURES ===================================\n__________________________ FunctionTests.test_inputs ___________________________\n\nself = <template_tests.filter_tests.test_floatformat.FunctionTests testMethod=test_inputs>\n\n    def test_inputs(self):\n        self.assertEqual(floatformat(7.7), \"7.7\")\n        self.assertEqual(floatformat(7.0), \"7\")\n        self.assertEqual(floatformat(0.7), \"0.7\")\n        self.assertEqual(floatformat(-0.7), \"-0.7\")\n        self.assertEqual(floatformat(0.07), \"0.1\")\n        self.assertEqual(floatformat(-0.07), \"-0.1\")\n        self.assertEqual(floatformat(0.007), \"0.0\")\n        self.assertEqual(floatformat(0.0), \"0\")\n        self.assertEqual(floatformat(7.7, 0), \"8\")\n        self.assertEqual(floatformat(7.7, 3), \"7.700\")\n        self.assertEqual(floatformat(6.000000, 3), \"6.000\")\n        self.assertEqual(floatformat(6.200000, 3), \"6.200\")\n        self.assertEqual(floatformat(6.200000, -3), \"6.200\")\n        self.assertEqual(floatformat(13.1031, -3), \"13.103\")\n        self.assertEqual(floatformat(11.1197, -2), \"11.12\")\n        self.assertEqual(floatformat(11.0000, -2), \"11\")\n        self.assertEqual(floatformat(11.000001, -2), \"11.00\")\n        self.assertEqual(floatformat(8.2798, 3), \"8.280\")\n        self.assertEqual(floatformat(5555.555, 2), \"5555.56\")\n        self.assertEqual(floatformat(001.3000, 2), \"1.30\")\n        self.assertEqual(floatformat(0.12345, 2), \"0.12\")\n        self.assertEqual(floatformat(Decimal(\"555.555\"), 2), \"555.56\")\n        self.assertEqual(floatformat(Decimal(\"09.000\")), \"9\")\n>       self.assertEqual(\n            floatformat(Decimal(\"123456.123456789012345678901\"), 21),\n            \"123456.123456789012345678901\",\n        )\nE       AssertionError: '123456.123456789000000000000' != '123456.123456789012345678901'\n\n/source/base/tests/template_tests/filter_tests/test_floatformat.py:59: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/template_tests/filter_tests/test_floatformat.py::FunctionTests::test_inputs\n========================= 1 failed, 9 passed in 0.22s ==========================\n",
+  "code": [
+    {
+      "file": "django/contrib/gis/gdal/srs.py",
+      "function": "SpatialReference.xml",
+      "start_line": 340,
+      "end_line": 342,
+      "score": 30.707107,
+      "text": "django/contrib/gis/gdal/srs.py::SpatialReference.xml lines 340-342\n    def xml(self, dialect=\"\"):\n        \"Return the XML representation of this Spatial Reference.\"\n        return capi.to_xml(self.ptr, byref(c_char_p()), force_bytes(dialect))",
+      "truncated": false
+    },
+    {
+      "file": "django/contrib/admin/templatetags/admin_list.py",
+      "function": "results",
+      "start_line": 306,
+      "end_line": 312,
+      "score": 30.534522,
+      "text": "django/contrib/admin/templatetags/admin_list.py::results lines 306-312\ndef results(cl):\n    if cl.formset:\n        for res, form in zip(cl.result_list, cl.formset.forms):\n            yield ResultList(form, items_for_result(cl, res, form))\n    else:\n        for res in cl.result_list:\n            yield ResultList(None, items_for_result(cl, res, None))",
+      "truncated": false
+    },
+    {
+      "file": "django/template/defaultfilters.py",
+      "function": "floatformat",
+      "start_line": 96,
+      "end_line": 206,
+      "score": 30.283473,
+      "text": "django/template/defaultfilters.py::floatformat lines 96-206\ndef floatformat(text, arg=-1):\n    \"\"\"\n    Display a float to a specified number of decimal places.\n\n    If called without an argument, display the floating point number with one\n    decimal place -- but only if there's a decimal place to be displayed:\n\n    * num1 = 34.23234\n    * num2 = 34.00000\n    * num3 = 34.26000\n    * {{ num1|floatformat }} displays \"34.2\"\n    * {{ num2|floatformat }} displays \"34\"\n    * {{ num3|floatformat }} displays \"34.3\"\n\n    If arg is positive, always display exactly arg number of decimal places:\n\n    * {{ num1|floatformat:3 }} displays \"34.232\"\n    * {{ num2|floatformat:3 }} displays \"34.000\"\n    * {{ num3|floatformat:3 }} displays \"34.260\"\n\n    If arg is negative, display arg number of decimal places -- but only if\n    there are places to be displayed:\n\n    * {{ num1|floatformat:\"-3\" }} displays \"34.232\"\n    * {{\n[... source lines omitted ...]\nprecision high enough to avoid an exception (#15789).\n    tupl = d.as_tuple()\n    units = len(tupl[1])\n    units += -tupl[2] if m else tupl[2]\n    prec = abs(p) + units + 1\n\n    # Avoid conversion to scientific notation by accessing `sign`, `digits`,\n    # and `exponent` from Decimal.as_tuple() directly.\n    rounded_d = d.quantize(exp, ROUND_HALF_UP, Context(prec=prec))\n    sign, digits, exponent = rounded_d.as_tuple()\n    digits = [str(digit) for digit in reversed(digits)]\n    while len(digits) <= abs(exponent):\n        digits.append(\"0\")\n    digits.insert(-exponent, \".\")\n    if sign and rounded_d:\n        digits.append(\"-\")\n    number = \"\".join(reversed(digits))\n    return mark_safe(\n        formats.number_format(\n            number,\n            abs(p),\n            use_l10n=use_l10n,\n            force_grouping=force_grouping,\n        )\n    )",
+      "truncated": true
+    },
+    {
+      "file": "django/core/files/base.py",
+      "function": "File.close",
+      "start_line": 117,
+      "end_line": 118,
+      "score": 1.5,
+      "text": "django/core/files/base.py::File.close lines 117-118\n    def close(self):\n        self.file.close()",
+      "truncated": false
+    },
+    {
+      "file": "django/contrib/gis/gdal/raster/band.py",
+      "function": "BandList.__init__",
+      "start_line": 258,
+      "end_line": 260,
+      "score": 1.341641,
+      "text": "django/contrib/gis/gdal/raster/band.py::BandList.__init__ lines 258-260\n    def __init__(self, source):\n        self.source = source\n        super().__init__()",
+      "truncated": false
+    }
+  ]
+}

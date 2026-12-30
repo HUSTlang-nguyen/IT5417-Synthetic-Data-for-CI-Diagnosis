@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/src/knowledge_base/git_ops.py\", line 181\nE           def add_commit_push(\nE       SyntaxError: expected 'except' or 'finally' block\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "src/knowledge_base/git_ops.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 202,
+      "score": 1100.713746,
+      "text": "src/knowledge_base/git_ops.py::<module> lines 1-202\n\n[... source lines omitted ...]\nupstream\", remote, f\"{local_ref}:{target_branch}\")\n\n                logger.info(f\"Pushed to {remote}/{target_branch}\")\n                return True\n            except GitCommandError as gce:  # type: ignore[misc]\n                logger.error(f\"Failed to push (git): {gce}\")\n                return False\n            except Exception as e:\n                logger.error(\n                    f\"Failed to push: {type(e).__name__}: {e}. \"\n                    f\"Tried pushing {local_ref} -> {remote}/{target_branch}.\"\n                )\n                return False\n\n    def add_commit_push(\n        self, file_path: str, message: str, remote: str = \"origin\", branch: str = \"main\"\n    ) -> bool:\n        \"\"\"\n        Add, commit and push in one operation\n\n        Args:\n            file_path: Path to file to add\n            message: Commit message\n            remote: Remote name\n            branch: Branch name\n\n        Returns:\n            True if all operations successful, False otherwise\n        \"\"\"\n        if not self.add(file_path):\n            return False\n\n        if not self.commit(message):\n            return Fa",
+      "truncated": true
+    },
+    {
+      "file": "verify_structure.py",
+      "function": "check_file",
+      "start_line": 12,
+      "end_line": 17,
+      "score": 1.38675,
+      "text": "verify_structure.py::check_file lines 12-17\ndef check_file(path: str) -> bool:\n    \"\"\"Check if file exists\"\"\"\n    exists = Path(path).exists()\n    status = \"✓\" if exists else \"✗\"\n    print(f\"  {status} {path}\")\n    return exists",
+      "truncated": false
+    },
+    {
+      "file": "src/bot/bot_port.py",
+      "function": "BotPort.get_file",
+      "start_line": 230,
+      "end_line": 240,
+      "score": 1.178511,
+      "text": "src/bot/bot_port.py::BotPort.get_file lines 230-240\n    async def get_file(self, file_id: str):\n        \"\"\"\n        Get file info by file ID\n\n        Args:\n            file_id: File identifier\n\n        Returns:\n            File object with path information\n        \"\"\"\n        pass",
+      "truncated": false
+    },
+    {
+      "file": "src/knowledge_base/manager.py",
+      "function": "KnowledgeBaseManager.__init__",
+      "start_line": 19,
+      "end_line": 21,
+      "score": 1.133893,
+      "text": "src/knowledge_base/manager.py::KnowledgeBaseManager.__init__ lines 19-21\n    def __init__(self, kb_path: str):\n        self.kb_path = Path(kb_path)\n        self._ensure_structure()",
+      "truncated": false
+    },
+    {
+      "file": "src/bot/bot_port.py",
+      "function": "BotPort.download_file",
+      "start_line": 217,
+      "end_line": 227,
+      "score": 1.118034,
+      "text": "src/bot/bot_port.py::BotPort.download_file lines 217-227\n    async def download_file(self, file_path: str) -> bytes:\n        \"\"\"\n        Download a file by its file path\n\n        Args:\n            file_path: File path from the transport service\n\n        Returns:\n            File content as bytes\n        \"\"\"\n        pass",
+      "truncated": false
+    }
+  ]
+}

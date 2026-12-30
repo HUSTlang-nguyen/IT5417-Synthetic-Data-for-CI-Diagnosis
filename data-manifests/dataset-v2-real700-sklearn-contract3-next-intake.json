@@ -1,0 +1,13 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-22T18:04:00+07:00",
+  "repositories": ["scikit-learn/scikit-learn"],
+  "candidate_ids": ["scikit-learn__scikit-learn-26242", "scikit-learn__scikit-learn-25500", "scikit-learn__scikit-learn-25744"],
+  "fault_hypotheses": {
+    "scikit-learn__scikit-learn-26242": "Deprecated base_estimator=None should retain the default estimator with a FutureWarning, but AdaBoost parameter constraints reject None and the ensemble helper omits that warning. Original immutable test exercises classifier and regressor; both product-file changes remain in provenance.",
+    "scikit-learn__scikit-learn-25500": "IsotonicRegression.predict delegates to a transform method wrapped by pandas-output configuration, violating predict's ndarray return contract. Repair separates the unwrapped implementation; original regression checks transform remains a DataFrame while predict is ndarray. This is a prediction API type check on tiny upstream fixtures, not training the project diagnoser.",
+    "scikit-learn__scikit-learn-25744": "Decision-tree integer min_samples_split=1 is accidentally accepted through a numbers.Real interval intended for floating fractions. Original tree and Interval regressions distinguish 1 from 1.0; keep both original product and test files."
+  },
+  "selection_basis": "Complete original product/test patches read and pre-existing return-type/integer/deprecation contracts identified. Same-repository/version1.3 native strict environment; subject code must build from each original revision, not a released scikit-learn wheel. Sparse-input19664 and output-feature/deprecation tasks are not automatically treated as established faults merely because their new tests would fail before the repair.",
+  "qualification": "At most3fresh test-role profiles using original supplied controls; fresh hashes/images/runtime gates still required. No change to dataset roles, frozen V5, fault labels or approval. No test/model evaluation, source replay, services, GPU, cleanup or model calls."
+}

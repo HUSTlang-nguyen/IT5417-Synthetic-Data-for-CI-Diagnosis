@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-6394",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DataArrayGroupByBase._combine"
+    }
+  ],
+  "explanation": "When a DataArray groupby mapping returns a Dataset, _combine forwards the obsolete coords keyword into Dataset._overwrite_indexes, which accepts the index variables as variables. Passing those variables as the second positional argument satisfies the Dataset signature.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DataArrayGroupByBase._combine"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DataArrayGroupByBase.map"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DatasetGroupByBase._combine"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "GroupBy._infer_concat_args"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DataArrayGroupByBase._concat_shortcut"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

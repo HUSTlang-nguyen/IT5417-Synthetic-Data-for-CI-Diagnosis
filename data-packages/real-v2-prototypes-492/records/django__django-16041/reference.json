@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-16041",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "django/forms/formsets.py",
+      "function": "BaseFormSet.empty_form"
+    }
+  ],
+  "explanation": "BaseFormSet.empty_form passes empty_permitted=True explicitly while expanding user form kwargs that may already contain empty_permitted. Python rejects the duplicate keyword before constructing the form. The repair combines kwargs into one dictionary, with the fixed empty-form settings overriding user values, and invokes the form once.",
+  "retrieved_locations": [
+    {
+      "file": "django/forms/formsets.py",
+      "function": "BaseFormSet.empty_form"
+    },
+    {
+      "file": "django/forms/formsets.py",
+      "function": "BaseFormSet.get_form_kwargs"
+    },
+    {
+      "file": "django/forms/formsets.py",
+      "function": "BaseFormSet.add_prefix"
+    },
+    {
+      "file": "django/forms/formsets.py",
+      "function": "BaseFormSet.forms"
+    },
+    {
+      "file": "django/forms/formsets.py",
+      "function": "BaseFormSet._construct_form"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

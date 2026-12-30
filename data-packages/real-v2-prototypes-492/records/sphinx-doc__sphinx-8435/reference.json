@@ -1,0 +1,39 @@
+{
+  "sample_id": "sphinx-doc__sphinx-8435",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "DataDocumenter.add_directive_header"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "AttributeDocumenter.add_directive_header"
+    }
+  ],
+  "explanation": "Variable and attribute annotation rendering calls get_type_hints without the configured autodoc_type_aliases namespace. The alias is evaluated to int rather than preserved as myint, unlike the configured function path.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.init"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "accesskey"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render_string"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

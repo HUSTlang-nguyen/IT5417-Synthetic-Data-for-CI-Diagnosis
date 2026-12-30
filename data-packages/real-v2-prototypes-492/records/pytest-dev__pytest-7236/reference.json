@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-7236",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/unittest.py",
+      "function": "TestCaseFunction.runtest"
+    }
+  ],
+  "explanation": "With usepdb enabled, runtest unconditionally saves the unittest tearDown method for explicit later execution, even when the bound test has an original unittest.skip marker. This bypasses unittest normal skip lifecycle and calls teardown for a test whose setup/body never ran. The original repair guards deferral with not _is_skipped(self.obj).",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "pytest_configure"
+    },
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "_NodeReporter.append"
+    },
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "record_testsuite_property"
+    },
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "_warn_incompatibility_with_xunit2"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

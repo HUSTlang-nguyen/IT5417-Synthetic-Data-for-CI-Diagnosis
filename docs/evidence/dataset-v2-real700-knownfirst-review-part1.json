@@ -1,0 +1,116 @@
+{
+  "scope": "Three assessed original AIDev syntax faults from terminal local compilation evidence, no source replay",
+  "records": [
+    {
+      "source_case_id": "aidev-3134576870",
+      "role": "train",
+      "run_id": "reproduce-20261221T214418645482Z",
+      "manifest_sha256": "ca66c0c9e0f353706e3b4f6b21a394d1e30bee6c6ade074c0932b02a689e8e15",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "app/main.py",
+            "function": "main.show_main_ui"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "app/main.py",
+            "function": "main.show_main_ui"
+          }
+        ],
+        "mechanism": "The nested show_main_ui function ends a nonlocal declaration with a trailing comma without parentheses or explicit continuation. Python rejects the declaration at line279. The original one-character repair removes that comma; the following nonlocal statement remains independent.",
+        "evidence_reason": "Read original full repair and base function headers: main at86, unchanged nested show_main_ui header at278. Saved owned Python3.11 compilation reports SyntaxError:invalid syntax at app/main.py:279, then the same immutable harness passes the fixed revision. Both isolated runs completed and containers were removed.",
+        "limitations": "Local syntax compilation only: no imports, NiceGUI UI, printing/login/device operations, application regression or historical CI reproduction. No supplied F2P/P2P. Compiler line is the detection site within the causal production function; reference patch/assessment are separate from diagnostic input. Natural comments are not automatic answer leakage. Raw V5 retrieval visibility remains to be measured after export; do not change retriever or input. Human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "aidev-3247728001",
+      "role": "validation",
+      "run_id": "reproduce-20261221T214544184026Z",
+      "manifest_sha256": "b4f65085245909ffb0ec50483bdb5a385e5509ac7e647c81aeead2d35d01e355",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "payroll_indonesia/config/gl_account_mapper.py",
+            "function": "map_gl_account"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "payroll_indonesia/config/gl_account_mapper.py",
+            "function": "map_gl_account"
+          }
+        ],
+        "mechanism": "Inside map_gl_account, company_abbr is dedented out of the mapping block at line58, while formatted_account_name abruptly returns to a deeper indentation at59 without an opening compound statement. The original repair consistently indents account lookup, creation and return within the intended mapping block.",
+        "evidence_reason": "Original full patch and base source show unchanged map_gl_account header at39. Saved Python3.11 compiler fails at59 with IndentationError:unexpected indent; the identical local harness passes fixed. Both isolated executions are complete, not timed out, with containers removed.",
+        "limitations": "Local syntax compilation only; no Frappe/database/payroll execution or proof of accounting behavior, external services, historical CI or supplied upstream F2P/P2P. The patch adjusts a wider block; only removal of the parser failure is proven. Detection is the compiler at the malformed production block, not the owned test function. Repair/assessment remain references outside input. Comment leakage depends on actual diagnostic input; no automatic rejection based on keywords. Human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "aidev-3750569004",
+      "role": "train",
+      "run_id": "reproduce-20261221T214706336628Z",
+      "manifest_sha256": "6869394e4d0f75f6fc0a16bc0710069054a5ab29ddb482161086636e744e1a2c",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/app/ui/tabs/dashboard_tab.py",
+            "function": "DashboardTab.__init__"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "src/app/ui/tabs/dashboard_tab.py",
+            "function": "DashboardTab.__init__"
+          }
+        ],
+        "mechanism": "The stylesheet f-string at line137 ends its CSS block with one literal closing brace. An f-string requires a literal brace to be doubled; the original repair changes that closing character to }} while retaining the color interpolation.",
+        "evidence_reason": "Read original full patch, base class/header and lines128-139. DashboardTab.__init__ header at72 precedes unchanged prefix. Saved base compiler reports f-string:single closing brace is not allowed at139 (the enclosing call end); same Python3.11 harness passes fixed. The malformed string at137 is the cause, not the owned compilation test.",
+        "limitations": "Local compilation only; no Qt imports/window/UI behavior or historical CI claim. No source-supplied F2P/P2P. Compiler reports enclosing call end rather than exact character; reference function remains the constructor. Repair and assessment are separate from diagnosis input; no automatic comment-based leakage decision. No model execution or retrieval changes. Human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "path": "docs/evidence/dataset-v2-real700-knownfirst3134576870-review.json",
+      "sha256": "8f7005e55560126d055774711d4f588090704833a3ff8d788c93e9c4497a8828"
+    },
+    {
+      "path": "docs/evidence/dataset-v2-real700-knownfirst3247728001-review.json",
+      "sha256": "ca08cad4db074e4ea9f17370fa940971ee20928d4dafc386086341ced228088c"
+    },
+    {
+      "path": "docs/evidence/dataset-v2-real700-knownfirst3750569004-review.json",
+      "sha256": "4973def9b7b1f0321969b79a454c77734bc89c76023821e9f55a6e9833cde686"
+    }
+  ],
+  "confirmation": "Technical silver recommendations only. Gold/human/training eligibility remain pending. Publication deferred until source controller and Docker worker are terminal."
+}

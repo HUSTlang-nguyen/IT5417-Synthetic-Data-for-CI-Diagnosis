@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /configuration-harness\ncollecting ... collected 1 item\n\n../configuration-harness/test_pyproject_format.py::test_pyproject_format FAILED [100%]\n\n=================================== FAILURES ===================================\n____________________________ test_pyproject_format _____________________________\n\n    def test_pyproject_format():\n        if (version('pyproject-fmt'), version('toml-fmt-common')) != ('2.20.0', '1.2.0'):\n            pytest.skip('Unexpected formatter environment')\n        from pyproject_fmt import run\n    \n        with TemporaryDirectory(dir='/work') as scratch:\n            path = Path(scratch) / 'pyproject.toml'\n            path.write_bytes(Path(os.environ['CI_CONFIG_SOURCE']).read_bytes())\n            try:\n                status = run(['--check', '--no-print-diff', str(path)])\n            except (OSError, ValueError, SystemExit) as exc:\n                pytest.skip(f'Formatter could not run: {exc}')\n        if status not in (0, 1):\n            pytest.skip(f'Unexpected formatter status: {status}')\n>       assert status == 0, 'Formatter check failed'\nE       AssertionError: Formatter check failed\nE       assert 1 == 0\n\n/configuration-harness/test_pyproject_format.py:23: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../configuration-harness/test_pyproject_format.py::test_pyproject_format\n============================== 1 failed in 0.10s ===============================\n",
+  "code": [
+    {
+      "file": "src/openapi_mock/__init__.py",
+      "function": "_iter_operations",
+      "start_line": 385,
+      "end_line": 395,
+      "score": 1.042572,
+      "text": "src/openapi_mock/__init__.py::_iter_operations lines 385-395\ndef _iter_operations(\n    *,\n    parsed: OpenAPI,\n) -> Iterator[tuple[str, str, Operation]]:\n    \"\"\"Yield (path, method, Operation) from a parsed OpenAPI model.\"\"\"\n    paths = parsed.paths or {}\n    for path, path_item in paths.items():\n        for method in _HTTP_METHODS:\n            operation: Operation | None = getattr(path_item, method, None)\n            if operation is not None:\n                yield path, method, operation",
+      "truncated": false
+    },
+    {
+      "file": "conftest.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 19,
+      "score": 1.014185,
+      "text": "conftest.py::<module> lines 1-19\n\"\"\"Pytest configuration with Sybil for doc testing.\"\"\"\n\nimport pytest\nfrom beartype import beartype\nfrom sybil import Sybil\nfrom sybil.parsers.codeblock import PythonCodeBlockParser\n\n\ndef pytest_collection_modifyitems(items: list[pytest.Item]) -> None:\n    \"\"\"Apply the beartype decorator to all collected test functions.\"\"\"\n    for item in items:\n        if isinstance(item, pytest.Function):\n            item.obj = beartype(obj=item.obj)\n\n\npytest_collect_file = Sybil(\n    parsers=[PythonCodeBlockParser()],\n    pattern=\"*.rst\",\n).pytest()",
+      "truncated": false
+    },
+    {
+      "file": "docs/source/conf.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 101,
+      "score": 0.880705,
+      "text": "docs/source/conf.py::<module> lines 1-101\n\"\"\"Configuration for Sphinx.\"\"\"\n\nimport os\nimport importlib.metadata\nfrom pathlib import Path\n\nfrom packaging.specifiers import SpecifierSet\nfrom packaging.version import Version\nfrom sphinx_pyproject import SphinxConfig\n\n_pyproject_file = Path(__file__).parent.parent.parent / \"pyproject.toml\"\n_pyproject_config = SphinxConfig(\n    pyproject_file=_pyproject_file,\n    config_overrides={\"version\": None},\n)\n\nproject = _pyproject_config.name\nauthor = _pyproject_config.author\n\n# Validate version - reject 0.x (indicates missing git tags), except in CI\n_version_string = importlib.metadata.version(distribution_name=project)\n_version = Version(version=_version_string)\nif _version.release[0] == 0 and not os.environ.get(\"CI\"):\n    msg = (\n        f\"The version is {_version_string}. \"\n  \n[... source lines omitted ...]\nname = \"openapimockdoc\"\n\nintersphinx_mapping = {\n    \"python\": (f\"https://docs.python.org/{minimum_python_version}\", None),\n}\n\nnitpicky = True\n# respx/httpx don't publish intersphinx inventories; ignore refs to their types.\n# See https://github.com/encode/httpx/discussions/3091 and\n# https://github.com/lundberg/respx/issues/305\nnitpick_ignore = [\n    (\"py:class\", \"respx.router.MockRouter\"),\n    (\"py:class\", \"respx.router.Router\"),\n    (\"py:class\", \"responses.RequestsMock\"),\n]\n\nspelling_word_list_filename = \"../../spelling_private_dict.txt\"\n\nrst_prolog = f\"\"\"\n.. |project| replace:: {project}\n.. |release| replace:: {release}\n.. |minimum-python-version| replace:: {minimum_python_version}\n.. |github-owner| replace:: adamtheturtle\n.. |github-repository| replace:: openapi-mock\n\"\"\"",
+      "truncated": true
+    },
+    {
+      "file": "src/openapi_mock/__init__.py",
+      "function": "_parse_spec",
+      "start_line": 147,
+      "end_line": 156,
+      "score": 0.852803,
+      "text": "src/openapi_mock/__init__.py::_parse_spec lines 147-156\ndef _parse_spec(*, spec: dict[str, Any]) -> OpenAPI | None:\n    \"\"\"Parse a raw spec dict into an OpenAPI model.\n\n    Returns None on failure.\n    \"\"\"\n    preprocessed = _preprocess_spec(spec=spec)\n    try:\n        return OpenAPI.model_validate(obj=preprocessed)\n    except ValidationError:\n        return None",
+      "truncated": false
+    },
+    {
+      "file": "src/openapi_mock/__init__.py",
+      "function": "add_openapi_to_responses",
+      "start_line": 461,
+      "end_line": 497,
+      "score": 0.813733,
+      "text": "src/openapi_mock/__init__.py::add_openapi_to_responses lines 461-497\ndef add_openapi_to_responses(\n    *,\n    spec: dict[str, Any],\n    base_url: str,\n    mock: responses.RequestsMock | None = None,\n) -> None:\n    \"\"\"Add mock routes from an OpenAPI spec to the responses library.\n\n    Use with ``@responses.activate`` or the ``responses`` pytest fixture.\n    When using ``with responses.RequestsMock() as rsps``, pass ``mock=rsps``.\n\n    :param spec: OpenAPI 3.0 or 3.1 spec as a dict (from JSON or YAML).\n    :param base_url: Base URL for all routes (e.g. ``https://api.example.com``).\n    :param mock: Optional RequestsMock instance. If given, routes are added to\n        this mock instead of the default. Use when using ``responses.RequestsMock``\n        as a context manager.\n    \"\"\"\n    parsed = _parse_spec(spec=spec)\n    if parsed is None:\n        return\n\n    add_fn = (mock or responses).add\n    components = parsed.components\n\n    for path, method, operation in _iter_operations(parsed=parsed):\n        status_code, json_body = _get_response_body(\n            operation=operation,\n            components=components,\n        )\n        code = int(status_code) if isinstance(status_code, HTTPStatus) else status_code\n        url_pattern = _path_to_url_pattern(base_url=base_url, path=path)\n        add_fn(\n            method=method.upper(),\n            url=re.compile(pattern=f\"^{url_pattern}(?:\\\\?.*)?$\"),\n            json=json_body,\n            status=code,\n        )",
+      "truncated": false
+    }
+  ]
+}

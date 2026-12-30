@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-12-29T19:39:47.5244609+07:00",
+  "report": {
+    "path": "D:\\it5417-v2\\audit-staging\\pr-compare-original-real700-pilot1-v2\\report.json",
+    "sha256": "e633210f804e42141a4db7c9480f67decea240f23abda937d0c86d857745c499"
+  },
+  "records": [
+    {
+      "matches_original_pr_file_list": true,
+      "compare_files": [
+        "library/cli/commands/get_target_data.py"
+      ],
+      "ahead_by": 1,
+      "head_parent_shas": [
+        "aac0203d8e8b77acf4f746fd0a09920c17d4db55"
+      ],
+      "behind_by": 2,
+      "source_case_id": "aidev-3505673394",
+      "head": "b2314b9b7eed032348649e0f3143414d46fa5073",
+      "api_merge_base": "aac0203d8e8b77acf4f746fd0a09920c17d4db55",
+      "original_api_base": "cc923c96cbdf20c40f3d5c8c955b4a2775314565",
+      "response": {
+        "path": "D:\\it5417-v2\\audit-staging\\pr-compare-original-real700-pilot1-v2\\aidev-3505673394-compare.json",
+        "sha256": "24c1bc54ca743a5cd6cb9226406b9b2dba39e16f8dec07d9969eb256dfb3edc3"
+      }
+    },
+    {
+      "matches_original_pr_file_list": true,
+      "compare_files": [
+        "api/main.py"
+      ],
+      "ahead_by": 1,
+      "head_parent_shas": [
+        "1d00c09443a94c5e2cd745d07e3e99c25ca9f802"
+      ],
+      "behind_by": 1,
+      "source_case_id": "aidev-3230401142",
+      "head": "7adfaa20ac844149906cf827970b0ee4ba04bd37",
+      "api_merge_base": "1d00c09443a94c5e2cd745d07e3e99c25ca9f802",
+      "original_api_base": "a3993ddaba35160a853a23aee2d0b79d8f3d4699",
+      "response": {
+        "path": "D:\\it5417-v2\\audit-staging\\pr-compare-original-real700-pilot1-v2\\aidev-3230401142-compare.json",
+        "sha256": "fb1fc1c1c9b94a84545ca70d6200683d9c44508f9e7bbe25c3cee504508277f9"
+      }
+    }
+  ],
+  "documentation": "https://docs.github.com/en/pull-requests/reference/branches",
+  "finding": "Both original API base/head pairs diverged. Exact three-dot comparison file lists match the saved one-file PR lists, while direct tree comparisons include unrelated base-branch changes. This identifies a comparison-policy mismatch, not invalid PRs.",
+  "source_executions": 0,
+  "source_pins_changed": 0,
+  "model_calls": 0,
+  "hold_release": "none",
+  "next": "Implement and verify an explicit original PR merge-base source contract for never-admitted, never-executed source IDs only. Preserve original API base/head/raw metadata and held preparation; reject any existing locked source/profile, unknown or unrelated hold. No fallback base substitution for old experiments.",
+  "qualification": "Read-only actual authenticated API bytes/hash; merge-base source tree has not been fetched or executed, no labels or approval. Initial probe preflight failed before reservation/HTTP due subset screen lacking worklist; corrected full original screen receipts in new spec/operation, prior files retained."
+}

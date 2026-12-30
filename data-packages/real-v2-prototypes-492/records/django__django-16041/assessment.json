@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "BaseFormSet.empty_form",
+      "file": "django/forms/formsets.py"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "BaseFormSet.empty_form passes empty_permitted=True explicitly while expanding user form kwargs that may already contain empty_permitted. Python rejects the duplicate keyword before constructing the form. The repair combines kwargs into one dictionary, with the fixed empty-form settings overriding user values, and invokes the form once.",
+  "evidence_reason": "The original normal/Jinja2 formset regressions both fail on base with multiple values for keyword argument empty_permitted, at django/forms/formsets.py:260. Fixed passes115tests. All2F2P and113P2P references match in both roles after the one declared correction; no test was dropped or rewritten.",
+  "limitations": "Local isolated SQLite/Pytest-Django evidence, not historical CI. Parent remains unconfirmed due35missing-Jinja2 skips and one deprecation-policy control failure. Child adds two pinned dependencies in both roles and preserves original warning-as-error filters; no further correction allowed. Retrieval visibility measured only after unchanged V5 export.",
+  "label_source": "agent_original_source_patch_and_saved_local_test_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T020133563972Z",
+  "evidence_hashes": {
+    "manifest.json": "8fa2b2b15d644b64050e15df041e799524b0c0502d9fd641379227dd61ba5264",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "3fefd849fb24f10334eb1f915f0f2dc7f151ccf60aaa6906fd005e92a0368d51",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "aae96a373dc1e923bf1e70aebefb625a1b8aea7b984169dd65fd7200a695b25e",
+    "historical-fixed.stdout.txt": "f14f7bdbc7cdf8715faf8e6de8ef3668a8c3ecab8ece1fd7b7396d83a0a85bae",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "6b5e99325d9f53901e5e0f4cc15254b2d0e90344f62a186ae328d2877a255d72"
+  }
+}

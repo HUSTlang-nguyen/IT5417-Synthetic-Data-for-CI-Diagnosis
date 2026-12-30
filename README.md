@@ -1,6 +1,8 @@
 # IT5417 — Synthetic Data for CI Diagnosis
 
-Dataset pilot portable: [research-data/v1.1](research-data/README.md),351mẫu silver (~15.23MB), đọc/validate không cần raw runs, model hay Docker. [Goal dữ liệu v2](docs/dataset-v2-plan.md) và [snapshot tiến độ](data-manifests/dataset-v2-status.json) tách riêng; v2 chưa khóa đầy đủ. Checkpoint 12/12: **372 prototype real V5 (291 train / 40 validation / 41 test)**; gold và quyền train còn pending.
+**Goal real v2 đã được bật lại ngày27/12; tiếp tục hàng đợi đã chuẩn bị. Kế hoạch lưu Google Drive/cleanup còn chờ duyệt.**
+
+Dataset pilot portable: [research-data/v1.1](research-data/README.md),351mẫu silver (~15.23MB), đọc/validate không cần raw runs, model hay Docker. [Goal real v2 hiện hành](docs/goal-real700.md) đặt mục tiêu **490 train / 105 validation / 105 test**, v2 chưa khóa đầy đủ. [Checkpoint ngắn](data-manifests/dataset-v2-checkpoint.json) ngày29/12: **488prototype real V5 (345train/80validation/63test)**; chưa tuyển chọn cuối, gold và quyền train còn pending. [Bàn giao hiện hành](data-manifests/dataset-v2-real700-handoff.json) ghi publication đã kiểm hash, các hold về định vị/retrieval và lô thu thập tiếp theo; nhãn chuẩn/quyền train vẫn pending. [Hold tuyển chọn](data-manifests/dataset-v2-selection-holds.json) ghi riêng prototype cần rà phạm vi tên hàm; retrieval miss không tự là tiêu chí loại. [Snapshot lịch sử chi tiết](data-manifests/dataset-v2-status.json) giữ các mốc trước; trường `live_collection` tự đồng bộ từ checkpoint hiện hành.
 
 Chạy và theo dõi thu thập real v2 trong PowerShell bằng `scripts/collect.ps1`. Xem [các lệnh thu thập nền v2](docs/demo-runbook.md#thu-thập-real-v2-trong-phiên-windows).
 
@@ -111,3 +113,6 @@ Raw artifacts/patches/cache không đi theo clone; đọc [runbook](docs/demo-ru
 [Đợt 02](docs/development-summary.md#expansion-02): sàng lọc thêm 20 nguồn, thử 8 case mới và 2 profile hiệu chỉnh; 15 lượt 7B, 11 đạt runner/11 candidate khác byte ở astroid, pvlib và FastAPI. Một candidate gây lỗi cú pháp vi phạm prompt v3; người dùng đã đồng ý loại khỏi subset v3 valid-Python và giữ các mẫu nhân tạo cho phân tích development, chưa đưa vào train. [Xác nhận review](docs/data-review.md#xac-nhan-expansion-01-02) ghi phạm vi riêng khỏi gold/training.
 
 Cộng hai đợt: **40 nguồn sàng lọc, 17 case nguồn đã thử/10 repo, 36 lượt sinh, 17 lượt đạt runner/14 candidate khác byte**. Những số này chưa phải gold/training approval. [cases/README](cases/README.md) phân biệt source case với profile; [grouping snapshot](data-manifests/development-groups-v1.json) giữ development, chưa tạo split cuối.
+
+
+Chuyển máy: [hướng dẫn và giới hạn phục hồi](docs/machine-handoff.md). Snapshot492prototypeV5 trước tuyển chọn cuối: [data-packages/real-v2-prototypes-492](data-packages/real-v2-prototypes-492/).

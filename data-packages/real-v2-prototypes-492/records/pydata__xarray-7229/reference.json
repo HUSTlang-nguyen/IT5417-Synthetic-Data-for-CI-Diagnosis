@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-7229",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/computation.py",
+      "function": "where"
+    }
+  ],
+  "explanation": "With keep_attrs=True, where supplies the top-level attributes of x as a single merge callback, so the coordinate receives x's top-level value instead of its own attributes. The repair copies metadata from x separately for the result, variables and coordinates.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/coding/cftime_offsets.py",
+      "function": "date_range"
+    },
+    {
+      "file": "xarray/coding/cftime_offsets.py",
+      "function": "date_range_like"
+    },
+    {
+      "file": "xarray/coding/cftime_offsets.py",
+      "function": "cftime_range"
+    },
+    {
+      "file": "xarray/coding/cftime_offsets.py",
+      "function": "BaseCFTimeOffset.__ne__"
+    },
+    {
+      "file": "xarray/coding/cftime_offsets.py",
+      "function": "BaseCFTimeOffset.__eq__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

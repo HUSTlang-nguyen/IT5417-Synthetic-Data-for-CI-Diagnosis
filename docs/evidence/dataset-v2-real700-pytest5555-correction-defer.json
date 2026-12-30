@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-12-22T07:28:41.7636831+07:00",
+  "source_case_id": "pytest-dev__pytest-5555",
+  "run_id": "reproduce-20261222T002533542375Z",
+  "manifest_sha256": "88ba8899f147d98462fcb22f4c007dded5f068f12f3cb26f9b403bb0d818615d",
+  "strict": false,
+  "disposition": "defer_environment_unconfirmed_no_more_attempts",
+  "observed": "Base1fail7pass: strict XPASS does not stop stepwise session. Fixed1fail7pass: original regression gets past the stop expectation, then py.error.ENOENT removing nonexistent temporary __pycache__ directory. Whole fixed gate failed, no export.",
+  "evidence": {
+    "fixed_log": "runs/reproduce-20261222T002533542375Z/historical-fixed.stdout.txt",
+    "base_log_sha256": "332a4aa65a277c63f15a3487ec9fc748862da13dc58be6a197a0130ec843db7e",
+    "upstream_test": "testing/test_stepwise.py:210 removes __pycache__ after rewriting a temporary test",
+    "fixed_log_sha256": "5b1bc743efa45a77e15463d6dc92b79e41a129918e7b70e282d1e3def84309c7",
+    "runner_sha256": "a8df3ff92ee1556f9fa0cf56014bb18c4273014f294ddeb7e848975974ef70dd",
+    "runner_policy": "Image ENV PYTHONDONTWRITEBYTECODE=1",
+    "base_log": "runs/reproduce-20261222T002533542375Z/historical-base.stdout.txt",
+    "runner": "ci_demo/multicase.py:570"
+  },
+  "corrections_used": 1,
+  "maximum_corrections": 1,
+  "next": "No third attempt, no test patch edit, cache fabrication or weakening of fixed-pass gate. Keep failed raw evidence and costs; related5559 remains deferred.",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

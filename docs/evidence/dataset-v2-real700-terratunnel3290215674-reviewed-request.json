@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-30T14:26:22+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-terratunnel3290215674-execution-review.json",
+    "sha256": "60ef6c39ab4a26682fa7b12177fac0ca63b3f2a18d1af88c82db4b5033384645"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3290215674",
+      "run_id": "reproduce-20261229T171559988780Z",
+      "role": "test",
+      "manifest_sha256": "f5aab765ac45586def944c19b5596efc5c7372abad3b35e8149a27a857e1cf22",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "terratunnel/client/app.py",
+            "function": "TunnelClient.listen"
+          }
+        ],
+        "mechanism": "In TunnelClient.listen the task assignment at base line548 has24leading spaces after a plain20space request_id assignment, without any preceding colon that opens a new suite. Python rejects this unexpected indentation before executing the module. The original repair removes four spaces from that one line, placing it beside request_id in the existing try block.",
+        "evidence_reason": "Original one-line Git repair, surrounding async listen header519 and try/while structure read as data. Saved owned compilation test fails exactly once with IndentationError unexpected indent at production line548 on base, and passes exactly once on fixed. Harness detector test_source_compiles.py:6 calls compile; it is not the production cause. Saved checker verifies original Git blobs, source inventories, pinned MPL license, source metadata, repair/empty test patch, immutable harness/image, network-none/read-only/cap-drop/no-new-privileges, no timeout and removed containers, plus all six log/JUnit hashes. Full unchanged qualified-header prefix519supports TunnelClient.listen despite the invalid buggy grammar.",
+        "limitations": "Local Python3.11 compilation smoke only: no application imports, networking, HTTP/WebSocket behavior, upstream regression or historical CI claim. This does not make the fixed tree a runtime passing generator seed. MPL family identification is not legal approval; retain full original license/notices/provenance for packaging. Old license-unsupported hold resolved by exact original Git blob without source-profile replay; all other holds remain. Semantic/fork/final selection and gold/human/training approval pending; retrieval visibility never used as exclusion.",
+        "label_source": "manual_original_indentation_diff_and_saved_compiler_log_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "terratunnel/client/app.py",
+            "function": "TunnelClient.listen"
+          }
+        ]
+      }
+    }
+  ]
+}

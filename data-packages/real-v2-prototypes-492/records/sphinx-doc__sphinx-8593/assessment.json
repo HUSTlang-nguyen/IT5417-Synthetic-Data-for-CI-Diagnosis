@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261206T045359515774Z",
+  "evidence_hashes": {
+    "manifest.json": "f9a00f6237d74ad4e33d57c1e23b586221b296b9f640df9cbcfb88891b884a66",
+    "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+    "historical-base.stdout.txt": "3c7fc6d5e9fb5f534ef5d8da245f5f0f34cf1582cfdda5ab226b7c2fbef07775",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "967eff2645ee546ef0a91fa1ae31762097d0884351788e6e838c5e1c0b2f9795",
+    "historical-fixed.stdout.txt": "558a5a6662d185c3adf1d7ebef159241475e8b0f76044e9b84f6734e3f4889fe",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9302aee337cd345c39159fa652a3d14ca036ba3b5ec200445e876fc3eb8964a5"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "ModuleDocumenter.get_object_members"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "ModuleDocumenter.get_object_members rebuilds ObjectMember rows from name/value pairs without attribute docstrings. The visibility filter consequently falls back to the leading underscore instead of applying the explicit public/private metadata.",
+  "evidence_reason": "Both private-field and private-members tests fail on base and pass on fixed; the base output includes PRIVATE_CONSTANT where the expected first member is _PUBLIC_CONSTANT. The repair passes analyzer attribute docstrings into ObjectMember. The reference PASS_TO_PASS test remains passing.",
+  "limitations": "Local Sphinx 3.5 recipe and the pinned reference tests establish this behavior. Review and final selection remain pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

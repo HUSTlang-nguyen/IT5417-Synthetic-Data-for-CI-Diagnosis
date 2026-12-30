@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15925",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/backends/sqlite3/schema.py",
+      "function": "DatabaseSchemaEditor.remove_field"
+    }
+  ],
+  "explanation": "The SQLite schema editor selects native DROP COLUMN for an indexed field. The remaining index still references char_field, causing SQLite OperationalError. The original repair excludes db_index fields from this branch so the existing table-remake fallback handles their removal.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper.execute"
+    },
+    {
+      "file": "django/db/backends/sqlite3/base.py",
+      "function": "SQLiteCursorWrapper.execute"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute_with_wrappers"
+    },
+    {
+      "file": "django/db/backends/sqlite3/schema.py",
+      "function": "DatabaseSchemaEditor.remove_field"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

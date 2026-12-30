@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T010512586757Z",
+  "evidence_hashes": {
+    "manifest.json": "cc1430cb71c93674c15734a1a66d149d2d37aa063e1bd467939970da23ea8205",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "103829e60e21c644142c8ace0c80125790cdd248755325d2fae6b6eb3a3204ff",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "e036663d2e52e2536c50db0cf44d353786d3c8b6dc065176da424c3951b62e4f",
+    "historical-fixed.stdout.txt": "3b385d4cb4f77edb5fd930619485d50e1af1b2d94460ff2a5fd0506f024b1046",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "ec9f802657f5c7c9133230007f4fe6d6a07c93c686820b32560d67118ae5add1"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/combine.py",
+      "function": "combine_by_coords"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The old loop enforces global monotonicity on all coordinates, even unchanged bystander dimensions, instead of just concatenation dimensions.",
+  "evidence_reason": "test_combine_leaving_bystander_dimensions raises a ValueError naming y at combine.py:509. The repair restricts the loop to concat_dims and the same targeted file passes.",
+  "limitations": "Unchanged non-monotonic indexes are the tested condition. The patch does not disable ordering checks on concatenation dimensions.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

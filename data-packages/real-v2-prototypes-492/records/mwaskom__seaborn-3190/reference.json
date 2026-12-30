@@ -1,0 +1,35 @@
+{
+  "sample_id": "mwaskom__seaborn-3190",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "seaborn/_core/scales.py",
+      "function": "ContinuousBase._setup"
+    }
+  ],
+  "explanation": "Unit conversion leaves boolean endpoints as NumPy booleans. The identity scale transform passes them through and the span computation tries to subtract booleans. The repair casts converted endpoints to floats before computing the span.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/_core/scales.py",
+      "function": "ContinuousBase._setup"
+    },
+    {
+      "file": "seaborn/_core/properties.py",
+      "function": "ObjectProperty.get_mapping"
+    },
+    {
+      "file": "seaborn/_core/rules.py",
+      "function": "categorical_order"
+    },
+    {
+      "file": "seaborn/_core/properties.py",
+      "function": "<module>"
+    },
+    {
+      "file": "seaborn/_core/properties.py",
+      "function": "ObjectProperty.get_mapping.mapping"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

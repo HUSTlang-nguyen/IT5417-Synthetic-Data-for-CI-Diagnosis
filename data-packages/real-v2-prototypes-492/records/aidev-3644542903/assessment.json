@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261210T212334587800Z",
+  "evidence_hashes": {
+    "manifest.json": "fea11919f3145d8158ce6b9acf07c82406ef4b3c5e1bf4233ae3c6a7e59981b4",
+    "license-evidence.json": "92b9cbbf6472978293ead2d929b4d81542970104b6e1712d6c93d9400ee2f3b8",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "0849e59f0cff484ba951bff0457dbe6903c2e39c40a44701dcccf2635a46878b",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "807be403b9d11ecdd96c292cd0682d59e9c3a80daac30a5aed244f8f14147141",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "8a4e768f0e0e305d3a4bb7e0065a369323bf81354afc42fb59419851387a01c2"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "custom_components/unit_conversions/__init__.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The dictionary entry uses \"c\" := celsius instead of key:value syntax. Python 3.11 rejects the file before async_setup executes; the repair uses a colon.",
+  "evidence_reason": "Saved base compilation reports SyntaxError at source line 455; fixed passes the identical frozen harness. Patch and source inventories are hash checked.",
+  "limitations": "Compilation only; Home Assistant runtime and other environment-change hunks were not tested. The error is inside async_setup (base header 426), but earlier import edits change the repaired prefix, so the frozen mapper records <module> for the unparseable base. Local logs are not historical CI. Gold and training eligibility pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

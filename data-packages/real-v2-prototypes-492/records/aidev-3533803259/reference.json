@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3533803259",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "gemini_integration/gemini.py",
+      "function": "generate_chat_response.process_response_stream"
+    }
+  ],
+  "explanation": "After the tool_function call the response-handling statements are indented an extra level without a preceding compound-statement header. Python rejects is_confident_search at line715. The original repair dedents that response-handling block to the surrounding tool-call suite.",
+  "retrieved_locations": [
+    {
+      "file": "gemini_integration/gemini.py",
+      "function": "generate_chat_response.process_response_stream"
+    },
+    {
+      "file": "gemini.py",
+      "function": "generate_chat_response"
+    },
+    {
+      "file": "gemini.py",
+      "function": "generate_text"
+    },
+    {
+      "file": "gemini.py",
+      "function": "generate_embedding"
+    },
+    {
+      "file": "gemini.py",
+      "function": "get_pdf_content"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

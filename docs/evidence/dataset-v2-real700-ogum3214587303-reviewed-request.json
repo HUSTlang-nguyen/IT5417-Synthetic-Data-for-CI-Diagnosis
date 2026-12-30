@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-28T06:55:10.4155826+07:00",
+  "execution_proof": {
+    "sha256": "3f1f0b0fc47f5fdfe04e6fcfdd4bc4da31665a816f7bc44752f7485779816b5a",
+    "path": "docs/evidence/dataset-v2-real700-ogum3214587303-execution-review.json"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3214587303",
+      "run_id": "reproduce-20261227T235242366514Z",
+      "manifest_sha256": "f3f0401fadc063970b717b32cabc198756270e8159da6ba0875e5a2665392bdf",
+      "role": "validation",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "ogum/ogum80.py",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "At module level, the original try at44 with scipy import45 has no except/finally clause before the unindented R assignment50. Python cannot parse the module and reports expected except or finally at that assignment. The original patch adds an except ImportError suite with fallback definition, completing the try statement; the same source-compilation test passes on fixed bytes.",
+        "evidence_reason": "Original Git/MIT/source/PR/full single-file repair reviewed. Saved checks verify base/head Git blobs, immutable source/repair/test/license metadata hashes, same owned harness/image/rootless no-network isolation, exactly one failed base and one passed fixed test with no error/skip/timeout and six raw stdout/stderr/JUnit hashes. Cause is module-level try, not the downstream assignment used as parser detection. Frozen full inventory/retrieval/export audit still required.",
+        "limitations": "Local Python3.11 compilation only: no imports of SciPy/pandas/widgets, no numerical fallback correctness, runtime compatibility, application regression, historical CI or actor claim. Import-error title does not establish dependency failure; observed fault is Python grammar. Module scope reflects original cause outside every function, not a substitute for missing fine function evidence. No synthetic generation or usable passing runtime seed demonstrated; no inferred postcrop/model visibility. Final deduplication/selection and all approvals pending.",
+        "label_source": "agent_original_module_try_diff_compiler_log_and_saved_hash_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

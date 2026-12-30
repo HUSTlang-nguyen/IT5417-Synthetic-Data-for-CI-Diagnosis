@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261130T190845894590Z",
+  "evidence_hashes": {
+    "manifest.json": "9305731bda3762cbbc358ba9ed406baf35696583e5a3b11d0da6798a92abd207",
+    "license-evidence.json": "26fcd2d33d7a8cec4a1127746af17e2ad82a53b9453ecee16e67c3427ce6b064",
+    "historical-base.stdout.txt": "ec887ee4167585948b5ddc400abf064250cd561d111fe4fb9c4dc52504254795",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4a42bc3b980221206f1cb4355a4a86784c85e6dbdbf2b7d257634d5a59dbacd0",
+    "historical-fixed.stdout.txt": "9865f341572ef3f793a8cc8684a9d8f5655196771e7081dd37ab1653ff214104",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "7563ec4a490aac65c63d2f8cee45f24360cf8ffd3a21f80c668bfb47d74a2619"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/marshmallow/schema.py",
+      "function": "BaseSchema.__filter_fields"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "When inferring the fields for a generator, next(iter(obj)) advances the same iterator later used for serialization. The first object is lost. The repair materializes nested collections and inspects the first item by indexing.",
+  "evidence_reason": "The pinned regression test fails on the base and passes after repair. All 101 source PASS_TO_PASS references match in both runs.",
+  "limitations": "Local reconstruction of the pinned source tests. Gold and training use remain pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

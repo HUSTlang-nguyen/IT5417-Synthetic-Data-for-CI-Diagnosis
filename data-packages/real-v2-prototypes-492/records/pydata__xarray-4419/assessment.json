@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T191723388342Z",
+  "evidence_hashes": {
+    "manifest.json": "5ebaf67e2084b0587f21372d42def49104b12201d12dc2dc6d7531213483fbfa",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "5731795e4876f087f9d9173fb1de0f565a92301a060220a373f66f39b177153f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "eb9731c7d2b810aee538b99bcae435680c10f706c1d500834afb7ee7f0b4f0cc",
+    "historical-fixed.stdout.txt": "44f54049ee72b505e2744a766cdc8452aade05361c459a766bf48b583a5936a6",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "2888c29ea268cf04a4867f83c2d9af5bf3ee5365bbd170a207761fddc9b40c62"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/concat.py",
+      "function": "_dataset_concat"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Merged variables are inserted into result_vars before the concatenated-variable loop. Existing nonconcatenated entries are not reinserted in first-dataset order, so output variable/dimension ordering changes. The repair pops/reinserts those entries during the same ordered traversal.",
+  "evidence_reason": "Saved order assertion obtains x instead of time; fixed passes. The changed lines belong to _dataset_concat, outside its inner ensure_common_dims helper.",
+  "limitations": "Ordering is the observed defect; no array-value corruption or performance measurement is inferred.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 observed source/log only. Repair, source issue and assessment remain outside input. Stacktrace and natural source comments are not automatic leakage."
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15995",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/models/fields/related_descriptors.py",
+      "function": "create_reverse_many_to_one_manager.RelatedManager.__init__"
+    }
+  ],
+  "explanation": "The reverse relation manager constructor rejected every instance without a primary key, even when a caller only wanted manager metadata. The repair moves this check to get_queryset so construction is allowed and database access still validates the primary key.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/models/fields/related_descriptors.py",
+      "function": "create_reverse_many_to_one_manager.RelatedManager.__init__"
+    },
+    {
+      "file": "django/db/models/fields/related_descriptors.py",
+      "function": "create_reverse_many_to_one_manager"
+    },
+    {
+      "file": "django/db/models/fields/related_descriptors.py",
+      "function": "ReverseManyToOneDescriptor.__get__"
+    },
+    {
+      "file": "django/db/models/fields/related_descriptors.py",
+      "function": "create_forward_many_to_many_manager.ManyRelatedManager.__init__"
+    },
+    {
+      "file": "django/db/models/fields/related_descriptors.py",
+      "function": "create_reverse_many_to_one_manager.RelatedManager._check_fk_val"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

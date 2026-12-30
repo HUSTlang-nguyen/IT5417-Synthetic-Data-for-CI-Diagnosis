@@ -1,0 +1,35 @@
+{
+  "sample_id": "sqlfluff__sqlfluff-3435",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/sqlfluff/rules/L027.py",
+      "function": "Rule_L027._lint_references_and_aliases"
+    }
+  ],
+  "explanation": "L027 is defined to require qualification of ambiguous unqualified references in multi-table SELECTs. Its extra qualified-reference alias-validity branch also emits an L027 result for already-qualified b.c when b is not a local alias, duplicating reference-validity responsibility rather than the qualification rule. Removing that branch leaves the intended single L027 finding.",
+  "retrieved_locations": [
+    {
+      "file": "src/sqlfluff/testing/rules.py",
+      "function": "assert_rule_raises_violations_in_file"
+    },
+    {
+      "file": "src/sqlfluff/testing/rules.py",
+      "function": "assert_rule_fail_in_sql"
+    },
+    {
+      "file": "src/sqlfluff/testing/rules.py",
+      "function": "assert_rule_pass_in_sql"
+    },
+    {
+      "file": "src/sqlfluff/testing/rules.py",
+      "function": "assert_violations_before_fix"
+    },
+    {
+      "file": "src/sqlfluff/testing/rules.py",
+      "function": "rules__test_helper"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

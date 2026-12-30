@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-12-21T08:32:41.9655274+07:00",
+  "run_id": "reproduce-20261221T012653415284Z",
+  "source_case_id": "django__django-15741",
+  "manifest_sha256": "a3677adf85f48ce5e2c6e490df6e38085f0f7ace0e305d4654fcd7e07053a0b8",
+  "status": "unconfirmed_original_profile",
+  "base": "One intended get_format TypeError plus14setup errors",
+  "fixed": "Original intended failure absent but14setup errors persist",
+  "cause": "Pytest7.4.4 nose compatibility treats imported module-level setup as an xunit hook and passes the test module to the templates decorator factory; templates then is a module, causing item-assignment TypeError. Original upstream unittest harness does not use this nose fallback.",
+  "original_source_proofs": [
+    {
+      "file": "tests/template_tests/filter_tests/test_date.py",
+      "sha256": "205dd9ec1f0e8f8eff77d77c7705f9df52f6b0fac11f740f8d9ac102d6635f58",
+      "matched_lines": [
+        {
+          "line": 5,
+          "text": "from django.utils import timezone, translation"
+        },
+        {
+          "line": 7,
+          "text": "from ..utils import setup"
+        },
+        {
+          "line": 8,
+          "text": "from .timezone_utils import TimezoneTestCase"
+        }
+      ]
+    },
+    {
+      "file": "tests/template_tests/utils.py",
+      "sha256": "2cddc22831b3d01d6b088cacc25674850a8bff7814cf5378175b9b70030b70fb",
+      "matched_lines": [
+        {
+          "line": 5,
+          "text": "from django.test.utils import override_settings"
+        },
+        {
+          "line": 12,
+          "text": "def setup(templates, *args, test_once=False):"
+        },
+        {
+          "line": 34,
+          "text": "    templates[\"inclusion.html\"] = \"{{ result }}\""
+        }
+      ]
+    }
+  ],
+  "upstream_parser_proofs": [
+    {
+      "sha256": "e415652a719bd368b118320e8b43c980028a9f1f1f03623382ced1d1f7e94f64",
+      "local": ".cache/real700-tests/pytest744-original/python.py",
+      "url": "https://raw.githubusercontent.com/pytest-dev/pytest/7.4.4/src/_pytest/python.py"
+    },
+    {
+      "sha256": "9a36f57762743e509ced89d0bdf02ddcb8423011a3b0faf1e4c657e7d462fa65",
+      "local": ".cache/real700-tests/pytest744-original/nose.py",
+      "url": "https://raw.githubusercontent.com/pytest-dev/pytest/7.4.4/src/_pytest/nose.py"
+    }
+  ],
+  "proposed_correction": "One child profile with same source, repair/test patch, dependencies, app bootstrap and complete references; disable only nose compatibility via existing -p no:nose argument. Extend guard to require verified original Django4.2 test proof, preserve legacy exact15863 allowance.",
+  "correction_executed": false,
+  "v5_exports": 0,
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "qualification": "Source/CLI proof read as data, no source code executed on host. Web reader could not open pinned public source URLs; native HTTP saved exact files and hashes. No retry until runner guard tests pass and current audit/controller terminate."
+}

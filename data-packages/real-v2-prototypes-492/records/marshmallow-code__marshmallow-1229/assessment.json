@@ -1,0 +1,45 @@
+{
+  "run_id": "reproduce-20261123T070018441729Z",
+  "evidence_hashes": {
+    "manifest.json": "62d90cce8ab4ea90dcf57340fc6fcf3efc5a586ca23efb38764ed338260046b5",
+    "license-evidence.json": "26bca2caa2ea75474dbdb047e086505a82efe5b7051e20614b993030a3d833a4",
+    "historical-base.stdout.txt": "3d43a99baf6ce1eabc4ccb0effd361abdc82a7d14c408a9dd46c1b1e20597d5b",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "1ad2fa4d2d970ace0b9aae84abb0f822f584bcdadd249cb6e270776af3c00186",
+    "historical-fixed.stdout.txt": "c5ee19dcfe5402f1e7ea3eea3df7bcef4c7215dbafd7befbfce78288927281ac",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "182cfa900d6e1fd2f6542fd2938846c66515261c7ecf2dedbc7a646f8c8ec9ec"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/marshmallow/fields.py",
+      "function": "List.__init__"
+    },
+    {
+      "file": "src/marshmallow/fields.py",
+      "function": "List._bind_to_schema"
+    },
+    {
+      "file": "src/marshmallow/fields.py",
+      "function": "Mapping.__init__"
+    },
+    {
+      "file": "src/marshmallow/fields.py",
+      "function": "Mapping._bind_to_schema"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "List/Mapping wrappers neither copy nested only/exclude settings during construction nor propagate schema-adjusted settings to copied nested fields during binding. Filtering options are lost or not merged for wrapped Nested fields.",
+  "evidence_reason": "Eight saved nested-list/dict assertions fail on missing or unmerged only/exclude values, while fixed tests pass after bidirectional propagation. Source issue contrasts List(Nested) with Nested(many=True).",
+  "limitations": "Mapping is the production implementation underlying dict behavior; the failing test class name TestDictNested is detection, not the source class.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair, issue, references and assessment excluded. Natural comments and traceback locations are not automatic leakage."
+}

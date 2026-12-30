@@ -1,0 +1,39 @@
+{
+  "sample_id": "pytest-dev__pytest-5254",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureManager.getfixtureinfo"
+    },
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureManager.getfixtureclosure"
+    }
+  ],
+  "explanation": "getfixtureinfo sends argument names to fixture-closure discovery without excluding names already bound by direct parametrize markers. getfixtureclosure consequently expands the shadowed arg fixture's dependency argroot, whose two parameters add an unwanted test dimension. The direct test runs as [a-1] and [b-1] rather than once as [1]. The original repair extracts direct parametrization names and passes them as ignore_args to the closure walk while keeping indirect and ordinary fixtures active.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "RunResult.assert_outcomes"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "RunResult.__repr__"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitems"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitem"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getmodulecol"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

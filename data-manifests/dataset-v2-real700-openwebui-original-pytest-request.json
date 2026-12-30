@@ -1,0 +1,49 @@
+{
+  "schema": "aidev-original-pytest-request-v1",
+  "name": "real700-openwebui-pytest1",
+  "source_case_id": "aidev-3088786121",
+  "role": "test",
+  "inspection": {
+    "path": ".cache/dataset-v2-source-inspections/aidev-3088786121/inspection.json",
+    "sha256": "ca1c5e73c8b93f028328ee916edab28b5559991fed1122bac331585663da9124"
+  },
+  "license_scope_reviewed": true,
+  "python_image": "python:3.11-slim-bookworm",
+  "allowed_file": "functions/pipes/openai_responses_api_pipeline.py",
+  "frozen_test_files": [
+    ".tests/test_save_base64_image.py",
+    ".tests/conftest.py"
+  ],
+  "test_targets": [
+    ".tests/test_save_base64_image.py::test_save_base64_image_accepts_dict"
+  ],
+  "local_expected_failures": [
+    ".tests/test_save_base64_image.py::test_save_base64_image_accepts_dict"
+  ],
+  "local_expected_passes": [],
+  "pytest_plugins": [
+    "pytest_cov"
+  ],
+  "dependencies": [
+    "httpx==0.28.1",
+    "httpcore==1.0.7",
+    "h11==0.14.0",
+    "fastapi==0.115.8",
+    "starlette==0.45.3",
+    "pydantic==2.10.6",
+    "pydantic-core==2.27.2",
+    "annotated-types==0.7.0",
+    "typing-extensions==4.12.2",
+    "anyio==4.8.0",
+    "sniffio==1.3.1",
+    "idna==3.10",
+    "exceptiongroup==1.2.2",
+    "requests==2.32.3",
+    "certifi==2025.1.31",
+    "charset-normalizer==3.4.1",
+    "urllib3==2.3.0",
+    "pytest-cov==6.0.0",
+    "coverage==7.6.12"
+  ],
+  "qualification": "Local original upstream pytest node and unchanged head conftest on both revisions. Original mocks replace HTTP/Open WebUI dependencies; no OpenAI request, model, service, integration suite or historical CI claim. All three original changed files retained in repair/test evidence. Local failure expectation is not a dataset-supplied F2P label. Python>=3.11 and all four declared core dependencies retained with compatible explicit local pins."
+}

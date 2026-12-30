@@ -1,0 +1,69 @@
+{
+  "recorded_at": "2026-12-25T19:57:03.8138409+07:00",
+  "goal_complete": false,
+  "publication": {
+    "path": "docs/evidence/dataset-v2-real700-pool449-milestone-handoff.json",
+    "sha256": "7617a99de61e8e6b31734c5a6a73169368cc29b070aedb7534746c83b0498fc0"
+  },
+  "dependency_triage": {
+    "path": "docs/evidence/dataset-v2-real700-dependency79-contract-followup.json",
+    "sha256": "684fdaf5db9635f1a49007889f1a0c63feddb4fe923b56f515a169e1cc440a5b"
+  },
+  "controller": {
+    "attempt": "89314e24a9cf4d24a1de6e58ee58c463",
+    "pid": 24988,
+    "command": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_campaign worker --attempt 89314e24a9cf4d24a1de6e58ee58c463",
+    "started_at": "2026-12-25T19:53:27+07:00",
+    "manifest": "data-manifests/dataset-v2-real700-reporting-contract6-next-campaign.json",
+    "sha256": "9c3f93f38ed76db62aa381aeddc3434a0f524039169fa84b03d4905867b59862",
+    "progress": "runs/dataset-v2-20261122T190232092876Z/collection/89314e24a9cf4d24a1de6e58ee58c463-campaign-progress.json"
+  },
+  "intakes": [
+    {
+      "operation": "prepare-real700-pytest-reporting3-next",
+      "status": "finished",
+      "result": {
+        "recorded_at": "2026-12-25T19:54:06+07:00",
+        "prepared": 2,
+        "by_role": {
+          "train": 2
+        },
+        "rejections": {
+          "Requires a separately reviewed test-reference or network recipe": 1
+        },
+        "plan": "data-manifests/dataset-v2-real700-pytest-reporting3-next-plan.json",
+        "plan_sha256": "cec2b06241ca3029757edc83fb0b5dd02e210e50ac4eabc8f3e2ee0fbaa96204",
+        "new_screened_identities": 0
+      }
+    },
+    {
+      "operation": "prepare-real700-sklearn-contract3-next",
+      "status": "finished",
+      "result": {
+        "recorded_at": "2026-12-25T19:54:50+07:00",
+        "prepared": 3,
+        "by_role": {
+          "test": 3
+        },
+        "rejections": {},
+        "plan": "data-manifests/dataset-v2-real700-sklearn-contract3-next-plan.json",
+        "plan_sha256": "c20a54cc1f7277787e8cdbeb019a3803dc961379bbc90ca51b7b627cbde5ebb7",
+        "new_screened_identities": 0
+      }
+    }
+  ],
+  "actual_prepared_profiles": 5,
+  "queue": {
+    "pid": 3912,
+    "script": {
+      "path": ".cache/real700-dependency-proof2-after-contract6-20261225.ps1",
+      "sha256": "d5e28e0d79813d1a5a16cf4f19998445588c4afe94b4dab5e2ad0e7aab5379a0"
+    },
+    "checkpoint": ".cache/real700-dependency-proof2-after-contract6-20261225-checkpoint.json",
+    "phase": "following_contract6_source",
+    "command": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe\" -NoProfile -File C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\.cache\\real700-dependency-proof2-after-contract6-20261225.ps1"
+  },
+  "date_correction": "The two intake request draft created_at fields copied2026-12-22 from prior context; those are not actual creation/execution measurements. Authoring and actual campaign/admission are2026-12-25 as recorded by current ledger and plan timestamps. Pinned originals are retained; no dates in raw evidence changed.",
+  "next_action": "Follow exact current source worker and campaign, then existing two-Git waiter. Review actual source summary/code/log/hash before audit/export. No terminal/unknown replay or parallel Docker worker.",
+  "qualification": "Progress only. At most5prepared sources, not5successful/approved/new V5. No models, cleanup, training, test evaluation, Git commit/push or approval."
+}

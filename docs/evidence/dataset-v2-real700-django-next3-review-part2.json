@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-12-22T03:15:37.9248841+07:00",
+  "scope": "Three fresh original Django validation faults, part2",
+  "records": [
+    {
+      "source_case_id": "django__django-16315",
+      "role": "validation",
+      "run_id": "reproduce-20261221T121708134495Z",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/models/query.py",
+            "function": "QuerySet.bulk_create"
+          },
+          {
+            "file": "django/db/models/sql/compiler.py",
+            "function": "SQLInsertCompiler.as_sql"
+          }
+        ],
+        "mechanism": "bulk_create keeps update_fields/unique_fields as model attribute names while the conflict SQL needs database column names. Conversion inside _check_bulk_create_options is local and does not normalize the stored query fields. SQLInsertCompiler then passes those original names into the backend suffix builder. The repair resolves Field objects at bulk_create and passes each field.column during SQL compilation.",
+        "evidence_reason": "Original INSERT uses real columns rAnK and oTheRNaMe, but its conflict update says SET name=EXCLUDED.name. Saved SQLite error is no such column: EXCLUDED.name at sqlite3/base.py:378. Base1fail/43pass; fixed44pass, complete1F2P/42P2P and both members of the one duplicated control description pass in both roles. Original repair/test hashes match.",
+        "limitations": "The observed failure is incorrect physical-column mapping; merely changing letter case is not the whole cause (SQLite is case-insensitive for identifiers). The cursor/backend line detects invalid SQL generated earlier. No claim about all backends, other bulk_create options or historical CI. Repair/review excluded from diagnosis input, ordinary SQL/trace evidence valid. V5 visibility pending; human/gold/training pending.",
+        "label_source": "agent_original_bulk_upsert_field_column_patch_and_saved_sql_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "dca950d4d22130b99a2a2c7b376f9651726973245db830b12b9429548141dd69"
+    }
+  ],
+  "qualification": "Strict original refs plus every duplicated control member retained; no source rerun, no gold/human/train approval. Local source evidence only."
+}

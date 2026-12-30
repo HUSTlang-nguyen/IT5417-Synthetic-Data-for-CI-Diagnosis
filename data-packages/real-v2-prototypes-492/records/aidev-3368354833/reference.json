@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3368354833",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "fame2pygen/generators.py",
+      "function": "generate_pipeline_script"
+    }
+  ],
+  "explanation": "Two attempted f-string literals include a literal backslash before the opening/closing quote in Python source. At line 180 the compiler treats the backslash as a line-continuation character followed by an unexpected quote. The patch removes these external quote escapes and uses valid delimiters.",
+  "retrieved_locations": [
+    {
+      "file": "fame2pygen/generators.py",
+      "function": "generate_pipeline_script"
+    },
+    {
+      "file": "fame2pygen/utils.py",
+      "function": "sanitize_func_name"
+    },
+    {
+      "file": "fame2pygen/parser.py",
+      "function": "parse_script"
+    },
+    {
+      "file": "fame2pygen/cli.py",
+      "function": "read_inp"
+    },
+    {
+      "file": "fame2pygen/parser.py",
+      "function": "parse_mchain_command"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

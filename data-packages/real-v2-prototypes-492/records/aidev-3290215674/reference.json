@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3290215674",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "terratunnel/client/app.py",
+      "function": "TunnelClient.listen"
+    }
+  ],
+  "explanation": "In TunnelClient.listen the task assignment at base line548 has24leading spaces after a plain20space request_id assignment, without any preceding colon that opens a new suite. Python rejects this unexpected indentation before executing the module. The original repair removes four spaces from that one line, placing it beside request_id in the existing try block.",
+  "retrieved_locations": [
+    {
+      "file": "terratunnel/client/app.py",
+      "function": "TunnelClient.listen"
+    },
+    {
+      "file": "terratunnel/cli.py",
+      "function": "client"
+    },
+    {
+      "file": "terratunnel/server/database.py",
+      "function": "Database.__init__"
+    },
+    {
+      "file": "terratunnel/server/app.py",
+      "function": "StreamingRequest.__init__"
+    },
+    {
+      "file": "terratunnel/client/request_logger.py",
+      "function": "RequestLogger.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "mwaskom__seaborn-2846",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/relational.py",
+      "function": "relplot"
+    }
+  ],
+  "explanation": "relplot loses the distinction between an absent facet role and a present unnamed NumPy/list facet vector, leaving the grid without the expected facets. Wide-form plotting also leaves an internal y placeholder as the visible label. The repair gives unnamed facet dimensions internal names while explicitly setting displayed axis labels from the original variables.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "Grid.tight_layout"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "<module>"
+    },
+    {
+      "file": "seaborn/cm.py",
+      "function": "<module>"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "FacetGrid.map"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "FacetGrid.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

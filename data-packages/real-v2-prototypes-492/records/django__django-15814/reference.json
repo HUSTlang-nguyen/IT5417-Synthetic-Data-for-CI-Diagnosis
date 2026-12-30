@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15814",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/models/sql/query.py",
+      "function": "Query.deferred_to_data"
+    }
+  ],
+  "explanation": "Traversing a related model can leave cur_model as a proxy. Deferred field planning adds required keys under that proxy while concrete field bookkeeping uses the concrete model. The necessary primary-key column can then be missing when select_related builds the related object. The repair normalizes the followed model to _meta.concrete_model before field and key bookkeeping.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/models/query.py",
+      "function": "RelatedPopulator.__init__"
+    },
+    {
+      "file": "django/db/models/query.py",
+      "function": "ModelIterable.__iter__"
+    },
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet._fetch_all"
+    },
+    {
+      "file": "django/db/models/query.py",
+      "function": "get_related_populators"
+    },
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet.__len__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

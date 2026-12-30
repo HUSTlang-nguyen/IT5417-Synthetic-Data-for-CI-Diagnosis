@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-6938",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/variable.py",
+      "function": "IndexVariable.to_index_variable"
+    }
+  ],
+  "explanation": "IndexVariable.to_index_variable returns self. Dataset.swap_dims then writes dims on that object, so the result can alias and mutate the source variable. The repaired method returns a copy.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/variable.py",
+      "function": "IndexVariable.to_index_variable"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "Variable.dtype"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "Variable.to_index_variable"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "IndexVariable.chunk"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "IndexVariable._to_dense"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

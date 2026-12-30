@@ -1,0 +1,24 @@
+{
+  "scope": "Original Pytest4.5 direct-parameter fixture-shadowing regression; first trial with explicitly declared compatible recipe",
+  "records": [
+    {
+      "source_case_id": "pytest-dev__pytest-5254",
+      "run_id": "reproduce-20261222T100644955436Z",
+      "manifest_sha256": "b4e084e73c40e51a67ccb9526956266819bee5e8b1d0e6bcb8dbc055ba4eaf86",
+      "role": "train",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "high",
+        "locations": [
+          {"file": "src/_pytest/fixtures.py", "function": "FixtureManager.getfixtureinfo"},
+          {"file": "src/_pytest/fixtures.py", "function": "FixtureManager.getfixtureclosure"}
+        ],
+        "mechanism": "getfixtureinfo sends argument names to fixture-closure discovery without excluding names already bound by direct parametrize markers. getfixtureclosure consequently expands the shadowed arg fixture's dependency argroot, whose two parameters add an unwanted test dimension. The direct test runs as [a-1] and [b-1] rather than once as [1]. The original repair extracts direct parametrization names and passes them as ignore_args to the closure walk while keeping indirect and ordinary fixtures active.",
+        "evidence_reason": "Read full original product/test patch, original getfixtureinfo, recursive closure walk and pytest_generate_tests consumption. The saved inner run exits0 with5passing tests: two duplicate direct tests, two normal-fixture cases and one indirect case. The outer original assertion at testing/python/fixtures.py:3991 expects4 and fails via pytester.py:439; this helper is detection, not the root. Fixed inner run has the four expected executions and IDs. Base1failed172passed1xfailed, fixed173passed1xfailed; every original1F2P/172P2P matches its expected outcome, whole fixed exit0 and no timeout. Both base product hashes checked against inventory: fixtures.py1bf88a2798da82449b79a68f2d5d2455e7b5d2391fae36f6d4245fcb7cfa8aff and mark/structures.py971410ec7d0abb877e523c12cec83ac1f35abfe6fb4263d3da8c99735db67e13. Full test SHA023a0f4f72920f7020093f379175e3d204745d022ccdf8cafdcb6a7d87826f01 matches base/fixed/manifest.",
+        "limitations": "The test comment 'Only one test should have run' refers imprecisely to the direct case; the actual immutable combined oracle expects4inner tests, not1. The observed fault is excess execution, not a failed inner test or skip. Locations name both the caller failing to distinguish direct arguments and the closure walk expanding them; not the new helper absent from base. Scope covers this dependency-shadowing/ordinary/indirect fixture example, not all parametrization options. Source5356 later repairs generator consumption in the helper introduced here, so retain a related semantic-family hint for final dedup rather than assuming independent mechanisms or discarding either automatically. The0.13.1pluggy/local4.5recipe passed this first trial; the unused0.11recipe was never run and is not a failed source profile. Gold/human/training remain pending; raw V5 visibility/leakage still to inspect.",
+        "label_source": "agent_original_direct_parameter_and_fixture_closure_with_saved_excess_runs_review",
+        "actor": "unknown", "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver recommendation only; no source/test rewrite, extra experiment, gold confirmation or training approval. Wait for active metadata39 before bounded audit/publication."
+}

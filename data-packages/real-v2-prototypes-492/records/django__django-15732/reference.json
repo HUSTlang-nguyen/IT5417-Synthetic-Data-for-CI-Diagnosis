@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15732",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/backends/base/schema.py",
+      "function": "BaseDatabaseSchemaEditor._delete_composed_index"
+    }
+  ],
+  "explanation": "Removing unique_together on a column that also has unique=True yields two matching unique constraints. _delete_composed_index assumes exactly one match instead of choosing the default-named unique_together constraint. The repair identifies that default constraint name and selects it when the backend permits multiple constraints on the same columns.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/backends/base/schema.py",
+      "function": "BaseDatabaseSchemaEditor._delete_composed_index"
+    },
+    {
+      "file": "django/db/migrations/operations/models.py",
+      "function": "AlterTogetherOptionOperation.database_forwards"
+    },
+    {
+      "file": "django/db/backends/base/schema.py",
+      "function": "BaseDatabaseSchemaEditor.alter_unique_together"
+    },
+    {
+      "file": "django/db/migrations/operations/models.py",
+      "function": "RenameIndex.database_forwards"
+    },
+    {
+      "file": "django/db/backends/base/schema.py",
+      "function": "BaseDatabaseSchemaEditor._constraint_names"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

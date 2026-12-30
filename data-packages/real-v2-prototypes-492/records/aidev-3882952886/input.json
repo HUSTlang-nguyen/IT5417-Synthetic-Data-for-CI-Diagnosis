@@ -1,0 +1,54 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/script.py\", line 2109\nE           task1_config = {\nE                           ^\nE       IndentationError: unindent does not match any outer indentation level\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "script.py",
+      "function": "run_task_with_verify",
+      "start_line": 2078,
+      "end_line": 2109,
+      "score": 1100.366271,
+      "text": "script.py::run_task_with_verify lines 2078-2109\ndef run_task_with_verify(task_num, task_name, allowed_keys, schema_name,\n[... source lines omitted ...]\n        verifier_passes = verify_decisions(task_result, working_snapshot)\n        _progress(progress_fn, f\"Task {task_num}: {task_name} done.\")\n\n        task_result[\"patch\"] = pruned_patch\n        task_result[\"task_name\"] = task_name\n        return (task_result, verifier_passes, pruned_patch)\n\n    # ---- Define all tasks ----\n    task1_config = {\n",
+      "truncated": true,
+      "scope_header_lines": [
+        2078
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "paperchecker_utils.py",
+      "function": "dedupe_decisions",
+      "start_line": 134,
+      "end_line": 146,
+      "score": 0.894427,
+      "text": "paperchecker_utils.py::dedupe_decisions lines 134-146\ndef dedupe_decisions(task_results: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:\n    ordered_paths: List[str] = []\n    decisions_by_path: Dict[str, Dict[str, Any]] = {}\n    for result in task_results or []:\n        for decision in result.get(\"decisions\") or []:\n            path = decision.get(\"path\")\n            if not path:\n                continue\n            if path in decisions_by_path:\n                ordered_paths = [p for p in ordered_paths if p != path]\n            decisions_by_path[path] = decision\n            ordered_paths.append(path)\n    return [decisions_by_path[p] for p in ordered_paths]",
+      "truncated": false
+    },
+    {
+      "file": "paperchecker_utils.py",
+      "function": "normalize_string",
+      "start_line": 8,
+      "end_line": 12,
+      "score": 0.866025,
+      "text": "paperchecker_utils.py::normalize_string lines 8-12\ndef normalize_string(value: Any) -> Any:\n    if not isinstance(value, str):\n        return value\n    stripped = value.strip()\n    return stripped if stripped != \"\" else None",
+      "truncated": false
+    },
+    {
+      "file": "paperchecker_utils.py",
+      "function": "extract_page_from_evidence",
+      "start_line": 124,
+      "end_line": 131,
+      "score": 0.774597,
+      "text": "paperchecker_utils.py::extract_page_from_evidence lines 124-131\ndef extract_page_from_evidence(evidence_text: str) -> Optional[int]:\n    match = re.search(r\"\\bPAGE\\s+(\\d+)\\b\", evidence_text or \"\")\n    if match:\n        try:\n            return int(match.group(1))\n        except ValueError:\n            return None\n    return None",
+      "truncated": false
+    },
+    {
+      "file": "paperchecker_utils.py",
+      "function": "values_match",
+      "start_line": 34,
+      "end_line": 46,
+      "score": 0.688247,
+      "text": "paperchecker_utils.py::values_match lines 34-46\ndef values_match(a: Any, b: Any, abs_tol: float = NUMERIC_TOL_ABS, rel_tol: float = NUMERIC_TOL_REL) -> bool:\n    if a is None and b is None:\n        return True\n    if isinstance(a, str) and isinstance(b, str):\n        return a.strip() == b.strip()\n    fa = coerce_float(a)\n    fb = coerce_float(b)\n    if fa is not None and fb is not None:\n        if abs(fa - fb) <= abs_tol:\n            return True\n        if abs(fb) > 0 and abs(fa - fb) / abs(fb) <= rel_tol:\n            return True\n    return a == b",
+      "truncated": false
+    }
+  ]
+}

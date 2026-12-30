@@ -1,0 +1,38 @@
+{
+  "scope": "Technical review of original source/patch and saved local compiler artifacts",
+  "records": [
+    {
+      "source_case_id": "aidev-3750569004",
+      "role": "train",
+      "run_id": "reproduce-20261221T214706336628Z",
+      "manifest_sha256": "6869394e4d0f75f6fc0a16bc0710069054a5ab29ddb482161086636e744e1a2c",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/app/ui/tabs/dashboard_tab.py",
+            "function": "DashboardTab.__init__"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "src/app/ui/tabs/dashboard_tab.py",
+            "function": "DashboardTab.__init__"
+          }
+        ],
+        "mechanism": "The stylesheet f-string at line137 ends its CSS block with one literal closing brace. An f-string requires a literal brace to be doubled; the original repair changes that closing character to }} while retaining the color interpolation.",
+        "evidence_reason": "Read original full patch, base class/header and lines128-139. DashboardTab.__init__ header at72 precedes unchanged prefix. Saved base compiler reports f-string:single closing brace is not allowed at139 (the enclosing call end); same Python3.11 harness passes fixed. The malformed string at137 is the cause, not the owned compilation test.",
+        "limitations": "Local compilation only; no Qt imports/window/UI behavior or historical CI claim. No source-supplied F2P/P2P. Compiler reports enclosing call end rather than exact character; reference function remains the constructor. Repair and assessment are separate from diagnosis input; no automatic comment-based leakage decision. No model execution or retrieval changes. Human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Silver recommendation only; human/gold/training pending"
+}

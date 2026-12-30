@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/emx_onnx_cgen/lowering/elementwise.py",
+      "function": "lower_selu"
+    }
+  ],
+  "mechanism": "lower_selu opens return UnaryOp( at195 but never closes the call before the following lowering decorator/function. Python reports that opening parenthesis was never closed. The original patch inserts the closing parenthesis after params=(alpha, gamma), and the same module compilation test passes.",
+  "evidence_reason": "Actual original base/head source, single-file diff and compiler logs read. Qualified lower_selu header178 and complete preceding prefix unchanged, so the function root remains independently anchored even though base cannot parse. Saved verifier checks Git/license/PR/source/repair/test hashes, same isolated image/owned harness/cleanup, exactly1basefail/1fixedpass with no error/skip/timeout and six log/XML hashes. Cause is the unclosed call inside lower_selu, not the next decorator or test detector; full inventory/frozen V5 audit still required.",
+  "limitations": "Local Python3.11 compilation only; no ONNX/model loading, lowering execution, generated C/numerical correctness, inference/training/API calls or historical CI claim. No functional runtime generator seed or token-crop/model visibility inferred. Proposed silver reference, family/dedup/final selection and all approvals pending; retrieval miss alone does not invalidate a real source.",
+  "label_source": "agent_original_source_diff_compiler_log_and_saved_hash_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "unparseable_definitions": [
+    {
+      "file": "src/emx_onnx_cgen/lowering/elementwise.py",
+      "function": "lower_selu"
+    }
+  ],
+  "run_id": "reproduce-20261229T121725178414Z",
+  "evidence_hashes": {
+    "manifest.json": "e3a2442be789108f60529a990734770858616c46f2ee9583f807e92ed5e0a6aa",
+    "license-evidence.json": "814f5ec571f36c4c1f7d51ed67ef0f96cf4a79f720675ac6c219dda1f70b7ea1",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "509bcd054037d4a7d927d52f1e62c4367b42aaaa6c772f48e4f981ab11c320ce",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "d7cba71070a462d1ae66afb1db95d4b8d39fafe0771ed2e368963997c2fe283c",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "acb048ed3d4f45504b14d250894f7551e43197ea41a154f3b308393ae056224e"
+  }
+}

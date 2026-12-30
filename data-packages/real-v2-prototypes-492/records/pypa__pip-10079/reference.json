@@ -1,0 +1,35 @@
+{
+  "sample_id": "pypa__pip-10079",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/pip/_internal/models/link.py",
+      "function": "links_equivalent"
+    }
+  ],
+  "explanation": "URL equivalence is implemented as raw Link equality, so a redundant egg fragment makes two references to the same package compare unequal. The original repair compares normalized URL components while retaining meaningful hashes/subdirectories.",
+  "retrieved_locations": [
+    {
+      "file": "src/pip/_vendor/packaging/version.py",
+      "function": "LegacyVersion.__init__"
+    },
+    {
+      "file": "src/pip/_vendor/packaging/version.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/pip/_vendor/packaging/version.py",
+      "function": "Version.__init__"
+    },
+    {
+      "file": "src/pip/_vendor/packaging/version.py",
+      "function": "Version.major"
+    },
+    {
+      "file": "src/pip/_vendor/packaging/version.py",
+      "function": "LegacyVersion.release"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

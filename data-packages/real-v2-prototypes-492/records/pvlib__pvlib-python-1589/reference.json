@@ -1,0 +1,39 @@
+{
+  "sample_id": "pvlib__pvlib-python-1589",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pvlib/bifacial/infinite_sheds.py",
+      "function": "_ground_angle"
+    },
+    {
+      "file": "pvlib/shading.py",
+      "function": "masking_angle"
+    }
+  ],
+  "explanation": "The angle formulas divide by ground coverage ratio before evaluating the angle. At gcr=0, a meaningful limiting/single-row case, scalar1/gcr raises instead of producing zero angle; multiplying numerator and denominator by gcr removes this singular intermediate.",
+  "retrieved_locations": [
+    {
+      "file": "pvlib/shading.py",
+      "function": "masking_angle"
+    },
+    {
+      "file": "pvlib/bifacial/infinite_sheds.py",
+      "function": "_ground_angle"
+    },
+    {
+      "file": "pvlib/shading.py",
+      "function": "sky_diffuse_passias"
+    },
+    {
+      "file": "pvlib/shading.py",
+      "function": "masking_angle_passias"
+    },
+    {
+      "file": "pvlib/bifacial/infinite_sheds.py",
+      "function": "_vf_row_ground"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

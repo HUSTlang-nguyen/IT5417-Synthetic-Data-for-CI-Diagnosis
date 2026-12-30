@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3126407797",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "main.py",
+      "function": "TradingApp.loop"
+    }
+  ],
+  "explanation": "The bid and ask assignments are indented an extra level immediately after a statement that does not open a new block. The repair aligns them with the enclosing loop method body.",
+  "retrieved_locations": [
+    {
+      "file": "main.py",
+      "function": "TradingApp.loop"
+    },
+    {
+      "file": "run_with_ngrok.py",
+      "function": "main"
+    },
+    {
+      "file": "src/agents/entry_decision.py",
+      "function": "EntryDecisionAgent.normalize_orderbook_strength"
+    },
+    {
+      "file": "report_server.py",
+      "function": "load_log"
+    },
+    {
+      "file": "src/agents/strategy_generator.py",
+      "function": "StrategyGenerator.load"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

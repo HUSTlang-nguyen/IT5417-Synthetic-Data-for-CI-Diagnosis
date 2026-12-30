@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "get_format",
+      "file": "django/utils/formats.py"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "get_format forwards a lazy translation proxy format_type to getattr on a locale module, which requires a concrete str attribute name. Evaluating the proxy with str before building the cache key and resolving attributes avoids the TypeError while preserving the requested format.",
+  "evidence_reason": "Both original lazy-format regressions fail on base with attribute name must be string, not __proxy__. Fixed passes106tests. Every supplied F2P/P2P reference matches after the single nose-compatibility correction, with the same source/test patches and dependencies in both roles.",
+  "limitations": "Local Django4.2 SQLite/Pytest-Django evidence, not historical CI. Parent profile remains unconfirmed because14test setup errors. Only one evidence-backed child correction was run; it disables the runner nose fallback without dropping tests. No model inference, gold or training approval. Retrieval visibility pending unchanged V5 export.",
+  "label_source": "agent_original_source_patch_and_saved_local_test_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T013750731305Z",
+  "evidence_hashes": {
+    "manifest.json": "030bb175aa1b157666d12e763fe551852c0473ab9edfebf8f238d2bc908424c0",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "ac39aa21ce5d6cd71c14b0b6898864cbaeb835d3a930cd01eb81947c5c2586d8",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "6b36705225e473d70b51baf4faad05fc1ccd937be788414271ae77692da41af3",
+    "historical-fixed.stdout.txt": "d16cd3177fe1841f5bd6a6aee0bcc87f2883c89eb41d21cccf2592ddedcb5d86",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "297610812e8654a79f9de759dfa1d1eae0d096af4c6536437dd00ac28278cb64"
+  }
+}

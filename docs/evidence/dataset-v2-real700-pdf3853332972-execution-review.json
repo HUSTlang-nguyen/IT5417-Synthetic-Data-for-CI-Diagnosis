@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-12-28T06:15:05+07:00",
+  "request_sha256": "80bba304c9b068e2dfb50602a365d987462224f32eb65fdf718a5fb6245269d0",
+  "records": [
+    {
+      "source_case_id": "aidev-3853332972",
+      "run_id": "reproduce-20261227T231253971186Z",
+      "manifest_sha256": "83a35af266f099b542bf13210e9ccac1f38856d51cb8258ff446e737decad843",
+      "role": "validation",
+      "function": "main",
+      "header_line": 3540,
+      "header_text": "def main():",
+      "observed_failure": "IndentationError: expected an indented block after 'else' statement on line 3546",
+      "image_id": "sha256:0bbcbc80109a6fcdd0dbc4b55a4b19e65f6c336741dc4cd161a0621fe0c902a9",
+      "roles": [
+        {
+          "role": "base",
+          "source_sha256": "69600c29fac03acee75a2ead5971e5066512cce9f8a76a3d19440aa23e2c2115",
+          "original_git_blob": "ee133e67aa42dded822c6a79b1f92c94e3b4b4c7",
+          "testcases": 1,
+          "failures": 1,
+          "raw_log_hashes": [
+            {
+              "path": "runs/reproduce-20261227T231253971186Z/historical-base.stdout.txt",
+              "sha256": "49908852f64789f852d9687448b056faf44e6c6da93957396fbc82994380e1eb"
+            },
+            {
+              "path": "runs/reproduce-20261227T231253971186Z/historical-base.stderr.txt",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "runs/reproduce-20261227T231253971186Z/historical-base.junit.xml",
+              "sha256": "cbd003c6f5b0c28ffaf1cad61a914b08cc3782d246c93f6f77a41bfc4b5d0604"
+            }
+          ]
+        },
+        {
+          "role": "head",
+          "source_sha256": "1e6555b10761de238ad57eef81aba87ff2132b028c03a9ee907a83944328ff10",
+          "original_git_blob": "18375eadcc0037733e163db7021a3bb5b8bd4e67",
+          "testcases": 1,
+          "failures": 0,
+          "raw_log_hashes": [
+            {
+              "path": "runs/reproduce-20261227T231253971186Z/historical-fixed.stdout.txt",
+              "sha256": "9a395ae88ad7d4eae01fcebc3bc557778ba18840a825e4edfe29c2bce8659542"
+            },
+            {
+              "path": "runs/reproduce-20261227T231253971186Z/historical-fixed.stderr.txt",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "runs/reproduce-20261227T231253971186Z/historical-fixed.junit.xml",
+              "sha256": "b133cee1421c043f55a95a27a6471b7a36d10ba00b8d39d0c7839bb90caff095"
+            }
+          ]
+        }
+      ],
+      "harness_sha256": "800f6805524a82e715681c295488f7146cb7eb435e85783f8d9a1a19cab4ce3f",
+      "unchanged_header_prefix_lines": 3540,
+      "qualification": "Target bytes treated only as data. Full frozen real_evidence/qualified-name verifier still runs in isolated audit; no source/model calls or approval."
+    }
+  ],
+  "source_executions": 0,
+  "model_calls": 0,
+  "label_assignment": "none_by_checker"
+}

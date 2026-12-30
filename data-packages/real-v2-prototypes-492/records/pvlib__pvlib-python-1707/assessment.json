@@ -1,0 +1,38 @@
+{
+  "run_id": "reproduce-20261122T195747529073Z",
+  "evidence_hashes": {
+    "manifest.json": "4680b222c1d6bc620380f44f8818a042c9fcc4a6fc28f4c23a32d8cd4a6dc9fc",
+    "license-evidence.json": "0ee51d42931dbc7a38ee94a188f2f18e50d1102cf301030d20ad4bf393973cbe",
+    "historical-base.stdout.txt": "c6be6cd247d1f7a60d55cb327b4c80024f81ddce8cb34579334c48170463eb90",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "cbab1aba4c1139c52d1f8ac5743225b60738ce286d1c7414b4b5f83996d5eea3",
+    "historical-fixed.stdout.txt": "0b0820f9bc96573a63e307291dfe953f65d62aab3254f5fbfb185533a85ce890",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "3b6dcc80765d8543218e0ea57f1ba58bd29fe8154ae9338551e65c49c8f68b4c"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pvlib/iam.py",
+      "function": "physical"
+    }
+  ],
+  "mechanism": "At n=1 and L=0, grazing/backside incidence creates zero denominators and NaN in the optical calculation. The function lacks an explicit zero-transmission boundary for aoi >= 90. The repair handles numerical warnings and assigns zero for this boundary while preserving Series representation.",
+  "evidence_reason": "test_physical_n1_L0 expects zero at 90 and 100 degrees but base returns NaN; saved repaired harness passes.",
+  "limitations": "Numerical boundary handling is the proposed cause; RuntimeWarning or NaN does not by itself imply an API/type error.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "source_lines": {
+    "file": "pvlib/iam.py",
+    "start": 166,
+    "end": 218,
+    "revision": "40e9e978c170bdde4eeee1547729417665dbc34c"
+  },
+  "leakage_review": "Diagnosis input contains execution log and reference-free retrieved failing code only; repair patch and this assessment are separate. Existing upstream comments are not rejected by keyword."
+}

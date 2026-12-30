@@ -1,0 +1,50 @@
+{
+  "execution_log": "\u001b[1m============================= test session starts ==============================\u001b[0m\nplatform linux -- Python 3.9.25, pytest-6.2.5, py-1.11.0, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base, configfile: setup.cfg\n\u001b[1mcollecting ... \u001b[0mcollected 2 items\n\n../source/base/tests/unit/test_link.py::test_links_equivalent[drop-egg] \u001b[31mFAILED\u001b[0m\u001b[31m [ 50%]\u001b[0m\n../source/base/tests/unit/test_link.py::test_links_equivalent_false[different-keys] \u001b[32mPASSED\u001b[0m\u001b[31m [100%]\u001b[0m\n\n=================================== FAILURES ===================================\n\u001b[31m\u001b[1m_______________________ test_links_equivalent[drop-egg] ________________________\u001b[0m\n\nurl1 = 'https://example.com/foo#egg=foo', url2 = 'https://example.com/foo'\n\n    @pytest.mark.parametrize(\n        \"url1, url2\",\n        [\n            pytest.param(\n                \"https://example.com/foo#egg=foo\",\n                \"https://example.com/foo\",\n                id=\"drop-egg\",\n            ),\n            pytest.param(\n                \"https://example.com/foo#subdirectory=bar&egg=foo\",\n                \"https://example.com/foo#subdirectory=bar&egg=bar\",\n                id=\"drop-egg-only\",\n            ),\n            pytest.param(\n                \"https://example.com/foo#subdirectory=bar&egg=foo\",\n                \"https://example.com/foo#egg=foo&subdirectory=bar\",\n                id=\"fragment-ordering\",\n            ),\n            pytest.param(\n                \"https://example.com/foo?a=1&b=2\",\n                \"https://example.com/foo?b=2&a=1\",\n                id=\"query-opordering\",\n            ),\n        ],\n    )\n    def test_links_equivalent(url1, url2):\n>       assert links_equivalent(Link(url1), Link(url2))\n\u001b[1m\u001b[31mE       AssertionError: assert False\u001b[0m\n\u001b[1m\u001b[31mE        +  where False = links_equivalent(<Link https://example.com/foo#egg=foo>, <Link https://example.com/foo>)\u001b[0m\n\u001b[1m\u001b[31mE        +    where <Link https://example.com/foo#egg=foo> = Link('https://example.com/foo#egg=foo')\u001b[0m\n\u001b[1m\u001b[31mE        +    and   <Link https://example.com/foo> = Link('https://example.com/foo')\u001b[0m\n\n\u001b[1m\u001b[31m/source/base/tests/unit/test_link.py\u001b[0m:169: AssertionError\n\u001b[33m=============================== warnings summary ===============================\u001b[0m\n../opt/venv/lib/python3.9/site-packages/_distutils_hack/__init__.py:30\n  /opt/venv/lib/python3.9/site-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml\n    warnings.warn(\n\n../source/base/src/pip/_vendor/packaging/version.py:111: 150 warnings\n  /source/base/src/pip/_vendor/packaging/version.py:111: DeprecationWarning: Creating a LegacyVersion has been deprecated and will be removed in the next major release\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/unit/test_link.py::test_links_equivalent[drop-egg]\n\u001b[31m================== \u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m1 passed\u001b[0m, \u001b[33m151 warnings\u001b[0m\u001b[31m in 0.06s\u001b[0m\u001b[31m ===================\u001b[0m\n",
+  "code": [
+    {
+      "file": "src/pip/_vendor/packaging/version.py",
+      "function": "LegacyVersion.__init__",
+      "start_line": 107,
+      "end_line": 115,
+      "score": 1133.674235,
+      "text": "src/pip/_vendor/packaging/version.py::LegacyVersion.__init__ lines 107-115\n    def __init__(self, version: str) -> None:\n        self._version = str(version)\n        self._key = _legacy_cmpkey(self._version)\n\n        warnings.warn(\n            \"Creating a LegacyVersion has been deprecated and will be \"\n            \"removed in the next major release\",\n            DeprecationWarning,\n        )",
+      "truncated": false
+    },
+    {
+      "file": "src/pip/_vendor/packaging/version.py",
+      "function": "<module>",
+      "start_line": 5,
+      "end_line": 429,
+      "score": 1101.457896,
+      "text": "src/pip/_vendor/packaging/version.py::<module> lines 5-429\n\n[... source lines omitted ...]\nVersion\") -> bool:\n        if not isinstance(other, _BaseVersion):\n            return NotImplemented\n\n        return self._key >= other._key\n\n    def __gt__(self, other: \"_BaseVersion\") -> bool:\n        if not isinstance(other, _BaseVersion):\n            return NotImplemented\n\n        return self._key > other._key\n\n    def __ne__(self, other: object) -> bool:\n        if not isinstance(other, _BaseVersion):\n            return NotImplemented\n\n        return self._key != other._key\n\n\nclass LegacyVersion(_BaseVersion):\n    def __init__(self, version: str) -> None:\n        self._version = str(version)\n        self._key = _legacy_cmpkey(self._version)\n\n        warnings.warn(\n            \"Creating a LegacyVersion has been deprecated and will be \"\n            \"removed in the next major release\",\n            DeprecationWarning,\n        )\n\n    def __str__(self) -> str:\n        return self._version\n\n    def __repr__(self) -> str:\n        return f\"<LegacyVersion('{self}')>\"\n\n    @property\n    def public(self) -> str:\n        return self._version\n\n    @property\n    def base_version(self) -> str:\n        return self._version\n\n    @property\n    def epoch(self) -> int:\n        return -1\n\n    @property\n    def release(self) -> None:\n        return None\n\n    @property\n    def pre(self) -> None:\n        retu",
+      "truncated": true
+    },
+    {
+      "file": "src/pip/_vendor/packaging/version.py",
+      "function": "Version.__init__",
+      "start_line": 261,
+      "end_line": 288,
+      "score": 131.098885,
+      "text": "src/pip/_vendor/packaging/version.py::Version.__init__ lines 261-288\n    def __init__(self, version: str) -> None:\n\n        # Validate the version and parse it into pieces\n        match = self._regex.search(version)\n        if not match:\n            raise InvalidVersion(f\"Invalid version: '{version}'\")\n\n        # Store the parsed out pieces of the version\n        self._version = _Version(\n            epoch=int(match.group(\"epoch\")) if match.group(\"epoch\") else 0,\n            release=tuple(int(i) for i in match.group(\"release\").split(\".\")),\n            pre=_parse_letter_version(match.group(\"pre_l\"), match.group(\"pre_n\")),\n            post=_parse_letter_version(\n                match.group(\"post_l\"), match.group(\"post_n1\") or match.group(\"post_n2\")\n            ),\n            dev=_parse_letter_version(match.group(\"dev_l\"), match.group(\"dev_n\")),\n            local=_parse_local_version(match.group(\"local\")),\n        )\n\n        # Generate a key which will be used for sorting\n        self._key = _cmpkey(\n            self._version.epoch,\n            self._version.release,\n            self._version.pre,\n            self._version.post,\n            self._version.dev,\n            self._version.local,\n        )",
+      "truncated": false
+    },
+    {
+      "file": "src/pip/_vendor/packaging/version.py",
+      "function": "Version.major",
+      "start_line": 381,
+      "end_line": 382,
+      "score": 131.06066,
+      "text": "src/pip/_vendor/packaging/version.py::Version.major lines 381-382\n    def major(self) -> int:\n        return self.release[0] if len(self.release) >= 1 else 0",
+      "truncated": false
+    },
+    {
+      "file": "src/pip/_vendor/packaging/version.py",
+      "function": "LegacyVersion.release",
+      "start_line": 136,
+      "end_line": 137,
+      "score": 130.894427,
+      "text": "src/pip/_vendor/packaging/version.py::LegacyVersion.release lines 136-137\n    def release(self) -> None:\n        return None",
+      "truncated": false
+    }
+  ]
+}

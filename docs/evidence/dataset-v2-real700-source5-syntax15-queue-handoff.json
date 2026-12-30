@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-12-22T16:29:00+07:00",
+  "classification": "progress",
+  "goal_complete": false,
+  "prior_handoff": "docs/evidence/dataset-v2-real700-source5-postbatch4-handoff.json",
+  "pool": {"prototypes": 436, "train": 319, "validation": 70, "test": 47, "final_selected": 0, "human": "pending", "gold": "pending", "training": "pending"},
+  "live_source": {
+    "controller_pid": 6588,
+    "attempt": "82f1d982a4cd4ecd9363778024f64b07",
+    "worker_pid": 1648,
+    "worker_attempt": "6902604229bf41599c02f9267b78cd57",
+    "actual_prepared": 5,
+    "sphinx_completed_strict": 2,
+    "sklearn_completed_strict": ["scikit-learn__scikit-learn-25805", "scikit-learn__scikit-learn-25570"],
+    "current_case": "scikit-learn__scikit-learn-25973",
+    "qualification": "Current25973 was at admission, not assumed successful. Metadata-held25443 is neither a source trial nor a reproduction failure. All five new sources are not yet V5 publications."
+  },
+  "reviewed_pending": [
+    {"request": "docs/evidence/dataset-v2-real700-sklearn25805-review-request.json", "cause_type": "API/type", "label_confidence": "medium", "f2p": 1, "p2p": 79},
+    {"request": "docs/evidence/dataset-v2-real700-sklearn25570-review-request.json", "cause_type": "logic/value", "label_confidence": "high", "f2p": 3, "p2p": 184}
+  ],
+  "existing_postbatch": {
+    "pid": 15860,
+    "script": ".cache/real700-postbatch-reviewed4-r1-20261222.ps1",
+    "sha256": "b418439c7e8f56efcc0d7ca684bbb1f94fdab4bc853aa47db156804270b82146",
+    "checkpoint": ".cache/real700-postbatch-reviewed4-r1-20261222-checkpoint.json",
+    "stages": ["wait exact6588", "audit reviewed26323/5356", "audit reviewedSphinx9987/9902", "verify16actualJSONhashes", "Git metadata inspection3127786300", "Git metadata inspection3127581233"]
+  },
+  "syntax_successor": {
+    "pid": 2772,
+    "script": ".cache/real700-heldout-syntax15-after-postbatch-20261222.ps1",
+    "sha256": "373a4a97218c7fb9e5907730fbb6045e8f7143e45775c5e4c791ed7be95395f9",
+    "checkpoint": ".cache/real700-heldout-syntax15-after-postbatch-20261222-checkpoint.json",
+    "worklist": "data-manifests/dataset-v2-real700-syntax-groups1623-python20-worklist.json",
+    "worklist_sha256": "c509c94d65bcac38bbdd9e39a844997526eb4bc3b270f019308f18a07dab7d7c",
+    "actual_ids": 15,
+    "role_counts": {"test": 12, "validation": 3},
+    "source_limit": 4,
+    "qualification": "Exact live PID and native Parser checked. Waits for15860 to exit and both actual verified publications; validates report/publication hashes before original metadata HTTP. A later independent Git-inspection failure is not retried and need not block syntax if prior publications are proven. Roles fixed before outcomes, original licenses/holds/gates retained. Compile-only sources remain unreviewed until actual evidence analysis; no labels or automatic approval."
+  },
+  "resources_measured": {"c_free_gib": 86.83, "d_free_gib": 37.85, "minimum_each_gib": 20, "automatic_cleanup": false},
+  "next": "Follow exact6588/1648,15860 and2772 before new work; inspect25973 outcome and original Git dependency contracts when complete. Do not duplicate queued source/audit/metadata stages or edit pinned code. New assessed25805/25570 still require bounded audit/publication once guarded jobs are free.",
+  "models": 0,
+  "git_commit_or_push": false,
+  "usage_speedup_claim": "Not measured"
+}

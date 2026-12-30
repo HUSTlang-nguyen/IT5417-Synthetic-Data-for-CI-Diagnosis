@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "The original project uses a plain string license value under a declared Setuptools backend. The explicitly pinned legacy Setuptools75.6 validator expects a file/text inline table for this field, so it rejects the string. The original sole repair uses the text table and passes the same checker.",
+  "evidence_reason": "Read original sole Git diff and both build-system contracts: setuptools.build_meta with setuptools>=61/Python>=3.8 admits local75.6/3.11. The owned harness asserts exact Setuptools75.6.0. Saved base raises ValueError for project.license, exactly-one-definition with2matches; fixed passes the identical one-test metadata validation. No Python grammar failure.",
+  "limitations": "Version-specific local metadata compatibility check only. SPDX license strings can be supported by newer tooling; this does not establish universally invalid TOML/license metadata or validate the PR body deprecated-format claim. No wheel build, installation, application/SQL execution, historical CI fetch or original F2P/P2P. Setuptools internal raise is detection, pyproject.license is causal configuration. Patch/PR explanation/assessment are outside input. Human/gold/training pending.",
+  "label_source": "agent_original_configuration_patch_runtime_contract_and_saved_local_validation_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T221433298127Z",
+  "evidence_hashes": {
+    "manifest.json": "67f25e8e34741570e7720aaa06a1ef418c4cb69bdfdbb272f3ff5da63671d039",
+    "license-evidence.json": "7043558da15cd65917c6c77a44d0aa07dbe54a5a02a23d63bd6d6533cc79e678",
+    "configuration-harness.json": "ac223bf282cc80589476539460481035c43959fdf94a994f212fef596a2cfde8",
+    "historical-base.stdout.txt": "9f8c199182a46b73cc1478f5a10aad3d735856d2b4595f91a0ee82ef0b02e12d",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "7c9165b0e817f4402dfe5fa9d6e49512935f6cb8d2371559dd493c4bca095628",
+    "historical-fixed.stdout.txt": "eddb9d9c9c39c52381f777eec386d3df053f800791c90fb8511c795995540c27",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "66904073c2c42b204965f308e34c3cfdda17ee6e0327ef74ebbff6dfff1c9fcf"
+  }
+}

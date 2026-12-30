@@ -1,0 +1,39 @@
+{
+  "sample_id": "django__django-16037",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/models/expressions.py",
+      "function": "Subquery.get_group_by_cols"
+    },
+    {
+      "file": "django/db/models/expressions.py",
+      "function": "Exists.get_group_by_cols"
+    }
+  ],
+  "explanation": "Exists inherits Subquery.get_group_by_cols, which delegates to the original query before Exists.as_sql limits it via query.exists(). For multivalued outer references this contributes a multi-column scalar subquery to grouping rather than grouping by the Exists expression. The repair introduces the specialized Exists.get_group_by_cols override. The inherited base method is an existing causal location; the subclass method is a causal absence added by the repair.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper.execute"
+    },
+    {
+      "file": "django/db/backends/sqlite3/base.py",
+      "function": "SQLiteCursorWrapper.execute"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute_with_wrappers"
+    },
+    {
+      "file": "django/db/utils.py",
+      "function": "DatabaseErrorWrapper.__exit__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

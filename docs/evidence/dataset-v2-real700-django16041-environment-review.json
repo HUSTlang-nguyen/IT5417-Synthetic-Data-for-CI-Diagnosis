@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-21T08:56:25.3534825+07:00",
+  "source_case_id": "django__django-16041",
+  "run_id": "reproduce-20261221T014914636033Z",
+  "role": "validation",
+  "manifest_sha256": "8bb538d8381ba68e6c38d519a3d1a7e442666a1891e31814e13307b923b6aec5",
+  "status": "hypothesis_not_confirmed",
+  "base": "Duplicate empty_permitted TypeError reproduced, plus unrelated deprecation control failure and35skips",
+  "fixed": "Target normal-form assertion passes, but same deprecation control fails and35tests skip",
+  "basis": [
+    "Jinja2FormsFormsetTestCase and related controls use the original jinja2_tests decorator; pinned environment has no Jinja2.",
+    "Original tests/runtests.py:45-51 installs error filters for Django deprecation/resource/runtime warnings. Pytest warnings plugin overrides the original deprecation filter: saved test_warning expects an exception, but only a warning is emitted in both roles."
+  ],
+  "owned_software_fixture": {
+    "sha256": "645a9b4c72d2f1f7c0436a1e961a314824818f01d21b5598e6370820f8a2fcc9",
+    "result": ".cache/real700-tests/warning-policy-fixture.txt",
+    "observation": "Same owned warning-as-exception test fails with the default Pytest7.4.4 warnings plugin and passes with no:warnings. Isolated offline software fixture, no application tests executed.",
+    "result_sha256": "9db74785a8712ed0f7dfce39ab52c6ea557a8f687b91cf991e2014e51d66a87d",
+    "path": ".cache/real700-tests/warning_policy_fixture.py"
+  },
+  "proposed_single_correction": "Add Jinja2==3.1.2 and MarkupSafe==2.1.5 in both revisions; preserve original runtests warning filters with -p no:warnings in the proof-bound runner. Keep source, repair/test patches, target nodes and references unchanged.",
+  "dependency_metadata": [
+    {
+      "path": ".cache/real700-tests/jinja-original-pins/Jinja2-3.1.2.json",
+      "sha256": "6efdd96e9f44ee3b7c3776cd82aaf889a3d22aec7154f86043f8eff46d7b3d56"
+    },
+    {
+      "path": ".cache/real700-tests/jinja-original-pins/MarkupSafe-2.1.5.json",
+      "sha256": "acfb06a39bd23f73d7ad608ee7a52a9093c31ae3c270ee24784dbfab649ffb91"
+    }
+  ],
+  "original_runner_sha256": "38064e5c2b51320685349ab10fbe129152655ea9fbb32dd1a7ddea37f6e343ad",
+  "correction_executed": false,
+  "v5_exports": 0,
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261123T214907474671Z",
+  "evidence_hashes": {
+    "manifest.json": "5499ded3a44e2c235ec9a407d3a93034544b26057facdb3d2feb834167aaccfe",
+    "license-evidence.json": "3ecd4e968788db9923d687487a9bbc060933ed62a17cf2d878011a336f014412",
+    "historical-base.stdout.txt": "b01b2a247ea5211214e2738a9b59c0287d04853a7d5fa7238849eea8c1b96b6b",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "3b10c86a0bcf23c437e589db56e53719b15df4432b121308bb2be8286a7f0822",
+    "historical-fixed.stdout.txt": "5d2bdc50a56b9d1af10f7ae759d3e65bba39f60b7c15e24541771aa150173ea4",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "86aa43664de4ae73727886e74cf39d42c32f4562eaf0203646b581f97441e0d3"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pvlib/bifacial/infinite_sheds.py",
+      "function": "_ground_angle"
+    },
+    {
+      "file": "pvlib/shading.py",
+      "function": "masking_angle"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The angle formulas divide by ground coverage ratio before evaluating the angle. At gcr=0, a meaningful limiting/single-row case, scalar1/gcr raises instead of producing zero angle; multiplying numerator and denominator by gcr removes this singular intermediate.",
+  "evidence_reason": "Both saved zero-gcr tests raise ZeroDivisionError in the original two formulas. Fixed same21tests pass, with expected zero angles and existing nonzero controls retained.",
+  "limitations": "Numerical edge-case/control logic, not a missing package or invalid Python. The local tests cover the two helper formulas, not an additional full irradiance/physical deployment experiment.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only, repair/test patch/issue/assessment separate. Natural comments and stack traces are not automatically leakage."
+}

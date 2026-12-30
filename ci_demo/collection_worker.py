@@ -81,11 +81,19 @@ def reviewed_runs(value):
 def review_index():
     receipts = [read_json(path) for path in (ROOT / "docs/evidence").glob("dataset-v2*review*.json")]
     exported = {read_json(path)["run_id"] for path in (CACHE / "dataset-v2/records-retrieval-v5").glob("*/manifest.json")}
-    reviewed = exported.union(run_id for receipt in receipts for run_id in reviewed_runs(receipt))
+    def reference_only(receipt):
+        records = receipt.get('records')
+        return bool(records) and isinstance(records, list) and all(
+            isinstance(row, dict) and set(row) <= {'source_case_id', 'run_id', 'role', 'manifest_sha256'}
+            for row in records)
+    reviewed = exported.union(run_id for receipt in receipts if not reference_only(receipt)
+                              for run_id in reviewed_runs(receipt))
     reviewed.update(run_id for path in (CACHE / "dataset-v2/assessments").glob("*.json")
                     for run_id in reviewed_runs(read_json(path)))
     awaiting_export = {row["run_id"] for receipt in receipts for row in receipt.get("records", [])
-                       if row.get("disposition") == "keep_for_silver_export"} - exported
+                       if (row.get("disposition") == "keep_for_silver_export" or
+                           (isinstance(row.get('assessment'), dict) and row['assessment'].get('quality') == 'silver'
+                            and row['assessment'].get('disposition') == 'include'))} - exported
     return sorted(reviewed), sorted(awaiting_export)
 
 
@@ -187,7 +195,8 @@ class Collection:
                 state = read_json(self.study.manifest)
         except RuntimeError as exc:
             return {**header, "ledger_busy": str(exc)}
-        limits = read_json(self.study.spec_path)["limits"]
+        limits = (self.study.specification(state) if isinstance(self.study, DataStudy)
+                  else read_json(self.study.spec_path))["limits"]
         records = real_records(state)
         volumes = storage_status(state, limits["minimum_free_bytes"])
         terminal = [row for row in records.values() if row["status"] != "reserved"]
@@ -217,7 +226,8 @@ class Collection:
 
     def preflight(self):
         state = read_json(self.study.manifest)
-        limits = read_json(self.study.spec_path)["limits"]
+        limits = (self.study.specification(state) if isinstance(self.study, DataStudy)
+                  else read_json(self.study.spec_path))["limits"]
         reasons = blockers(state, storage_status(state, limits["minimum_free_bytes"]))
         if reasons:
             raise BudgetStop(" | ".join(reasons))
@@ -236,6 +246,12 @@ class Collection:
         return plan
 
     def launch(self, plan_path=None, limit=None, workers=1):
+        state = read_json(self.study.manifest)
+        if state.get('collection_amendment'):
+            if workers != 1 or (limit is not None and not 1 <= limit <= 40):
+                raise ValueError('Amended collection requires one worker and batches of at most 40')
+            if plan_path is not None and limit is None:
+                limit = 40
         with batch_lock(self.control, wait_seconds=5):
             previous = optional_json(self.active)
             live, progress = self.worker_state(previous)
@@ -249,6 +265,8 @@ class Collection:
                 self.preflight()
                 if plan_path is None:
                     job = previous["job"]
+                    if state.get('collection_amendment') and (job.get('workers', 1) != 1 or len(job['profiles']) > 40):
+                        raise ValueError('Legacy job exceeds amended worker/batch bounds; use a bounded new handoff')
                     self.locked_plan(job)
                 else:
                     path = (ROOT / plan_path).resolve()
@@ -258,7 +276,17 @@ class Collection:
                            "implementation": implementation_hashes(), "limit": limit, "workers": workers}
                     plan = self.locked_plan(job)
                     records = real_records(read_json(self.study.manifest))
-                    pending = [row["case_id"] for row in ordered_cases(plan) if "real-" + row["case_id"] not in records]
+                    prior_skips = set()
+                    if previous.get('job', {}).get('plan') == job['plan']:
+                        prior_skips.update(previous['job'].get('excluded_profiles', []))
+                        prior_skips.update(progress.get('skipped', []))
+                    job['excluded_profiles'] = sorted(prior_skips)
+                    held = optional_json(self.root / 'infrastructure-holds.json').get('repos', {})
+                    from .environment_correction import held_profile_allowed
+                    pending = [row["case_id"] for row in ordered_cases(plan)
+                               if "real-" + row["case_id"] not in records and row['case_id'] not in prior_skips
+                               and (('https://github.com/' + row.get('repo', '')) not in held
+                                    or held_profile_allowed(row, held['https://github.com/' + row['repo']], records))]
                     job["profiles"] = pending[:limit]
                     if workers == 2 and (limit is None or limit > 40 or any(
                             row["role"] != "train" for row in plan["selected"] if row["case_id"] in job["profiles"])):
@@ -343,12 +371,16 @@ class Collection:
         ids = {"real-" + profile for profile in job["profiles"]}
         records = {name: row for name, row in operations.items() if name in ids and row.get("finished_at")}
         outcomes, failures, timings, runs = Counter(), Counter(), Counter(), set()
+        infrastructure_signals = Counter()
         complete_timings = 0
         for row in records.values():
             result = row.get("result") or {}
             outcomes[result.get("status", row["status"])] += 1
             if result.get("error") or row.get("error"):
                 failures[result.get("error") or row["error"]] += 1
+            signal = result.get('infrastructure_failure') or {}
+            if signal.get('error'):
+                infrastructure_signals[signal['error']] += 1
             run_id = result.get("run_id")
             if not run_id:
                 continue
@@ -365,11 +397,13 @@ class Collection:
         source_ids = {row["source_case_id"] for row in plan["selected"] if "real-" + row["case_id"] in records}
         exports = sum(read_json(path)["run_id"] in runs for path in
                       (CACHE / "dataset-v2/records-retrieval-v5").glob("*/manifest.json"))
-        spec = read_json(self.study.spec_path)["limits"]
+        spec = (self.study.specification(ledger) if isinstance(self.study, DataStudy)
+                else read_json(self.study.spec_path))["limits"]
         report = {"recorded_at":now(),"job_id":job["id"],"plan_sha256":job["plan_sha256"],
                   "status":progress["status"],"workers":job.get("workers",1),"scope":len(ids),
                   "source_cases":len(source_ids),"attempted":len(ids.intersection(operations)),"terminal":len(records),
                   "strict":strict,"v5_exports_at_checkpoint":exports,"outcomes":dict(outcomes),"failures":dict(failures),
+                  "infrastructure_signals":dict(infrastructure_signals),
                   "execution_seconds_union":seconds,"strict_per_hour":round(3600*strict/seconds,2) if seconds else None,
                   "timing_receipts":complete_timings,"stage_seconds_sum":dict(timings),
                   "charged_seconds":elapsed(ledger, datetime.fromisoformat(now())),
@@ -445,6 +479,9 @@ class Collection:
                 if progress["status"] in {"completed", "stopped", "blocked", "failed"} and (ROOT / job["plan"]).is_file():
                     progress["summary"] = self.write_batch_summary(attempt, progress)
                     write_progress()
+                    if isinstance(self.study, DataStudy) and read_json(self.study.manifest).get('collection_amendment'):
+                        from .collection_checkpoint import write_checkpoint
+                        write_checkpoint(self.study)
                 print(json.dumps(progress, ensure_ascii=True), flush=True)
 
 

@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-20322",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/core/mul.py",
+      "function": "Mul._eval_is_integer"
+    }
+  ],
+  "explanation": "The old shortcut infers integrality from an exact fraction split and parity, rather than retaining uncertainty for an unevaluated product with an inexact float factor.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/core/mul.py",
+      "function": "Mul._eval_is_odd"
+    },
+    {
+      "file": "sympy/matrices/utilities.py",
+      "function": "DotProdSimpState.__init__"
+    },
+    {
+      "file": "sympy/polys/polyerrors.py",
+      "function": "ExactQuotientFailed.__init__"
+    },
+    {
+      "file": "examples/advanced/relativity.py",
+      "function": "G.__init__"
+    },
+    {
+      "file": "examples/advanced/relativity.py",
+      "function": "Riemann.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-12-29T20:03:38+07:00",
+  "tests": 28,
+  "passed": 28,
+  "log": {
+    "path": ".cache/real700-tests/campaign-checkpoint-contention-v2-tests.txt",
+    "sha256": "7d784926240c2b3343a9b49087596e6bc70ea6d4e5b0285e5e973159f10e122a"
+  },
+  "implementation_sha256": {
+    "ci_demo/collection_campaign.py": "a3463a303947c98e60f53a55190c75aa07d5cee132836c9121d77f08260ad922",
+    "tests/test_campaign_checkpoint_contention.py": "b2d7343c6ad0a9d931ea0883b99770d2610d7df12b6427a0c0e2093bf7113697"
+  },
+  "qualification": "Owned no-network/rootless/read-only Docker control-plane fixtures. Known busy-ledger snapshot defers without orphaning/replaying child, prior complete bytes retained, next boundary retries; every other checkpoint RuntimeError stays fatal. Includes campaign/checkpoint/provenance/frozen-V5 regression. Initial fixture incorrectly supplied a dict instead of summary path: 26pass/2fixture errors log retained as v1, fixed fixture v2 passed28. No source replay/model/approval."
+}

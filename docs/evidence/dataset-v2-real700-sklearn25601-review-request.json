@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-12-25T21:22:27.3146715+07:00",
+  "scope": "One original real test-role source,1F2P/266P2P, proposed bootstrap count logic fault",
+  "records": [
+    {
+      "source_case_id": "scikit-learn__scikit-learn-25601",
+      "run_id": "reproduce-20261225T141340983592Z",
+      "manifest_sha256": "783a493d82971e4234cb923f601d86ca0788049d69e6c61c18bf8e8656538873",
+      "role": "test",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sklearn/ensemble/_forest.py",
+            "function": "_get_n_samples_bootstrap"
+          }
+        ],
+        "mechanism": "For a valid small positive floating max_samples, _get_n_samples_bootstrap returns round(n_samples*max_samples), which can be zero despite a nonempty dataset. The original regression uses max_samples=1e-4 on bundled wine data. A zero-sized bootstrap creates empty sampled indices; the balanced_subsample path passes them into compute_sample_weight/compute_class_weight, where empty-label indexing raises IndexError. The repair floors this computed sample count at one with max(round(...),1). The numeric bootstrap-size calculation is the proposed logic/value root; sklearn/utils/class_weight.py:55 is a downstream detection site, not evidence that class-weight indexing itself is the primary defect.",
+        "evidence_reason": "Read the original complete product/test patch, documented valid floating interval(0,1], bootstrap-count helper, its Forest.fit caller, sample-index generator, weighted tree builder and class-weight call path. Actual immutable regression fails only its balanced_subsample parameter before repair; the None parameter already passes baseline, so this is1F2P, not2. All266supplied P2P pass both roles. Whole base command1failed/272passed, fixed273passed,4warnings each, no skips/errors, no timeout and both containers removed. Four product/test role hashes, identical test bytes across roles, six raw log/XML hashes and common immutable image checked. Native build318.218seconds; runtime base22.797/fixed22.375seconds.",
+        "limitations": "Local original SWE regression/control execution, not recovered historical CI. The targeted new regression checks fit completes; it does not independently measure prediction accuracy or prove every class-weight/bootstrap combination. Root numeric calculation is outside the observed final exception frame and may be missing from frozen V5 retrieval: keep the reference root and report actual visibility after audit, never relabel to the detector. Source estimator fits use tiny bundled CPU test fixtures, not training/evaluating the project3B diagnoser or downloading a dataset. One base/fixed run, no3stablefail/restoration claim. No source/test/input/reference edits or rerun; human/gold/training pending, actor unknown.",
+        "label_source": "agent_original_fraction_contract_zero_bootstrap_count_and_full_reference_log_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver proposal only, not publication or human/gold/training approval. Follow the existing source/audit/metadata chain; no source replay or overlapping audit."
+}

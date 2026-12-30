@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15744",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/core/handlers/asgi.py",
+      "function": "ASGIHandler.handle"
+    }
+  ],
+  "explanation": "ASGIHandler.handle closes the spooled request body in the finally block before invoking the view. A view that reads the request body then attempts to read a closed file. The repair keeps the response lookup inside the try block so the body stays open until the view has returned.",
+  "retrieved_locations": [
+    {
+      "file": "django/views/decorators/csrf.py",
+      "function": "csrf_exempt.wrapper_view"
+    },
+    {
+      "file": "django/http/request.py",
+      "function": "HttpRequest.read"
+    },
+    {
+      "file": "django/core/handlers/base.py",
+      "function": "BaseHandler._get_response_async"
+    },
+    {
+      "file": "django/http/request.py",
+      "function": "HttpRequest.body"
+    },
+    {
+      "file": "django/core/handlers/base.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

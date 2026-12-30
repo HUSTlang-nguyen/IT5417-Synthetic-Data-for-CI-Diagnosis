@@ -1,0 +1,43 @@
+{
+  "sample_id": "django__django-16256",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/models/fields/related_descriptors.py",
+      "function": "create_forward_many_to_many_manager"
+    },
+    {
+      "file": "django/db/models/fields/related_descriptors.py",
+      "function": "create_reverse_many_to_one_manager"
+    },
+    {
+      "file": "django/contrib/contenttypes/fields.py",
+      "function": "create_generic_related_manager"
+    }
+  ],
+  "explanation": "The three existing related-manager factories implement relation-aware synchronous create/get_or_create/update_or_create but lack async overrides. Inherited generated manager methods dispatch to QuerySet async methods; QuerySet self.create/self.get_or_create is bound to QuerySet rather than the related manager. Rows can be created without the required relation metadata or join-table link. The repair adds async overrides inside each generated manager that wrap that manager's synchronous method. The three existing factory functions are the ranked causal sites of the absent overrides.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet.get"
+    },
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet.get_or_create"
+    },
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet.update_or_create"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute"
+    },
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet.create"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-29T20:04:12+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-chembl3505673394-original-pr-execution-review.json",
+    "sha256": "e18b54888b5aff7961829722ed6667f081d75cde07ecb320ed3b51a2cfaecf00"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3505673394",
+      "run_id": "reproduce-20261229T125258793987Z",
+      "role": "train",
+      "manifest_sha256": "b6bdf96f0688e4b788d7373ea37bc738170a00d6be5a8c073747fdba325dbe50",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "library/cli/commands/get_target_data.py",
+            "function": "fetch_chembl"
+          }
+        ],
+        "mechanism": "fetch_chembl closes pd.read_csv normally, then contains a second standalone closing parenthesis at2833. Python rejects this unmatched delimiter. The original single-file repair removes exactly that extra line; the same owned compilation test then passes.",
+        "evidence_reason": "Original buggy/fixed source, one-line repair and actual compiler logs manually read. Base exactly1failed with SyntaxError unmatched parenthesis at2833; fixed exactly1passed, no errors/skips/timeouts, same immutable compiler harness/image with network none/read-only/cap-drop and removed containers. Saved proof binds source Git blobs/inventories, original metadata/patch/license/harness and six log/XML hashes. fetch_chembl header2743 and full preceding prefix unchanged, supporting the causal function although buggy file cannot parse. Additional explicit provenance binds original API base, original PR merge-base and single head parent/file/blob via saved API response and independently fetched Git graph; old mismatch evidence preserved.",
+        "limitations": "Local Python3.11 grammar compilation only: no pandas/ChEMBL imports, downloads, external services or function/app execution; not an upstream regression, runtime passing generator seed or historical CI log. Actual tested buggy commit is original PR merge-base aac0203d8e8b77acf4f746fd0a09920c17d4db55; independently advanced API target base cc923c96cbdf20c40f3d5c8c955b4a2775314565 is preserved as provenance, not claimed tested. No old source baseline was replaced. Proposed silver reference, semantic/fork/final selection and all approvals pending; retrieval visibility is diagnostic only.",
+        "label_source": "agent_original_source_diff_compiler_log_and_saved_hash_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "library/cli/commands/get_target_data.py",
+            "function": "fetch_chembl"
+          }
+        ]
+      }
+    }
+  ]
+}

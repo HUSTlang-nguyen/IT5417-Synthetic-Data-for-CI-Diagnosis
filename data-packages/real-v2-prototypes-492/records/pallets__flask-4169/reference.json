@@ -1,0 +1,35 @@
+{
+  "sample_id": "pallets__flask-4169",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "src/flask/cli.py",
+      "function": "DispatchingApp._flush_bg_loading_exception"
+    }
+  ],
+  "explanation": "The background handler saves the tuple returned by sys.exc_info(). The foreground flush method raises that tuple as if it were an exception, which triggers TypeError and hides BadExc. The fix stores and re-raises the exception instance.",
+  "retrieved_locations": [
+    {
+      "file": "src/flask/cli.py",
+      "function": "DispatchingApp._flush_bg_loading_exception"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "DispatchingApp._load_in_background._load_app"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "DispatchingApp.__call__"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "DispatchingApp._load_unlocked"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

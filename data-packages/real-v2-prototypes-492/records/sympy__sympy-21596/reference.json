@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-21596",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/sets/handlers/intersection.py",
+      "function": "intersection_sets"
+    }
+  ],
+  "explanation": "The ImageSet/Reals intersection handler subtracts roots of the imaginary component from the parameter domain, although real outputs require keeping those roots. It also packages the roots as one tuple instead of distinct values; denominator exclusions use the wrong expression.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Complexes.sets"
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "ComplexRegion.sets"
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Integers.as_relational"
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Integers._boundary"
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Integers._inf"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261123T223950691481Z",
+  "evidence_hashes": {
+    "manifest.json": "3e04dafd036310ec87c59d78d8dd1422c76281a63bd6793cf2e477f6cf87ad75",
+    "license-evidence.json": "c465c85d881677430ec7b192b676f3a23198de84da8a4146eff58b0d7fcea833",
+    "historical-base.stdout.txt": "335dceea515994f0a4c0cde8581b4bf3d0a3c5b3294f2df3fbfedd676f61692f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "32ef9c60e1085107e0c48242432010cb6ad23dcc3c7e5077563b9d5cc70029b7",
+    "historical-fixed.stdout.txt": "02b69ef058a9e06969bf17cac419218f56e7c1dbf9bd86240552aadf40575df8",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0996dfcedc66c32fe4b5e811dbd78607df13b0d56b2213d322294a2fac93cdfa"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "augment_descriptions_with_types"
+    },
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "modify_field_list"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Annotations identify variadic arguments by bare name but documented fields can include * or **. The old field lookup treats those as distinct and can add an extra entry.",
+  "evidence_reason": "Saved all/documented-parameter tests show mismatched rendered signatures and parameter text. Both modified routines reconcile the starred forms.",
+  "limitations": "The local assertions compare rendered text. They do not measure interactions with unrelated extensions.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

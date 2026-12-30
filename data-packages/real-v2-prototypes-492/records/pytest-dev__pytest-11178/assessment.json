@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T205918957668Z",
+  "evidence_hashes": {
+    "manifest.json": "e92cd08a54f666b07cc39d1cfa02b0fde7d48e3ed1d29d731a46b45bd59bf2dd",
+    "license-evidence.json": "0461de6c1deab23ff0012dbaa00505feb1d50e6e2be7ad7981234d71b38e4fb2",
+    "historical-base.stdout.txt": "6f3e82d13bc4e80f3d0bf0fc83d3329f510554725265bd7c5ed80dd505080eab",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "7e59e5459ae3959c01f835d6dec45963fd852dbee5081e00f10fc1b7d9bc3424",
+    "historical-fixed.stdout.txt": "2d367eb716ba724cccde16b5267e8830cd77acb56a7ef624a5ee21fc132bf1bd",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "4bec558daa58ab9a35a8d6fabc601ea5caf5aa7976d5a3b59ef52561fccea40e"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxMapping._repr_compare"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Approximate-mapping mismatch formatting subtracts expected and observed values to compute maximum differences without excluding None. A None/float mismatch triggers a secondary TypeError instead of the intended mismatch details.",
+  "evidence_reason": "Saved test_error_messages_native_dtypes captures representation failure at python_api.py269 for NoneType-minus-float, with2lines rather than the expected6. Fixed guard skips numeric difference calculations for None while retaining mismatched IDs; same suite passes.",
+  "limitations": "The outer failure is an assertion on the generated message; the causal error is incompatible operands in production formatting. The original comparison is expected to fail, and the repair restores its explanation.16unrelated skips retained, not extra successes.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only. Repair/test patch, issue and review labels remain outside input; natural comments and traceback locations are not automatic leakage."
+}

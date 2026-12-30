@@ -1,0 +1,21 @@
+{
+  "scope": "First local trial of original Pytest generator-parametrization regression, train role",
+  "records": [
+    {
+      "source_case_id": "pytest-dev__pytest-5356",
+      "run_id": "reproduce-20261222T084839496236Z",
+      "manifest_sha256": "1d33184bd58e8292451211343fa04517cd4cb5fe49436645998ae1996a19e4e8",
+      "role": "train",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "high",
+        "locations": [{"file": "src/_pytest/mark/structures.py", "function": "ParameterSet._parse_parametrize_args"}],
+        "mechanism": "The shared argument-name parser eagerly iterates argvalues to construct ParameterSets. Fixture discovery invokes it while collecting parameter names, consuming a single-use generator before actual parametrization invokes it again. The exhausted iterator then looks like an empty parameter set, so the generated test is skipped instead of executing its three values. The repair separates name/force_tuple parsing from value materialization and consumes values only during actual parametrization.",
+        "evidence_reason": "Read complete original repair/test patch, original structures helper and fixtures.py:1144 caller that only needs p_argnames. Saved base nested output collects one skipped empty-param case, and outer regression fails at test_mark.py:435 because '*3 passed*' is absent. Base1failed74passed1xfailed, fixed75passed1xfailed; every original1F2P/72P2P matches and whole fixed command exits0. The repair does not change tests to skip a failing case; it restores the upstream generator regression.",
+        "limitations": "The outer failing test is detection, while eager iterator consumption is production cause. One unrelated expected xfail test_keyword_extra_dash remains in each whole-file result and is not counted as a passing reference or omitted from evidence. This verifies the immutable local regression, not every generator/fixture configuration or historical CI.5356had no prior source execution; earlier queue creation failed validation before reservation because of a null study ID, not a failed project trial. No model training, synthetic output, retry or actor attribution. Gold/human/training pending.",
+        "label_source": "agent_original_fixture_discovery_callsite_and_saved_empty_generator_regression_review",
+        "actor": "unknown", "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver recommendation, not a published sample or approval. Wait for queued guarded stages to finish before Docker audit/export."
+}

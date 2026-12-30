@@ -1,0 +1,44 @@
+{
+  "run_id": "reproduce-20261122T194004618647Z",
+  "reviewed_at": "2026-11-23T02:50:15+07:00",
+  "quality": "silver",
+  "disposition": "include",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pydicom/valuerep.py",
+      "function": "PersonName.__iter__"
+    },
+    {
+      "file": "pydicom/valuerep.py",
+      "function": "PersonName.__contains__"
+    }
+  ],
+  "missing_definitions": [
+    {
+      "file": "pydicom/valuerep.py",
+      "function": "PersonName.__iter__"
+    },
+    {
+      "file": "pydicom/valuerep.py",
+      "function": "PersonName.__contains__"
+    }
+  ],
+  "mechanism": "PersonName lacks iteration and substring membership on its string representation. Saved iter/enumerate and membership tests raise TypeError. Repair adds __iter__/__next__ for character traversal and __contains__ for full-string membership.",
+  "evidence_reason": "Pinned source definitions/repair and saved base-failure JUnit inspected. Read-only strict real_evidence passed full source/test inventories and source F2P/P2P checks; fixed exit0, no failure nodes, complete container cleanup.",
+  "limitations": "Causal absences are absent from failing base and present in fixed source; no existing base line is invented. __next__ is a supporting repair dependency. Local reconstruction, not historical CI. Silver only; final v2 retrieval/group/quota and human/gold confirmation remain pending.",
+  "label_source": "v2_agent_code_patch_log_review_not_expert_gold",
+  "evidence_hashes": {
+    "manifest.json": "9b9a2f01835d1cbdb3a8746dd778b8e5446b95ceffb4d70e2bd31532a387d7d5",
+    "license-evidence.json": "c73ca482d08d7b9e851883dea29ff7e9aeeb35ec5ab8f617f481c07eba3074e6",
+    "historical-base.stdout.txt": "0c94fc245ffa987387e71595da55474f1097679b1f93299c46737217ad16add6",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "04ab62527e6807704b70f0d2c3d2c617e3e8dd4e25a26a5ee90474b3cae21fcc",
+    "historical-fixed.stdout.txt": "ffae1052f89d6be76a2f227113bb0dc6709c8350aa28f4537f0ba1e87bef6dea",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "10b0beab70352c6ff9b9defa7e357dd03065eee7728c1e959880f914c3d2f427"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pylint-dev__astroid-1978",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "astroid/raw_building.py",
+      "function": "InspectBuilder.imported_member"
+    }
+  ],
+  "explanation": "Introspection directly calls a module getattr hook without redirecting emitted stdout/stderr. Side effects escape the intended inspection/logging boundary; the repair captures and routes both streams through the logger.",
+  "retrieved_locations": [
+    {
+      "file": "astroid/raw_building.py",
+      "function": "InspectBuilder.inspect_build"
+    },
+    {
+      "file": "astroid/bases.py",
+      "function": "Proxy.__getattr__"
+    },
+    {
+      "file": "astroid/objects.py",
+      "function": "Super.getattr"
+    },
+    {
+      "file": "astroid/builder.py",
+      "function": "AstroidBuilder.module_build"
+    },
+    {
+      "file": "astroid/bases.py",
+      "function": "UnboundMethod.getattr"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

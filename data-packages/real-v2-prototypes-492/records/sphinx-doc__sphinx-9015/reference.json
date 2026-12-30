@@ -1,0 +1,39 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9015",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/util/typing.py",
+      "function": "restify"
+    },
+    {
+      "file": "sphinx/util/typing.py",
+      "function": "stringify"
+    }
+  ],
+  "explanation": "Type renderers rely on module/name introspection with a hard-coded exception only for Struct. TracebackType is rendered under the wrong alias, making the reference point at traceback rather than the public types.TracebackType.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/util/typing.py",
+      "function": "restify"
+    },
+    {
+      "file": "sphinx/util/typing.py",
+      "function": "stringify"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "Struct.__init__"
+    },
+    {
+      "file": "sphinx/errors.py",
+      "function": "SphinxParallelError.__init__"
+    },
+    {
+      "file": "sphinx/ext/doctest.py",
+      "function": "DocTestBuilder.finish.s"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

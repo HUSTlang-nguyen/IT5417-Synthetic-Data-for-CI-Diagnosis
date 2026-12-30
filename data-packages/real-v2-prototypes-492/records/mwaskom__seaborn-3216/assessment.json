@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T114232596802Z",
+  "evidence_hashes": {
+    "manifest.json": "e5d02dfd743d560fc4df9cb093e5ab781eeec76754e53650b2a498d9c5165de3",
+    "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+    "historical-base.stdout.txt": "338e29814ac8e8ece686e66a3e0be6d30492f6eb0d90aa428b7193118ea60e93",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "5d2a6d3114863f6938d3396d34493fccd1f5734cfd79f89f2f88ea3c6a85e94d",
+    "historical-fixed.stdout.txt": "002ba7b7a15f2502d1b006477622fd32ffba4ddc8a1869dbcb8016534385e755",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "d0051f3ed5a5f08d0fafefcead474d0cea416dc2e5f7c5c7a5e7a477e791066f"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plotter._finalize_figure"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "An unspecified layout engine for a caller-owned figure is replaced with None and passed to set_layout_engine, removing the existing layout choice. The repair distinguishes omitted engine from explicit None and leaves supplied figures untouched by default.",
+  "evidence_reason": "Saved test expects MockEngine but finds NoneType after plotting on the supplied figure; fixed passes.",
+  "limitations": "Only the saved layout-engine contract is executed; source screenshots/title visibility are context, not local visual measurements.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair, issue, references and assessment excluded. Natural comments and traceback locations are not automatic leakage."
+}

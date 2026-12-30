@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-7432",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/skipping.py",
+      "function": "pytest_runtest_makereport"
+    }
+  ],
+  "explanation": "Skip-location normalization is the final elif of the xfail-report handling chain. When runxfail is enabled, an earlier branch executes pass and prevents that normalization, leaving the internal skip implementation location in the report. The original repair makes the skip correction an independent if so the report points to the test definition even in runxfail mode.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureRequest.session"
+    },
+    {
+      "file": "src/_pytest/runner.py",
+      "function": "CallInfo.result"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitem"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.inline_genitems"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.__repr__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

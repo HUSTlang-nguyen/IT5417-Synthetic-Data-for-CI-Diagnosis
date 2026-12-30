@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/sqlfluff/core/parser/segments/base.py",
+            "function": "BaseSegment.copy"
+          },
+          {
+            "file": "src/sqlfluff/core/parser/segments/base.py",
+            "function": "BaseSegment.apply_fixes"
+          }
+        ],
+        "mechanism": "Copied/edited SQL segment trees retain incorrect parent relationships. The old copy routine recursively copies children without explicitly rebinding their parents, while apply_fixes assigns segment parents to the pre-replacement tree. A later RF01 traversal can reach a segment whose position marker was cleared during fixing. The original repair explicitly rebinds copied-child parents and sets the new tree as parent after construction, instead of mutating relationships during buffering.",
+        "evidence_reason": "Original full repair and immutable test patch read, including copy/parent-reference tests and SELECT DISTINCT RF01/LT09 regression. Saved base logs an unexpected rule exception: path_to found SelectClauseElementSegment without position. The original regression fails1/28 while fixed28pass; all1F2P/27P2P and whole fixed command pass. The new auxiliary copy tests are not claimed to fail on base. RF01/path_to and the test assertion detect the broken tree; copy/apply_fixes are repaired production causes.",
+        "limitations": "Local Python3.9 original SQL parser/linter regression, not a database execution or historical CI. The patch changes copy and apply_fixes together; no independent ablation proves which change alone is sufficient. Proposed both locations with copy first, not a unique single-line claim. Original test-module comment naming root cause is reference-only; evaluate actual input after export before asserting comment leakage. Human/gold/training pending.",
+        "label_source": "agent_original_segment_parent_copy_source_and_saved_local_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "run_id": "reproduce-20261221T233346142491Z",
+      "manifest_sha256": "120a745cc762dd3e8365ef199691d5474c30a8a498f3ee0029068866d5e6125a",
+      "role": "train",
+      "source_case_id": "sqlfluff__sqlfluff-5206"
+    }
+  ],
+  "scope": "One fresh original SQLFluff copied-tree parent-reference fault",
+  "confirmation": "Technical silver proposal only; human/gold/training pending"
+}

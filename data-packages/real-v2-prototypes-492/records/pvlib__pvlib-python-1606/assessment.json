@@ -1,0 +1,38 @@
+{
+  "run_id": "reproduce-20261122T200131499467Z",
+  "evidence_hashes": {
+    "manifest.json": "16d9d6f9f0d24d02a6db442b929d4207d8689b4d407ac8818f9ca42032affa21",
+    "license-evidence.json": "1fd90d3e1719cdf1291ae0330bb742b84ffebfa08abdd285e58bc07e3ea4f46c",
+    "historical-base.stdout.txt": "14daee3f95fd5dbabe0c212611b783457d5fcd548439af5cb027e79209dcea20",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "6cc1b69df59365059c8b1acb437c83dead23c90fa6ee4cc98fabdadd2bd5c729",
+    "historical-fixed.stdout.txt": "645a4896f974a836193896e281e06d1b5b478e3a410fb3e47230ab22d63ee7c7",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "973c8e898f510bd545e9a04e6d866db66fea98633ecc275570598a65eee3a27e"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pvlib/tools.py",
+      "function": "_golden_sect_DataFrame"
+    }
+  ],
+  "mechanism": "The golden-section loop uses a separately estimated iteration ceiling and raises when that ceiling is exceeded, even in the saved valid optimization case. The repair removes this premature termination, bases convergence on the interval width and evaluates the midpoint estimate; it also validates reversed bounds.",
+  "evidence_reason": "Saved base JUnit raises Iterations exceeded maximum at tools.py:383; the frozen repaired harness passes.",
+  "limitations": "The patch contains several related numerical changes; the saved failure directly proves premature iteration termination, not an independent failure for every changed hunk.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "source_lines": {
+    "file": "pvlib/tools.py",
+    "start": 351,
+    "end": 393,
+    "revision": "c78b50f4337ecbe536a961336ca91a1176efc0e8"
+  },
+  "leakage_review": "Diagnosis input contains execution log and reference-free retrieved failing code only; repair patch and this assessment are separate. Existing upstream comments are not rejected by keyword."
+}

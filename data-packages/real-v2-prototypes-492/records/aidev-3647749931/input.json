@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/rpg/assessment_agent.py\", line 126\nE           )\nE            ^\nE       IndentationError: unindent does not match any outer indentation level\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "rpg/assessment_agent.py",
+      "function": "AssessmentAgent._assess_single",
+      "start_line": 46,
+      "end_line": 126,
+      "score": 1100.340777,
+      "text": "rpg/assessment_agent.py::AssessmentAgent._assess_single lines 46-126\n    def _assess_single(\n[... source lines omitted ...]\n                )\n                cache_config = None\n        if cache_config is not None:\n            baseline_context = cache_instruction\n        else:\n            # TODO: instead of \"Reference material\" call this section \"# *FACTS TO BASE THE ASSESSMENT ON*\". and make this change consistent across other branches, including caching\n                f\"Reference material:\\n{reference_block}\\n\"\n                f\"Assess all triplets for {char.progress_label} using the context below:\\n{context}\\n\"\n            )\n",
+      "truncated": true,
+      "scope_header_lines": [
+        23,
+        46
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "evaluations/sqlite3_connector.py",
+      "function": "_ensure_directory",
+      "start_line": 21,
+      "end_line": 23,
+      "score": 1.154701,
+      "text": "evaluations/sqlite3_connector.py::_ensure_directory lines 21-23\ndef _ensure_directory(path: Path) -> None:\n    if not path.parent.exists():\n        path.parent.mkdir(parents=True, exist_ok=True)",
+      "truncated": false
+    },
+    {
+      "file": "web_service.py",
+      "function": "_load_snippet",
+      "start_line": 341,
+      "end_line": 347,
+      "score": 1.066004,
+      "text": "web_service.py::_load_snippet lines 341-347\ndef _load_snippet(snippet_name: str) -> str:\n    \"\"\"Return the snippet text stored under ``snippet_name``.\"\"\"\n\n    path = SNIPPET_DIR / snippet_name\n    if not path.exists():\n        raise FileNotFoundError(f\"Missing snippet file: {snippet_name}\")\n    return path.read_text(encoding=\"utf-8\")",
+      "truncated": false
+    },
+    {
+      "file": "rpg/character.py",
+      "function": "YamlCharacter.attribute_score",
+      "start_line": 565,
+      "end_line": 568,
+      "score": 0.866025,
+      "text": "rpg/character.py::YamlCharacter.attribute_score lines 565-568\n    def attribute_score(self, attribute: str | None) -> int:\n        if not attribute:\n            return 0\n        return self._attribute_scores.get(attribute.lower(), 0)",
+      "truncated": false
+    },
+    {
+      "file": "rpg/character.py",
+      "function": "PlayerCharacter.attribute_score",
+      "start_line": 1027,
+      "end_line": 1030,
+      "score": 0.866025,
+      "text": "rpg/character.py::PlayerCharacter.attribute_score lines 1027-1030\n    def attribute_score(self, attribute: str | None) -> int:\n        if not attribute:\n            return 0\n        return self._attribute_scores.get(attribute.lower(), 0)",
+      "truncated": false
+    }
+  ]
+}

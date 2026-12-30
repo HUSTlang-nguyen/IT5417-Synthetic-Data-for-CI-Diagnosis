@@ -1,0 +1,35 @@
+{
+  "sample_id": "projectmesa__mesa-2632",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "mesa/experimental/cell_space/grid.py",
+      "function": "HexGrid._connect_cells_2d"
+    }
+  ],
+  "explanation": "The old HexGrid uses offsets and parity indexed by the first coordinate, misaligning neighbors with the row-based hex orientation. The fixed method uses second-coordinate parity and corresponding offsets.",
+  "retrieved_locations": [
+    {
+      "file": "mesa/experimental/cell_space/voronoi.py",
+      "function": "VoronoiGrid.__init__"
+    },
+    {
+      "file": "mesa/visualization/mpl_space_drawing.py",
+      "function": "draw_hex_grid"
+    },
+    {
+      "file": "mesa/visualization/mpl_space_drawing.py",
+      "function": "draw_continuous_space"
+    },
+    {
+      "file": "mesa/visualization/mpl_space_drawing.py",
+      "function": "draw_voronoi_grid"
+    },
+    {
+      "file": "mesa/visualization/mpl_space_drawing.py",
+      "function": "draw_orthogonal_grid"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

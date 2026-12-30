@@ -1,0 +1,39 @@
+{
+  "sample_id": "sqlfluff__sqlfluff-5206",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/sqlfluff/core/parser/segments/base.py",
+      "function": "BaseSegment.copy"
+    },
+    {
+      "file": "src/sqlfluff/core/parser/segments/base.py",
+      "function": "BaseSegment.apply_fixes"
+    }
+  ],
+  "explanation": "Copied/edited SQL segment trees retain incorrect parent relationships. The old copy routine recursively copies children without explicitly rebinding their parents, while apply_fixes assigns segment parents to the pre-replacement tree. A later RF01 traversal can reach a segment whose position marker was cleared during fixing. The original repair explicitly rebinds copied-child parents and sets the new tree as parent after construction, instead of mutating relationships during buffering.",
+  "retrieved_locations": [
+    {
+      "file": "src/sqlfluff/core/rules/base.py",
+      "function": "BaseRule.crawl"
+    },
+    {
+      "file": "src/sqlfluff/core/parser/segments/base.py",
+      "function": "BaseSegment.path_to"
+    },
+    {
+      "file": "src/sqlfluff/rules/references/RF01.py",
+      "function": "Rule_RF01._eval"
+    },
+    {
+      "file": "src/sqlfluff/rules/references/RF01.py",
+      "function": "Rule_RF01._should_ignore_reference"
+    },
+    {
+      "file": "src/sqlfluff/rules/references/RF01.py",
+      "function": "Rule_RF01._analyze_table_references"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

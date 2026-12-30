@@ -1,0 +1,21 @@
+{
+  "scope": "Original scikit-learn calibration fit-parameter forwarding regression, first-trial test-role development source",
+  "records": [
+    {
+      "source_case_id": "scikit-learn__scikit-learn-25805",
+      "run_id": "reproduce-20261222T090727748212Z",
+      "manifest_sha256": "80cecce9f93bc99c0485e544057ddb531c13ec9ec0d4c1a0e7aef7450934ff16",
+      "role": "test",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "API/type", "confidence": "medium",
+        "locations": [{"file": "sklearn/calibration.py", "function": "CalibratedClassifierCV.fit"}],
+        "mechanism": "CalibratedClassifierCV.fit unconditionally checks every forwarded fit parameter against the number of target samples. Some parameters accepted by an underlying estimator are not sample-aligned. An otherwise accepted parameter with length201 for200target samples is rejected before the estimator can receive it. The original repair removes this blanket length check; the existing _check_fit_params helper already preserves non-sample-aligned parameters rather than indexing them by the CV split.",
+        "evidence_reason": "Read the complete original repair and test patches, the base fit docstring promising forwarding to the underlying classifier, _fit_classifier_calibrator_pair and _check_fit_params. The immutable upstream TestClassifier accepts fit_param independently of the sample count and delegates actual fitting to LogisticRegression. Saved base traceback reaches calibration.py:312 and then validation.py:397 with lengths[200,201]; test_calibration.py:1051 is the detection callsite. Base1failed79passed, fixed80passed, no timeout, whole fixed exit0; every original1F2P/79P2P matches its required outcome in both roles. Native builds use both original source revisions. Base calibration.py hash matches the manifest inventory, and the full test file has the same a64143793e26e33b72739cfa6ab229eb4bececc8cb6fae376efef449363913c3 hash in base, fixed and manifest.",
+        "limitations": "Mechanism and production location are strongly supported; API/type is a provisional taxonomy choice for a wrapper rejecting a valid estimator interface. Logic/value for an over-restrictive validation rule is an alternative to resolve before gold. The upstream test patch also removes an old test that enforced the superseded blanket restriction; the exact same new test patch is applied to both source roles, with all supplied controls preserved. Evidence concerns this non-sample-aligned forwarding regression, not all estimators, ensemble=False, cross-validation settings or historical CI. Original test docstrings belong to reference evidence; inspect actual V5 input after export for visibility/leakage rather than treating any comment as disqualifying. No dataset membership, gold or training approval is inferred from strict reconstruction.",
+        "label_source": "agent_original_forwarding_contract_and_saved_length_rejection_review",
+        "actor": "unknown", "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver proposal only; not yet published. Do not race the active source campaign or queued audits. Existing metadata/model/data gates remain unchanged."
+}

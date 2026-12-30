@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-12-26T12:59:28.3420774+07:00",
+  "scope": "One original real validation-role source,1F2P/18P2P descriptions and all original grouped members, proposed repeated-relation model-generation fault",
+  "records": [
+    {
+      "source_case_id": "django__django-15819",
+      "run_id": "reproduce-20261226T055500187827Z",
+      "manifest_sha256": "f38bd3ac6b4559956cdcc443a94c246b35faf2fe819ebba9e3c536588918b449",
+      "role": "validation",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "Command.handle_inspection",
+            "file": "django/core/management/commands/inspectdb.py"
+          }
+        ],
+        "mechanism": "Command.handle_inspection emits separate ForeignKey declarations to the same related model without tracking previously used relation targets. In the original regression schema, both from_field and author point to People. Baseline generated author declaration has no related_name; the original repair records used_relations per table and adds a model/attribute-specific related_name for subsequent repeated targets. The expected author reverse accessor becomes inspectdbmessage_author_set, while the first relation can retain its default. Root is missing repeated-target handling in the production model generator, not the test assertIn, the existing reserved-word field rename, or the downstream reverse-accessor validation routine.",
+        "evidence_reason": "Read complete original repair and both changed upstream fixture/test files; exact local failing assertion contains the baseline generated model and missing related_name. Read original source Command.handle_inspection, existing ForeignObjectRel.get_accessor_name default model_name+_set, and reverse-accessor clash check. Original issue reports fields.E304 after inspectdb generation; this is provenance narrative, not a local recorded E304 event. Actual local1F2P/18P2P descriptions match both roles, with every original exact group member checked. Whole command20nodes: base1failed/19passed, fixed20passed, no skips/errors/timeouts and both containers removed. Both original frozen fixtures/tests are identical across roles; six product/test/fixture role hashes and six raw log/XML hashes match immutable image/source inventory. Native build25.641seconds; base1.781/fixed1.562seconds.",
+        "limitations": "Local evidence proves the generated declaration changes and satisfies the original oracle. It does not execute the generated model or independently reproduce fields.E304; the causal clash inference is supported by unchanged accessor naming/check code plus original issue, not invented execution logs. The fixture adds a second FK identically to both roles, so it is an upstream reconstruction harness rather than recovered historical CI. One real source case, not20samples or one per foreign key. No source/test/output edits, generated model execution on host, source rerun, external database/service, project3B/7B calls or model training/evaluation. Preserve root even if frozen V5 retrieves the test detector or misses this long generator function. Human/gold/training and final semantic curation remain pending.",
+        "label_source": "agent_original_inspectdb_generation_and_reverse_accessor_rules_with_full_local_reference_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver proposal only, not publication or human/gold/training approval. Follow the existing source/audit/metadata chain; no source replay or overlapping audit."
+}

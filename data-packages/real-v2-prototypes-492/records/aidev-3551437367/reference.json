@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3551437367",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "keyboard.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "A literal backslash in KeyboardLayout.SYMBOLS_EXTRA escapes the intended closing quote, making the string unterminated. The fixed literal escapes the backslash itself and compiles. The causal site is class data at module import scope.",
+  "retrieved_locations": [
+    {
+      "file": "keyboard.py",
+      "function": "<module>"
+    },
+    {
+      "file": "map_tile_cache.py",
+      "function": "MapTileCache._tile_path"
+    },
+    {
+      "file": "game_log.py",
+      "function": "GameEntry.date_string"
+    },
+    {
+      "file": "game_log.py",
+      "function": "GameEntry.time_string"
+    },
+    {
+      "file": "migrations.py",
+      "function": "_create_backup"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

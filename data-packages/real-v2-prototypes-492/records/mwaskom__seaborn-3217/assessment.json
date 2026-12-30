@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261123T114601494165Z",
+  "evidence_hashes": {
+    "manifest.json": "3fb3d576fd5da2642bacf84032ab3a7a438307987ef5375564d56c21b656f3a8",
+    "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+    "historical-base.stdout.txt": "8feb9f73d26a1dff4b7023ad5be35a14f4b475e052e780df3d509101a338d64e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "587aa7a2d4266bac9602ca03b53082ecb21b11db819ac32fe8dfe92c3fa9c00d",
+    "historical-fixed.stdout.txt": "441fa3705fb10c05ad5196ad2c0a49deeb2f425490117baa5340bb986ede9c67",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "ceca8527de567cf90d89ba64c9abe52ef3d37b383156267352787a466dad5db6"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plotter._unscale_coords"
+    },
+    {
+      "file": "seaborn/_marks/bar.py",
+      "function": "BarBase._make_patches"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Width is converted to data coordinates separately, then patches are centered by subtracting half that width in data space. Nonlinear log transforms make those edges asymmetric. The repair computes both edges by inverse-transforming center plus/minus half width in scale space.",
+  "evidence_reason": "Saved adjacent bar edges differ (2.423... versus -4.230...) instead of meeting; fixed log-scale test passes.",
+  "limitations": "Evidence concerns the saved log-scale geometry, not every scale or an image-comparison benchmark.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair, issue, references and assessment excluded. Natural comments and traceback locations are not automatic leakage."
+}

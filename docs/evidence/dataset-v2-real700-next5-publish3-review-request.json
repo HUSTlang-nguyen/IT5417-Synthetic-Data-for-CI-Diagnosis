@@ -1,0 +1,90 @@
+{
+  "scope": "Three reviewed genuine faults after serial five-source campaign; two unconfirmed Django sources retained outside publication",
+  "records": [
+    {
+      "source_case_id": "aidev-3760272404",
+      "role": "validation",
+      "run_id": "reproduce-20261221T044020514463Z",
+      "manifest_sha256": "4ec17a087fbb7bccff5db89c8ae847a27b870e0fa54b545370e15bf52730bccc",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "The original [project.urls] table contains placeholder text instead of a URL, including Documentation=\"TODO: add documentation URL\" at line58. The owned Setuptools75.6 metadata validator rejects that field. The original repair removes the unfinished URLs and the same validator accepts the repaired metadata.",
+        "evidence_reason": "Saved base test_project_metadata_validates fails with ValueError invalid pyproject.toml config: project.urls.Documentation must be url; fixed same harness1pass. Source/PR/blob/license provenance is pinned to base f2a9edc607c9cf063e054fd45dd747a2faddd3d7 and head5e176b19871020520b6376d0d31dab52b2b7755b. This is one owned local configuration check, not source-supplied F2P/P2P or multiple independent metadata faults.",
+        "limitations": "Setuptools read_configuration(expand=False) only: no project/dependency installation, wheel build, backend hook, app/service/GPU/model execution or historical CI claim. Other author/maintainer/license/description edits accompany the original repair, but the saved failure directly proves only the first invalid URL rejection; do not label their independent effect. Reference repair/review excluded from diagnosis input; direct validation field/log is legitimate evidence, not automatic leakage. Retrieval visibility pending export; human/gold/training pending.",
+        "label_source": "agent_original_toml_diff_and_saved_local_metadata_validator_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "pytest-dev__pytest-6214",
+      "role": "train",
+      "run_id": "reproduce-20261221T045326884765Z",
+      "manifest_sha256": "4365c4813a0afab41fffff13ad58354c638695a80787055b0b221fd1c90a31f5",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/_pytest/setupplan.py",
+            "function": "pytest_fixture_setup"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "The --setup-plan hook stores cached_result with a None cache key, while FixtureDef.execute compares it with fixturedef.cache_key(request), typically request.param_index or the parameter. The mismatch invalidates persistent fixture entries between tests and prints extra SETUP/TEARDOWN events. Original repair stores the actual cache key.",
+        "evidence_reason": "Two original regressions fail at testing/python/setup_plan.py:66 (setup_count2 instead of1) and:110 (setup-plan lifecycle lines differ from setup-show). Base2failures/1pass; fixed3pass, all2F2P/1P2P match.",
+        "limitations": "Existing command display bug only: original regression explicitly states ordinary fixture execution lifetimes were already correct. No claim that production fixture values or lifetimes failed. New report output, not merely a request for additional logging. Local Python3.9/SCM5.2.0 source test, not historical CI. Original repair/review excluded from diagnosis input; stack traces/assertions are valid evidence and comments are not rejected by keyword. Retrieval visibility pending export; human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_pytest_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "pytest-dev__pytest-6197",
+      "role": "train",
+      "run_id": "reproduce-20261221T045550242899Z",
+      "manifest_sha256": "494f58d95c7a8d4d1887b42446dc40dee76adcaacd60bd730cf23f6662445b25",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/_pytest/python.py",
+            "function": "Package.collect"
+          },
+          {
+            "file": "src/_pytest/python.py",
+            "function": "PyobjMixin._mount_obj_if_needed"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "Package.collect unconditionally mounts the package object before deciding which tests to collect; the mount calls _getobj and imports unrelated package __init__.py. This can trigger unrelated assertions and add src directories to sys.path prematurely. The original repair removes eager mounting in collection and retains lazy property access when an object is actually needed.",
+        "evidence_reason": "Original test_does_not_eagerly_collect_packages deliberately places assert False in an unrelated foopkg/__init__.py, yet base nested collection returns INTERRUPTED instead of OK (test_collection.py:1267). test_does_not_put_src_on_path returns TESTS_FAILED instead of OK at:1280 because nope becomes importable. Base2failures/146passes/1skip; fixed148passes/1skip, all2F2P/145P2P match; unreferenced skip is outside required controls.",
+        "limitations": "Local Python3.9/SCM5.2.0 pytest self-tests, not historical CI. Inner assert False and expected ImportError are original regression fixtures; source cause is eager package loading, not the test line or a missing dependency. Original removed test in supplied patch is preserved identically on base/fixed; no control list is pruned. Original repair/review excluded from diagnosis input; stack traces/assertions are valid evidence and comments are not rejected by keyword. Retrieval visibility pending export; human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_pytest_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

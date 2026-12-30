@@ -1,0 +1,112 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "src",
+    "."
+  ],
+  "dependencies": [
+    "atomicwrites==1.4.1",
+    "attrs==23.1.0",
+    "more-itertools==10.1.0",
+    "packaging==23.1",
+    "pluggy==0.13.1",
+    "py==1.11.0",
+    "wcwidth==0.2.6",
+    "setuptools-scm==7.1.0",
+    "tomli==2.0.1",
+    "mock==4.0.3",
+    "importlib-metadata==4.13.0",
+    "zipp==3.15.0"
+  ],
+  "pytest_plugins": [
+    "pytester"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "scm_build_version": "5.0.0",
+  "case_id": "pytest-dev__pytest-5559-ds2-real700-pytest5559",
+  "source_case_id": "pytest-dev__pytest-5559",
+  "record_id": "pytest-dev__pytest-5559",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/pytest-dev/pytest",
+  "base": "60a358fa2dc82a571c68d1be2d25703b51351538",
+  "head": "base+repair:6b5683369e2f656df19a87204419b523ff7a9d179ac835bf60a815f2d139b1bd",
+  "allowed_file": "doc/en/example/nonpython/conftest.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "5.0",
+  "fail_to_pass": [
+    "testing/python/raises.py::TestRaises::test_raises_match",
+    "testing/python/raises.py::TestRaises::test_match_failure_string_quoting",
+    "testing/test_stepwise.py::test_xfail_handling"
+  ],
+  "pass_to_pass": [
+    "testing/python/raises.py::TestRaises::test_raises",
+    "testing/python/raises.py::TestRaises::test_raises_exec",
+    "testing/python/raises.py::TestRaises::test_raises_exec_correct_filename",
+    "testing/python/raises.py::TestRaises::test_raises_syntax_error",
+    "testing/python/raises.py::TestRaises::test_raises_function",
+    "testing/python/raises.py::TestRaises::test_raises_callable_no_exception",
+    "testing/python/raises.py::TestRaises::test_raises_falsey_type_error",
+    "testing/python/raises.py::TestRaises::test_raises_repr_inflight",
+    "testing/python/raises.py::TestRaises::test_noclass",
+    "testing/python/raises.py::TestRaises::test_invalid_arguments_to_raises",
+    "testing/python/raises.py::TestRaises::test_tuple",
+    "testing/python/raises.py::TestRaises::test_no_raise_message",
+    "testing/python/raises.py::TestRaises::test_custom_raise_message",
+    "testing/python/raises.py::TestRaises::test_raises_cyclic_reference[function]",
+    "testing/python/raises.py::TestRaises::test_raises_cyclic_reference[with]",
+    "testing/python/raises.py::TestRaises::test_raises_match_wrong_type",
+    "testing/python/raises.py::TestRaises::test_raises_exception_looks_iterable",
+    "testing/python/raises.py::TestRaises::test_raises_with_raising_dunder_class",
+    "testing/python/raises.py::TestRaises::test_raises_as_contextmanager",
+    "testing/python/raises.py::TestRaises::test_does_not_raise",
+    "testing/python/raises.py::TestRaises::test_does_not_raise_does_raise",
+    "testing/test_stepwise.py::test_run_without_stepwise",
+    "testing/test_stepwise.py::test_fail_and_continue_with_stepwise",
+    "testing/test_stepwise.py::test_run_with_skip_option",
+    "testing/test_stepwise.py::test_fail_on_errors",
+    "testing/test_stepwise.py::test_change_testfile",
+    "testing/test_stepwise.py::test_stop_on_collection_errors[True]",
+    "testing/test_stepwise.py::test_stop_on_collection_errors[False]"
+  ],
+  "test_targets": [
+    "testing/python/raises.py",
+    "testing/test_stepwise.py"
+  ],
+  "frozen_test_files": [
+    "testing/python/raises.py",
+    "testing/test_stepwise.py"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "Same repository and source-version passing environment; fresh source, image and evidence gates required. No template result transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-5559-ds2-real700-pytest5559/repair.patch",
+  "repair_patch_sha256": "6b5683369e2f656df19a87204419b523ff7a9d179ac835bf60a815f2d139b1bd",
+  "test_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-5559-ds2-real700-pytest5559/test.patch",
+  "test_patch_sha256": "109620365e535f408e568d637c739c5a8b0b130ea67b241f410e526e4b04cca5",
+  "source_record_sha256": "34584cbc8d49f9cd3116bd7a039b52025ea13a76dcac98b8fab5a6f88cb2b387",
+  "recipe_template": {
+    "case_id": "pytest-dev__pytest-5550-ds2-real700-pytest-interface4-r1",
+    "case_sha256": "628e33076a0b78e36ddc1c0a75d96ac2ddf07a6664b59c32b85a31c2fd8935b3",
+    "run_id": "reproduce-20261222T100209205545Z",
+    "manifest_sha256": "8e06fe0280be5e37a7d944df1986743fa0937445b82e5e0a0056d7f91b80c9e0",
+    "environment_basis": "strict_reproduction",
+    "qualification": "Environment metadata only; fresh source/image/reference gates required."
+  }
+}

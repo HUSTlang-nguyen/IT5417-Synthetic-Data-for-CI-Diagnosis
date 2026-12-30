@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-12270",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/core/expr.py",
+      "function": "Expr.extract_multiplicatively"
+    }
+  ],
+  "explanation": "For an Add with a non-unit primitive coefficient, the old branch converts it into unevaluated Mul and recursively extracts the requested factor. Negative numerical factor extraction then returns None even for the divisible expression -2-4*I. Repair extracts the numerical coefficient with sign handling before reconstructing the additive quotient.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/core/expr.py",
+      "function": "Expr.is_polynomial"
+    },
+    {
+      "file": "sympy/solvers/solveset.py",
+      "function": "solveset"
+    },
+    {
+      "file": "sympy/sets/sets.py",
+      "function": "Set.complement"
+    },
+    {
+      "file": "sympy/core/symbol.py",
+      "function": "symbols"
+    },
+    {
+      "file": "sympy/ntheory/factor_.py",
+      "function": "core"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

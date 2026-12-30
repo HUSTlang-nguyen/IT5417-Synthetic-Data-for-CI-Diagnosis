@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-27T16:36:39.7599291+07:00",
+  "source_case_id": "aidev-3257456879",
+  "run_id": "reproduce-20261227T051314053158Z",
+  "manifest_sha256": "140bca0ec6ca90d1d7bda21049d97e1a0da9faeda3afa54498135b589e00df39",
+  "strict_local_compilation": true,
+  "proposed_cause_type": "syntax",
+  "proposed_location": {
+    "file": "matching/matching.py",
+    "function": "ForumService.vote_post"
+  },
+  "reason": "Original repair changes indentation of the function header itself at460 (six spaces to four). Current frozen unparseable-definition verifier requires the complete prefix including repaired qualified header to be identical, so it cannot validate this fine root. The syntax cause is clear but function/header proof is unavailable without a protocol change. Keep original method proposal, not a substitute module/detector.",
+  "v5_export": "held_pending_localization_protocol",
+  "source_retry": false,
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "qualification": "Retain exact raw/compiler/patch/test and frozen input/reference protocol; no source or model replay, detector substitution or approval."
+}

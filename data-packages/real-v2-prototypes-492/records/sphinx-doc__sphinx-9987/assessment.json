@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/pycode/parser.py",
+      "function": "VariableCommentPicker.get_self"
+    }
+  ],
+  "mechanism": "The parser discovers self only through current_function.args.args. In the valid constructor __init__(self, /), self lives in posonlyargs and the ordinary args list is empty, so get_self returns None. Assignment/comment handling calls get_lvar_names with that missing receiver and does not record Foo.attr. The original repair adds a fallback to the positional-only argument list.",
+  "evidence_reason": "Read complete original repair/test patch, original helper and visit_Assign/get_lvar_names callsite. Saved base returns an empty attribute-doc key set where the upstream test expects {('Foo','attr')}, failing at test_pycode.py:204. Fixed returns the expected comment and tag order. Base1failed8passed, fixed9passed; all original1F2P/8P2P meet expected state and whole fixed command exits0. Source syntax is valid in the declared Python3.9 environment; this is not a Python SyntaxError label.",
+  "limitations": "Only the immutable self-only positional-only constructor regression is executed. The repair checks ordinary args before its positional-only fallback, so do not claim full coverage of mixed positional-only/ordinary signatures or all documentation builds. The logged assertion is detection, not the production cause. No historical CI/actor/model claim. Original attribute comment is an ordinary upstream regression fixture, not generator intent metadata. Gold/human/training pending; input visibility is assessed only after verified export.",
+  "label_source": "agent_original_ast_receiver_lookup_and_saved_missing_attribute_doc_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T090031394700Z",
+  "evidence_hashes": {
+    "manifest.json": "dfb87cba62d07a0e62420550cc53d245061e6abdf49b0c8c9d32564774f8e88f",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "5446fea7bdec22214d18d7772b9abcc0124865980509ac94582ebc8f932347ef",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "336d643f4da27f8b8d32a6cf4aa5b2823af8e3b90a59f3047a51a8d31c1e6ff9",
+    "historical-fixed.stdout.txt": "462d8b9c93301bf303c1cdfd2fdcd49c7835e81165b52915cea066cc0f5f5f0b",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "cab25a21e09d0d635c0b5dc72c7e295798aca2189d0527c31b68092e73fd2351"
+  }
+}

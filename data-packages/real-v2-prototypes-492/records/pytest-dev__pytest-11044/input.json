@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.0.dev8+g22524046c, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base\nconfigfile: pyproject.toml\ncollecting ... collected 42 items\n\ntesting/test_warnings.py::test_warnings_checker_twice PASSED             [  2%]\ntesting/test_warnings.py::test_normal_flow PASSED                        [  4%]\ntesting/test_warnings.py::test_setup_teardown_warnings PASSED            [  7%]\ntesting/test_warnings.py::test_ignore[cmdline] PASSED                    [  9%]\ntesting/test_warnings.py::test_ignore[ini] PASSED                        [ 11%]\ntesting/test_warnings.py::test_unicode PASSED                            [ 14%]\ntesting/test_warnings.py::test_works_with_filterwarnings PASSED          [ 16%]\ntesting/test_warnings.py::test_filterwarnings_mark[ini] PASSED           [ 19%]\ntesting/test_warnings.py::test_filterwarnings_mark[cmdline] PASSED       [ 21%]\ntesting/test_warnings.py::test_non_string_warning_argument PASSED        [ 23%]\ntesting/test_warnings.py::test_filterwarnings_mark_registration PASSED   [ 26%]\ntesting/test_warnings.py::test_warning_recorded_hook PASSED              [ 28%]\ntesting/test_warnings.py::test_collection_warnings PASSED                [ 30%]\ntesting/test_warnings.py::test_mark_regex_escape PASSED                  [ 33%]\ntesting/test_warnings.py::test_hide_pytest_internal_warnings[no] PASSED  [ 35%]\ntesting/test_warnings.py::test_hide_pytest_internal_warnings[ini] PASSED [ 38%]\ntesting/test_warnings.py::test_hide_pytest_internal_warnings[cmdline] PASSED [ 40%]\ntesting/test_warnings.py::test_option_precedence_cmdline_over_ini[True] PASSED [ 42%]\ntesting/test_warnings.py::test_option_precedence_cmdline_over_ini[False] PASSED [ 45%]\ntesting/test_warnings.py::test_option_precedence_mark PASSED             [ 47%]\ntesting/test_warnings.py::test_removed_in_x_warning_as_error[None] SKIPPED [ 50%]\ntesting/test_warnings.py::test_removed_in_x_warning_as_error[ini] SKIPPED [ 52%]\ntesting/test_warnings.py::test_removed_in_x_warning_as_error[cmdline] SKIPPED [ 54%]\ntesting/test_warnings.py::TestAssertionWarnings::test_tuple_warning PASSED [ 57%]\ntesting/test_warnings.py::test_group_warnings_by_message PASSED          [ 59%]\ntesting/test_warnings.py::test_group_warnings_by_message_summary PASSED  [ 61%]\ntesting/test_warnings.py::test_pytest_configure_warning PASSED           [ 64%]\ntesting/test_warnings.py::TestStackLevel::test_issue4445_rewrite PASSED  [ 66%]\ntesting/test_warnings.py::TestStackLevel::test_issue4445_preparse PASSED [ 69%]\ntesting/test_warnings.py::TestStackLevel::test_conftest_warning_captured PASSED [ 71%]\ntesting/test_warnings.py::TestStackLevel::test_issue4445_import_plugin PASSED [ 73%]\ntesting/test_warnings.py::test_warning_on_testpaths_not_found FAILED     [ 76%]\ntesting/test_warnings.py::test_resource_warning PASSED                   [ 78%]\ntesting/test_warnings.py::test_as_errors[cmdline] PASSED                 [ 80%]\ntesting/test_warnings.py::test_as_errors[ini] PASSED                     [ 83%]\ntesting/test_warnings.py::TestDeprecationWarningsByDefault::test_shown_by_default[True] PASSED [ 85%]\ntesting/test_warnings.py::TestDeprecationWarningsByDefault::test_shown_by_default[False] PASSED [ 88%]\ntesting/test_warnings.py::TestDeprecationWarningsByDefault::test_hidden_by_ini PASSED [ 90%]\ntesting/test_warnings.py::TestDeprecationWarningsByDefault::test_hidden_by_mark PASSED [ 92%]\ntesting/test_warnings.py::TestDeprecationWarningsByDefault::test_hidden_by_cmdline PASSED [ 95%]\ntesting/test_warnings.py::TestDeprecationWarningsByDefault::test_hidden_by_system PASSED [ 97%]\ntesting/test_warnings.py::TestStackLevel::test_issue4445_issue5928_mark_generator PASSED [100%]\n\n=================================== FAILURES ===================================\n_____________________ test_warning_on_testpaths_not_found ______________________\n\npytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_warning_on_testpaths_not_found0')>\n\n    def test_warning_on_testpaths_not_found(pytester: Pytester) -> None:\n        # Check for warning when testpaths set, but not found by glob\n        pytester.makeini(\n            \"\"\"\n            [pytest]\n            testpaths = absent\n            \"\"\"\n        )\n        result = pytester.runpytest()\n>       result.stdout.fnmatch_lines(\n            [\"*ConfigWarning: No files were found in testpaths*\", \"*1 warning*\"]\n        )\nE       Failed: nomatch: '*ConfigWarning: No files were found in testpaths*'\nE           and: '============================= test session starts =============================='\nE           and: 'platform linux -- Python 3.9.25, pytest-7.4.0.dev8+g22524046c, pluggy-1.6.0'\nE           and: 'rootdir: /tmp/pytest-of-nobody/pytest-0/test_warning_on_testpaths_not_found0'\nE           and: 'configfile: tox.ini'\nE           and: 'collected 0 items'\nE           and: ''\nE           and: '============================ no tests ran in 0.00s ============================='\nE       remains unmatched: '*ConfigWarning: No files were found in testpaths*'\n\n/source/base/testing/test_warnings.py:789: Failed\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.0.dev8+g22524046c, pluggy-1.6.0\nrootdir: /tmp/pytest-of-nobody/pytest-0/test_warning_on_testpaths_not_found0\nconfigfile: tox.ini\ncollected 0 items\n\n============================ no tests ran in 0.00s =============================\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED testing/test_warnings.py::test_warning_on_testpaths_not_found - Failed...\n=================== 1 failed, 38 passed, 3 skipped in 4.54s ====================\n",
+  "code": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.getinicfg",
+      "start_line": 846,
+      "end_line": 849,
+      "score": 31.649916,
+      "text": "src/_pytest/pytester.py::Pytester.getinicfg lines 846-849\n    def getinicfg(self, source: str) -> SectionWrapper:\n        \"\"\"Return the pytest section from the tox.ini config file.\"\"\"\n        p = self.makeini(source)\n        return IniConfig(str(p))[\"pytest\"]",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.getitems",
+      "start_line": 1282,
+      "end_line": 1289,
+      "score": 31.59099,
+      "text": "src/_pytest/pytester.py::Pytester.getitems lines 1282-1289\n    def getitems(self, source: Union[str, \"os.PathLike[str]\"]) -> List[Item]:\n        \"\"\"Return all test items collected from the module.\n\n        Writes the source to a Python file and runs pytest's collection on\n        the resulting module, returning all test items contained within.\n        \"\"\"\n        modcol = self.getmodulecol(source)\n        return self.genitems([modcol])",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.getitem",
+      "start_line": 1258,
+      "end_line": 1280,
+      "score": 31.581139,
+      "text": "src/_pytest/pytester.py::Pytester.getitem lines 1258-1280\n    def getitem(\n        self, source: Union[str, \"os.PathLike[str]\"], funcname: str = \"test_func\"\n    ) -> Item:\n        \"\"\"Return the test item for a test function.\n\n        Writes the source to a python file and runs pytest's collection on\n        the resulting module, returning the test item for the requested\n        function name.\n\n        :param source:\n            The module source.\n        :param funcname:\n            The name of the test function for which to return a test item.\n        :returns:\n            The test item.\n        \"\"\"\n        items = self.getitems(source)\n        for item in items:\n            if item.name == funcname:\n                return item\n        assert 0, \"{!r} item not found in module:\\n{}\\nitems: {}\".format(\n            funcname, source, items\n        )",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.makeini",
+      "start_line": 838,
+      "end_line": 844,
+      "score": 31.5,
+      "text": "src/_pytest/pytester.py::Pytester.makeini lines 838-844\n    def makeini(self, source: str) -> Path:\n        \"\"\"Write a tox.ini file.\n\n        :param source: The contents.\n        :returns: The tox.ini file.\n        \"\"\"\n        return self.makefile(\".ini\", tox=source)",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "pytester",
+      "start_line": 480,
+      "end_line": 493,
+      "score": 31.408406,
+      "text": "src/_pytest/pytester.py::pytester lines 480-493\ndef pytester(\n    request: FixtureRequest, tmp_path_factory: TempPathFactory, monkeypatch: MonkeyPatch\n) -> \"Pytester\":\n    \"\"\"\n    Facilities to write tests/configuration files, execute pytest in isolation, and match\n    against expected output, perfect for black-box testing of pytest plugins.\n\n    It attempts to isolate the test run from external factors as much as possible, modifying\n    the current working directory to ``path`` and environment variables during initialization.\n\n    It is particularly useful for testing plugins. It is similar to the :fixture:`tmp_path`\n    fixture but provides methods which aid in testing pytest itself.\n    \"\"\"\n    return Pytester(request, tmp_path_factory, monkeypatch, _ispytest=True)",
+      "truncated": false
+    }
+  ]
+}

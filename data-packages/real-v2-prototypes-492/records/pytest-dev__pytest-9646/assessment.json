@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T215216511203Z",
+  "evidence_hashes": {
+    "manifest.json": "1cbdae78fb228f0cdec85af22fbe1df989f07cb2e0013a80863aaa58252e03bc",
+    "license-evidence.json": "0461de6c1deab23ff0012dbaa00505feb1d50e6e2be7ad7981234d71b38e4fb2",
+    "historical-base.stdout.txt": "60860f635973a19bae297a77ef13fbd5a56865f4f4775dfc71ace4a143014282",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "2a7bd4f2fe133667e7975c2f5580bc6eb88967ff1819b819b7f6b96c5759f86f",
+    "historical-fixed.stdout.txt": "20af63c8adea1445da175174e4cdf1c987bf45af76ec95de96a18461d1e6b405",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fb66ad6748106b04b31a16f80001dcb24ce9ffb57c97a183ecd46ab2d976ad38"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Item.__init_subclass__"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The diamond-inheritance warning is emitted when a plugin subclass is defined, before the intended node-instantiation/configuration lifecycle. It cannot reliably respect later warning handling; moving it to instance initialization and guarding once per class fixes timing.",
+  "evidence_reason": "Saved test defines SoWrong under warnings-as-errors and fails immediately inside Item.__init_subclass__. The repair defers this check; all18saved tests pass and warning assertions at instantiation remain supported.",
+  "limitations": "The causal base method is removed by repair; the new helper is not a base-source location. Valid warning configuration exposes the premature event, so classification is code lifecycle logic rather than dependency/configuration. No separate historical pytest.ini execution.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only, repair/test patch/issue/assessment separate. Natural comments and stack traces are not automatically leakage."
+}

@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/builders/html/transforms.py",
+      "function": "KeyboardTransform.run"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "KeyboardTransform.run treats whitespace within Caps Lock as a separator between independent keystrokes, creating a compound container with Caps and Lock children. The repair recognizes known multiword key names and preserves them as one key.",
+  "evidence_reason": "The original Caps Lock HTML assertion fails on base with two child nodes and passes on fixed; all33P2P references satisfy the preserved source-parser groups in both roles.",
+  "limitations": "The evidence supports Caps Lock, not every listed multiword key. Static patch inspection shows adjacent string literals such as page/down without tuple commas; broader key support may remain incomplete and was not separately executed. Related KeyboardTransform family requires deduplication; no gold or training approval.",
+  "label_source": "agent_original_source_patch_and_saved_local_test_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T003535993793Z",
+  "evidence_hashes": {
+    "manifest.json": "c2eac02f9930575be3b1845f67583deef1fda4c9ab1feeb8e3eee3700b92b865",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "0f24e03a8646b64f7af57c6fc596bfaa129b21f8278abba03f5a9cfda13c7d58",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "b679e522004e7f63e57f365b217a529e40fe4f96241df7a72cdb6fc388d9c388",
+    "historical-fixed.stdout.txt": "88f7a08ea8b4e0e0de6c3b15c55a7f6354f2f135c554e9d6758304542799beaf",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9a2c234372abf066755f9abd479f6be295f5f3df20ebbe5eb457a08694134b68"
+  }
+}

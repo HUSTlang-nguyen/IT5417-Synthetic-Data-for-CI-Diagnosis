@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-16100",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/contrib/admin/options.py",
+      "function": "ModelAdmin.changelist_view"
+    }
+  ],
+  "explanation": "The list_editable save loop updates objects and writes change logs without a transaction spanning the formset. A later DatabaseError does not roll back earlier successful writes. The repair wraps that loop in transaction.atomic using the model's write database, restoring all original values after failure.",
+  "retrieved_locations": [
+    {
+      "file": "django/contrib/admin/options.py",
+      "function": "ModelAdmin.get_urls.wrap.wrapper"
+    },
+    {
+      "file": "django/contrib/admin/options.py",
+      "function": "ModelAdmin.get_urls.wrap"
+    },
+    {
+      "file": "django/contrib/admin/sites.py",
+      "function": "AdminSite.admin_view.inner"
+    },
+    {
+      "file": "django/views/decorators/cache.py",
+      "function": "never_cache._wrapper_view_func"
+    },
+    {
+      "file": "django/contrib/admin/sites.py",
+      "function": "AdminSite.admin_view"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

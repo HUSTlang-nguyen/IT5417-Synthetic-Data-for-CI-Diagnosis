@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/src/amon/core.py\", line 2410\nE           log_event(\nE                    ^\nE       SyntaxError: '(' was never closed\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.04s ===============================\n",
+  "code": [
+    {
+      "file": "src/amon/core.py",
+      "function": "AmonCore.call_mcp_tool",
+      "start_line": 2332,
+      "end_line": 2410,
+      "score": 1100.372309,
+      "text": "src/amon/core.py::AmonCore.call_mcp_tool lines 2332-2410\n    def call_mcp_tool(self, server_name: str, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:\n[... source lines omitted ...]\n            audit_sink.record(call, error_result, \"allow\", duration_ms=_duration_ms(), source=\"mcp\")\n            raise\n        if result is None:\n            result = {}\n        elif not isinstance(result, dict):\n            result = {\"content\": [{\"type\": \"text\", \"text\": str(result)}], \"isError\": False}\n        is_error = bool(result.get(\"isError\"))\n        data_prompt = self._format_mcp_result(full_tool, result)\n        log_event(\n",
+      "truncated": true,
+      "scope_header_lines": [
+        83,
+        2332
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "src/amon/logging.py",
+      "function": "log_event",
+      "start_line": 12,
+      "end_line": 14,
+      "score": 31.1094,
+      "text": "src/amon/logging.py::log_event lines 12-14\ndef log_event(event: dict[str, Any]) -> None:\n    payload = _build_payload(event)\n    _append_jsonl(_log_path(\"amon.log\"), payload)",
+      "truncated": false
+    },
+    {
+      "file": "src/amon/chat/session_store.py",
+      "function": "_resolve_data_dir",
+      "start_line": 304,
+      "end_line": 308,
+      "score": 1.264911,
+      "text": "src/amon/chat/session_store.py::_resolve_data_dir lines 304-308\ndef _resolve_data_dir() -> Path:\n    env_path = os.environ.get(\"AMON_HOME\")\n    if env_path:\n        return Path(env_path).expanduser()\n    return Path(\"~/.amon\").expanduser()",
+      "truncated": false
+    },
+    {
+      "file": "src/amon/commands/executor.py",
+      "function": "_resolve_graph_path",
+      "start_line": 697,
+      "end_line": 701,
+      "score": 1.264911,
+      "text": "src/amon/commands/executor.py::_resolve_graph_path lines 697-701\ndef _resolve_graph_path(project_path: Path, graph_path: str) -> Path:\n    path = Path(graph_path)\n    if not path.is_absolute():\n        path = project_path / graph_path\n    return path",
+      "truncated": false
+    },
+    {
+      "file": "src/amon/config.py",
+      "function": "ConfigLoader._resolve_data_dir",
+      "start_line": 205,
+      "end_line": 209,
+      "score": 1.264911,
+      "text": "src/amon/config.py::ConfigLoader._resolve_data_dir lines 205-209\n    def _resolve_data_dir() -> Path:\n        env_path = os.environ.get(\"AMON_HOME\")\n        if env_path:\n            return Path(env_path).expanduser()\n        return Path(\"~/.amon\").expanduser()",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T024342378343Z",
+  "evidence_hashes": {
+    "manifest.json": "1727e78b16d933affe74e34c6f731d06b28fd26ff043e6a7609fc6e5b9d61384",
+    "license-evidence.json": "33c381e6fd544e86ee047b9063265bcdd4bacf287b0282bb2e0001e7a8afd21a",
+    "historical-base.stdout.txt": "9181e60ceefb8b47ceb2f758bbbea16dce2e7073aa434e46197bbb9649eb1a51",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "eef0739d47084792c4253420ece406f7f34eb238d161e8f07fad9275ffb71b86",
+    "historical-fixed.stdout.txt": "3c5adb101f9ee7034f6597f93ea14008224577cc8e6689072339aca18c565d22",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "a711bfc5065090217d153c76262356fef60c3472c192157447c596a79564cca9"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "astroid/raw_building.py",
+      "function": "InspectBuilder.object_build"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The object builder assumes hasattr is a non-throwing member probe, but a foreign object can raise an arbitrary exception from __getattr__.",
+  "evidence_reason": "test_module_object_with_broken_getattr shows Exception: boom escaping the __all__ probe in object_build. The fixed probe treats the failed lookup as absence.",
+  "limitations": "The fixture substitutes a deterministic broken attribute provider. It does not install or run PyQt5.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

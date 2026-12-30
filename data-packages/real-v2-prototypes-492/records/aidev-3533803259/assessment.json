@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "gemini_integration/gemini.py",
+      "function": "generate_chat_response.process_response_stream"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "gemini_integration/gemini.py",
+      "function": "generate_chat_response.process_response_stream"
+    }
+  ],
+  "mechanism": "After the tool_function call the response-handling statements are indented an extra level without a preceding compound-statement header. Python rejects is_confident_search at line715. The original repair dedents that response-handling block to the surrounding tool-call suite.",
+  "evidence_reason": "Saved base compilation raises IndentationError: unexpected indent at gemini_integration/gemini.py:715; the same owned Python3.11 compile harness passes on fixed. The enclosing original generate_chat_response and nested process_response_stream headers precede the repair and are unchanged.",
+  "limitations": "Compilation only; no imports, Gemini/API/model requests, application execution, tool invocation or behavioral regression coverage. No original F2P/P2P supplied. Natural original comments and the compiler line are diagnostic evidence; repair and this assessment remain separate from input. Actor unknown. Human/gold/training pending.",
+  "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T022548753505Z",
+  "evidence_hashes": {
+    "manifest.json": "793091a7e7cef97e739330bb397697aeed6afadb03d7f268fc2f2bbae9cecf72",
+    "license-evidence.json": "b7d7f8de04b6a1e02497c7cb0ca034c070fc9728772f6c8089c893f4c8d007a7",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "fe54e3675fa8a4ff0b81b92a938f08fec6babec3cc3b75ae85fd2fed2ca97245",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "a8ea63f73760aecba75a598ea6b3c3c4a717f933f1c202d7b0c85812d2d3d8c5",
+    "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fe4babd15cc75409c6ca12023cbd8402cc7510dc8ed55c8d52c1df8ef567e5e3"
+  }
+}

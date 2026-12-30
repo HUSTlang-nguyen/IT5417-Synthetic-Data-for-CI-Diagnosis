@@ -1,0 +1,96 @@
+{
+  "recorded_at": "2026-12-27T16:34:08.4938489+07:00",
+  "records": [
+    {
+      "source_case_id": "aidev-3160982376",
+      "run_id": "reproduce-20261227T051021570452Z",
+      "manifest_sha256": "d6c963bd6502fc8361bcf38b7e2f31762a6bf0eef57a3326c94a4f009b78c0b5",
+      "role": "train",
+      "function": "main",
+      "observed_failure": "IndentationError: expected an indented block after 'while'",
+      "header_line": 22,
+      "header_text": "def main():"
+    },
+    {
+      "source_case_id": "aidev-3217094971",
+      "run_id": "reproduce-20261227T051438669931Z",
+      "manifest_sha256": "f2e801f842dd27b7c4b6bcff00c558306fb70689ef9e498d08f530f7b5aded3e",
+      "role": "train",
+      "function": "GenesisOrchestrator.shutdown",
+      "observed_failure": "IndentationError: unexpected indent",
+      "header_line": 1327,
+      "header_text": "    async def shutdown(self):"
+    },
+    {
+      "source_case_id": "aidev-3292667193",
+      "run_id": "reproduce-20261227T051603559067Z",
+      "manifest_sha256": "fe5b7eb0cb5e47706189037e41419d8d940f32d24a1fd7dcc4b8f143545d7067",
+      "role": "train",
+      "function": "MainWindow.create_document",
+      "observed_failure": "IndentationError: unindent does not match any outer indentation level",
+      "header_line": 131,
+      "header_text": "    def create_document(self, key):"
+    },
+    {
+      "source_case_id": "aidev-3305487010",
+      "run_id": "reproduce-20261227T051726872410Z",
+      "manifest_sha256": "16ce164853178c39b395b14bfa33ef0dec60d33f08715ed72d053545262df78a",
+      "role": "train",
+      "function": "<module>",
+      "observed_failure": "SyntaxError: invalid syntax",
+      "module_scope": true,
+      "module_root_reason": "Missing comma between adjacent entries of the module-level default settings dictionary; no containing production function."
+    },
+    {
+      "source_case_id": "aidev-3494748759",
+      "run_id": "reproduce-20261227T052722766559Z",
+      "manifest_sha256": "e8c5970a744bca210d7a429dd3868f7b40d8932e87f9a518c6e4081f82122e62",
+      "role": "train",
+      "function": "_store_persistent_session",
+      "observed_failure": "IndentationError: expected an indented block after 'elif'",
+      "header_line": 571,
+      "header_text": "def _store_persistent_session("
+    },
+    {
+      "source_case_id": "aidev-3502068824",
+      "run_id": "reproduce-20261227T052855285831Z",
+      "manifest_sha256": "8a345a8baf4119fd30e337898edfc34c7cdd56557adb0a13697194cff1ebe139",
+      "role": "validation",
+      "function": "render_train_stage",
+      "observed_failure": "IndentationError: expected an indented block after 'elif'",
+      "header_line": 4805,
+      "header_text": "def render_train_stage():"
+    },
+    {
+      "source_case_id": "aidev-3696057569",
+      "run_id": "reproduce-20261227T054614983078Z",
+      "manifest_sha256": "716f56ddcb4faa44e5e98c0e189044876374a8cae12a732a84028feee1ac4d1d",
+      "role": "train",
+      "function": "build_app._render_detail",
+      "observed_failure": "IndentationError: unexpected indent",
+      "header_line": 726,
+      "header_text": "    def _render_detail(selected, data):"
+    },
+    {
+      "source_case_id": "aidev-3699199899",
+      "run_id": "reproduce-20261227T054739073193Z",
+      "manifest_sha256": "c4a800e8a40c8731af2dfe5dfe1627bc2049d681557b12bdbfc5e298b1014195",
+      "role": "train",
+      "function": "<module>",
+      "observed_failure": "SyntaxError: invalid decimal literal",
+      "module_scope": true,
+      "module_root_reason": "The module docstring is closed prematurely on line2, leaving following English documentation as invalid module-level Python code; no containing function."
+    },
+    {
+      "source_case_id": "aidev-3681055521",
+      "run_id": "reproduce-20261227T055828548269Z",
+      "manifest_sha256": "33c1427aede2ccfe70c1d20e4cc815a55c1159a5f33f9f07c562a6d3e2d93557",
+      "role": "test",
+      "function": "lemonsqueezy_checkout",
+      "observed_failure": "TabError: inconsistent use of tabs and spaces in indentation",
+      "header_line": 390,
+      "header_text": "def lemonsqueezy_checkout(**kwargs):"
+    }
+  ],
+  "qualification": "Nine manually identified causal scopes, not automatic labels. Two remaining cases are held for original-header/prefix ambiguity; saved source/runtime/provenance verifier only, no source execution."
+}

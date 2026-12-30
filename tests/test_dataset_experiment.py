@@ -6,11 +6,80 @@ import unittest
 from unittest.mock import Mock, patch, call
 
 from ci_demo.common import read_json, write_json, sha256
-from ci_demo.dataset_experiment import freeze_plan, ordered_cases, reproduce, summary
+from ci_demo.dataset_experiment import freeze_plan, ordered_cases, reproduce, summary, infrastructure_signature
 from ci_demo.experiment import Experiment
 
 
 class DatasetExperimentTests(unittest.TestCase):
+    def test_sequential_worker_stops_before_third_common_precollection_failure(self):
+        from ci_demo.batch import BudgetStop
+        from ci_demo.data_study import DataStudy
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            experiment = Mock(spec=DataStudy)
+            experiment.folder = root; experiment.manifest = root/'manifest.json'
+            write_json(experiment.manifest, {'operations':{}})
+            plan = {'targets':{'real':700},'selected':[
+                {'case_id':str(i),'source_case_id':str(i),'repo':'owner/repo','role':'train'} for i in range(3)]}
+            def reconstruct(case, folder, guard, **_):
+                folder.mkdir()
+                raw = {'kind':'case_reproduction','status':'hypothesis_not_confirmed',
+                       'historical_supported':False,'head_passed':False}
+                for role in ('base','head'):
+                    (folder/(role+'.err')).write_text("ModuleNotFoundError: No module named 'missing_runtime'\n")
+                    raw[role] = {'exit_code':1,'timed_out':False,'junit':None,'stderr':role+'.err'}
+                write_json(folder/'manifest.json',raw)
+                return raw
+            with patch('ci_demo.dataset_experiment.case_config',side_effect=lambda identity:{
+                    'source_case_id':identity,'experiment_role':'train','source_kind':'swebench',
+                    'repo_url':'https://github.com/owner/repo'}), \
+                    patch('ci_demo.dataset_experiment.new_run',side_effect=[root/'one',root/'two',root/'three']), \
+                    patch('ci_demo.dataset_experiment.multicase.reproduce_case',side_effect=reconstruct):
+                with self.assertRaisesRegex(BudgetStop,'Repeated infrastructure failure'):
+                    reproduce(experiment,plan,workers=1,checkpoint=lambda **_:None)
+            self.assertEqual(experiment.reserve.call_count,2)
+            self.assertEqual(experiment.finish.call_count,2)
+            self.assertFalse((root/'three').exists())
+
+    def test_matching_missing_module_before_collection_is_an_infrastructure_signal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            raw = {'kind':'case_reproduction'}
+            for role in ('base','head'):
+                (root/(role+'.err')).write_text("Traceback (most recent call last):\nModuleNotFoundError: No module named 'toml'\n")
+                raw[role] = {'exit_code':1,'timed_out':False,'junit':None,'stderr':role+'.err'}
+            write_json(root/'manifest.json',raw)
+            case = {'source_kind':'swebench','repo_url':'https://github.com/owner/repo'}
+            result = {'status':'hypothesis_not_confirmed','historical_supported':False}
+            signal = infrastructure_signature(case,result,root)
+            self.assertEqual(signal['error'],'Precollection missing module in both roles: toml')
+            self.assertFalse(result['historical_supported'])
+            self.assertEqual(read_json(root/'manifest.json'),raw)
+            for changed in ({'junit':'report.xml'}, {'timed_out':True}, {'exit_code':0}):
+                altered = {**raw,'head':{**raw['head'],**changed}}
+                write_json(root/'manifest.json',altered)
+                self.assertIsNone(infrastructure_signature(case,result,root))
+            write_json(root/'manifest.json',raw)
+            (root/'head.err').write_text("ModuleNotFoundError: No module named 'other'\n")
+            self.assertIsNone(infrastructure_signature(case,result,root))
+            self.assertIsNone(infrastructure_signature(case,{'status':'hypothesis_supported_locally'},root))
+
+    def test_only_same_original_control_skipped_in_both_roles_groups_the_environment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            groups = [{'role':role,'set':'PASS_TO_PASS','records':[
+                {'source_id':'original-control','expected':'pass','observed':'skip'}]} for role in ('base','head')]
+            raw = {'kind':'case_reproduction','source_test_resolution':groups}
+            case = {'source_kind':'swebench','repo_url':'https://github.com/owner/repo'}
+            result = {'status':'hypothesis_not_confirmed'}
+            write_json(root/'manifest.json',raw)
+            self.assertIn('controls skipped',infrastructure_signature(case,result,root)['error'])
+            for change in ({'observed':'pass'}, {'source_id':'different-control'}, {'expected':'fail'}):
+                raw['source_test_resolution'][1]['records'] = [
+                    {**groups[0]['records'][0],**change}]
+                write_json(root/'manifest.json',raw)
+                self.assertIsNone(infrastructure_signature(case,result,root))
+
     def test_parallel_trial_drains_both_slots_before_repeated_failure_stop(self):
         from threading import Barrier
         from ci_demo.batch import BudgetStop
@@ -160,7 +229,8 @@ class DatasetExperimentTests(unittest.TestCase):
             self.assertEqual(result["attempted_source_cases"], 1)
             self.assertEqual(result["strict_reproduced"], 1)
 
-    def test_roles_are_interleaved_and_resume_never_replays_failure(self):
+    @patch('ci_demo.experiment.shutil.disk_usage', return_value=Mock(free=30 * 1024**3))
+    def test_roles_are_interleaved_and_resume_never_replays_failure(self, _storage):
         plan = {"selected": [{"case_id": "t1", "role": "train"}, {"case_id": "t2", "role": "train"},
                              {"case_id": "v1", "role": "validation"}, {"case_id": "e1", "role": "test"}],
                 "targets": {"train": 2, "validation": 1, "test": 1}}

@@ -1,0 +1,82 @@
+{
+  "recorded_at": "2026-12-22T15:42:47.0274886+07:00",
+  "source_case_id": "scikit-learn__scikit-learn-26323",
+  "parent_case_id": "scikit-learn__scikit-learn-26323-ds2-real700-sklearn13-native-pilot2",
+  "parent_case_sha256": "d9d445b19c48297f6f9fccf4c55dce2df0fb538326d908b0d1d708977c608dda",
+  "parent_run": "reproduce-20261222T082531474216Z",
+  "parent_manifest_sha256": "409b1b51db7229af930f26b0f312886b87e41c395d09375ff2aa312a347747cd",
+  "observed": "Original base1fail188pass and fixed189pass, supplied1F2P transitions correctly.21P2P references fail exact-name lookup in each role because source tokens end at whitespace; parent raw verdict remains unconfirmed.",
+  "original_parser": {
+    "sha256": "42f564edfee3c21751739bbf09d60cf3a3ecdc58ac5cf45717dc6b47a85d7459",
+    "path": ".cache/dataset-v2-harness-source/python-log-parsers-726c5461.py",
+    "contract": "parse_log_scikit aliases parse_log_pytest_v2. Lines144-169 split complete output lines by whitespace and retain the first test-name token; no arbitrary fuzzy suffix matching.",
+    "source_revision": "726c5461e2ef52d83cf1ea2107870a8bb3328d57"
+  },
+  "correction": {
+    "new_case_id": "scikit-learn__scikit-learn-26323-ds2-real700-sklearn13-parser1",
+    "only_change": "source_id_matching: exact -> existing swebench_pytest_whitespace policy, scoped validator/intake mapping for scikit-learn",
+    "ordinal": 1,
+    "preserved": [
+      "all original source/test patch hashes and revisions",
+      "all1F2P/188P2P strings",
+      "same runtime/dependencies/Python/compiler/resources/timeouts",
+      "same offline/nonroot/read-only runner",
+      "parent raw verdict and costs"
+    ],
+    "qualification": "One correction only, no third source attempt. Every member of each canonical source-ID group must meet expected outcome. No choosing best member, dropping references or editing source/tests."
+  },
+  "software": {
+    "sha256": "30f9e5ac9c2b7b30a4e0b2662da6d1bb6d404aa1a35166288c14aef905b07ea4",
+    "tests": 65,
+    "log": ".cache/real700-tests/sklearn-parser-mapping-checks.log",
+    "boundary": "Owned fixtures in offline/nonroot/read-only Docker, no research source execution",
+    "passed": 65
+  },
+  "saved_xml_diagnostic": {
+    "sha256": "6f5f20f279ef9c538fb597fe4a84c6acf1260312afcf89a9c7356bf6df007093",
+    "initial_failure": "Docker direct script sys.path did not contain /workspace, so ci_demo import failed before reading artifacts. R1 explicitly sets PYTHONPATH=/workspace. Both costs/logs retained; no source rerun.",
+    "log": ".cache/real700-tests/sklearn26323-saved-parser-r1-checks.log",
+    "failed_initial_log": ".cache/real700-tests/sklearn26323-saved-parser-checks.log",
+    "result": {
+      "status": "verified",
+      "rows": [
+        {
+          "role": "base",
+          "set": "FAIL_TO_PASS",
+          "source_references": 1,
+          "resolved_members": 1,
+          "all_expected_outcomes": true
+        },
+        {
+          "role": "base",
+          "set": "PASS_TO_PASS",
+          "source_references": 188,
+          "resolved_members": 188,
+          "all_expected_outcomes": true
+        },
+        {
+          "role": "head",
+          "set": "FAIL_TO_PASS",
+          "source_references": 1,
+          "resolved_members": 1,
+          "all_expected_outcomes": true
+        },
+        {
+          "role": "head",
+          "set": "PASS_TO_PASS",
+          "source_references": 188,
+          "resolved_members": 188,
+          "all_expected_outcomes": true
+        }
+      ],
+      "junit_unchanged": {
+        "historical-base.junit.xml": "e7e45f204f473526f979474bfb14aa380187edf866a3cb1e5266c78b02554f5d",
+        "historical-fixed.junit.xml": "27196a13f8bf7d761d7b7ddb3214c46a5a4674bda5b3fc84511c32f36fbc92dd"
+      },
+      "source_executions": 0,
+      "models": 0,
+      "qualification": "Saved XML re-read with the existing source-parser canonical-group policy; no raw verdict rewrite or new strict/export count."
+    }
+  },
+  "qualification": "Read-only diagnostic verifies all original reference outcomes under the declared original parser but does not rewrite raw or add strict/export counts. Fresh corrected profile is required for normal pipeline admission."
+}

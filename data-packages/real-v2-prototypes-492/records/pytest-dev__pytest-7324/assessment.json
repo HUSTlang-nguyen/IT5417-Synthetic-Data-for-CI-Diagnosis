@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "cause_type_confidence": "medium",
+  "locations": [
+    {
+      "file": "src/_pytest/mark/expression.py",
+      "function": "not_expr"
+    }
+  ],
+  "mechanism": "The match-expression parser copies legal matcher names True/False/None directly into ast.Name identifiers. Python interprets these names as constants rather than ordinary names and rejects the generated Name nodes. The repair gives AST identifiers an internal prefix and removes it in MatcherAdapter.__getitem__, preserving matcher semantics.",
+  "evidence_reason": "Original full repair and immutable test delta read. Saved3F2P failures are test_valid_idents[True/False/None], including ValueError:Name node cannot be used with None constant at Expression.compile. Base3failed/80passed versus fixed83passed; all3F2P/58P2P and whole fixed command pass in declared Python3.9environment. Production conversion in not_expr is causal; compile() and test assertions are detection sites.",
+  "limitations": "Local release-interpreter regression, not an observed debug-build interpreter crash or historical CI. Python source parses; no syntax label inferred from ast/compile names. Proposed logic/value describes incorrect name representation; API/type is a plausible alternative taxonomy granularity, so class confidence is medium while mechanism/location evidence is strong. Final class/human/gold/training remain pending. Original repair/tests and assessment are references outside diagnosis input.",
+  "label_source": "agent_original_match_identifier_representation_and_saved_local_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T232922267062Z",
+  "evidence_hashes": {
+    "manifest.json": "3f333ad4b3d3ecddc368fd4a024a1f1edcef2684bab167e5ce19f7aee9020475",
+    "license-evidence.json": "a7c8402b355e8467dae2d0417e20c2aae3e5049ee653fe7dc375c8709b987173",
+    "historical-base.stdout.txt": "47800aa4bdf0e4c5113e581218e036fafc54b929f0dbb0612132bb6d5d296258",
+    "historical-base.stderr.txt": "ef7e2523d9b08cf0856865b51687fe32a27accf6325f8be52107c03b48f76d78",
+    "historical-base.junit.xml": "1a7420fdc0da86e68fdf6ecbb934973e5cd0d4ecdc84fa0530f1ad25414aeebb",
+    "historical-fixed.stdout.txt": "cafde484ae348c29b9475702c1d593bf10cda13ff8fc74b7e5fe63f2cb6a3bdb",
+    "historical-fixed.stderr.txt": "ef7e2523d9b08cf0856865b51687fe32a27accf6325f8be52107c03b48f76d78",
+    "historical-fixed.junit.xml": "d8680948c6f91bc15a127e9dc920e2c0adb9b89786bb5290e22615a7004cdc65"
+  }
+}

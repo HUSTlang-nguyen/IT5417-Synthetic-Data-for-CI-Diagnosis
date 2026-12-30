@@ -1,0 +1,20 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-22T15:26:27.6531345+07:00",
+  "repositories": [
+    "scikit-learn/scikit-learn"
+  ],
+  "candidate_ids": [
+    "scikit-learn__scikit-learn-25443",
+    "scikit-learn__scikit-learn-25805",
+    "scikit-learn__scikit-learn-25570",
+    "scikit-learn__scikit-learn-25973"
+  ],
+  "fault_hypotheses": {
+    "scikit-learn__scikit-learn-25973": "Sequential feature selection repeatedly consumes the original CV generator instead of normalizing it once to a reusable split object, leaving no later folds.",
+    "scikit-learn__scikit-learn-25805": "Calibration.fit incorrectly applies sample-length validation to every forwarded fit_param, rejecting legitimate non-sample-aligned estimator parameters.",
+    "scikit-learn__scikit-learn-25443": "Warm-start stochastic MLP fits keep a cumulative n_iter_ from the prior fit instead of a counter for the current max_iter budget; original regression checks6estimator/solver variants.",
+    "scikit-learn__scikit-learn-25570": "ColumnTransformer pandas hstack assumes each branch output has columns; an empty selection yields an empty array and breaks column-name extraction."
+  },
+  "qualification": "Four fresh test sources, complete original repair/test patches read. Use only a strict passing same-repo/version environment via existing intake, no new declared recipe or template gate transfer. Full original F2P/P2P and fixed command retained including existing test changes. Upstream tiny estimator.fit regressions are not training the project diagnosis model; no external model/dataset download or GPU. No labels or approval yet."
+}

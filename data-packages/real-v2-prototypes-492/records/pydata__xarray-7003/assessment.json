@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261130T184924109016Z",
+  "evidence_hashes": {
+    "manifest.json": "a32c3293bfc0217ffe6532881fc81f5c240535b0b5cfbf5b915aba566787554a",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "b27fff800a10f6b034dca04ddfe7e2a3958e47180a69aa65c828d108b3de5c5a",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "2a89b2ecc61dbeec8bb4115b6349924580ca6867e293d4eec8e77f76d6aa08d7",
+    "historical-fixed.stdout.txt": "bfe547033c3bbe81a65355f7d00bfef9947c85e27198b93971bff59f41fa5a1c",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "14a6fe08121d2eea993134113bd22c623bca47f0a6c7589947aaf28730ff35aa"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/indexes.py",
+      "function": "Indexes.get_unique"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "Unique-index selection inserts pandas Int64Index objects into a set and also tests membership. These objects are unhashable. The patch tracks each object identity as an integer, preserving encounter order.",
+  "evidence_reason": "All three base target traces reach the unhashable pandas object at line 1098. All three pass after the original repair along with 65 pinned PASS_TO_PASS tests.",
+  "limitations": "The repair also adapts copy_indexes for pandas inputs. The original copy test is blocked at get_unique, so the saved execution does not isolate the effect of that additional change.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

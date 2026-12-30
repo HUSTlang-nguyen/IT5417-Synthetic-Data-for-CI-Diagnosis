@@ -1,0 +1,41 @@
+{
+  "schema": "proposed-review-families-v1",
+  "recorded_at": "2026-12-21T11:32:26.7664797+07:00",
+  "groups": [
+    {
+      "id": "sphinx-keyboard-transform-kbd",
+      "members": [
+        "sphinx-doc__sphinx-8620",
+        "sphinx-doc__sphinx-8621",
+        "sphinx-doc__sphinx-8719"
+      ],
+      "role": "train",
+      "status": "pending_semantic_deduplication",
+      "basis": "Same KeyboardTransform implementation and related keyboard HTML behavior. Original source IDs and repairs differ; do not silently count as three independent semantic families.",
+      "evidence": "docs/evidence/dataset-v2-real700-ready6-review-request.json"
+    },
+    {
+      "id": "pytest-skip-report-location",
+      "members": [
+        "pytest-dev__pytest-7158",
+        "pytest-dev__pytest-7432"
+      ],
+      "role": "train",
+      "status": "pending_semantic_deduplication",
+      "basis": "Same skipping.py::pytest_runtest_makereport and skip location output, but distinct original faults: rootdir-relative item.location versus runxfail elif bypass. Do not automatically reject or claim two independent semantic families.7220is separately Node._repr_failure_py cwd/absolute formatting, noted as related reporting domain only.",
+      "evidence": "docs/evidence/dataset-v2-real700-pytest-next3-review-request.json"
+    },
+    {
+      "id": "django-scalar-subquery-width-review",
+      "members": [
+        "django__django-16037",
+        "django__django-16032"
+      ],
+      "role": "validation",
+      "status": "pending_semantic_deduplication",
+      "basis": "Same SQLite scalar-subquery width symptom, but different demonstrated paths: Exists GROUP BY delegation versus IN subquery explicit-selection state. Related-domain review hint only; equal exception text is not proof of the same repair/root cause. Both frozen source roles remain validation.",
+      "evidence": "docs/evidence/dataset-v2-real700-django-validation2-review-request.json"
+    }
+  ],
+  "qualification": "Review hints, not gold labels, automatic duplicate rejection, training approval or changes to immutable records."
+}

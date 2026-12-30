@@ -1,0 +1,18 @@
+{
+  "scope": "Saved original Django fault, no rerun; technical silver proposal only",
+  "records": [{
+    "source_case_id": "django__django-16139", "role": "validation",
+    "run_id": "reproduce-20261221T024509201502Z",
+    "manifest_sha256": "3aab530b0c1afd0c36ce2cd6df0d7d384790c8d434f2a3a6c38472d4c426c5dc",
+    "assessment": {
+      "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "high",
+      "locations": [{"file": "django/contrib/auth/forms.py", "function": "UserChangeForm.__init__"}],
+      "missing_definitions": [],
+      "mechanism": "The password-field help link uses ../password/, retaining the identifier from the current admin change URL. When that URL addresses a user by username through to_field, URL joining produces a password-change URL containing the username, while that endpoint requires the primary key. The repair constructs a relative link using self.instance.pk explicitly.",
+      "evidence_reason": "Original test_link_to_password_reset_in_helptext_via_to_field fails at tests/auth_tests/test_forms.py:915: joined path /admin/auth/user/testclient/password/ versus expected /admin/auth/user/1/password/. Saved base has1failure/86passes and fixed passes the same87tests; all1F2P/86P2P references match both roles. Production statement is forms.py:166, test line915 only detects the mismatch.",
+      "limitations": "Local isolated form/URL regression only, no HTTP service, password operation or security claim. Original source/test comments and stack paths are evidence, reference repair/assessment remain outside input. Retrieval visibility not measured yet. No generator label; actor unknown. Human/gold/training pending.",
+      "label_source": "agent_original_source_patch_and_saved_local_test_review", "actor": "unknown",
+      "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+    }
+  }]
+}

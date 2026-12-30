@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261130T185136790272Z",
+  "evidence_hashes": {
+    "manifest.json": "75fbca7fafdcd7cb670aac5e743fc232ba70501f91882e732948ae88869c6e91",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "e6a5a9efa176a721aabbdeac100b1732af7acf22cfca1c9d65aaa425b269788d",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "95b0700fa5ea26102cbf9aa8c32d8970683e8c23955d6946d739d97b17fadf0d",
+    "historical-fixed.stdout.txt": "3d83837113460722ade49e0f4e0951db1d2648a20a65be5ac4411eb93e629861",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "48f2d8e5920438681e16ab354b02c75a7bdd9a4809c1e5541e9d412305267456"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/merge.py",
+      "function": "merge_coords"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "merge_coords aligns variables with the caller-provided indexes but omits that mapping when collecting the aligned coordinates. A custom index is then replaced with an implicit PandasIndex. The repair passes the mapping through and stops per-array collection from overwriting it.",
+  "evidence_reason": "The target test_assign_coords_custom_index_side_effect fails on base and passes on fixed, with all 385 pinned PASS_TO_PASS test references passing on both sides after the environment correction.",
+  "limitations": "The original repair changes two routines. The first omitted mapping is the primary proposed location. The combination achieved the observed restoration.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

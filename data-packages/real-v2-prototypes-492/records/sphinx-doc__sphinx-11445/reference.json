@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-11445",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/util/rst.py",
+      "function": "prepend_prolog"
+    }
+  ],
+  "explanation": "The docinfo matcher treats an inline role heading such as :mod:`foo` as a document field. The prolog is inserted after that heading line and before its underline, breaking section structure. Repair uses the docutils field-marker pattern.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/util/rst.py",
+      "function": "prepend_prolog"
+    },
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "status"
+    },
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_object_type"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

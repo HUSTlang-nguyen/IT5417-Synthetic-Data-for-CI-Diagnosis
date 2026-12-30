@@ -1,0 +1,38 @@
+{
+  "scope": "Technical review from original source, patch and terminal local compiler evidence; no rerun",
+  "records": [
+    {
+      "source_case_id": "aidev-3134576870",
+      "role": "train",
+      "run_id": "reproduce-20261221T214418645482Z",
+      "manifest_sha256": "ca66c0c9e0f353706e3b4f6b21a394d1e30bee6c6ade074c0932b02a689e8e15",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "app/main.py",
+            "function": "main.show_main_ui"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "app/main.py",
+            "function": "main.show_main_ui"
+          }
+        ],
+        "mechanism": "The nested show_main_ui function ends a nonlocal declaration with a trailing comma without parentheses or explicit continuation. Python rejects the declaration at line279. The original one-character repair removes that comma; the following nonlocal statement remains independent.",
+        "evidence_reason": "Read original full repair and base function headers: main at86, unchanged nested show_main_ui header at278. Saved owned Python3.11 compilation reports SyntaxError:invalid syntax at app/main.py:279, then the same immutable harness passes the fixed revision. Both isolated runs completed and containers were removed.",
+        "limitations": "Local syntax compilation only: no imports, NiceGUI UI, printing/login/device operations, application regression or historical CI reproduction. No supplied F2P/P2P. Compiler line is the detection site within the causal production function; reference patch/assessment are separate from diagnostic input. Natural comments are not automatic answer leakage. Raw V5 retrieval visibility remains to be measured after export; do not change retriever or input. Human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Silver recommendation only. Human, gold and training approval pending."
+}

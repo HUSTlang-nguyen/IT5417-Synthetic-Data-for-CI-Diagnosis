@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-4168644557",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The TOML order places pytest and coverage before mypy and pyrefly. The pinned formatter checks the textual order of the tool sections. Moving those two sections changes the ordering while preserving the parsed values.",
+  "retrieved_locations": [
+    {
+      "file": "src/openapi_mock/__init__.py",
+      "function": "_iter_operations"
+    },
+    {
+      "file": "conftest.py",
+      "function": "<module>"
+    },
+    {
+      "file": "docs/source/conf.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/openapi_mock/__init__.py",
+      "function": "_parse_spec"
+    },
+    {
+      "file": "src/openapi_mock/__init__.py",
+      "function": "add_openapi_to_responses"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

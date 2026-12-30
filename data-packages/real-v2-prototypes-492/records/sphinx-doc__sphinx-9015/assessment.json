@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261124T072526396607Z",
+  "evidence_hashes": {
+    "manifest.json": "b724da7b8c94036c29272d5c44fefe9b0c88f1bbf1c85a675dcd0e6174f9d98a",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "18c92fcc682892300a6cd445f77b43364acc29f6f95138bebc82ed4acff8cfb5",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "d936b015c66740a9701fc91d26c0b2eaf5594725bb2acf7c6833f5e66cf8123b",
+    "historical-fixed.stdout.txt": "b0638d32265b4e3f611f854df68c19b3a04d021dc415030a8e11663d3a7fa1ee",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "398bdd79577d4a3f5fd2413ff22ac54da56e9fa896e5f070b3e066ca1668c331"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/util/typing.py",
+      "function": "restify"
+    },
+    {
+      "file": "sphinx/util/typing.py",
+      "function": "stringify"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Type renderers rely on module/name introspection with a hard-coded exception only for Struct. TracebackType is rendered under the wrong alias, making the reference point at traceback rather than the public types.TracebackType.",
+  "evidence_reason": "test_restify obtains :class:`traceback` where :class:`types.TracebackType` is expected. The fixed lookup applies the explicit public mapping.",
+  "limitations": "Primary observed assertion is restify. The paired renderer shares the mapping choice; preserve its location only as a related changed path.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

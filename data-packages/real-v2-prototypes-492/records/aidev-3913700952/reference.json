@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3913700952",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "scripts/auto_fixer_logic.py",
+      "function": "AutoFixer.commit_changes"
+    }
+  ],
+  "explanation": "Python 3.11 rejects the backslash in the f-string replacement field that tries to extract the first line. The repair computes the first line in a separate statement before formatting.",
+  "retrieved_locations": [
+    {
+      "file": "scripts/auto_fixer_logic.py",
+      "function": "AutoFixer.commit_changes"
+    },
+    {
+      "file": "app/application/services/task_runner.py",
+      "function": "StructuredLogger.info"
+    },
+    {
+      "file": "app/application/services/browser_manager.py",
+      "function": "PersistentBrowserManager.get_generated_code"
+    },
+    {
+      "file": "app/application/services/github_worker.py",
+      "function": "GitHubWorker.file_write"
+    },
+    {
+      "file": "app/adapters/infrastructure/dummy_voice_provider.py",
+      "function": "DummyVoiceProvider.speak"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-16333",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "UserCreationForm.save"
+    }
+  ],
+  "explanation": "UserCreationForm.save calls the ModelForm parent with commit=False, which defers many-to-many persistence to save_m2m. Its commit=True branch saves the user instance but never calls that deferred method, so selected organizations are silently absent. The repair invokes the available save_m2m after user.save.",
+  "retrieved_locations": [
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "UserCreationForm.save"
+    },
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "AdminPasswordChangeForm.save"
+    },
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "SetPasswordForm.save"
+    },
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "UserCreationForm.__init__"
+    },
+    {
+      "file": "django/forms/forms.py",
+      "function": "BaseForm.is_valid"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

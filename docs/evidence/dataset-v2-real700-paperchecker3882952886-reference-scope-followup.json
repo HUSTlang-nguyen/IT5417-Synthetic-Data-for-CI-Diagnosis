@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-12-29T19:16:39.9306207+07:00",
+  "source_case_id": "aidev-3882952886",
+  "supersedes_interpretation_of": {
+    "path": "docs/evidence/dataset-v2-real700-paperchecker3882952886-selection-hold.json",
+    "sha256": "14612f742e32c4342478341f169dbdc21a3a4d91ef432b656f9ef71476666429"
+  },
+  "status": "reference_scope_review_pending",
+  "source_and_syntax_evidence": "Retained verified local base-fail/fixed-pass source and unchanged original artifacts.",
+  "observed": "The original helper is wrongly at module scope; the repair nests it under run_pipeline_for_pdf. Frozen reference verification accepted affected enclosing pipeline scope; raw retrieval names the buggy global helper. Exact reference granularity for this renesting remains proposed silver, not gold.",
+  "policy_correction": "Real700 objective has no requirement that the current retriever already returns the reference function. Retrieval misses are end-to-end pipeline errors to measure, not by themselves a source exclusion or reason to replace a hard held-out case.",
+  "selection_hold_reason": "Resolve ambiguous causal function naming/scope against original code and the reference policy, independently of whether retrieval succeeds.",
+  "do_not": [
+    "Filter real heldout by retrieval/model success",
+    "Force reference to a retrieved name just to pass",
+    "Alter frozen V5/source/test/raw/exported bytes",
+    "Infer gold/human/train approval"
+  ],
+  "qualification": "Corrects an overly strong interpretation in the first sidecar/index. Original missing-pair observation and artifact bytes remain true/immutable. No source rerun or label change. Source remains a development prototype pending reference review; not finally selected yet."
+}

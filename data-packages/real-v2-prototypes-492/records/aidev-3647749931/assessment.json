@@ -1,0 +1,40 @@
+{
+  "run_id": "reproduce-20261124T051511605229Z",
+  "evidence_hashes": {
+    "manifest.json": "b9fd62ca8d998dd6889ad7e291887639445d295d98f4861fff5ca75892d27759",
+    "license-evidence.json": "b342682bc8c5e70c03abbb99cfbcc519442ba024cac53c2dad46a7dbf1fd3c9c",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "e5e28abcf7304ec00952a8de687d393e04793956cfe43aa040ad949697697230",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "08430f94647f0f09217daa8eb4a7a366f7b9bf9df33c4d2fec0267f687706b0d",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "13a8b118d46b76c21c03dede4c8e3ae3040e5b8e4268e7bfe026f395e074a36a"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "rpg/assessment_agent.py",
+      "function": "AssessmentAgent._assess_single"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "rpg/assessment_agent.py",
+      "function": "AssessmentAgent._assess_single"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The else branch contains indented adjacent f-string fragments and a closing parenthesis but lacks the opening baseline_context assignment/parenthesis. The closing line dedents to an indentation level that does not belong to that nested fragment block. Adding baseline_context = ( restores the intended grouped expression.",
+  "evidence_reason": "Saved compiler reports IndentationError: unindent does not match any outer indentation level at rpg/assessment_agent.py:126; fixed compile passes after inserting the assignment before the existing strings.",
+  "limitations": "Detection is the closing parenthesis line126; the omitted assignment at the start of the expression is the proposed cause. No assessment/model/API calls or application imports were executed. This validates grammar only; actor who introduced the omission remains unknown.",
+  "label_source": "code_patch_and_saved_local_compilation_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozenv4 failing source/log only; repair/issue/PR title/reference/assessment stay separate. Natural source comments and error locations are valid evidence, not automatic answer leakage. No input retuning from heldout examples."
+}

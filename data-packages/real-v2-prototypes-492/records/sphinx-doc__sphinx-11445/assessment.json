@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T220123959028Z",
+  "evidence_hashes": {
+    "manifest.json": "4dc61f9740d40c1f13e62c0e8baa9725c8e1af4e23f6f757760711ddcbb5969f",
+    "license-evidence.json": "86059ed8e6034a4b0ea76d120d1a91f9d194456f393c87801062967103f26131",
+    "historical-base.stdout.txt": "2b06f23412812bbe60cd0fc4c2736ec639d827fd615fbf6811f98f5e0f6bd84b",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "90273beac22e08f62e3ac81cda9898bcf3f035db530f4d3b960db258f9da527c",
+    "historical-fixed.stdout.txt": "5b9eba28dad15076ad62c8dd0197eccda7c1e3d7bfc03e61352f5b7ddfe56d3f",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "f4a101487825669e19a3f0da6dd6fa6a641e10445d1c83b83dbdfb2df000df57"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/util/rst.py",
+      "function": "prepend_prolog"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The docinfo matcher treats an inline role heading such as :mod:`foo` as a document field. The prolog is inserted after that heading line and before its underline, breaking section structure. Repair uses the docutils field-marker pattern.",
+  "evidence_reason": "Both saved role-heading tests, with/without a trailing prolog newline, show the original heading before prolog where prolog should come first. The same10saved tests pass fixed.",
+  "limitations": "Valid rst_prolog exposes a classification/placement bug, not invalid user configuration. Repair also adjusts imports/lineno initialization, but saved failures isolate insertion order; no extra HTML build or Jinja compatibility claim.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 failing source/log only; repair, issue, test patch and causal assessment stay separate. Natural comments/tracebacks are not automatically leakage."
+}

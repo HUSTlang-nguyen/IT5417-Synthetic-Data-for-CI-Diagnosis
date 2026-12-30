@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydicom__pydicom-1562",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "pydicom/datadict.py",
+      "function": "dictionary_has_tag"
+    }
+  ],
+  "explanation": "dictionary_has_tag tests a supplied string directly against integer/Tag dictionary keys instead of normalizing it through Tag. A supported keyword such as PatientName therefore returns False.",
+  "retrieved_locations": [
+    {
+      "file": "pydicom/cli/main.py",
+      "function": "<module>"
+    },
+    {
+      "file": "pydicom/cli/main.py",
+      "function": "main"
+    },
+    {
+      "file": "pydicom/cli/main.py",
+      "function": "get_subcommand_entry_points"
+    },
+    {
+      "file": "pydicom/cli/main.py",
+      "function": "filespec_parser"
+    },
+    {
+      "file": "pydicom/cli/main.py",
+      "function": "filespec_parts"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

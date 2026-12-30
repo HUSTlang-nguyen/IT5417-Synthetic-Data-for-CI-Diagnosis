@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261123T210036012049Z",
+  "evidence_hashes": {
+    "manifest.json": "203dbd04a6c31c811f5257da2b6cbbae963c24336a1017931c8ce332b8adee59",
+    "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+    "historical-base.stdout.txt": "75e0943949e2762d2db1b3f9e8a327998954cec10e376f7637b14bd87357425c",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "de8143b6c310701f68a07169691c68b0d147734c4c6d5b985697e241a90b8ea8",
+    "historical-fixed.stdout.txt": "e438991284222a3811fc52b9ba805e0f118ef2bcbae9e76b1d18b958464c726f",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "a2ec392997caf38cdf40354120f13c88511619bbfbf1c5f62bbacd3cfd9ca027"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "DataDocumenter.add_directive_header"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "AttributeDocumenter.add_directive_header"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Variable and attribute annotation rendering calls get_type_hints without the configured autodoc_type_aliases namespace. The alias is evaluated to int rather than preserved as myint, unlike the configured function path.",
+  "evidence_reason": "Saved test_autodoc_type_aliases reports :type:int versus :type:myint after setting the alias map. Repair passes that map to both data and attribute header methods; all17saved tests pass fixed.",
+  "limitations": "Ignored configuration propagation is the code defect, not an invalid runtime configuration or absent dependency. First observed diff is the attribute; the same test expected output also includes the module variable. No separate build outside the saved tests.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only. Repair/test patch, issue and review labels remain outside input; natural comments and traceback locations are not automatic leakage."
+}

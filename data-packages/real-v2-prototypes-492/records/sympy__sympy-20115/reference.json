@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-20115",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "PythonCodePrinter._print_frac"
+    }
+  ],
+  "explanation": "NumPyPrinter inherits PythonCodePrinter, which lacks a frac handler. The fallback emits unsupported Python text instead of the required NumPy expression. The added inherited handler renders fractional part as modulo one.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "NumPyPrinter._print_FunctionMatrix"
+    },
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "NumPyPrinter._print_Mod"
+    },
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "NumPyPrinter._print_CodegenArrayElementwiseAdd"
+    },
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "NumPyPrinter._print_Pow"
+    },
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "NumPyPrinter._print_arg"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

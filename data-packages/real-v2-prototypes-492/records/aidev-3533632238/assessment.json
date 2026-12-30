@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261214T225848841951Z",
+  "evidence_hashes": {
+    "manifest.json": "c86b4fb4b42cf00401d2709d287aace39bcd1c0e068421092ee406792ed0ecd6",
+    "license-evidence.json": "1598c1def68fa5f8ee1a6a958679b8bffeb194b201e7127e364342e5dce3f8b6",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "e56e6a87215b03f011d8272a65e3a5870f438869e9ea69231bbe4e61cfa1d003",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "16f5119b9af4f7a5dfb309e8974ff8937355617cd49876903d55261fab2ba3d5",
+    "historical-fixed.stdout.txt": "286cab9bb46d6df3a043380caa7281a1040fbf4808991516efb4579719a52b13",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "33e5c61cf45ca3f792c7b2bb32f8c6e2a403b3ae5304bbffa71fed78872c7d06"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "Sims4ModSorter.py",
+      "function": "Sims4ModSorterApp.on_scan.worker"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "Sims4ModSorter.py",
+      "function": "Sims4ModSorterApp.on_scan.worker"
+    }
+  ],
+  "mechanism": "The items.sort call opens an outer parenthesis at line 5902 and an inner tuple for its key lambda at line 5903. The old code closes only the tuple. The repair adds the missing outer close and a tuple trailing comma, making the source parseable.",
+  "evidence_reason": "Saved base compilation reports SyntaxError: opening parenthesis never closed at 5902; fixed passes the same frozen harness. The qualified worker header and entire preceding prefix match across the original base and fixed. Patch/test/source hashes checked.",
+  "limitations": "Compile-only evidence, not a GUI scan or sorting result. No application imports or plugins executed. The original repository source is real, but these are owned local logs, not historical CI. Gold, human confirmation and training eligibility pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

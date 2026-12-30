@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-26T12:40:17+07:00",
+  "candidates_per_version": {
+    "5.3": 1,
+    "4.2": 3
+  },
+  "proposed": [
+    {
+      "source_case_id": "sphinx-doc__sphinx-9602",
+      "role": "train",
+      "version": "4.2",
+      "title": "Nitpick flags Literal annotation values as missing py:class",
+      "product_files": [
+        "sphinx/domains/python.py"
+      ],
+      "repair_bytes": 1732
+    },
+    {
+      "source_case_id": "sphinx-doc__sphinx-9547",
+      "role": "train",
+      "version": "4.2",
+      "title": "Missing support for GNU extension types like `_Complex` or `_Fract`",
+      "product_files": [
+        "sphinx/domains/c.py",
+        "sphinx/domains/cpp.py"
+      ],
+      "repair_bytes": 10651
+    }
+  ],
+  "skipped": {
+    "explicit_feature": 14
+  },
+  "environment_reference": {
+    "path": "cases/sphinx-doc__sphinx-9902-ds2-real700-sphinx44-two/case.json",
+    "sha256": "f74eafa6ee8cbe1cf1f6121e34d4164ace611e821cac61cfb00f3708df00f48d"
+  },
+  "official_runtime_metadata": {
+    "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+    "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+  },
+  "source_executions": 0,
+  "new_screened_identities": 0,
+  "model_calls": 0,
+  "preparation_recovery_policy": "Previously requested but never executed sources may be proposed. All real profiles including unknown, prior actual holds and queued10021 stay excluded. This is not a retry of any source/environment/model run.",
+  "qualification": "Proposed first-trial environment hypotheses only, at most2sources per version/4versions. Python3.9 and shared installation family are documented in pinned official metadata; no official sed source/test rewrites are copied. Fixed dependency pins are local hypotheses, not exact historical CI. Do not start this list blindly: causal/feature/contract review before pinned pilot intake, full original F2P/P2P/source/image/role/family/resource gates, and no automatic labels/export/approval."
+}

@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "The original core package declarations omit nltk, although original src/compact_memory/chunker.py:7 imports it unconditionally. Complete Linux binary resolution of all twelve original core requirements produces35core distributions without nltk; fixed declarations add nltk and resolve39 while preserving every baseline distribution/version/wheel. The isolated original-core environment therefore fails import nltk; the fixed environment containing nltk3.10.4 and its additional closure imports it successfully. The declaration in pyproject.toml is the proposed root; the owned test and production import are detection/consumer sites.",
+  "evidence_reason": "Read the original two-file patch, core dependency list, lazy package initialization, chunker import and corpus/model-loading boundaries. Full closure report SHA04a21ddf582343676089b19cb96c0d4a6cb515a70613d074fbafb7ac54aaaa4a is pinned in the recipe and source-role admission; wheel URLs and hashes are bound for35baseline packages plus nltk/defusedxml/joblib/cloudpickle. Actual Docker base owned test_nltk_import.py:2 raises ModuleNotFoundError for nltk, fixed1passed and full fixed exit0, no timeout. Both runtime roles use Python3.11.18 and the same immutable image, separate venvs and network-none/read-only/nonroot execution. Original root hashes fb375e71ce5e6ceab016f54ddd20daa50dbb3de9a96363c96f3bdbb0099f4000/base and b0cec0f0d6b1ccd8a6e6cb058bb055bb047f26a6af95dbff9d49e997b415bce5/head, plus both setup.sh hashes, match manifest inventories. Owned harness SHA1e43005e0fa794bc2856728c409a327381dbd3a8cd0aa863d38e160ce1788be7 matches its saved source. Build log records pinned nltk3.10.4. First source profile183.875seconds includes build56.610/base1.484/fixed1.219; other preparation, resolution and software-check charges remain in the study.",
+  "limitations": "This is a local import-availability check with the complete original core closure and common test bootstrap, not a full project installation, test suite, chunking behavior, punkt data availability, spaCy/embedding model load or recovered historical CI. The original dataset supplies no F2P/P2P list; one owned target must not be reported as a supplied upstream reference. Contemporary resolution used Python3.11.13, actual image3.11.18; both are the declared CPython3.11 ABI, not an exact historical patch-runtime replay. The PR also changes dev/pre-commit/setup shell declarations; those original bytes are retained and verified, but the shell and project code are never executed and those changes are not the tested causal claim. Full provenance permits exactly this original second .codex/setup.sh file, not an arbitrary additional file or reduced test scope; ordinary one-file checks retain their default guard. This profile cannot supply a functional generator seed. Root metadata may be absent from frozen V5 input: inspect actual output after audit and keep any retrieval limitation. Gold/human/training remain pending, actor unknown.",
+  "label_source": "agent_original_unconditional_import_complete_core_closure_and_isolated_import_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T103400880885Z",
+  "evidence_hashes": {
+    "manifest.json": "ee62829a165254a5a2bd700f268e9ff5eae3fb2ff2e6a9935a4dd68cc07fe3bf",
+    "license-evidence.json": "3aa0a1fc57a53310dee49e2e156aeeec7d50dc3aefc6f7ce6884982c6c6af465",
+    "configuration-harness.json": "437710e4dbec3a9ac5256c129ab38d02ab7a15a234cd81421c2590dc8e28e348",
+    "historical-base.stdout.txt": "717d607d1e821889c646e6c310a7a6e5beeafffaf423af44e71416c6b0175581",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "48ce2020bb61124a085ed5a0270c4f614370fd9205444062464e2bb1f6a9f879",
+    "historical-fixed.stdout.txt": "7dbf82357f2942ae94bba8b037c0ac2609815eaf9ffb1ccbccb7ae92decdead2",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e3c58b82eff2e460527a4bb5137f9f54ad3357ec784e81599f6b5b875f0f408c"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/domains/std.py",
+      "function": "Cmdoption.add_target_and_index"
+    }
+  ],
+  "mechanism": "handle_signature has already separated option names from their argument text and stored the names in signode.allnames. add_target_and_index uses those names for IDs/domain registration but reconstructs index entries from sig.split(', '), reintroducing optional argument text or values. The original repair uses the same parsed allnames for indexing, so -j[=N] indexes as -j and -o/--output entries omit their directory arguments.",
+  "evidence_reason": "Read complete original repair/test patch and base handle_signature/add_target_and_index. Saved base assertion helper at sphinx/testing/util.py:82 shows '-j[=N]' rather than '-j' and '-o directory'/'--output directory' rather than the two option names. The immutable test patch applies the same new optional-value assertion and revised multiple-option expectation to both source roles. Base2failed18passed, fixed20passed; every original2F2P/18P2P matches the required outcomes, full fixed exit0 and no timeout. Base production hash f262a879cc4205f448536aada09482a712a251f9067ce7a26b210125198c9186 matches inventory. Test hash83c469ffb6bba02fb00bfbffb177a827a8c7af54afba46635a72936731a3b5fa matches both roles and manifest.",
+  "limitations": "Local oracle is doctree/index-node content produced by the existing HTML-oriented test app; no XeLaTeX executable, visual overflow, PDF rendering or historical CI was reproduced. An old test expected argument-bearing labels and is deliberately revised in the upstream patch; this is an indexing-policy regression repair at the option-name contract level, not a claim that the old assertion already required the new wording. Scope is the two supplied optional-value/multiple-option cases, not every option syntax or downstream builder. Distinct from prior Python type-xref fixes, but semantic-family dedup remains required before selection. Actual V5 visibility/leakage must be checked after publication. Gold/human/training remain pending.",
+  "label_source": "agent_original_parsed_option_names_vs_raw_signature_and_saved_index_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T095527055939Z",
+  "evidence_hashes": {
+    "manifest.json": "2c7f73a16f8f5387a1d1607f212e7c3560fb535a560f04b4a4f2932172a11419",
+    "license-evidence.json": "b5c0f8723244856995cb84260cb7bc9a936d42023a9593a94e80127683faaa03",
+    "historical-base.stdout.txt": "9ba18e72409e2368c9daf0ebfbc2770857f268bd961d3816adadae13c3b2d5aa",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "380aa5ff636874a3917af1223c571be0b3f3cc87c9d5efa2e078dd4f40637e8f",
+    "historical-fixed.stdout.txt": "586fe5072f2d1e1d5c3fa3a924cff5acb58a84c4f2ff05ed01225657969529b6",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "2990d2031ef4b3050be6adfe72f13fbbe4487cf76db3fb3f362ce677cb920147"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "recorded_at": "2026-12-22T03:50:38.0551859+07:00",
+  "goal_status": "active",
+  "goal_complete": false,
+  "pool": 415,
+  "by_role": {
+    "test": 45,
+    "train": 308,
+    "validation": 62
+  },
+  "minimum_missing_before_curation": {
+    "test": 60,
+    "train": 182,
+    "validation": 43
+  },
+  "class_shortfalls": {
+    "train": {
+      "syntax": 0,
+      "dependency/configuration": 25,
+      "API/type": 0,
+      "logic/value": 0
+    },
+    "validation": {
+      "syntax": 0,
+      "dependency/configuration": 2,
+      "API/type": 6,
+      "logic/value": 0
+    },
+    "test": {
+      "syntax": 5,
+      "dependency/configuration": 6,
+      "API/type": 0,
+      "logic/value": 0
+    }
+  },
+  "cohort": {
+    "quota_review_wait_after_source_queue_seconds": 27631.1,
+    "strict_per_source_hour": 13.76,
+    "strict": 5,
+    "source_profiles": 7,
+    "source_seconds": 1308,
+    "exported": 5,
+    "mixed_wall_seconds": 31195.619,
+    "v5_per_mixed_wall_hour": 0.58,
+    "mixed_window_from": "2026-12-21T18:49:35.3811221+07:00",
+    "mixed_window_to": "2026-12-22T03:29:31+07:00",
+    "qualification": "Mixed wall includes current metadata/preparation/failures/review/audit/planning plus Codex quota absence, not exclusive machine execution. Source-only rates exclude metadata/review/audit. Historical earlier screening is outside this window; no speedup or usage-reduction percentage claimed.",
+    "source_cases": 7,
+    "v5_per_source_hour": 13.76
+  },
+  "publications": [
+    {
+      "recorded_at": "2026-12-22T03:12:08+07:00",
+      "operation": "review-67701a7fc7464e9aa97f2a4337ba7000",
+      "published": [
+        "aidev-4089844584",
+        "aidev-4047926236"
+      ],
+      "report": "D:\\it5417-v2\\audit-staging\\review-67701a7fc7464e9aa97f2a4337ba7000\\audit-results.json",
+      "sha256": "2ac20ac3680a5d3fbb447e0d5fd514eace5051094065d3aacd14f31aca2108f9"
+    },
+    {
+      "recorded_at": "2026-12-22T03:22:37+07:00",
+      "operation": "review-6adbbf1823ff424faf13720fe1a26a7f",
+      "published": [
+        "django__django-15732",
+        "django__django-16281"
+      ],
+      "report": "D:\\it5417-v2\\audit-staging\\review-6adbbf1823ff424faf13720fe1a26a7f\\audit-results.json",
+      "sha256": "cc98fa35e4cbc751da7d197f8935f525e4a5c153f40d6f9c3f89eb1b4cb61c59"
+    },
+    {
+      "recorded_at": "2026-12-22T03:29:31+07:00",
+      "operation": "review-8e8594f6ebda482893f0fc71856fb9b0",
+      "published": [
+        "django__django-16315"
+      ],
+      "report": "D:\\it5417-v2\\audit-staging\\review-8e8594f6ebda482893f0fc71856fb9b0\\audit-results.json",
+      "sha256": "ac5766019cd203e5da4e48d17474fd1ea1416ffd3d7000666cf7ec287f335acf"
+    }
+  ],
+  "new_json_hashes_verified": 20,
+  "old410_unchanged_via_audit_chain": true,
+  "visibility": {
+    "aidev-4089844584": 0,
+    "aidev-4047926236": 0,
+    "django__django-16315": 0,
+    "django__django-15732": 1,
+    "django__django-16281": 0
+  },
+  "visibility_qualification": "Number of exact causal file/function pairs present in raw V5 input.code, not model accuracy. Inputs remain unchanged.",
+  "pending_correction": {
+    "maximum_additional_profiles": 2,
+    "status": "prepared_not_run",
+    "plan": "data-manifests/dataset-v2-real700-pylint-testpins-r1-plan.json",
+    "source_cases": 2,
+    "evidence": "docs/evidence/dataset-v2-real700-pylint215-testpins-correction.json"
+  },
+  "new_discovery": {
+    "launcher_pid": 5644,
+    "test_log_sha256": "7b75ccf68f24e50e04d2303c702c8826fea6d3e1b1ac384dd9fd2ff71becdf27",
+    "test_log": ".cache/real700-tests/aidev-api-projection-owner-checks.log",
+    "implementation_sha256": "4a90d47334bc33044c8af9a9dea6062a2e8743523c4983f6404588d48aa701d9",
+    "module": "ci_demo/aidev_projection.py",
+    "operation": "project-real700-api-groups1-2-r1",
+    "tests": 18,
+    "qualification": "Trusted metadata Parquet-column reader only, using existing isolated data-tools SDK; no dataset source execution. Candidate titles are hypotheses; detailed eligibility count remains separate. Read actual parent PID/status from active-metadata pointer, not Windows redirector handle."
+  },
+  "first_projection_failure": {
+    "raw_index_exists": false,
+    "checkpoint_exists": false,
+    "correction": "Replaced direct-parent PID assumption with the existing OS file-lock ownership protocol, exact reserved operation/group binding and exclusive reader lock;18ownedchecks pass.",
+    "stage": "reader ownership handshake before SDK read",
+    "source_profiles": 0,
+    "observed_launcher_pid": 22920,
+    "observed_control_pid": 17500,
+    "operation": "project-real700-api-groups1-2",
+    "cost_retained": true
+  },
+  "final_selected": 0,
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "next": "Follow exact metadata projection from active-metadata pointer; summarize candidate index, screen up to40fresh identities with frozen roles/hashes. Known-first40 worklist and2Pylint corrections are prepared, not running. Preserve one Docker stage, all source/test/evidence gates and72h ledger; never replay terminal/unknown."
+}

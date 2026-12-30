@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T211959547101Z",
+  "evidence_hashes": {
+    "manifest.json": "328ac297f9949c32ea807804a8cef4b415b788075ccddb20c2dcd1f321c8dfab",
+    "license-evidence.json": "4c8ebdb3c27a301b4b6bc744dee3934a70a085d213862a69395b89fbeb1263ce",
+    "historical-base.stdout.txt": "6dd363d91f54e5198bd10f30a26d79f0bdac0f8838b311bafc7c63d314aae173",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "3d8e2cd571180c25946adc62b2c7ff042d278149c5239fc9d28dd5a379422818",
+    "historical-fixed.stdout.txt": "be2019f51b73c4da70acc44dbc9fda715b37b86380b653e5796a4c0ffaf6eda1",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "c621ef8f504956d024aa4d30f103ebb12be569fd1d294a7c9f4b71323214fc74"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sympy/printing/pretty/pretty.py",
+      "function": "PrettyPrinter._print_BasisDependent"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Vector-name insertion selects the first matching right-parenthesis glyph inside a multiline scalar expression rather than the rightmost outer closing delimiter. The unit vector is inserted in the middle of nested trigonometric factors.",
+  "evidence_reason": "Saved test_issue_23058 shows i_C inside the scalar product before cos instead of after the outer right parenthesis. Repair chooses the end-of-line/rightmost closing delimiter and all4saved tests pass fixed.",
+  "limitations": "Representation defect, not incorrect symbolic vector arithmetic. Unicode glyph spelling changes alone do not explain it; insertion position/selection does. No terminal rendering beyond saved text assertions.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair/test patch, source issue and causal review remain outside diagnosis input. No automatic exclusion for natural comments or traceback."
+}

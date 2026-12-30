@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-6368",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/config/__init__.py",
+      "function": "_iter_rewritable_modules"
+    }
+  ],
+  "explanation": "Module discovery recognizes only a root .py file or a package __init__.py at exactly one slash. Source-prefixed editable/egg layouts such as src/bar/__init__.py are missed, while setup.py is incorrectly offered as a rewritable module. The original repair excludes setup, remembers whether a usable module was found, and recursively strips one prefix level when no usable names were found.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/mark/legacy.py",
+      "function": "KeywordMapping.__init__"
+    },
+    {
+      "file": "src/_pytest/_code/code.py",
+      "function": "ExceptionRepr.__init__"
+    },
+    {
+      "file": "src/_pytest/_code/code.py",
+      "function": "ReprLocals.__init__"
+    },
+    {
+      "file": "src/_pytest/_code/code.py",
+      "function": "ReprFuncArgs.__init__"
+    },
+    {
+      "file": "src/_pytest/compat.py",
+      "function": "_PytestWrapper.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

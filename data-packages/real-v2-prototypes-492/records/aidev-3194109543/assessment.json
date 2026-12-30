@@ -1,0 +1,40 @@
+{
+  "run_id": "reproduce-20261123T184518687571Z",
+  "evidence_hashes": {
+    "manifest.json": "e17d55f43b7b79196612adf4484c816cd79440e5b568d5a62914485330548de0",
+    "license-evidence.json": "acc396b39d1a664c9ccc73e36eae788abab081ae0705d7e30aad069b17b29a4a",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "b994f290944b4cbfd3e9230b535ded6a1c85806ee91ce89ff21bcd27c165a434",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "de6031d3b3d45ed832a259b727c56b6c10ece39f4b7b8055061166c4d65fe107",
+    "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "910cb41135ab6c3195718965c2e785b678bf7d3ab83881fbe7e9e22f20887153"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "UI_tabs/gallery_tab.py",
+      "function": "Gallery_tab.add_tag_changes"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "UI_tabs/gallery_tab.py",
+      "function": "Gallery_tab.add_tag_changes"
+    }
+  ],
+  "mechanism": "The if statement at716 has no indented suite: last_tag at718 is aligned with if, and a comment does not count as a statement. The original repair indents the multiline assignment into the body.",
+  "evidence_reason": "Python3.11 reports expected an indented block after if at716, pointing at718; the same owned compilation test passes fixed. The qualified method header507 and earlier prefix are unchanged.",
+  "limitations": "Only owned local Python3.11 compilation is evidenced, not application import/runtime behavior or historical CI. Lexical retrieval may miss causal scope; keep measured misses, do not inject reference. PR authorship does not identify fault author.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log input only. No repair, issue, proposed label or assessment enters retrieval; natural comments are not automatically excluded."
+}

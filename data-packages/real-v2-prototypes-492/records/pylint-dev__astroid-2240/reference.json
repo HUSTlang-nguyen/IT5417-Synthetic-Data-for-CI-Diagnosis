@@ -1,0 +1,35 @@
+{
+  "sample_id": "pylint-dev__astroid-2240",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Arguments.arguments"
+    }
+  ],
+  "explanation": "The aggregate argument property chains only positional-only and positional nodes. Keyword-only and vararg/kwarg names exist in other fields but are omitted from this node list, so consumers requesting all names receive an incomplete set.",
+  "retrieved_locations": [
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Arguments.is_argument"
+    },
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Arguments.format_args"
+    },
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Arguments.__init__"
+    },
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Arguments.arguments"
+    },
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Arguments.default_value"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

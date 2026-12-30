@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3533632238",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "Sims4ModSorter.py",
+      "function": "Sims4ModSorterApp.on_scan.worker"
+    }
+  ],
+  "explanation": "The items.sort call opens an outer parenthesis at line 5902 and an inner tuple for its key lambda at line 5903. The old code closes only the tuple. The repair adds the missing outer close and a tuple trailing comma, making the source parseable.",
+  "retrieved_locations": [
+    {
+      "file": "plugin_manager.py",
+      "function": "describe_source"
+    },
+    {
+      "file": "user_plugins/dependency_tracker/plugin.py",
+      "function": "_read_package_snippet"
+    },
+    {
+      "file": "user_plugins/dependency_tracker/plugin.py",
+      "function": "_collect_ts4_names"
+    },
+    {
+      "file": "debug_launcher.py",
+      "function": "tail_file"
+    },
+    {
+      "file": "launch_utils.py",
+      "function": "_build_request"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

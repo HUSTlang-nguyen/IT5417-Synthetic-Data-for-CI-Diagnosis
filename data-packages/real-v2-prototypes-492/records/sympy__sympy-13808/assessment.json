@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T225756230638Z",
+  "evidence_hashes": {
+    "manifest.json": "0ce4df3792d951fe65d8453206e65bb4e926f7586f849dfc01696364a7108821",
+    "license-evidence.json": "905808e5d27e90d7b08025c2282e333bfb80a1b998a1e4b01f46d92ce788db1c",
+    "historical-base.stdout.txt": "90be071338c28b53a59a1cada0f5581c9c371f556ad2f9b21b448091a9b69993",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "e0ca0778c7437d53b182d6c2039c1e779870029a7b34861041722ec70d14bded",
+    "historical-fixed.stdout.txt": "8d15ed7c1e9301ff580f27166f9da20b47484a7ac9e8d696c9c3229bd9ff52e1",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "57dd28935dd4d12cc0727fa787b099c32753ac5397c0a3d97d98576601868bf4"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sympy/integrals/integrals.py",
+      "function": "Integral.doit"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "A trigonometric antiderivative built with principal-value atan has branch jumps. The old path evaluates endpoints without the missing branch correction for tan/cot forms.",
+  "evidence_reason": "test_issue_8623 obtains -pi/2 for the finite interval where the reference adds sqrt(5)*pi/2. The repair detects constant-coefficient tan/cot inside atan and adds a floor-based branch term.",
+  "limitations": "This concerns the tested trigonometric path; it does not assert correctness for all discontinuous antiderivatives.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

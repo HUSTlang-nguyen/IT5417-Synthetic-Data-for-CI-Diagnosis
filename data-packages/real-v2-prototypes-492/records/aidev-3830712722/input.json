@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/programs/meow_record_calc.py\", line 108\nE           total_revenue, total_print_cost, total_records_per_day, days_needed, mail_order_total_wage, total_packaging_cost, shipping_cost, total_cost, income_tax, total_profit, records_per_assistant = record_calculator(records, sell_price, unit_cost, mail_order_wage, records_per_day_range, packaging_cost, mail_order_assistants, shipping_per_unit, weight_per_record)\nE       IndentationError: unexpected indent\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "programs/meow_record_calc.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 126,
+      "score": 1101.808389,
+      "text": "programs/meow_record_calc.py::<module> lines 1-126\n\n[... source lines omitted ...]\necords_per_day_min, records_per_day_max)\n    shipping_per_unit = _prompt_float(\"Shipping cost per unit ($)\", 0.69)\n    weight_per_record = _prompt_float(\"Weight per record (kg)\", 0.2)\n\nprint(f\"{RED}Total Unit Print cost: ${total_print_cost}\")\nprint(f\"Total cost to ship from pressing plant: ${shipping_cost}\")\nprint(f\"Mail order assistant total wage: ${mail_order_total_wage}\")\nprint(f\"Total packaging cost: ${total_packaging_cost}\")\nprint(f\"Est Tax on NET profit: ${income_tax}\")\nprint(f\"Total cost: ${total_cost}{RESET}\")\n\n    # Calculate and print totals\n    total_revenue, total_print_cost, total_records_per_day, days_needed, mail_order_total_wage, total_packaging_cost, shipping_cost, total_cost, income_tax, total_profit, records_per_assistant = record_calculator(records, sell_price, unit_cost, mail_order_wage, records_per_day_range, packaging_cost, mail_order_assistants, shipping_per_unit, weight_per_record)\n\n    for var_name, var_value in var_dict.items():\n        print(f\"{CYAN}{var_name}{var_value}{RESET}\")\n\n    print(f\"\\n{MAG}Records packed per day by each mail assistant:\", records_per_assistant)\n  ",
+      "truncated": true
+    },
+    {
+      "file": "meow_app.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 61,
+      "score": 0.566139,
+      "text": "meow_app.py::<module> lines 1-61\nfrom programs.FPS_BPM_Calc import fpsbpmlooper\nfrom programs.meow_record_calc import run_record_calculator\nfrom programs.ffmpeg_local import compile_video\nfrom termcolor import colored\nimport subprocess\nimport os\nimport termcolor\n\n\nCOLORS = termcolor\n\n\ndef main():\n    while True:\n        print(\"\")\n        for i in range(2):\n            print(\"////////////////\")\n        print(colored(\"   MEOW v0.1   \", 'red', ))\n        for i in range(2):\n            print(\"////////////////\")\n\n        print(colored(\"\\n Available Programs:\\n\",\n              'red', attrs=['reverse\n[... source lines omitted ...]\nh: \", 'red')))\n                input_path = os.path.dirname(input_path)\n                compile_video(directory=input_path)\n            elif choice == \"4\":\n                subprocess.run(['python', './programs/png_to_gif.py'])\n            elif choice == \"5\":\n                run_record_calculator()\n            else:\n                print(\"Invalid choice.\")\n                continue\n        except Exception as e:\n            # if an error occurs, print the error message and start over\n            print(e)\n            continue\n\n\nif __name__ == \"__main__\":\n    main()",
+      "truncated": true
+    },
+    {
+      "file": "programs/fuckitup_video.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 53,
+      "score": 0.48795,
+      "text": "programs/fuckitup_video.py::<module> lines 1-53\nimport os\nimport random\nimport subprocess\n\ndef parse_duration_seconds(duration_line):\n    duration_value = duration_line.split(\"Duration:\")[1].split(\",\")[0].strip()\n    hours_str, minutes_str, seconds_str = duration_value.split(\":\")\n    return int(hours_str) * 3600 + int(minutes_str) * 60 + float(seconds_str)\n\n# Prompt user for input directory, BPM, and output video file\ninput_dir = input(\"Enter input directory: \")\nwhile not os.path.isdir(input_dir):\n    print(\"Invalid directory. Please enter a valid directory.\")\n    input_dir = input(\"Enter input direct\n[... source lines omitted ...]\nt=not(mod(n\\,100))', '-vsync', 'vfr', 'frames/frame%03d.jpg'])\n    # Get all the frames in the frames directory\n    frames = [f for f in os.listdir(\"frames/\") if f.endswith(\".jpg\")]\n    random.shuffle(frames)\n    # Use FFmpeg to create a new video from the randomly ordered frames\n    output = subprocess.check_output(['ffmpeg', '-framerate', '24', '-i', 'frames/%03d.jpg', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', 'output_'+output_video])\n    # Clean up the frames directory\n    for frame in frames:\n        os.remove(\"frames/\"+frame)\n    os.rmdir(\"frames/\")",
+      "truncated": true
+    },
+    {
+      "file": "meow_app.py",
+      "function": "main",
+      "start_line": 13,
+      "end_line": 57,
+      "score": 0.481543,
+      "text": "meow_app.py::main lines 13-57\ndef main():\n    while True:\n        print(\"\")\n        for i in range(2):\n            print(\"////////////////\")\n        print(colored(\"   MEOW v0.1   \", 'red', ))\n        for i in range(2):\n            print(\"////////////////\")\n\n        print(colored(\"\\n Available Programs:\\n\",\n              'red', attrs=['reverse',]))\n        print(colored(\"1.\", 'cyan') + \" MEOW FPS / BPM \")\n        print(colored(\"2.\", 'cyan') + \" MEOW SAMPLER \")\n        print(colored(\"3.\", 'cyan') + \" PNG to MP4 \")\n        print(colored(\"4.\", 'cyan') + \" PNG to GIF \")\n        print(colored(\"5.\",\n[... source lines omitted ...]\n   input_path = input((colored(\"Input Path: \", 'red')))\n                input_path = os.path.dirname(input_path)\n                compile_video(directory=input_path)\n            elif choice == \"4\":\n                subprocess.run(['python', './programs/png_to_gif.py'])\n            elif choice == \"5\":\n                run_record_calculator()\n            else:\n                print(\"Invalid choice.\")\n                continue\n        except Exception as e:\n            # if an error occurs, print the error message and start over\n            print(e)\n            continue",
+      "truncated": true
+    },
+    {
+      "file": "programs/ffmpeg_local.py",
+      "function": "compile_video",
+      "start_line": 7,
+      "end_line": 42,
+      "score": 0.474713,
+      "text": "programs/ffmpeg_local.py::compile_video lines 7-42\ndef compile_video(directory):\n    # Get all the png files in the specified directory\n    files = [f for f in os.listdir(directory) if f.endswith('.png')]\n    # Sort the files by name\n    files.sort()\n\n    # Find the file names and the amount of digits appended to the end of the files\n    file_names = []\n    digits_count = 0\n    for file in files:\n        name, ext = os.path.splitext(file)\n        file_name = name.split(\"_\")[-1]\n        file_names.append(file_name)\n        digits_count = len(file_name)\n\n    print(colored(\"Renaming files...\", 'cyan'))\n  \n[... source lines omitted ...]\nss.PIPE, stderr=subprocess.PIPE)\n    print(colored(\"      COMPLETED       \\n\", 'cyan', attrs=['reverse']))\n\n    # Open the video in file explorer\n    output_file = os.path.join(directory, 'output.mp4')\n    output_file = os.path.abspath(output_file)\n    print(\"File Location: \" + colored(f\"{output_file}\", 'cyan'))\n    subprocess.run(['explorer', output_file])\n\n    output_file_parent_directory = os.path.dirname(output_file)\n    subprocess.run(['explorer', output_file_parent_directory],\n                   stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)",
+      "truncated": true
+    }
+  ]
+}

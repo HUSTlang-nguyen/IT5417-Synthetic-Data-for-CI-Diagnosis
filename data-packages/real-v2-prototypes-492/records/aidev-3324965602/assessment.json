@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261130T072947956243Z",
+  "evidence_hashes": {
+    "manifest.json": "d7dd0287d520b46b297c4a2b4276a33a6775b60554a1d31a1aae2fb00f545775",
+    "license-evidence.json": "f24907f568fcfefb3c301969422362b71fde1d861bde07103d50d9b092b01d88",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "feb110092e96bfc40d5c26f43e851a342c6aa649404ddf5158dda5ec45425827",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "b4ac14c1f204d79cf0f7dc5ca5a7ab9697b9868b2e0b3217e6bdba07faff048c",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "09277b846e5a7a7c2c7b78fefb3c8d7f7f87bab9cc479ed1d9b92801e7209d18"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "custom_components/thessla_green_modbus/config_flow.py",
+      "function": "ConfigFlow.async_step_confirm"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "custom_components/thessla_green_modbus/config_flow.py",
+      "function": "ConfigFlow.async_step_confirm"
+    }
+  ],
+  "mechanism": "A duplicate method call has a stray run of backticks immediately after its closing parentheses. The parser rejects that token sequence. The fix removes the malformed duplicate and preserves the previous valid call.",
+  "evidence_reason": "The base compile smoke points to the backticks on line 166. The fixed version passes exactly the same compile smoke.",
+  "limitations": "Local compilation only. The result does not establish protocol integration, network behavior, or historical CI.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

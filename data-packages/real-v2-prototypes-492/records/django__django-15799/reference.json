@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15799",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/contrib/admin/options.py",
+      "function": "BaseModelAdmin.formfield_for_manytomany"
+    }
+  ],
+  "explanation": "The admin form-field builder chooses multiple-selection help text using only isinstance(widget, SelectMultiple) and two subtype exclusions. A SelectMultiple subclass can explicitly disable allow_multiple_selected, but the base branch still appends the Control/Command multi-selection instruction. The original repair checks that widget capability before adding the text.",
+  "retrieved_locations": [
+    {
+      "file": "django/contrib/admin/helpers.py",
+      "function": "InlineAdminFormSet.forms"
+    },
+    {
+      "file": "django/contrib/admin/options.py",
+      "function": "ModelAdmin._get_form_for_get_fields"
+    },
+    {
+      "file": "django/contrib/admin/options.py",
+      "function": "ModelAdmin.add_view"
+    },
+    {
+      "file": "django/db/models/fields/related.py",
+      "function": "ManyToManyField.get_reverse_path_info"
+    },
+    {
+      "file": "django/contrib/admin/options.py",
+      "function": "ModelAdmin.get_changelist_form"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

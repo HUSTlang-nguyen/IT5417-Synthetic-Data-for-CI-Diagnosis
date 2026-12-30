@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "locations": [
+    {
+      "function": "RenameModel.database_forwards",
+      "file": "django/db/migrations/operations/models.py"
+    }
+  ],
+  "disposition": "include",
+  "label_source": "agent_original_repair_test_and_saved_local_regression_review",
+  "limitations": "SQLite local application regression, not historical CI or a no-op optimization. Preserve possible migration/M2M semantic-family overlap for final dedup; distinct source identity alone is insufficient for independent-case claims. Final retrieval visibility and dedup remain separate; gold/human/training pending.",
+  "training_eligibility": "pending",
+  "confidence": "high",
+  "evidence_reason": "Original regression renames Pony to PinkPony while keeping db_table, creates instances and adds an M2M relation. Saved base raises OperationalError:table pony_riders has no column named pinkpony_id. Base1failed/132passed versus fixed133passed; all1F2P/127P2P transitions and whole fixed command pass.",
+  "cause_type": "logic/value",
+  "human_confirmation": "pending",
+  "mechanism": "RenameModel.database_forwards returns immediately when the explicit main db_table name is unchanged. A model rename still changes related auto-created M2M column names, so skipping all remaining operations leaves pony_riders with the old model column rather than pinkpony_id. Removing the early return allows the existing related-table updates.",
+  "actor": "unknown",
+  "gold": "pending",
+  "run_id": "reproduce-20261221T230403408969Z",
+  "evidence_hashes": {
+    "manifest.json": "764090dd61d8bd6d9bb0e08e4aadcea366c05ef21d45292869433d84c593f4bb",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "f2731fdab17c4759f688d0ab16b0655eda39e23edc13e18c62683f444d083574",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f3bf9bca94ddb90a54f87615a70de326e21f01ca058e68247b0c5ff0f8214a0b",
+    "historical-fixed.stdout.txt": "e7582b79d5b9e2364be067e6712b38ddb46aa814ab2636504f34ea6d6ede199d",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "f1a4eb758f3e024840c9045e5b8b12667e46a233c5a900eba0444f5a87a30746"
+  }
+}

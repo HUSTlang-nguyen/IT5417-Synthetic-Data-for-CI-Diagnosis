@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3898250971",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The original project uses a plain string license value under a declared Setuptools backend. The explicitly pinned legacy Setuptools75.6 validator expects a file/text inline table for this field, so it rejects the string. The original sole repair uses the text table and passes the same checker.",
+  "retrieved_locations": [
+    {
+      "file": "src/sql_loader/cli.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/sql_loader/cli.py",
+      "function": "run"
+    },
+    {
+      "file": "src/sql_loader/executor.py",
+      "function": "SQLExecutor.execute_file"
+    },
+    {
+      "file": "src/sql_loader/cli.py",
+      "function": "main"
+    },
+    {
+      "file": "src/sql_loader/executor.py",
+      "function": "SQLExecutor.close"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

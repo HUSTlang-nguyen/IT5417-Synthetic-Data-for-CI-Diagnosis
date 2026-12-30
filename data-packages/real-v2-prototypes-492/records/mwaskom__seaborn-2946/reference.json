@@ -1,0 +1,35 @@
+{
+  "sample_id": "mwaskom__seaborn-2946",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/_statistics.py",
+      "function": "EstimateAggregator.__call__"
+    }
+  ],
+  "explanation": "Delegating the callable estimator to Series.agg permits elementwise handling instead of a single scalar estimate over the whole Series. The repair calls a callable once with the full vector and retains agg for named estimators.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/cm.py",
+      "function": "<module>"
+    },
+    {
+      "file": "seaborn/external/version.py",
+      "function": "Version.minor"
+    },
+    {
+      "file": "seaborn/_statistics.py",
+      "function": "EstimateAggregator.__call__"
+    },
+    {
+      "file": "seaborn/_core/groupby.py",
+      "function": "GroupBy.agg"
+    },
+    {
+      "file": "seaborn/_statistics.py",
+      "function": "EstimateAggregator.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

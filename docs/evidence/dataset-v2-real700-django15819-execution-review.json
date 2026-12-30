@@ -1,0 +1,116 @@
+{
+  "recorded_at": "2026-12-26T12:59:28.3529561+07:00",
+  "source_case_id": "django__django-15819",
+  "run_id": "reproduce-20261226T055500187827Z",
+  "image": "sha256:5e02b721e9ff7790a3bdd6eab23c6ae3296a292d377813bc91998836c1d920a7",
+  "source_hashes": [
+    {
+      "role": "base",
+      "file": "django/core/management/commands/inspectdb.py",
+      "sha256": "0fb6c93d670484a94f62ad8fa77c5ec174fcec3d86fb2e56fa661e30b8defed5"
+    },
+    {
+      "role": "base",
+      "file": "tests/inspectdb/models.py",
+      "sha256": "5372ca8ca7bfe102b600a948005b2cd827edba9382cc13d4dbdc0dbc7a3ac403"
+    },
+    {
+      "role": "base",
+      "file": "tests/inspectdb/tests.py",
+      "sha256": "76930b60a3f244c915d7aea8663d315d37660bd155770e0ba5c25a89e742ec60"
+    },
+    {
+      "role": "head",
+      "file": "django/core/management/commands/inspectdb.py",
+      "sha256": "648eded7f163bb8d35a50037e8479034d792b4ae14675c78d23d066f892394e8"
+    },
+    {
+      "role": "head",
+      "file": "tests/inspectdb/models.py",
+      "sha256": "5372ca8ca7bfe102b600a948005b2cd827edba9382cc13d4dbdc0dbc7a3ac403"
+    },
+    {
+      "role": "head",
+      "file": "tests/inspectdb/tests.py",
+      "sha256": "76930b60a3f244c915d7aea8663d315d37660bd155770e0ba5c25a89e742ec60"
+    }
+  ],
+  "raw_artifact_hashes": [
+    {
+      "path": "runs/reproduce-20261226T055500187827Z/historical-base.stdout.txt",
+      "sha256": "14a111b3f5dbc68e32e8780447224389175b46f4f9079af0fcfadc488b2ffca3"
+    },
+    {
+      "path": "runs/reproduce-20261226T055500187827Z/historical-base.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/reproduce-20261226T055500187827Z/historical-base.junit.xml",
+      "sha256": "b17a5547105dd8e3f2341be950333e1e356aac1bdec0601d8fecf88ffd70b112"
+    },
+    {
+      "path": "runs/reproduce-20261226T055500187827Z/historical-fixed.stdout.txt",
+      "sha256": "d77fda0c2eff1ea1c40c3204af178de582e398f6aea33d4e73b381b2f98b9b9a"
+    },
+    {
+      "path": "runs/reproduce-20261226T055500187827Z/historical-fixed.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/reproduce-20261226T055500187827Z/historical-fixed.junit.xml",
+      "sha256": "2b8931e7b3bd31cb8079994c024a5c7670b2d25c17dedcd99153113d7f32e734"
+    }
+  ],
+  "supplied_controls": [
+    {
+      "role": "base",
+      "set": "FAIL_TO_PASS",
+      "count": 1,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "FAIL_TO_PASS",
+      "count": 1,
+      "all_matched": true
+    },
+    {
+      "role": "base",
+      "set": "PASS_TO_PASS",
+      "count": 18,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "PASS_TO_PASS",
+      "count": 18,
+      "all_matched": true
+    }
+  ],
+  "whole_command_outcomes": [
+    {
+      "role": "base",
+      "exit_code": 1,
+      "tests": 20,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "execution_seconds": 1.781
+    },
+    {
+      "role": "head",
+      "exit_code": 0,
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "execution_seconds": 1.562
+    }
+  ],
+  "reference_test_bytes_identical": true,
+  "request": {
+    "sha256": "f0793dee1d6f4209fbda9c97c4824c8afc4b22ecd489f4fdb15598e45be83c6c",
+    "path": "docs/evidence/dataset-v2-real700-django15819-review-request.json"
+  },
+  "qualification": "Read-only code/log/XML/hash review;1F2P/18source controls,20actual nodes with full original member binding. Six source/test/fixture role hashes preserved. Generated declaration assertion is observed; E304 is original narrative/static inference, not a local execution. No source/model replay or approvals."
+}

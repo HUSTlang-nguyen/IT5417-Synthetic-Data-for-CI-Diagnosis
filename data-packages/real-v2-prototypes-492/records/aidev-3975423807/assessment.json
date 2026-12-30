@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261130T072137044051Z",
+  "evidence_hashes": {
+    "manifest.json": "1f606d6043a6be09856fa41cf96aaa7aba601b1c130856e7e94bafa010522f09",
+    "license-evidence.json": "1ea7f0daafb06f2b5afb4f6a4dd39f7bed39f35c93c657c9b9996ab3ee27e0c0",
+    "configuration-harness.json": "b95456196ff9c4d83a35ce31762e6453f9f722f06cb75cb70caa375e5c1d8983",
+    "historical-base.stdout.txt": "2ecd8fabb9200c74836f4f6f08a19ad137b333f766f6e490c21274272910032b",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "39ea110bde8d18f15e0869f283097f226dfd6afb173e666aae09d2f446c66db6",
+    "historical-fixed.stdout.txt": "dabdd4bcd3a71e1bc8b0cdb8e10b0799543fad24f9d248ac0849e48f054b47c3",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "3ade4e8342701b6ca35e578827cf30d437a536b044e781aa91104e33668246f9"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The configuration requests setuptools.backends.legacy:build. The pinned bootstrap cannot import setuptools.backends. The repair points the build backend at setuptools.build_meta, whose build_wheel hook is detected in the same isolated runtime.",
+  "evidence_reason": "Base raises ModuleNotFoundError for setuptools.backends; the fixed backend passes the owned backend resolution check. Both sides used the same setuptools and wheel bootstrap.",
+  "limitations": "The local check resolves the backend and tests hook presence. It does not build a wheel or prove original CI failure.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "mwaskom__seaborn-3180",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/relational.py",
+      "function": "relplot"
+    }
+  ],
+  "explanation": "The plotting code passes None for an unnamed input axis and keeps the placeholder axis label produced internally for unshared facets. The repair supplies an explicit empty label through set_axis_labels.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "Grid.tight_layout"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "<module>"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "_BaseGrid.figure"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "Grid.legend"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "FacetGrid.axes"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

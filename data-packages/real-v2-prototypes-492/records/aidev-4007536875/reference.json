@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-4007536875",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "app.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The interpolated expression contains a backslash in a newline literal. The Python 3.11 parser rejects the enclosing f-string. The repair computes the escaped HTML with the newline replacement in an ordinary statement before interpolation.",
+  "retrieved_locations": [
+    {
+      "file": "run_all_qa.py",
+      "function": "_ensure_repo_root_on_syspath"
+    },
+    {
+      "file": "rbv/qa/qa_golden.py",
+      "function": "_hex_to_rgb"
+    },
+    {
+      "file": "rbv/core/scenario_snapshots.py",
+      "function": "ScenarioSnapshot.scenario_hash"
+    },
+    {
+      "file": "rbv/ui/costs_tab.py",
+      "function": "build_costs_core.s"
+    },
+    {
+      "file": "rbv/core/scenario_snapshots.py",
+      "function": "ScenarioConfig.canonical_state"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-6882",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/coding/times.py",
+      "function": "_decode_datetime_with_pandas"
+    }
+  ],
+  "explanation": "The pandas datetime branch unconditionally reduces a flattened coordinate to minimum and maximum bounds. An empty time coordinate has no extrema, causing NumPy to raise. The repair skips the range checks for empty input.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/coding/times.py",
+      "function": "decode_cf_datetime"
+    },
+    {
+      "file": "xarray/coding/times.py",
+      "function": "_decode_datetime_with_pandas"
+    },
+    {
+      "file": "xarray/coding/times.py",
+      "function": "CFDatetimeCoder.decode"
+    },
+    {
+      "file": "xarray/coding/times.py",
+      "function": "_is_numpy_compatible_time_range"
+    },
+    {
+      "file": "xarray/coding/times.py",
+      "function": "infer_calendar_name"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

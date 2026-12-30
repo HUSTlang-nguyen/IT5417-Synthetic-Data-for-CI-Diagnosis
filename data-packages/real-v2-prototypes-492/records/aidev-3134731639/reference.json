@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3134731639",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "app/main.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The nested login_page function header is followed by an unindented nonlocal statement. Python requires an indented suite after the function definition and rejects the module before executing it.",
+  "retrieved_locations": [
+    {
+      "file": "app/main.py",
+      "function": "main"
+    },
+    {
+      "file": "app/calserver_api.py",
+      "function": "fetch_calibration_data"
+    },
+    {
+      "file": "launcher.py",
+      "function": "<module>"
+    },
+    {
+      "file": "launcher.py",
+      "function": "parse_args"
+    },
+    {
+      "file": "run.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

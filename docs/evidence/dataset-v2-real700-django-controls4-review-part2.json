@@ -1,0 +1,67 @@
+{
+  "scope": "Fresh four-source Django validation pilot, part 2; original references and every exact duplicate P2P member retained",
+  "created_at": "2026-12-21T18:27:47.3861629+07:00",
+  "records": [
+    {
+      "source_case_id": "django__django-16256",
+      "role": "validation",
+      "run_id": "reproduce-20261221T112049247492Z",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/models/fields/related_descriptors.py",
+            "function": "create_forward_many_to_many_manager"
+          },
+          {
+            "file": "django/db/models/fields/related_descriptors.py",
+            "function": "create_reverse_many_to_one_manager"
+          },
+          {
+            "file": "django/contrib/contenttypes/fields.py",
+            "function": "create_generic_related_manager"
+          }
+        ],
+        "mechanism": "The three existing related-manager factories implement relation-aware synchronous create/get_or_create/update_or_create but lack async overrides. Inherited generated manager methods dispatch to QuerySet async methods; QuerySet self.create/self.get_or_create is bound to QuerySet rather than the related manager. Rows can be created without the required relation metadata or join-table link. The repair adds async overrides inside each generated manager that wrap that manager's synchronous method. The three existing factory functions are the ranked causal sites of the absent overrides.",
+        "evidence_reason": "Nine original regressions observe missing related rows (DoesNotExist), relation counts0instead1 and NOT NULL IntegrityError for generic relation metadata. Base9fail/55pass; fixed64pass. All9F2P/53originalP2P match. Each of two duplicated P2P descriptions maps to2exact original methods and all4members pass on both roles. Original problem statement identifies existing unintentionally inherited async methods, not a newly requested operation.",
+        "limitations": "This demonstrates broken existing async relation behavior, not general support for new async features. Factory locations intentionally identify the three existing enclosing functions where overrides are absent; do not claim those method definitions existed on base. logic/value describes incorrect dispatch/relation state, with a possible API taxonomy boundary; class is proposed silver. Only local SQLite/Python3.11 evidence. Repair/test patch/review remain reference-only; traceback evidence legitimate; V5 visibility pending. Human/gold/training pending.",
+        "label_source": "agent_original_related_manager_dispatch_patch_and_nine_saved_regressions",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "54b9b9fd7a01e53310c80041283783b1b5e63e5b20429a3a0a2ebc75e45aa85f"
+    },
+    {
+      "source_case_id": "django__django-16100",
+      "role": "validation",
+      "run_id": "reproduce-20261221T112324956395Z",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/contrib/admin/options.py",
+            "function": "ModelAdmin.changelist_view"
+          }
+        ],
+        "mechanism": "The list_editable save loop updates objects and writes change logs without a transaction spanning the formset. A later DatabaseError does not roll back earlier successful writes. The repair wraps that loop in transaction.atomic using the model's write database, restoring all original values after failure.",
+        "evidence_reason": "Original test_list_editable_atomicity mocks log_change to raise DatabaseError and then refreshes stored rows. Saved base assertion is load9.0!=4 after the exception was correctly caught, proving an escaped partial write rather than merely observing the injected exception. Base1fail/63pass; fixed64pass including both immediate and later log failure scenarios. Complete1F2P/59originalP2P match; all6members across two duplicated control descriptions pass on both revisions.",
+        "limitations": "The error injection is part of the immutable supplied regression; it exercises an existing multi-row edit consistency fault, not an unobserved production outage. Assertion/test and log_change detection sites differ from missing transaction in ModelAdmin.changelist_view. Only local transactional SQLite behavior, not historical CI or all backends. Repair/review remain reference-only, traceback valid; V5 visibility pending. Human/gold/training pending.",
+        "label_source": "agent_original_admin_save_transaction_patch_and_saved_atomicity_regression",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "b9d648930ed3ca983ab58047b7dd158b668d591ed5bc0bf7f7c2d98dd9d545d1"
+    }
+  ],
+  "qualification": "Read-only source/patch/log review; strict/hash/export audit remains separate. No gold, human or training approval inferred."
+}

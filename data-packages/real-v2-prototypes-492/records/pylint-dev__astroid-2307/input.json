@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base\nconfigfile: pyproject.toml\ncollecting ... collected 1 item\n\ntests/brain/test_typing.py::test_infer_typevar FAILED                    [100%]\n\n=================================== FAILURES ===================================\n______________________________ test_infer_typevar ______________________________\n\n    def test_infer_typevar() -> None:\n        \"\"\"\n        Regression test for: https://github.com/pylint-dev/pylint/issues/8802\n    \n        Test that an inferred `typing.TypeVar()` call produces a `nodes.ClassDef`\n        node.\n        \"\"\"\n        call_node = builder.extract_node(\n            \"\"\"\n        from typing import TypeVar\n        TypeVar('My.Type')\n        \"\"\"\n        )\n        with pytest.raises(InferenceError):\n>           call_node.inferred()\nE           Failed: DID NOT RAISE <class 'astroid.exceptions.InferenceError'>\n\ntests/brain/test_typing.py:25: Failed\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED tests/brain/test_typing.py::test_infer_typevar - Failed: DID NOT RAISE...\n============================== 1 failed in 0.37s ===============================\n",
+  "code": [
+    {
+      "file": "astroid/nodes/scoped_nodes/scoped_nodes.py",
+      "function": "ClassDef.instantiate_class",
+      "start_line": 2355,
+      "end_line": 2368,
+      "score": 31.666667,
+      "text": "astroid/nodes/scoped_nodes/scoped_nodes.py::ClassDef.instantiate_class lines 2355-2368\n    def instantiate_class(self) -> bases.Instance:\n        \"\"\"Get an :class:`Instance` of the :class:`ClassDef` node.\n\n        :returns: An :class:`Instance` of the :class:`ClassDef` node\n        \"\"\"\n        from astroid import objects  # pylint: disable=import-outside-toplevel\n\n        try:\n            if any(cls.name in EXCEPTION_BASE_CLASSES for cls in self.mro()):\n                # Subclasses of exceptions can be exception instances\n                return objects.ExceptionInstance(self)\n        except MroError:\n            pass\n        return bases.Instance(self)",
+      "truncated": false
+    },
+    {
+      "file": "astroid/builder.py",
+      "function": "extract_node._extract",
+      "start_line": 428,
+      "end_line": 432,
+      "score": 31.264911,
+      "text": "astroid/builder.py::extract_node._extract lines 428-432\n    def _extract(node: nodes.NodeNG | None) -> nodes.NodeNG | None:\n        if isinstance(node, nodes.Expr):\n            return node.value\n\n        return node",
+      "truncated": false
+    },
+    {
+      "file": "astroid/nodes/scoped_nodes/scoped_nodes.py",
+      "function": "ClassDef._inferred_bases",
+      "start_line": 2848,
+      "end_line": 2885,
+      "score": 31.221694,
+      "text": "astroid/nodes/scoped_nodes/scoped_nodes.py::ClassDef._inferred_bases lines 2848-2885\n    def _inferred_bases(self, context: InferenceContext | None = None):\n        # Similar with .ancestors, but the difference is when one base is inferred,\n        # only the first object is wanted. That's because\n        # we aren't interested in superclasses, as in the following\n        # example:\n        #\n        # class SomeSuperClass(object): pass\n        # class SomeClass(SomeSuperClass): pass\n        # class Test(SomeClass): pass\n        #\n        # Inferring SomeClass from the Test's bases will give\n        # us both SomeClass and SomeSuperClass, but we are interested\n        # only in SomeClass.\n\n        if context is None:\n            context = InferenceContext()\n        if not self.bases and self.qname() != \"builtins.object\":\n            yield builtin_lookup(\"object\")[1][0]\n            return\n\n        for stmt in self.bases:\n            try:\n                # Find the first non-None inferred base value\n                baseobj = next(\n                    b\n                    for b in stmt.infer(context=context.clone())\n                    if not (isinstance(b, Const) and b.value is None)\n                )\n            except (InferenceError, StopIteration):\n                continue\n            if isinstance(baseobj, bases.Instance):\n                baseobj = baseobj._proxied\n            if not isinstance(baseobj, ClassDef):\n                continue\n            if not baseobj.hide:\n                yield baseobj\n            else:\n                yield from baseobj.bases",
+      "truncated": false
+    },
+    {
+      "file": "astroid/nodes/scoped_nodes/scoped_nodes.py",
+      "function": "ClassDef.callable",
+      "start_line": 2050,
+      "end_line": 2056,
+      "score": 31.212678,
+      "text": "astroid/nodes/scoped_nodes/scoped_nodes.py::ClassDef.callable lines 2050-2056\n    def callable(self) -> bool:\n        \"\"\"Whether this node defines something that is callable.\n\n        :returns: Whether this defines something that is callable.\n            For a :class:`ClassDef` this is always ``True``.\n        \"\"\"\n        return True",
+      "truncated": false
+    },
+    {
+      "file": "astroid/nodes/scoped_nodes/scoped_nodes.py",
+      "function": "ClassDef.frame",
+      "start_line": 2948,
+      "end_line": 2956,
+      "score": 31.212678,
+      "text": "astroid/nodes/scoped_nodes/scoped_nodes.py::ClassDef.frame lines 2948-2956\n    def frame(self: _T, *, future: Literal[None, True] = None) -> _T:\n        \"\"\"The node's frame node.\n\n        A frame node is a :class:`Module`, :class:`FunctionDef`,\n        :class:`ClassDef` or :class:`Lambda`.\n\n        :returns: The node itself.\n        \"\"\"\n        return self",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "One original SQLFluff core lint-rule scope fault after the sole evidenced CWD correction",
+  "records": [
+    {
+      "manifest_sha256": "41da2eec2b7b163c92c3a888eac2d8ee44ba4b5b456419075388236042ebaf1b",
+      "run_id": "reproduce-20261221T234330083629Z",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "Rule_L027._lint_references_and_aliases",
+            "file": "src/sqlfluff/rules/L027.py"
+          }
+        ],
+        "mechanism": "L027 is defined to require qualification of ambiguous unqualified references in multi-table SELECTs. Its extra qualified-reference alias-validity branch also emits an L027 result for already-qualified b.c when b is not a local alias, duplicating reference-validity responsibility rather than the qualification rule. Removing that branch leaves the intended single L027 finding.",
+        "evidence_reason": "Read original Rule_L027 contract, branch, column_references.sql fixture and set-valued assertion. After the single working-directory correction, base returns L027 positions1:8 and1:11 while the immutable regression expects only1:8; fixed36pass versus base1fail35pass. All1F2P/35P2P and whole fixed command pass. Comparison is a set of rule/location tuples, so the observed change is an extra core lint finding, not string order or wording.",
+        "limitations": "Narrow local oracle verifies lint-rule scope/count. The repair test patch also adds correlated-query YAML examples, but the supplied test command executes std_test.py, not those additional YAML case runners; do not claim direct runtime reproduction of every original issue example. Initial base/fixed24fail12pass in /work was an environment failure, retained with costs and not a dataset fault. Only one permitted correction used, test_workdir source; no more attempts. Potential overlap with the inverse L027 change2998 must be reviewed in final semantic dedup. Gold/human/training pending.",
+        "label_source": "agent_original_lint_rule_contract_and_saved_rule_location_set_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "source_case_id": "sqlfluff__sqlfluff-3435"
+    }
+  ],
+  "confirmation": "Technical silver proposal only; no gold or training approval"
+}

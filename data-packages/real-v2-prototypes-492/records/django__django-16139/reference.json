@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-16139",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "UserChangeForm.__init__"
+    }
+  ],
+  "explanation": "The password-field help link uses ../password/, retaining the identifier from the current admin change URL. When that URL addresses a user by username through to_field, URL joining produces a password-change URL containing the username, while that endpoint requires the primary key. The repair constructs a relative link using self.instance.pk explicitly.",
+  "retrieved_locations": [
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "UserChangeForm.__init__"
+    },
+    {
+      "file": "django/contrib/admin/helpers.py",
+      "function": "AdminForm.fields"
+    },
+    {
+      "file": "django/urls/resolvers.py",
+      "function": "URLResolver.reverse"
+    },
+    {
+      "file": "django/views/generic/base.py",
+      "function": "TemplateView.get"
+    },
+    {
+      "file": "django/views/generic/edit.py",
+      "function": "BaseCreateView.get"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

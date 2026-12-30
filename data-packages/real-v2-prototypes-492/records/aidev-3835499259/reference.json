@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3835499259",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The original root pyproject declares setuptools.build_meta and a project table with a name but omits required project version metadata. The pinned Setuptools75.6 validator rejects that table. The original one-file repair adds version=1.6.3 to the project table, allowing the same validation to succeed.",
+  "retrieved_locations": [
+    {
+      "file": "gui_qt/themes/__init__.py",
+      "function": "_ColorsProxy.get"
+    },
+    {
+      "file": "gui_qt/widgets/unified_verdict_panel.py",
+      "function": "CollapsibleSection.expand"
+    },
+    {
+      "file": "core/history.py",
+      "function": "HistoryEntry.get"
+    },
+    {
+      "file": "core/result.py",
+      "function": "Ok.error"
+    },
+    {
+      "file": "gui_qt/windows/sales_dashboard_window.py",
+      "function": "DailyStatsModel.data"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

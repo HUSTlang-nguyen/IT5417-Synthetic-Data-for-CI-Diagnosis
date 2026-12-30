@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-12-27T17:27:30.7285341+07:00",
+  "source_case_id": "aidev-3765869573",
+  "run_id": "reproduce-20261227T102220545202Z",
+  "manifest_sha256": "f7f5318c41c40de0e0b94a9786590d84aa3d5b2269cb0202683ecb3930560b32",
+  "role": "validation",
+  "strict_local_compile": true,
+  "head_passed": true,
+  "observed_failure": "IndentationError: expected an indented block after function definition on line 100",
+  "proposed_causal_pair": {
+    "function": "VisionAgent.capture_frame",
+    "file": "src/vision_agent.py"
+  },
+  "head_header_line": 87,
+  "unchanged_frozen_prefix": false,
+  "reason": "Two equal-indentation method headers capture_frame100/_capture_frame101 leave the first without body. Repair removes duplicate header and duplicated other methods, but earlier removal before capture_frame changes frozen prefix. No vision/stream/game/model execution or functional claim.",
+  "raw_log_hashes": [
+    {
+      "path": "runs/reproduce-20261227T102220545202Z/historical-base.stdout.txt",
+      "sha256": "dc82e3938a9fc822326caa7a6fdaa6e16b835b1bcd38d54e2afa60e057e26b68"
+    },
+    {
+      "path": "runs/reproduce-20261227T102220545202Z/historical-base.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/reproduce-20261227T102220545202Z/historical-base.junit.xml",
+      "sha256": "2dce870a429a1ccd28cbb8d7bc67391438a79eec5435c3381ea6df553d84d01c"
+    },
+    {
+      "path": "runs/reproduce-20261227T102220545202Z/historical-fixed.stdout.txt",
+      "sha256": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607"
+    },
+    {
+      "path": "runs/reproduce-20261227T102220545202Z/historical-fixed.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/reproduce-20261227T102220545202Z/historical-fixed.junit.xml",
+      "sha256": "4fcc2ba09e5e583ffbcd647ae5e66e66c155d6100359581e4eee243a6609dc78"
+    }
+  ],
+  "v5": "held",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "qualification": "Read-only causal localization hold from original source/patch/compiler logs. Source-file inventories and six log hashes checked; not a full export audit or app regression. No source/model rerun or forced coarser target."
+}

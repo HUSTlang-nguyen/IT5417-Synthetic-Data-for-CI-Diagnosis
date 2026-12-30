@@ -1,0 +1,74 @@
+{
+  "case_id": "aidev-3088786121-ds2-real700-openwebui-pytest1",
+  "source_case_id": "aidev-3088786121",
+  "record_id": 3088786121,
+  "source_kind": "aidev",
+  "dataset": "hao-li/AIDev",
+  "dataset_revision": "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+  "revision": "v5",
+  "table": "all_pull_request",
+  "repo_url": "https://github.com/jrkropp/open-webui-developer-toolkit",
+  "base": "e4c0c7c9b87c1a31c15fd1c6cfb60caabca094fc",
+  "head": "d1ef5d7b770c42244f2425a7e44e7d8d4d2929e4",
+  "allowed_file": "functions/pipes/openai_responses_api_pipeline.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "experiment_role": "test",
+  "dataset_protocol": "dataset-v2",
+  "test_targets": [
+    ".tests/test_save_base64_image.py::test_save_base64_image_accepts_dict"
+  ],
+  "frozen_test_files": [
+    ".tests/test_save_base64_image.py",
+    ".tests/conftest.py"
+  ],
+  "fail_to_pass": [],
+  "pass_to_pass": [],
+  "python_image": "python:3.11-slim-bookworm",
+  "dependencies": [
+    "httpx==0.28.1",
+    "httpcore==1.0.7",
+    "h11==0.14.0",
+    "fastapi==0.115.8",
+    "starlette==0.45.3",
+    "pydantic==2.10.6",
+    "pydantic-core==2.27.2",
+    "annotated-types==0.7.0",
+    "typing-extensions==4.12.2",
+    "anyio==4.8.0",
+    "sniffio==1.3.1",
+    "idna==3.10",
+    "exceptiongroup==1.2.2",
+    "requests==2.32.3",
+    "certifi==2025.1.31",
+    "charset-normalizer==3.4.1",
+    "urllib3==2.3.0",
+    "pytest-cov==6.0.0",
+    "coverage==7.6.12"
+  ],
+  "pytest_plugins": [
+    "pytest_cov"
+  ],
+  "install_project": false,
+  "test_workdir": "work",
+  "python_paths": [
+    "."
+  ],
+  "resources": {
+    "memory_mb": 1024,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "actor": "unknown",
+  "historical_hypothesis": "Local original upstream pytest node and unchanged head conftest on both revisions. Original mocks replace HTTP/Open WebUI dependencies; no OpenAI request, model, service, integration suite or historical CI claim. All three original changed files retained in repair/test evidence. Local failure expectation is not a dataset-supplied F2P label. Python>=3.11 and all four declared core dependencies retained with compatible explicit local pins.",
+  "source_record_sha256": "1eea9025d21b33d7ab01cc1fa4e7749eaa54068f40141162a0e8b47e4754e1c1",
+  "original_pytest_provenance": ".cache/dataset-v2-source/cases/aidev-3088786121-ds2-real700-openwebui-pytest1/original-pytest-provenance.json",
+  "original_pytest_provenance_sha256": "da41de013af889f448c2a1bcb8855cb1201f4759c31156222ac389cc974d75b3",
+  "repair_patch": ".cache/dataset-v2-source/cases/aidev-3088786121-ds2-real700-openwebui-pytest1/repair.patch",
+  "repair_patch_sha256": "c7621e72e9f940a656a0e4b10355565607121dbfcb32e38f77638ced9fa12452",
+  "test_patch": ".cache/dataset-v2-source/cases/aidev-3088786121-ds2-real700-openwebui-pytest1/test.patch",
+  "test_patch_sha256": "c9cb6be24ca3bdcbd109c138e07f1572f3dbedb088aaa8d3c5d35c45baff9022"
+}

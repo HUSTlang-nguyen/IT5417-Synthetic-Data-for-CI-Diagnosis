@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3605722985",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The declared runtime supports Python3.10, but the original runtime core omits importlib-resources. Production assets/__init__.py contains a fallback import from importlib_resources.abc for environments without the standard-library interface. Under actual3.10, the owned availability test fails because the backport is absent. The original repair declares importlib-resources>=5.0.0 with python_version<3.11; the same test passes in the fixed isolated environment.",
+  "retrieved_locations": [
+    {
+      "file": "src/glitchlings/config.py",
+      "function": "reload_config"
+    },
+    {
+      "file": "src/glitchlings/zoo/_rust_extensions.py",
+      "function": "_import_rust_module"
+    },
+    {
+      "file": "benchmarks/constants.py",
+      "function": "module_for_operation"
+    },
+    {
+      "file": "benchmarks/constants.py",
+      "function": "_glitchling_module"
+    },
+    {
+      "file": "src/glitchlings/compat.py",
+      "function": "OptionalDependency.require"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

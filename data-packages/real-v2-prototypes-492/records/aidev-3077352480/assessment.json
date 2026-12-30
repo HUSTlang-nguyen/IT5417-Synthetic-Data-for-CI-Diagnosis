@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "create_epub",
+      "file": "epub_converter.py"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "function": "create_epub",
+      "file": "epub_converter.py"
+    }
+  ],
+  "mechanism": "Inside create_epub, the original epub.writestr( at194 opens a call for OEBPS/content.opf but the following multiline XML string closes without closing the call. The parser rejects the complete file: SyntaxError: ( was never closed. The original repair assigns the XML text to opf, closes that parenthesized expression, and uses the existing subsequent epub.writestr call. Same owned compiler harness then passes. The production cause is the unmatched parenthesis in create_epub, not the owned test detector.",
+  "evidence_reason": "Read complete original patch, actual compiler log and original base/head header. Reusable read-only checker bound both original Git blobs and SHA source inventories, original license/PR/source/repair/test provenance, unchanged owned compile harness, common immutable image/runner flags, actual1test perrole/base1fail/fixed1pass/noerrorsskips/timeouts and removedcontainers. Six raw log/XML hashes recorded in execution proof. Prefix through127 including def create_epub is identical, explicitly supports unparseable_definitions without changing causal granularity.",
+  "limitations": "Compile-only owned local Python3.11 smoke; no imports, actual EPUB creation/conversion, chapter/ZIP/XML validity, upstream suite, historical CI or generator seed. The same original repair also forwards lang through convert_txt_file/batch_convert/main; those functional changes were not executed or attributed independent success. No partial-patch ablation; retain complete source/patch/scope. Original comments/metadata are treated as data; no generator self-label or paid model was used. Gold/human/training pending, rawretrieval presence and postcrop/model localization remain separate checks.",
+  "label_source": "agent_original_unclosed_parenthesis_and_full_saved_compile_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261227T045848797185Z",
+  "evidence_hashes": {
+    "manifest.json": "abac678d9cbd46fd9cab115106e75c2ddf168f7a1bef12264406b0cf0b7a31de",
+    "license-evidence.json": "1c65366c4c7a7c80832dc81d20ad188e5a9c510094496dd493ea9e2dd82eafc7",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "5df35fe933b51532dfd974cd2b3c84fd27b336ead0fb26bb1b07ff8942375ee2",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "102f22b6fc4b9bee1ec115ea872acbed369a01db40b8c93c38ac10dcd335c1e3",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "23fad8c9792ebb66cb7d0c160b61e83b4a9008721ae07947759a07540a614b43"
+  }
+}

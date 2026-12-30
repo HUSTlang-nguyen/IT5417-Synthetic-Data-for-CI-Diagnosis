@@ -1,0 +1,33 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The original root pyproject declares setuptools.build_meta and a project table with a name but omits required project version metadata. The pinned Setuptools75.6 validator rejects that table. The original one-file repair adds version=1.6.3 to the project table, allowing the same validation to succeed.",
+  "evidence_reason": "Saved base owned test_project_metadata_validates calls read_configuration with expand=False and fails with ValueError: invalid pyproject.toml config: project; project must contain ['version'] properties. Fixed passes the identical test. Original Git diff is exactly the version addition in pyproject.toml after the project name; base0ce48d2b81625715bb9323cddb31ac73979250bb/headf18220186f97a11ab7b8001862fa6e2ce384319a are pinned and original license/blob proof is retained.",
+  "limitations": "Owned local Setuptools75.6 metadata validation only; no project/dependency installation, backend hook execution, GUI, application tests or historical CI claim. No original F2P/P2P supplied; the one owned check has an explicit local origin. This is configuration metadata, not invalid Python grammar. The absent field has no source line to invent; module/file location refers to the project table at lines5-6. Retrieval visibility pending unchanged V5 export. Actor unknown; human/gold/training pending.",
+  "label_source": "agent_original_pyproject_patch_and_saved_local_validator_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T031721714682Z",
+  "evidence_hashes": {
+    "manifest.json": "a8f70d140d7c47e8406631076ec5ffa1543266245a63e83146917206cebf2c09",
+    "license-evidence.json": "7964c3fcbed009e448e7649c014693b2dd621d06ec2228fbc59c7578f1f548be",
+    "configuration-harness.json": "ac223bf282cc80589476539460481035c43959fdf94a994f212fef596a2cfde8",
+    "historical-base.stdout.txt": "86442325e6b301db9590adfa2c0e31be906bc398efd2623ca3deb75ebb7ae75f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "673643caf861b2930a7692d92f23ee04755072cf36878acdddd3158b101e67a7",
+    "historical-fixed.stdout.txt": "4557b5676bb04acdb308d54af2b4ce4f53268b341a7019a5be48f3d1513c23fb",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "a3601f55d6aabecfd2c4d62254004fda5152aacfecc6fa96f7b00b98a0a53d3d"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-3406",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "GroupBy.__init__"
+    }
+  ],
+  "explanation": "Null group labels are not removed consistently from grouping coordinates and source data. Group positions then refer to mismatched lengths during grouped application. The repair filters obj and group together before deriving unique groups.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "_inverse_permutation_indices"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DatasetGroupBy._combine"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DatasetGroupBy.apply"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "_maybe_reorder"
+    },
+    {
+      "file": "xarray/core/nputils.py",
+      "function": "inverse_permutation"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

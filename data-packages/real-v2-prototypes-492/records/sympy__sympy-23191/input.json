@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /source/base\nconfigfile: pytest.ini\ncollecting ... collected 4 items\n\nsympy/vector/tests/test_printing.py::test_issue_23058 FAILED             [ 25%]\nsympy/vector/tests/test_printing.py::test_str_printing PASSED            [ 50%]\nsympy/vector/tests/test_printing.py::test_pretty_print_unicode_v PASSED  [ 75%]\nsympy/vector/tests/test_printing.py::test_latex_printing PASSED          [100%]\n\n=================================== FAILURES ===================================\n_______________________________ test_issue_23058 _______________________________\n\n    def test_issue_23058():\n        from sympy import symbols, sin, cos, pi, UnevaluatedExpr\n    \n        delop = Del()\n        CC_   = CoordSys3D(\"C\")\n        y     = CC_.y\n        xhat  = CC_.i\n    \n        t = symbols(\"t\")\n        ten = symbols(\"10\", positive=True)\n        eps, mu = 4*pi*ten**(-11), ten**(-5)\n    \n        Bx = 2 * ten**(-4) * cos(ten**5 * t) * sin(ten**(-3) * y)\n        vecB = Bx * xhat\n        vecE = (1/eps) * Integral(delop.cross(vecB/mu).doit(), t)\n        vecE = vecE.doit()\n    \n        vecB_str = \"\"\"\\\n    ⎛     ⎛y_C⎞    ⎛  5  ⎞⎞    \\n\\\n    ⎜2⋅sin⎜───⎟⋅cos⎝10 ⋅t⎠⎟ i_C\\n\\\n    ⎜     ⎜  3⎟           ⎟    \\n\\\n    ⎜     ⎝10 ⎠           ⎟    \\n\\\n    ⎜─────────────────────⎟    \\n\\\n    ⎜           4         ⎟    \\n\\\n    ⎝         10          ⎠    \\\n    \"\"\"\n        vecE_str = \"\"\"\\\n    ⎛   4    ⎛  5  ⎞    ⎛y_C⎞ ⎞    \\n\\\n    ⎜-10 ⋅sin⎝10 ⋅t⎠⋅cos⎜───⎟ ⎟ k_C\\n\\\n    ⎜                   ⎜  3⎟ ⎟    \\n\\\n    ⎜                   ⎝10 ⎠ ⎟    \\n\\\n    ⎜─────────────────────────⎟    \\n\\\n    ⎝           2⋅π           ⎠    \\\n    \"\"\"\n    \n>       assert upretty(vecB) == vecB_str\nE       AssertionError: assert '⎛     ⎛y_C⎞ ...        ⎠    ' == '⎛     ⎛y_C⎞ ...        ⎠    '\nE           ⎛     ⎛y_C⎞    ⎛  5  ⎞⎞    \nE         - ⎜2⋅sin⎜───⎟⋅cos⎝10 ⋅t⎠⎟ i_C\nE         ?                        ----\nE         + ⎜2⋅sin⎜───⎟ i_C⋅cos⎝10 ⋅t⎠⎟\nE         ?            ++++\nE           ⎜     ⎜  3⎟           ⎟    \nE           ⎜     ⎝10 ⎠           ⎟    ...\nE         \nE         ...Full output truncated (3 lines hidden), use '-vv' to show\n\nsympy/vector/tests/test_printing.py:198: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/vector/tests/test_printing.py::test_issue_23058 - AssertionError...\n========================= 1 failed, 3 passed in 0.30s ==========================\n",
+  "code": [
+    {
+      "file": "sympy/vector/operators.py",
+      "function": "Laplacian.doit",
+      "start_line": 320,
+      "end_line": 322,
+      "score": 31.732051,
+      "text": "sympy/vector/operators.py::Laplacian.doit lines 320-322\n    def doit(self, **kwargs):\n        from sympy.vector.functions import laplacian\n        return laplacian(self._expr)",
+      "truncated": false
+    },
+    {
+      "file": "sympy/physics/secondquant.py",
+      "function": "AntiSymmetricTensor.doit",
+      "start_line": 303,
+      "end_line": 317,
+      "score": 31.697749,
+      "text": "sympy/physics/secondquant.py::AntiSymmetricTensor.doit lines 303-317\n    def doit(self, **kw_args):\n        \"\"\"\n        Returns self.\n\n        Examples\n        ========\n\n        >>> from sympy import symbols\n        >>> from sympy.physics.secondquant import AntiSymmetricTensor\n        >>> i, j = symbols('i,j', below_fermi=True)\n        >>> a, b = symbols('a,b', above_fermi=True)\n        >>> AntiSymmetricTensor('v', (a, i), (b, j)).doit()\n        AntiSymmetricTensor(v, (a, i), (b, j))\n        \"\"\"\n        return self",
+      "truncated": false
+    },
+    {
+      "file": "sympy/vector/deloperator.py",
+      "function": "Del.cross",
+      "start_line": 84,
+      "end_line": 115,
+      "score": 31.658312,
+      "text": "sympy/vector/deloperator.py::Del.cross lines 84-115\n    def cross(self, vect, doit=False):\n        \"\"\"\n        Represents the cross product between this operator and a given\n        vector - equal to the curl of the vector field.\n\n        Parameters\n        ==========\n\n        vect : Vector\n            The vector whose curl is to be calculated.\n\n        doit : bool\n            If True, the result is returned after calling .doit() on\n            each component. Else, the returned expression contains\n            Derivative instances\n\n        Examples\n        ========\n\n        >>> from sympy.vector import CoordSys3D, Del\n        >>> C = CoordSys3D('C')\n        >>> delop = Del()\n        >>> v = C.x*C.y*C.z * (C.i + C.j + C.k)\n        >>> delop.cross(v, doit = True)\n        (-C.x*C.y + C.x*C.z)*C.i + (C.x*C.y - C.y*C.z)*C.j +\n            (-C.x*C.z + C.y*C.z)*C.k\n        >>> (delop ^ C.i).doit()\n        0\n\n        \"\"\"\n\n        return curl(vect, doit=doit)",
+      "truncated": false
+    },
+    {
+      "file": "sympy/functions/elementary/trigonometric.py",
+      "function": "sin.as_real_imag",
+      "start_line": 449,
+      "end_line": 452,
+      "score": 31.649916,
+      "text": "sympy/functions/elementary/trigonometric.py::sin.as_real_imag lines 449-452\n    def as_real_imag(self, deep=True, **hints):\n        from sympy.functions.elementary.hyperbolic import cosh, sinh\n        re, im = self._as_real_imag(deep=deep, **hints)\n        return (sin(re)*cosh(im), cos(re)*sinh(im))",
+      "truncated": false
+    },
+    {
+      "file": "sympy/functions/elementary/trigonometric.py",
+      "function": "cos.as_real_imag",
+      "start_line": 916,
+      "end_line": 919,
+      "score": 31.649916,
+      "text": "sympy/functions/elementary/trigonometric.py::cos.as_real_imag lines 916-919\n    def as_real_imag(self, deep=True, **hints):\n        from sympy.functions.elementary.hyperbolic import cosh, sinh\n        re, im = self._as_real_imag(deep=deep, **hints)\n        return (cos(re)*cosh(im), -sin(re)*sinh(im))",
+      "truncated": false
+    }
+  ]
+}

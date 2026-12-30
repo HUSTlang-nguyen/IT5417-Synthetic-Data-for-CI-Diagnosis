@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "The original project.dependencies array contains the malformed TOML text \"groq = \"*\"\" rather than a quoted requirement. Its prematurely closed string leaves an unexpected asterisk where the array parser requires a delimiter. The original one-file repair replaces that element with the valid string \"groq\".",
+  "evidence_reason": "Pinned original source line19 contains the malformed element; saved base log reports tomllib.TOMLDecodeError: Unclosed array (line19,column14), detected in standard-library _parser.py:440. The same Setuptools75.6.0 read_configuration(expand=False) owned check passes on the original repaired revision,1failure→1pass. Repair/test hashes match; root MIT LICENSE bytes retained with SHA4e2bf309991cab770d6d815c0c9ff364855f67ca3d2567dbf8c79b6703b48140.",
+  "limitations": "Local configuration syntax/metadata validity check only, not original CI, package installation, application import, wheel build, livekit/Groq availability or voice-model behavior. No service/model called. Invalid TOML is classified as dependency/configuration; syntax is reserved for invalid Python grammar. Parser/harness traceback lines detect the original root pyproject fault. Original repair and review remain reference-only; ordinary parser errors are legitimate input evidence. Raw V5 visibility awaits export; human/gold/training pending.",
+  "label_source": "agent_original_TOML_patch_and_saved_local_metadata_parser_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T120320388018Z",
+  "evidence_hashes": {
+    "manifest.json": "424f46da726c8c02f4b0e362ff9bbf3c16135b51c6041640289ee6b2e601d1ff",
+    "license-evidence.json": "c047004ae4e53940c2cedcf588815eb8e027b51bc128f90752114c9025125dd5",
+    "configuration-harness.json": "ac223bf282cc80589476539460481035c43959fdf94a994f212fef596a2cfde8",
+    "historical-base.stdout.txt": "df31941d78cbd02989008ee187f442933e998fedabaf37c7c065c796ad64551b",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "deeea68ac0c6d8b215a6e12ed981bc48721976a99c19d910191dffd3e72bc8c9",
+    "historical-fixed.stdout.txt": "4557b5676bb04acdb308d54af2b4ce4f53268b341a7019a5be48f3d1513c23fb",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "f262c52b6ef12b24afa8e0a0b0c15b304020dd7d2cbcb47e5f31fa82e992f5b8"
+  }
+}

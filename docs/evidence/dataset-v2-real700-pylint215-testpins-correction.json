@@ -1,0 +1,49 @@
+{
+  "recorded_at": "2026-12-22T03:19:27.8340156+07:00",
+  "scope": "One bounded environment correction per Pylint source; no application/source/test/reference change",
+  "cases": [
+    {
+      "build_log": {
+        "sha256": "f5335af679374ba7b734d751425f0c580c3f9caf51b6e4007016b33c7ff93481",
+        "path": "runs/reproduce-20261221T122352582474Z/docker-build.stderr.txt"
+      },
+      "manifest_sha256": "81cbfa3ebdd92487e002d7481f1d83cc98303e00882ac0c1cb0f477b1f2350b0",
+      "source_case_id": "pylint-dev__pylint-7080",
+      "observed_failure": "Both roles stop at test collection: tests/test_self.py:30 imports py._path.local.LocalPath, but Pytest7.4's py shim is not a package.",
+      "actual_parent_runtime_astroid": "2.11.7",
+      "limitations": "Exact original requirements evidence justifies one correction; outcome remains unproven until complete original base/fixed/F2P/P2P and whole fixed command. Same coarse source_version2.15 has different original pins per commit, so do not assume every same-version case shares one environment.",
+      "parent_run": "reproduce-20261221T122352582474Z",
+      "original_test_requirements": {
+        "astroid_pin": "2.11.6",
+        "sha256": "0deb7f9ae3bc578e8f6ff8d3fad61930b806c98fe864e92c9fa7511470f84ccc",
+        "file": "requirements_test_min.txt",
+        "line": 3,
+        "same_base_head": true
+      },
+      "correction": "Restore original astroid2.11.6 test pin and add only standalone py1.11.0 supplying the imported legacy API; keep Pytest7.4.4 and all other dependencies/paths/resources unchanged.",
+      "parent_case_id": "pylint-dev__pylint-7080-ds2-real700-pylint215-pilot2-r1"
+    },
+    {
+      "build_log": {
+        "sha256": "af1d398248e89f44f8dbc9ebebfd345de7be037b15276a914e5d24fd45f0dd54",
+        "path": "runs/reproduce-20261221T122656967350Z/docker-build.stderr.txt"
+      },
+      "manifest_sha256": "cb93068b0553e5510c9c8fce99d6e7595e8876762d249d5cfc5bbb3520a73a5d",
+      "source_case_id": "pylint-dev__pylint-7114",
+      "observed_failure": "Original1F2P/56P2P all match, but whole command has2extra import-checker failures on both roles (unexpected import-error for empty), so strict rejection remains correct. Original requirements pin2.12.2 differs from installed2.12.13.",
+      "actual_parent_runtime_astroid": "2.12.13",
+      "limitations": "Exact original requirements evidence justifies one correction; outcome remains unproven until complete original base/fixed/F2P/P2P and whole fixed command. Same coarse source_version2.15 has different original pins per commit, so do not assume every same-version case shares one environment.",
+      "parent_run": "reproduce-20261221T122656967350Z",
+      "original_test_requirements": {
+        "astroid_pin": "2.12.2",
+        "sha256": "aa14ac83c4331b43563e44aa7199aa57bdbeb5c4fe58fdd762d339eedaa897bd",
+        "file": "requirements_test_min.txt",
+        "line": 3,
+        "same_base_head": true
+      },
+      "correction": "Restore only original astroid2.12.2 test pin; keep all other dependencies/paths/resources unchanged. Do not remove the extra failing tests or edit their expectations.",
+      "parent_case_id": "pylint-dev__pylint-7114-ds2-real700-pylint215-pilot2-r1"
+    }
+  ],
+  "qualification": "Parent2trials terminal, neither strict; retain all failed logs/cost. Corrections are evidence-based hypotheses, not a promise of passing or a label. No third profile or model request."
+}

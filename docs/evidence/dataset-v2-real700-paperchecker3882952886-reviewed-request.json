@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-29T19:07:16.4818997+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-paperchecker3882952886-execution-review.json",
+    "sha256": "5cf258f18e6ef7a5460ccaeb4194a4db50e5c70c95ebc1d0b85e2feb552ff487"
+  },
+  "records": [
+    {
+      "role": "validation",
+      "assessment": {
+        "training_eligibility": "pending",
+        "quality": "silver",
+        "unparseable_definitions": [
+          {
+            "function": "run_pipeline_for_pdf",
+            "file": "script.py"
+          }
+        ],
+        "gold": "pending",
+        "label_source": "agent_original_indentation_diff_enclosing_scope_compiler_log_and_saved_hash_review",
+        "confidence": "medium",
+        "locations": [
+          {
+            "function": "run_pipeline_for_pdf",
+            "file": "script.py"
+          }
+        ],
+        "mechanism": "The nested run_task_with_verify definition at2078 is accidentally at module indentation, prematurely ending run_pipeline_for_pdf. Its eight-space helper body is followed by the intended four-space pipeline statements at2109, where Python reports an unmatched dedent. The original one-line repair restores the helper definition inside the enclosing pipeline, so its following statements belong to the proper block and the same compilation test passes.",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "human_confirmation": "pending",
+        "actor": "unknown",
+        "evidence_reason": "Original Git/license/full one-file PR repair reviewed as text; actual base/fixed compiler logs read. Saved verifier checks original source blobs, PR/source/license/repair/test hashes, unchanged full prefix through enclosing run_pipeline_for_pdf header2024, identical isolated image/harness, one failed base and one passed fixed test without error/skip/timeout and six log/XML hashes. Cause is misplaced helper indentation2078, not task1_config detector2109 or owned test. Enclosing pipeline is the function-level scope affected by the broken nesting; the inner helper header itself changes indentation and is not claimed unchanged. Syntax mechanism is strong; exact function granularity remains proposed silver, hence medium combined confidence.",
+        "limitations": "Compilation-only local Python3.11 evidence: no application imports, PDF processing, spreadsheet outputs, numerical verification, LLM/API/model calls, historical CI or actor claim. Reference identifies the affected enclosing function and does not claim gold agreement on finer nested-helper naming. Original code includes model client functions but none executed. No runtime passing generator seed or postcrop/model visibility inferred. Final family/dedup/selection and human/gold/train approvals pending."
+      },
+      "source_case_id": "aidev-3882952886",
+      "manifest_sha256": "88821acda295f95740e9569a6b2ef11b97fa0c0dae8120e7eb9545d3bc51aa71",
+      "run_id": "reproduce-20261229T120453908569Z"
+    }
+  ]
+}

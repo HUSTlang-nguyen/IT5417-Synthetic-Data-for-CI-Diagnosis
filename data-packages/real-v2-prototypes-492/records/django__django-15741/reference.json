@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15741",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "django/utils/formats.py",
+      "function": "get_format"
+    }
+  ],
+  "explanation": "get_format forwards a lazy translation proxy format_type to getattr on a locale module, which requires a concrete str attribute name. Evaluating the proxy with str before building the cache key and resolving attributes avoids the TypeError while preserving the requested format.",
+  "retrieved_locations": [
+    {
+      "file": "django/utils/formats.py",
+      "function": "get_format"
+    },
+    {
+      "file": "django/template/defaultfilters.py",
+      "function": "date"
+    },
+    {
+      "file": "django/utils/formats.py",
+      "function": "date_format"
+    },
+    {
+      "file": "django/template/base.py",
+      "function": "FilterExpression.resolve"
+    },
+    {
+      "file": "django/template/base.py",
+      "function": "NodeList.render"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

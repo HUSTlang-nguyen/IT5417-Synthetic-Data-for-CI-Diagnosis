@@ -1,0 +1,39 @@
+{
+  "sample_id": "django__django-16315",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet.bulk_create"
+    },
+    {
+      "file": "django/db/models/sql/compiler.py",
+      "function": "SQLInsertCompiler.as_sql"
+    }
+  ],
+  "explanation": "bulk_create keeps update_fields/unique_fields as model attribute names while the conflict SQL needs database column names. Conversion inside _check_bulk_create_options is local and does not normalize the stored query fields. SQLInsertCompiler then passes those original names into the backend suffix builder. The repair resolves Field objects at bulk_create and passes each field.column during SQL compilation.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/backends/sqlite3/base.py",
+      "function": "SQLiteCursorWrapper.execute"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper.execute"
+    },
+    {
+      "file": "django/db/models/manager.py",
+      "function": "BaseManager._get_queryset_methods.create_method.manager_method"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute_with_wrappers"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

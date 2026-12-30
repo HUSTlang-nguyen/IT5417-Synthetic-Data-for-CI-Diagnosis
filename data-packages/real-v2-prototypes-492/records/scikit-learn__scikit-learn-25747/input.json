@@ -1,0 +1,50 @@
+{
+  "execution_log": "\u001b[1m============================= test session starts ==============================\u001b[0m\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base\nconfigfile: setup.cfg\n\u001b[1mcollecting ... \u001b[0mcollected 15 items\n\n../source/base/sklearn/utils/tests/test_set_output.py::test__wrap_in_pandas_container_dense \u001b[32mPASSED\u001b[0m\u001b[32m [  6%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test__wrap_in_pandas_container_dense_update_columns_and_index \u001b[32mPASSED\u001b[0m\u001b[32m [ 13%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test__wrap_in_pandas_container_error_validation \u001b[32mPASSED\u001b[0m\u001b[32m [ 20%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test__safe_set_output \u001b[32mPASSED\u001b[0m\u001b[32m [ 26%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test_set_output_mixin \u001b[32mPASSED\u001b[0m\u001b[32m [ 33%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test__safe_set_output_error \u001b[32mPASSED\u001b[0m\u001b[32m [ 40%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test_set_output_method \u001b[32mPASSED\u001b[0m\u001b[32m [ 46%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test_set_output_method_error \u001b[32mPASSED\u001b[0m\u001b[32m [ 53%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test__get_output_config \u001b[32mPASSED\u001b[0m\u001b[32m [ 60%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test_get_output_auto_wrap_false \u001b[32mPASSED\u001b[0m\u001b[32m [ 66%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test_auto_wrap_output_keys_errors_with_incorrect_input \u001b[32mPASSED\u001b[0m\u001b[32m [ 73%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test_set_output_mixin_custom_mixin \u001b[32mPASSED\u001b[0m\u001b[32m [ 80%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test__wrap_in_pandas_container_column_errors \u001b[32mPASSED\u001b[0m\u001b[32m [ 86%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test_set_output_mro \u001b[32mPASSED\u001b[0m\u001b[32m [ 93%]\u001b[0m\n../source/base/sklearn/utils/tests/test_set_output.py::test_set_output_pandas_keep_index \u001b[31mFAILED\u001b[0m\u001b[31m [100%]\u001b[0m\n\n=================================== FAILURES ===================================\n\u001b[31m\u001b[1m______________________ test_set_output_pandas_keep_index _______________________\u001b[0m\n\n    def test_set_output_pandas_keep_index():\n        \"\"\"Check that set_output does not override index.\n    \n        Non-regression test for gh-25730.\n        \"\"\"\n        pd = pytest.importorskip(\"pandas\")\n    \n        X = pd.DataFrame([[1, 2, 3], [4, 5, 6]], index=[0, 1])\n        est = EstimatorWithSetOutputIndex().set_output(transform=\"pandas\")\n        est.fit(X)\n    \n        X_trans = est.transform(X)\n>       assert_array_equal(X_trans.index, [\"s0\", \"s1\"])\n\u001b[1m\u001b[31mE       AssertionError: \u001b[0m\n\u001b[1m\u001b[31mE       Arrays are not equal\u001b[0m\n\u001b[1m\u001b[31mE       \u001b[0m\n\u001b[1m\u001b[31mE       Mismatched elements: 1 / 1 (100%)\u001b[0m\n\u001b[1m\u001b[31mE        x: array([0, 1])\u001b[0m\n\u001b[1m\u001b[31mE        y: array(['s0', 's1'], dtype='<U2')\u001b[0m\n\n\u001b[1m\u001b[31m/source/base/sklearn/utils/tests/test_set_output.py\u001b[0m:294: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n\u001b[31m=================== \u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m14 passed\u001b[0m, \u001b[33m1 warning\u001b[0m\u001b[31m in 0.31s\u001b[0m\u001b[31m ====================\u001b[0m\n",
+  "code": [
+    {
+      "file": "sklearn/utils/_mocking.py",
+      "function": "NoSampleWeightWrapper.fit",
+      "start_line": 336,
+      "end_line": 337,
+      "score": 31.341641,
+      "text": "sklearn/utils/_mocking.py::NoSampleWeightWrapper.fit lines 336-337\n    def fit(self, X, y):\n        return self.est.fit(X, y)",
+      "truncated": false
+    },
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "ColumnTransformer.set_output",
+      "start_line": 274,
+      "end_line": 305,
+      "score": 31.179536,
+      "text": "sklearn/compose/_column_transformer.py::ColumnTransformer.set_output lines 274-305\n    def set_output(self, *, transform=None):\n        \"\"\"Set the output container when `\"transform\"` and `\"fit_transform\"` are called.\n\n        Calling `set_output` will set the output of all estimators in `transformers`\n        and `transformers_`.\n\n        Parameters\n        ----------\n        transform : {\"default\", \"pandas\"}, default=None\n            Configure output of `transform` and `fit_transform`.\n\n            - `\"default\"`: Default output format of a transformer\n            - `\"pandas\"`: DataFrame output\n            - `None`: Transform configuration is unchanged\n\n        Returns\n        -------\n        self : estimator instance\n            Estimator instance.\n        \"\"\"\n        super().set_output(transform=transform)\n        transformers = (\n            trans\n            for _, trans, _ in chain(\n                self.transformers, getattr(self, \"transformers_\", [])\n            )\n            if trans not in {\"passthrough\", \"drop\"}\n        )\n        for trans in transformers:\n            _safe_set_output(trans, transform=transform)\n\n        return self",
+      "truncated": false
+    },
+    {
+      "file": "sklearn/utils/_set_output.py",
+      "function": "_SetOutputMixin.set_output",
+      "start_line": 211,
+      "end_line": 238,
+      "score": 31.13555,
+      "text": "sklearn/utils/_set_output.py::_SetOutputMixin.set_output lines 211-238\n    def set_output(self, *, transform=None):\n        \"\"\"Set output container.\n\n        See :ref:`sphx_glr_auto_examples_miscellaneous_plot_set_output.py`\n        for an example on how to use the API.\n\n        Parameters\n        ----------\n        transform : {\"default\", \"pandas\"}, default=None\n            Configure output of `transform` and `fit_transform`.\n\n            - `\"default\"`: Default output format of a transformer\n            - `\"pandas\"`: DataFrame output\n            - `None`: Transform configuration is unchanged\n\n        Returns\n        -------\n        self : estimator instance\n            Estimator instance.\n        \"\"\"\n        if transform is None:\n            return self\n\n        if not hasattr(self, \"_sklearn_output_config\"):\n            self._sklearn_output_config = {}\n\n        self._sklearn_output_config[\"transform\"] = transform\n        return self",
+      "truncated": false
+    },
+    {
+      "file": "sklearn/pipeline.py",
+      "function": "Pipeline.set_output",
+      "start_line": 157,
+      "end_line": 178,
+      "score": 31.106797,
+      "text": "sklearn/pipeline.py::Pipeline.set_output lines 157-178\n    def set_output(self, *, transform=None):\n        \"\"\"Set the output container when `\"transform\"` and `\"fit_transform\"` are called.\n\n        Calling `set_output` will set the output of all estimators in `steps`.\n\n        Parameters\n        ----------\n        transform : {\"default\", \"pandas\"}, default=None\n            Configure output of `transform` and `fit_transform`.\n\n            - `\"default\"`: Default output format of a transformer\n            - `\"pandas\"`: DataFrame output\n            - `None`: Transform configuration is unchanged\n\n        Returns\n        -------\n        self : estimator instance\n            Estimator instance.\n        \"\"\"\n        for _, _, step in self._iter():\n            _safe_set_output(step, transform=transform)\n        return self",
+      "truncated": false
+    },
+    {
+      "file": "sklearn/pipeline.py",
+      "function": "FeatureUnion.set_output",
+      "start_line": 1030,
+      "end_line": 1052,
+      "score": 31.106797,
+      "text": "sklearn/pipeline.py::FeatureUnion.set_output lines 1030-1052\n    def set_output(self, *, transform=None):\n        \"\"\"Set the output container when `\"transform\"` and `\"fit_transform\"` are called.\n\n        `set_output` will set the output of all estimators in `transformer_list`.\n\n        Parameters\n        ----------\n        transform : {\"default\", \"pandas\"}, default=None\n            Configure output of `transform` and `fit_transform`.\n\n            - `\"default\"`: Default output format of a transformer\n            - `\"pandas\"`: DataFrame output\n            - `None`: Transform configuration is unchanged\n\n        Returns\n        -------\n        self : estimator instance\n            Estimator instance.\n        \"\"\"\n        super().set_output(transform=transform)\n        for _, step, _ in self._iter():\n            _safe_set_output(step, transform=transform)\n        return self",
+      "truncated": false
+    }
+  ]
+}

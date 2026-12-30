@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9797",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "getdoc"
+    }
+  ],
+  "explanation": "The bound classmethod branch returns None immediately if the override has no docstring, so inheritance lookup never examines the parent.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "getdoc"
+    },
+    {
+      "file": "sphinx/testing/path.py",
+      "function": "path.text"
+    },
+    {
+      "file": "sphinx/pycode/parser.py",
+      "function": "dedent_docstring.dummy"
+    },
+    {
+      "file": "sphinx/builders/_epub_base.py",
+      "function": "EpubBuilder.copy_download_files"
+    },
+    {
+      "file": "sphinx/builders/changes.py",
+      "function": "ChangesBuilder.finish"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

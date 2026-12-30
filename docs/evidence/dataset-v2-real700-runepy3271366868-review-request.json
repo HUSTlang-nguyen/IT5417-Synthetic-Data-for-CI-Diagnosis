@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-12-27T11:55:44.2445638+07:00",
+  "execution_proof": {
+    "sha256": "fda723e65321f8bf8f3e865f20776aea9dcafff78f3326064fe6d35bd9eceede",
+    "path": "docs/evidence/dataset-v2-real700-runepy3271366868-execution-review.json"
+  },
+  "records": [
+    {
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "Client.tile_click_event",
+            "file": "runepy/client.py"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "function": "Client.tile_click_event",
+            "file": "runepy/client.py"
+          }
+        ],
+        "mechanism": "Client.tile_click_event assigns intervals then unexpectedly indents prev_world_x/prev_world_y at original line190 without opening a new block. Python3.11 rejects the complete module before imports or event handling. The original patch aligns that tuple assignment and its continuations, and also fixes later diagnostic logging indentation. The same owned compile harness then passes. The causal production method is Client.tile_click_event; the compiler detector line and pipeline test_source_compiles are not separate causal roots. No isolated partial-patch ablation was performed.",
+        "evidence_reason": "Read full original two-hunk repair, original source and exact IndentationError at190, fixed1pass. Execution proof independently matches both SHA256 source inventories and original Git blobs, common immutable image and isolated1test/role/no skips/errors/timeouts/removedcontainers; all six raw log/XML hashes recorded. Base is unparseable; explicit unparseable_definitions is anchored by identical original base/head prefix through126 including the qualified method header. No source test/model rerun.",
+        "limitations": "Owned local Python3.11 grammar smoke only; no imports, upstream regression suite, 3Dgame/graphics/event/pathfinding execution, real CI history, generator seed or actor attribution. Original patch includes two indentation sites; complete repair tested together. Proposed silver/function and raw retrieval presence remain distinct from gold/training approval/postcrop/model coverage. No synthetic generator label; normal diagnostic comments/logstrings are source data, not automatic leakage. Preserve exact source/log/input/reference and report limitations.",
+        "label_source": "agent_original_indentation_patch_compiler_log_and_unchanged_header_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "role": "train",
+      "run_id": "reproduce-20261226T070123539736Z",
+      "manifest_sha256": "5de196e2bdd6ca5dfd429c65b87a56827693c605bb4a71823c98d48d61db3ffb",
+      "source_case_id": "aidev-3271366868"
+    }
+  ],
+  "qualification": "One technical silver proposal from already terminal source; audit only at free sequential boundary, no automatic approvals or replay."
+}

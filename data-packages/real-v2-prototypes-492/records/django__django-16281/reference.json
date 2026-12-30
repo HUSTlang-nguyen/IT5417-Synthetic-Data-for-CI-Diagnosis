@@ -1,0 +1,39 @@
+{
+  "sample_id": "django__django-16281",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/backends/sqlite3/schema.py",
+      "function": "DatabaseSchemaEditor._alter_many_to_many"
+    },
+    {
+      "file": "django/db/backends/sqlite3/schema.py",
+      "function": "DatabaseSchemaEditor._remake_table"
+    }
+  ],
+  "explanation": "When an M2M relation changes target to self, the SQLite migration remakes the through table with only the target-side field alteration. The source-side field also changes from pony_id to from_pony_id, but the caller supplies just one pair and the table-remake interface handles only one pair. The repair supplies both field alterations and iterates them in one remake, updating both column mappings.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/migrations/operations/fields.py",
+      "function": "AddField.describe"
+    },
+    {
+      "file": "django/db/migrations/operations/fields.py",
+      "function": "AddField.__init__"
+    },
+    {
+      "file": "django/db/migrations/operations/fields.py",
+      "function": "AlterField.__init__"
+    },
+    {
+      "file": "django/db/migrations/operations/fields.py",
+      "function": "AddField.deconstruct"
+    },
+    {
+      "file": "django/db/migrations/operations/fields.py",
+      "function": "AlterField.deconstruct"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

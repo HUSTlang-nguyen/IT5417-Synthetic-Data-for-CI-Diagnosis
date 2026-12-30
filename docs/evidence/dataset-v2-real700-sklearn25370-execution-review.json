@@ -1,0 +1,105 @@
+{
+  "recorded_at": "2026-12-25T21:14:48.9992096+07:00",
+  "source_case_id": "scikit-learn__scikit-learn-25370",
+  "run_id": "reproduce-20261225T140633306340Z",
+  "image": "sha256:d31d37f52cb6fee8af4d3fdcc4c386b720b6b0d508e0cfc7ae51eec0a94d1641",
+  "source_hashes": [
+    {
+      "role": "base",
+      "file": "sklearn/manifold/_t_sne.py",
+      "sha256": "4ae1fe7aea486727c5bff48fa55e0c792ea9e86f7820f3925901e49196fb01fb"
+    },
+    {
+      "role": "base",
+      "file": "sklearn/manifold/tests/test_t_sne.py",
+      "sha256": "00f13aeef88a141ee59fe851b06c6656028f96c2760ab205e151a263a7d7d322"
+    },
+    {
+      "role": "head",
+      "file": "sklearn/manifold/_t_sne.py",
+      "sha256": "f911981efaf52419bcad12ce8c50711e2e4c3eb26c41a6836d3c976062aa6707"
+    },
+    {
+      "role": "head",
+      "file": "sklearn/manifold/tests/test_t_sne.py",
+      "sha256": "00f13aeef88a141ee59fe851b06c6656028f96c2760ab205e151a263a7d7d322"
+    }
+  ],
+  "raw_artifact_hashes": [
+    {
+      "path": "runs/reproduce-20261225T140633306340Z/historical-base.stdout.txt",
+      "sha256": "91653764c6e4debf773080002b1d46ce2da27b3d26679aa8e2dc37df2ac91dba"
+    },
+    {
+      "path": "runs/reproduce-20261225T140633306340Z/historical-base.stderr.txt",
+      "sha256": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2"
+    },
+    {
+      "path": "runs/reproduce-20261225T140633306340Z/historical-base.junit.xml",
+      "sha256": "a527c9c6158e74a98a5de7ac587d1f2e63b99792879f216ac095cd8b53d97501"
+    },
+    {
+      "path": "runs/reproduce-20261225T140633306340Z/historical-fixed.stdout.txt",
+      "sha256": "6ac7f22e90ec4423d24ac989bd9a049cb2bd307460c35a65bab6f60ffccfc41f"
+    },
+    {
+      "path": "runs/reproduce-20261225T140633306340Z/historical-fixed.stderr.txt",
+      "sha256": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2"
+    },
+    {
+      "path": "runs/reproduce-20261225T140633306340Z/historical-fixed.junit.xml",
+      "sha256": "4d8adaf751b5894fb5683ad36ab1f01e3a6a34c7d7e0911f493440dd55f36a79"
+    }
+  ],
+  "supplied_controls": [
+    {
+      "role": "base",
+      "set": "FAIL_TO_PASS",
+      "count": 1,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "FAIL_TO_PASS",
+      "count": 1,
+      "all_matched": true
+    },
+    {
+      "role": "base",
+      "set": "PASS_TO_PASS",
+      "count": 59,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "PASS_TO_PASS",
+      "count": 59,
+      "all_matched": true
+    }
+  ],
+  "whole_command_outcomes": [
+    {
+      "role": "base",
+      "exit_code": 1,
+      "tests": 65,
+      "failures": 1,
+      "errors": 0,
+      "skipped_including_expected_failures": 1,
+      "execution_seconds": 9.546
+    },
+    {
+      "role": "head",
+      "exit_code": 0,
+      "tests": 65,
+      "failures": 0,
+      "errors": 0,
+      "skipped_including_expected_failures": 1,
+      "execution_seconds": 8.765
+    }
+  ],
+  "request": {
+    "path": "docs/evidence/dataset-v2-real700-sklearn25370-review-request.json",
+    "sha256": "0ebef3158ad901dff30994d0a4fdc43c0012bf2542efdb75aaaf222132c58223"
+  },
+  "qualification": "Read-only source/code/log/XML/hash analysis. Nativebuild315.562seconds; no source/model/API replay or gold/human/training approval. Actual causal failure is tuple slicing on DataFrame, correcting the retained initial astype hypothesis."
+}

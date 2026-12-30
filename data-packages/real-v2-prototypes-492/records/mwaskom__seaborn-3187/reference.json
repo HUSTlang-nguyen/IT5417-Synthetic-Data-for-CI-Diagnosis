@@ -1,0 +1,39 @@
+{
+  "sample_id": "mwaskom__seaborn-3187",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/_core/scales.py",
+      "function": "ContinuousBase._setup"
+    },
+    {
+      "file": "seaborn/utils.py",
+      "function": "locator_to_legend_entries"
+    }
+  ],
+  "explanation": "Both legend paths use a formatter that can shorten large values with a separate scale or offset. The legend draws just the shortened tick strings, so the displayed values lose their magnitude. The repair disables offset and scientific formatting for those legend labels.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "Grid.tight_layout"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "<module>"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "FacetGrid.map"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "_BaseGrid.figure"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "PairGrid.map"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T192129520658Z",
+  "evidence_hashes": {
+    "manifest.json": "095f35a168e64b6ca4c7a8db010e3a2f9dbe95b9e23d78c918a61e2d262aea06",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "9f1f40bbb6eeded5c6f6954c1d37891afb5a369f45d63721d4eef19e84f7192d",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "01e4e763233f8926174c12927580041b0407dbfd5901526b7809bb11528639cd",
+    "historical-fixed.stdout.txt": "20a4a636b99b625698199029d7329c72bd3e27be7f5d9fa62dfede09da31aa88",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "219018d2ba88e8f5916b7763be2c24f0b97fb0c7f218d5cadce5ef3cb529af06"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/coding/variables.py",
+      "function": "CFScaleOffsetCoder.decode"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "A positive np.ndim is treated as proof that scale_factor/add_offset implement ndarray.item. Length-one Python lists do not expose that method. The original repair converts the values to arrays before item extraction.",
+  "evidence_reason": "Saved parametrized regressions raise list has no attribute item; fixed passes.",
+  "limitations": "The claim concerns length-one encoding attributes; malformed longer arrays and broader CF compatibility remain outside the saved evidence.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 observed source/log only. Repair, source issue and assessment remain outside input. Stacktrace and natural source comments are not automatic leakage."
+}

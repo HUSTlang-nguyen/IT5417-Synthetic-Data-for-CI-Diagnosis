@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261123T065834778805Z",
+  "evidence_hashes": {
+    "manifest.json": "e438bf08c14145c95d8e9d339231c836b6bbf2e0c066b6654cc520b55604fa60",
+    "license-evidence.json": "8a9d6f561c6aad3da616e51aae95c074d50186ac470fb394b2c8b5fbcb7b869f",
+    "historical-base.stdout.txt": "4f31006e8e321ac4279b10f562fc4398ce74ba00e5546ab74e1ae89d8a88d2ff",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "a27be8e1e9ab8c3019a642db2f40b83664e884f3ccddc9eaba3f20fb25378c50",
+    "historical-fixed.stdout.txt": "67d7cfb2296883232385a9f8ded9e8c6102fc17c2f53693634ebb91c6687e15c",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "b901bf1003bb80123d39edde41764389f15307cc15df523e3835186f783a3c88"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sympy/printing/conventions.py",
+      "function": "<module>"
+    },
+    {
+      "file": "sympy/printing/conventions.py",
+      "function": "split_super_sub"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The module regex _name_with_digits_p restricts names to ASCII letters and digits. split_super_sub therefore does not separate Unicode trailing digits or Greek-letter names into the expected subscript representation. The repair uses Unicode letter/digit character classes.",
+  "evidence_reason": "Saved test_super_sub returns an unsplit name and empty subscript list instead of the expected split; fixed harness passes. Source issue shows missing Greek-letter subscript formatting.",
+  "limitations": "The root restriction is the module-level regex, with split_super_sub as its consuming function. Do not claim a Python SyntaxError or use Unicode console encoding failures as experiment evidence.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

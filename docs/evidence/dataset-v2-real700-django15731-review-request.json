@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-12-21T08:50:10.6290709+07:00",
+  "scope": "One strict original manager signature fault",
+  "records": [
+    {
+      "role": "validation",
+      "source_case_id": "django__django-15731",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/models/manager.py",
+            "function": "BaseManager._get_queryset_methods.create_method"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "The queryset-to-manager proxy factory manually copies only __name__ and __doc__, omitting the wrapped-callable link used by inspect.signature. The resulting manager method reports generic args/kwargs instead of the delegated queryset parameters. functools.wraps preserves the metadata and restores the original signature.",
+        "evidence_reason": "The original ManagerTest.test_manager_method_signature fails at tests/basic/tests.py:745: observed (*args, **kwargs), expected the bulk_create parameter list. Fixed passes the same assertion and all58original P2P controls; one F2P matches both roles.",
+        "limitations": "Classified as incorrect metadata value/representation; no incompatible application call was observed, and taxonomy boundary with API/interface remains open to human review. Local SQLite tests only, not historical CI or all dynamic queryset subclasses. Retrieval visibility pending unchanged V5 export; human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "run_id": "reproduce-20261221T014543792268Z",
+      "manifest_sha256": "1ffb36e50ac7ebdb2a4d96b8cbd2b84cb16111c9237f80d97dc52464bb87e873"
+    }
+  ],
+  "confirmation": "Technical recommendation only; no gold or training approval."
+}

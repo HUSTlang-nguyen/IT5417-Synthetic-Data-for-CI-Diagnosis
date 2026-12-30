@@ -1,0 +1,84 @@
+{
+  "recorded_at": "2026-12-22T15:29:30.8378671+07:00",
+  "classification": "progress",
+  "goal_complete": false,
+  "pool_at_checkpoint": {
+    "training": "pending",
+    "gold": "pending",
+    "human": "pending",
+    "by_role": {
+      "train": 319,
+      "validation": 70,
+      "test": 46
+    },
+    "prototypes": 435,
+    "final_selected": 0
+  },
+  "first_native_result": {
+    "manifest_sha256": "0a63681ebffd26f8d087191e45ba701eb0f76a8215847997fe22f0aec79a83e1",
+    "strict": true,
+    "run_id": "reproduce-20261222T081506690955Z",
+    "build_seconds": 473.828,
+    "role": "test",
+    "fixed": "15passed",
+    "p2p": 14,
+    "build_essential_version": "12.9",
+    "source_case_id": "scikit-learn__scikit-learn-25747",
+    "base": "1failed14passed",
+    "f2p": 1,
+    "qualification": "All supplied references match; compiled both original source roles. Not yet V5 exported, not a diagnosis-model score or historical CI."
+  },
+  "review": {
+    "confidence": "medium",
+    "request": "docs/evidence/dataset-v2-real700-sklearn25747-review-request.json",
+    "sha256": "2dfd0af82fcb21e89193434cc5acf346d1fa78eb714fe8951531cd46220a8678",
+    "class": "logic/value",
+    "limitation": "Original helper docstring described replacing an existing DataFrame index; this is a higher-level output-index preservation policy fix. Local regression isolates same-row-count index replacement, not full unequal-length FeatureUnion issue example. Preserve qualification in curation."
+  },
+  "live_source": {
+    "qualification": "Follow existing second native build, do not edit ci_demo or restart. Build/test outcome unproven.",
+    "controller_pid": 21824,
+    "worker_pid": 21636,
+    "controller_attempt": "b48440c9cd7c45b9926700407fe21197",
+    "run": "reproduce-20261222T082531474216Z",
+    "worker_attempt": "59897030fa694a2dad5569a04ff07859",
+    "case": "scikit-learn__scikit-learn-26323-ds2-real700-sklearn13-native-pilot2"
+  },
+  "queue_chain": [
+    {
+      "pid": 15216,
+      "checkpoint": ".cache/real700-tests/real700-nativepilot-followup-queue-20261222-checkpoint.json"
+    },
+    {
+      "pid": 7068,
+      "checkpoint": ".cache/real700-tests/real700-dependency40-after-discovery-20261222-checkpoint.json"
+    },
+    {
+      "sha256": "f39244282f727067668ce65ec322f02454a32397a256ff8762484881b0171bb0",
+      "qualification": "Do not launch any queued stage separately. Failure/cap stops finite script, no implicit retry. Fresh6outputs still need causal review.",
+      "checkpoint": ".cache/real700-tests/real700-reviewed1-source6-after-metadata-20261222-checkpoint.json",
+      "sequence": [
+        "Wait for exact predecessor metadata queue success",
+        "Audit only pre-reviewed25747 with pinned raw/request hashes",
+        "Verify publication report and four actual JSON hashes",
+        "Start pinned source6controller and hand off exact detached attempt"
+      ],
+      "script": ".cache/real700-tests/real700-reviewed1-source6-after-metadata-20261222.ps1",
+      "pid": 19932
+    }
+  ],
+  "next6": {
+    "maximum_source_profiles": 6,
+    "qualification": "Prepared only. Complete original repair/test patches read before trial; new4.4Sphinx environment explicitly declared, sklearn same-version strict environment required. Old unlaunched standalone Sphinx2campaign superseded; never launch both.",
+    "sha256": "de78052792bdb9851191584e2cb1cb3f07f5a942abfe447977583f13698ceccb",
+    "split_goals": {
+      "test": 4,
+      "train": 2
+    },
+    "campaign": "data-manifests/dataset-v2-real700-sphinx2-sklearn4-campaign.json"
+  },
+  "next_action": "Read current compact and all3queue checkpoints, verify exact live owner. Review second native/SWE5356 outcomes and new metadata only after their stages complete; audit/export when Docker guarded jobs are free.",
+  "models": 0,
+  "cleanup": 0,
+  "git_push": false
+}

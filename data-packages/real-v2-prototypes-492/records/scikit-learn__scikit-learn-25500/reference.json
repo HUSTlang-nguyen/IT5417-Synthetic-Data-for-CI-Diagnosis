@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-25500",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "sklearn/isotonic.py",
+      "function": "IsotonicRegression.predict"
+    }
+  ],
+  "explanation": "IsotonicRegression.predict promises an ndarray but returns self.transform(T). The existing _SetOutputMixin dynamically wraps transform/fit_transform, and _wrap_data_with_container converts their result to a DataFrame under transform_output=pandas. Calling that wrapped transform from predict therefore leaks a transformer output-container policy into a prediction API whose documented return type remains ndarray. The original repair extracts unwrapped _transform and makes predict call it, while transform still receives the normal wrapper.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/isotonic.py",
+      "function": "IsotonicRegression.predict"
+    },
+    {
+      "file": "sklearn/isotonic.py",
+      "function": "IsotonicRegression.fit"
+    },
+    {
+      "file": "sklearn/isotonic.py",
+      "function": "IsotonicRegression.get_feature_names_out"
+    },
+    {
+      "file": "sklearn/isotonic.py",
+      "function": "IsotonicRegression.transform"
+    },
+    {
+      "file": "sklearn/isotonic.py",
+      "function": "IsotonicRegression._check_input_data_shape"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

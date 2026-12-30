@@ -1,0 +1,81 @@
+{
+  "recorded_at": "2026-12-22T06:29:30.0034592+07:00",
+  "result": {
+    "path": "data-manifests/dataset-v2-real700-dependency-groups07-fresh40-results.json",
+    "sha256": "25578289c8c3c645f2c9f32b42726fdaa825ed98ad9ab8f65a43663d53a2c6a8"
+  },
+  "attempted": 40,
+  "decision_counts": {
+    "metadata_http_error": 11,
+    "candidate_requires_causal_harness_and_pinned_license_review": 5,
+    "exclude_license_unresolved": 21,
+    "defer_large_patch": 1,
+    "defer_repository_identity_or_family": 2
+  },
+  "http_errors": {
+    "status404": 11,
+    "retry": false
+  },
+  "candidate_dispositions": [
+    {
+      "source_case_id": "aidev-3137095617",
+      "repo": "Tosaaaki/piphawk-ai",
+      "role": "test",
+      "decision": "defer_current_recipe",
+      "reason": "Removes a fallback dummy OrderManager and changes existing tests to supply vendor stubs. Not a dependency declaration omission. Original tests may pass on both revisions; a genuine production regression oracle and safe dependency contract are not yet established.",
+      "metadata_files": {
+        "path": ".cache/dataset-v2-screen/real700-dependency-groups07-fresh40/3137095617/files.json",
+        "sha256": "597188ea6037dbc037bc80ea0ad6b329f2536d2266ed435e27c67be833ed2375"
+      }
+    },
+    {
+      "source_case_id": "aidev-3324777376",
+      "repo": "Alphonsus411/pCobra",
+      "role": "validation",
+      "decision": "defer_current_recipe",
+      "reason": "Narrows swallowed exceptions in package initialization and rethrows non-ImportError. Error propagation policy alone is not proof of a prior faulty contract; prior pCobra nested-import oracle remains unresolved. No mocked exception manufactured.",
+      "metadata_files": {
+        "path": ".cache/dataset-v2-screen/real700-dependency-groups07-fresh40/3324777376/files.json",
+        "sha256": "65d025a9fc0dfe8c9b0e3b600b6ad66855bfd6acb6108363b60abb6555f345c0"
+      }
+    },
+    {
+      "source_case_id": "aidev-3347434104",
+      "repo": "dmorazzini23/ai-trading-bot",
+      "role": "validation",
+      "decision": "defer_current_recipe",
+      "reason": "Original delta is tests/conftest and test vendor stubs only; no production repair location under current dataset scope.",
+      "metadata_files": {
+        "path": ".cache/dataset-v2-screen/real700-dependency-groups07-fresh40/3347434104/files.json",
+        "sha256": "9be240b45863b93dd8c05237e2c6a4581eb78a352737fd06ed75c70b26383d01"
+      }
+    },
+    {
+      "source_case_id": "aidev-3230759929",
+      "repo": "mcnabb998/fileProcesser",
+      "role": "train",
+      "decision": "defer_current_recipe",
+      "reason": "Go Lambda feature/runtime repair, not Python production source. No Go/source execution in current recipe.",
+      "metadata_files": {
+        "path": ".cache/dataset-v2-screen/real700-dependency-groups07-fresh40/3230759929/files.json",
+        "sha256": "ff7ed328ef6675be6c98a11583692f423b9c8055e4aa8b25440363a06432a84f"
+      }
+    },
+    {
+      "source_case_id": "aidev-3088411150",
+      "repo": "vinhqdang/simple_chatbot_app_with_rag",
+      "role": "test",
+      "decision": "defer_current_recipe",
+      "reason": "Adds transformers and torch to requirements. Need original unconditional import and Linux-target base/fixed dependency-closure proof before any isolated import check; no model download/call or heavy installation is authorized by this metadata observation.",
+      "metadata_files": {
+        "path": ".cache/dataset-v2-screen/real700-dependency-groups07-fresh40/3088411150/files.json",
+        "sha256": "8d630380d70a58d7551e2f64bf3599df72c498b85a5644f96a55b2086eb20a48"
+      }
+    }
+  ],
+  "source_profiles_from_this_screen": 0,
+  "new_fault_labels": 0,
+  "new_v5_from_this_screen": 0,
+  "screened_cumulative": 4894,
+  "qualification": "Read saved original changed-file metadata; excludes/defer only within current recipe. Candidates are not faults or labels; retain holds/prospective roles and no automatic retry, model calls, gold or training approval."
+}

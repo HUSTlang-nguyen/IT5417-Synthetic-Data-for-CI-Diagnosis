@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-5631",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "src/_pytest/compat.py",
+      "function": "num_mock_patch_args"
+    }
+  ],
+  "explanation": "To identify unittest.mock or mock DEFAULT sentinels, the function uses p.new in sentinels, invoking equality on arbitrary user replacement objects. The upstream NumpyLike fixture raises ValueError from __eq__ rather than providing a scalar truth comparison, so fixture-argument introspection aborts test collection. The original repair compares object identity with each sentinel and avoids invoking replacement equality.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "HookRecorder.assertoutcome"
+    },
+    {
+      "file": "src/_pytest/compat.py",
+      "function": "num_mock_patch_args"
+    },
+    {
+      "file": "src/_pytest/python.py",
+      "function": "PyCollector._genfunctions"
+    },
+    {
+      "file": "src/_pytest/python.py",
+      "function": "pytest_pycollect_makeitem"
+    },
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureManager.getfixtureinfo"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

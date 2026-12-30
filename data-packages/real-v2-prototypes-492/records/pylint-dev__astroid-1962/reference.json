@@ -1,0 +1,35 @@
+{
+  "sample_id": "pylint-dev__astroid-1962",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "astroid/raw_building.py",
+      "function": "InspectBuilder.object_build"
+    }
+  ],
+  "explanation": "The object builder assumes hasattr is a non-throwing member probe, but a foreign object can raise an arbitrary exception from __getattr__.",
+  "retrieved_locations": [
+    {
+      "file": "astroid/raw_building.py",
+      "function": "InspectBuilder.inspect_build"
+    },
+    {
+      "file": "astroid/raw_building.py",
+      "function": "InspectBuilder.object_build"
+    },
+    {
+      "file": "astroid/raw_building.py",
+      "function": "<module>"
+    },
+    {
+      "file": "astroid/raw_building.py",
+      "function": "object_build_datadescriptor"
+    },
+    {
+      "file": "astroid/raw_building.py",
+      "function": "_attach_local_node"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

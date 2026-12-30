@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/src/bot/handlers.py\", line 46\nE           self.        \nE                        ^\nE       SyntaxError: invalid syntax\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "src/bot/handlers.py",
+      "function": "BotHandlers.__init__",
+      "start_line": 26,
+      "end_line": 46,
+      "score": 1100.493264,
+      "text": "src/bot/handlers.py::BotHandlers.__init__ lines 26-46\n    def __init__(\n[... source lines omitted ...]\n        self.settings_handlers = settings_handlers\n        # Create settings manager for user-specific settings\n        self.settings_manager = SettingsManager(settings)\n        # Store per-user message aggregators\n        self.user_message_aggregators: Dict[int, MessageAggregator] = {}\n        # Store per-user agents\n        self.user_agents: Dict[int, Any] = {}\n        self.content_parser = ContentParser()\n        self.        \n",
+      "truncated": true,
+      "scope_header_lines": [
+        23,
+        26
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "src/knowledge_base/manager.py",
+      "function": "KnowledgeBaseManager.__init__",
+      "start_line": 23,
+      "end_line": 25,
+      "score": 1.511858,
+      "text": "src/knowledge_base/manager.py::KnowledgeBaseManager.__init__ lines 23-25\n    def __init__(self, kb_path: str):\n        self.kb_path = Path(kb_path)\n        self._ensure_structure()",
+      "truncated": false
+    },
+    {
+      "file": "verify_structure.py",
+      "function": "check_file",
+      "start_line": 12,
+      "end_line": 17,
+      "score": 1.38675,
+      "text": "verify_structure.py::check_file lines 12-17\ndef check_file(path: str) -> bool:\n    \"\"\"Check if file exists\"\"\"\n    exists = Path(path).exists()\n    status = \"✓\" if exists else \"✗\"\n    print(f\"  {status} {path}\")\n    return exists",
+      "truncated": false
+    },
+    {
+      "file": "src/tracker/processing_tracker.py",
+      "function": "ProcessingTracker.__init__",
+      "start_line": 17,
+      "end_line": 20,
+      "score": 1.333333,
+      "text": "src/tracker/processing_tracker.py::ProcessingTracker.__init__ lines 17-20\n    def __init__(self, storage_path: str):\n        self.storage_path = Path(storage_path)\n        self.lock_path = Path(str(storage_path) + \".lock\")\n        self._ensure_storage()",
+      "truncated": false
+    },
+    {
+      "file": "src/knowledge_base/repository.py",
+      "function": "RepositoryManager.get_kb_path",
+      "start_line": 171,
+      "end_line": 186,
+      "score": 1.224745,
+      "text": "src/knowledge_base/repository.py::RepositoryManager.get_kb_path lines 171-186\n    def get_kb_path(self, kb_name: str) -> Optional[Path]:\n        \"\"\"\n        Get path to existing knowledge base\n        \n        Args:\n            kb_name: Name of the knowledge base\n        \n        Returns:\n            Path if exists, None otherwise\n        \"\"\"\n        safe_name = self._sanitize_name(kb_name)\n        kb_path = self.base_path / safe_name\n        \n        if kb_path.exists():\n            return kb_path\n        return None",
+      "truncated": false
+    }
+  ]
+}

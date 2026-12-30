@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-16117",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/migrations/migration.py",
+      "function": "Migration.suggest_name"
+    }
+  ],
+  "explanation": "Migration.suggest_name uses unnormalized operation name fragments. Punctuation in the original constraint name is carried into the suggested migration name; the original repair substitutes each nonword run with an underscore.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/migrations/migration.py",
+      "function": "Migration.__repr__"
+    },
+    {
+      "file": "django/contrib/admin/helpers.py",
+      "function": "AdminForm.fields"
+    },
+    {
+      "file": "django/db/migrations/migration.py",
+      "function": "Migration.__eq__"
+    },
+    {
+      "file": "django/contrib/gis/db/models/functions.py",
+      "function": "GeoFuncMixin.name"
+    },
+    {
+      "file": "django/db/migrations/migration.py",
+      "function": "Migration.__str__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -2,15 +2,73 @@
 from __future__ import annotations
 
 import argparse
+import re
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter, defaultdict
 from functools import cache
+from pathlib import Path
 from time import monotonic
 
 from . import multicase
 from .batch import BudgetStop, batch_lock
 from .common import ROOT, case_config, new_run, now, read_json, sha256, write_json
 from .experiment import active_experiment
+
+
+def runtime_infrastructure_signature(case, result, folder):
+    """Conservative control-plane signals, never an application cause label.
+
+    Preserve the saved result. Only matching precollection startup failures or
+    original controls skipped in both roles feed the existing group breaker.
+    """
+    if result.get('status') != 'hypothesis_not_confirmed' or case.get('source_kind') != 'swebench':
+        return None
+    folder = Path(folder)
+    path = folder / 'manifest.json'
+    if not path.is_file():
+        return None
+    raw = read_json(path)
+    if raw.get('kind') != 'case_reproduction':
+        return None
+    modules = []
+    for role in ('base', 'head'):
+        record = raw.get(role) or {}
+        if (record.get('exit_code') in (None, 0) or record.get('timed_out') is not False
+                or record.get('junit') or not record.get('stderr')):
+            break
+        stderr = folder / multicase.safe_relative(record['stderr'])
+        if not stderr.is_file() or stderr.stat().st_size > 128 * 1024:
+            break
+        matches = re.findall(r"^ModuleNotFoundError: No module named ['\"]([A-Za-z_][A-Za-z0-9_.]*)['\"]\s*$",
+                             stderr.read_text(encoding='utf-8', errors='replace'), re.MULTILINE)
+        if len(matches) != 1:
+            break
+        modules.append(matches[0])
+    if len(modules) == 2 and modules[0] == modules[1]:
+        return {'repo': case['repo_url'], 'error': 'Precollection missing module in both roles: ' + modules[0]}
+    skipped = {}
+    for role in ('base', 'head'):
+        skipped[role] = {row.get('source_id') for group in raw.get('source_test_resolution', [])
+                         if group.get('role') == role and group.get('set') == 'PASS_TO_PASS'
+                         for row in group.get('records', [])
+                         if row.get('expected') == 'pass' and row.get('observed') == 'skip' and row.get('source_id')}
+    if skipped['base'] & skipped['head']:
+        return {'repo': case['repo_url'], 'error': 'Original PASS_TO_PASS controls skipped in both roles; environment diagnosis required'}
+    return None
+
+
+def infrastructure_signature(case, result, folder):
+    if result.get('status') != 'environment_error':
+        return runtime_infrastructure_signature(case, result, folder)
+    error = result.get('error') or 'Unspecified environment error'
+    if ' failed: see ' in error:
+        stage, evidence = error.split(' failed: see ', 1)
+        if evidence == stage + '.stderr.txt' and (folder / (stage + '.json')).is_file():
+            command = read_json(folder / (stage + '.json'))
+            detail = (folder / evidence).read_text(encoding='utf-8', errors='replace')
+            reason = 'long_path' if 'Filename too long' in detail else command.get('exit_code')
+            error = f"{stage}: {reason}, timeout={command.get('timed_out')}"
+    return {'repo': case['repo_url'], 'error': error}
 
 
 def plan_lock_path(experiment, path):
@@ -32,6 +90,15 @@ def freeze_plan(experiment, path):
     identities = [row["case_id"] for row in plan["selected"]]
     from .data_study import DataStudy
     target = 1000 if isinstance(experiment, DataStudy) else 250
+    if isinstance(experiment, DataStudy) and read_json(experiment.manifest).get('collection_amendment'):
+        spec = experiment.specification()
+        if spec.get('targets', {}).get('real'):
+            target = sum(spec['targets']['real'].values())
+        # Existing source plans retain their bytes and target under their old lock.
+        if target == 700 and plan['targets']['real'] == 1000 and destination.exists():
+            previous_lock = read_json(destination)
+            if previous_lock['plan_sha256'] == sha256(path):
+                target = 1000
     if len(identities) != len(set(identities)) or plan["targets"]["real"] != target:
         raise ValueError("Duplicate profile or changed real-data target")
     if isinstance(experiment, DataStudy):
@@ -116,6 +183,10 @@ def reproduce(experiment, plan, *, limit=None, profiles=None, should_stop=None, 
     processed = 0
     with batch_lock(experiment.folder / "reproduction-worker.lock"), ThreadPoolExecutor(max_workers=workers) as pool:
         state = read_json(experiment.manifest)
+        if is_v2 and state.get('collection_amendment'):
+            if workers != 1 or (profiles is not None and len(profiles) > 40):
+                raise ValueError('Amended collection requires one worker and batches of at most 40')
+            limit = min(limit, 40) if limit is not None else 40
         operations = state.get("operations", {})
         context_root = runtime_storage_path(state, "case-contexts") if is_v2 else None
         context = {"context_root": context_root} if context_root is not None else {}
@@ -203,6 +274,7 @@ def reproduce(experiment, plan, *, limit=None, profiles=None, should_stop=None, 
             if is_v2:
                 from . import data_study, source_roles
                 provenance.update(budget_guard_sha256=sha256(data_study.__file__),
+                                  source_case_id=case['source_case_id'],
                                   orchestration_sha256=sha256(__file__),
                                   source_role_policy_sha256=sha256(source_roles.__file__))
             experiment.attach(operation, **provenance)
@@ -235,6 +307,9 @@ def reproduce(experiment, plan, *, limit=None, profiles=None, should_stop=None, 
                     outcome = {"run_id": folder.name, "role": row["role"],
                         "status": result["status"], "historical_supported": result.get("historical_supported", False),
                         "head_passed": result.get("head_passed", False), "error": result.get("error")}
+                    signature = infrastructure_signature(case, result, folder) if is_v2 else None
+                    if signature:
+                        outcome['infrastructure_failure'] = signature
                     experiment.finish(operation, "finished", result=outcome)
                 except Exception as exc:
                     experiment.finish(operation, "failed", result={"run_id": folder.name, "role": row["role"]}, error=str(exc))
@@ -252,16 +327,8 @@ def reproduce(experiment, plan, *, limit=None, profiles=None, should_stop=None, 
                 print(row["case_id"], result["status"], result.get("error", ""), flush=True)
                 if guard_stop is not None:
                     raise guard_stop
-                if checkpoint and is_v2 and result["status"] == "environment_error":
-                    error = result.get("error") or "Unspecified environment error"
-                    if " failed: see " in error:
-                        stage, evidence = error.split(" failed: see ", 1)
-                        if evidence == stage + ".stderr.txt" and (folder / (stage + ".json")).is_file():
-                            command = read_json(folder / (stage + ".json"))
-                            detail = (folder / evidence).read_text(encoding="utf-8", errors="replace")
-                            reason = "long_path" if "Filename too long" in detail else command.get("exit_code")
-                            error = f"{stage}: {reason}, timeout={command.get('timed_out')}"
-                    return case["repo_url"], error
+                if checkpoint and is_v2 and signature:
+                    return signature['repo'], signature['error']
                 return None
             processed += 1
             if workers == 1:

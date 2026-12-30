@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3867797669",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The dependencies array follows [project.urls], so TOML assigns it to project.urls.dependencies instead of project.dependencies. URL metadata values must be strings. Saved base test reports project.urls.dependencies must be string; the original one-file repair moves the same dependency list above [project.urls], under [project], and the identical local metadata validator passes.",
+  "retrieved_locations": [
+    {
+      "file": "src/langchain_copilot/chat_models.py",
+      "function": "CopilotChatModel.bind_tools"
+    },
+    {
+      "file": "examples/08_bind_tools.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/langchain_copilot/chat_models.py",
+      "function": "CopilotChatModel._llm_type"
+    },
+    {
+      "file": "src/langchain_copilot/chat_models.py",
+      "function": "CopilotChatModel._create_session_config"
+    },
+    {
+      "file": "examples/08_bind_tools.py",
+      "function": "search_web"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

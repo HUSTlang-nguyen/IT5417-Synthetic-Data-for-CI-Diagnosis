@@ -1,0 +1,26 @@
+{
+  "schema": "django42-reference-intake-v1",
+  "created_at": "2026-12-21T11:09:33.3555235+07:00",
+  "candidate_ids": [
+    "django__django-15987",
+    "django__django-15738",
+    "django__django-16037",
+    "django__django-16070",
+    "django__django-15698",
+    "django__django-16120",
+    "django__django-16032",
+    "django__django-16315"
+  ],
+  "audit_image": "sha256:86adf8dbadc3d6e82ee5dd2c74bec2e1c2467cdad47886280501df722372d2e1",
+  "fault_hypotheses": {
+    "django__django-16315": "Bulk upsert passes model field names rather than actual db_column identifiers to SQL conflict handling, failing mixed-case explicit column mappings.",
+    "django__django-15738": "Migration autodetector adds a replacement field without a dependency on removing the old same-named field; the original regression exercises FK-to-M2M and unique_together ordering.",
+    "django__django-16032": "A Query annotation/alias is mistaken for explicit select fields in IN subqueries; original patch preserves correct selected IDs with explicit has_select_fields/set_values.",
+    "django__django-15698": "Template lookup catches a method TypeError but then inspect.signature on a builtin can raise uncaught ValueError instead of rendering string_if_invalid.",
+    "django__django-16070": "Related default ordering takes precedence over a requested transform and silently ignores an unknown related field; original regression expects FieldError.",
+    "django__django-16120": "Migrate --check falls through when the migration plan is empty and emits migration signals; original patch returns before executing migration work.",
+    "django__django-15987": "Fixture duplicate detection compares string app paths against unresolved Path entries; normalize configured fixture directories before testing membership.",
+    "django__django-16037": "Exists grouping defers to an unconstrained subquery before exists limits it; compilation can raise EmptyResultSet instead of producing the aggregation result."
+  },
+  "selection_basis": "Original cached repair and regression patches read before execution. Eight unattempted, previously unrequested validation4.2 sources; use strict same-version environment and original upstream bootstrap proof. Full source F2P/P2P and immutable test patch retained, ambiguous short descriptions defer whole case. Hypotheses are not labels; no trial result or training approval assumed. Exclude feature-only, deprecation and metadata-only titles; no source execution in preparation host."
+}

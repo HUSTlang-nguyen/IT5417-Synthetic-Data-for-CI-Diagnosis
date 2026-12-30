@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/runepy/client.py\", line 190\nE           prev_world_x, prev_world_y = (\nE       IndentationError: unexpected indent\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "runepy/client.py",
+      "function": "Client.tile_click_event",
+      "start_line": 126,
+      "end_line": 190,
+      "score": 1100.459588,
+      "text": "runepy/client.py::Client.tile_click_event lines 126-190\n    def tile_click_event(self):\n[... source lines omitted ...]\n                    if path and path[0] == start_idx:\n                        path = path[1:]\n\n                    if not path:\n                        self.log(\"Already at destination\")\n                        return\n\n                    intervals = []\n                      prev_world_x, prev_world_y = (\n",
+      "truncated": true,
+      "scope_header_lines": [
+        29,
+        126
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "runepy/ui/editor/serializer.py",
+      "function": "dump_layout",
+      "start_line": 31,
+      "end_line": 34,
+      "score": 1.178511,
+      "text": "runepy/ui/editor/serializer.py::dump_layout lines 31-34\ndef dump_layout(root_np: Any, path: str | Path) -> None:\n    \"\"\"Write the layout of ``root_np`` to ``path`` as JSON.\"\"\"\n    data = _serialize(root_np)\n    Path(path).write_text(json.dumps(data, indent=2))",
+      "truncated": false
+    },
+    {
+      "file": "runepy/config.py",
+      "function": "load_key_bindings",
+      "start_line": 20,
+      "end_line": 26,
+      "score": 0.970143,
+      "text": "runepy/config.py::load_key_bindings lines 20-26\ndef load_key_bindings(path: str = DEFAULT_CONFIG_PATH) -> dict:\n    \"\"\"Return the ``key_bindings`` section of the config file.\"\"\"\n    config = load_config(path)\n    bindings = config.get(\"key_bindings\", {})\n    if isinstance(bindings, dict):\n        return bindings\n    return {}",
+      "truncated": false
+    },
+    {
+      "file": "runepy/map_manager.py",
+      "function": "MapManager.unload_region",
+      "start_line": 68,
+      "end_line": 74,
+      "score": 0.942809,
+      "text": "runepy/map_manager.py::MapManager.unload_region lines 68-74\n    def unload_region(self, rx: int, ry: int) -> None:\n        \"\"\"Unload a region and optionally save it.\"\"\"\n        region = self.loaded.pop((rx, ry), None)\n        if region is None:\n            return\n        file = Path(f\"region_{rx}_{ry}.npz\")\n        region.save(str(file))",
+      "truncated": false
+    },
+    {
+      "file": "runepy/debug/manager.py",
+      "function": "DebugManager.__init__",
+      "start_line": 48,
+      "end_line": 53,
+      "score": 0.904534,
+      "text": "runepy/debug/manager.py::DebugManager.__init__ lines 48-53\n    def __init__(self) -> None:\n        self.log_file: Optional[Path] = None\n        self.window = None\n        self.base = None\n        self._drag_start = None\n        self._orig_pos = None",
+      "truncated": false
+    }
+  ]
+}

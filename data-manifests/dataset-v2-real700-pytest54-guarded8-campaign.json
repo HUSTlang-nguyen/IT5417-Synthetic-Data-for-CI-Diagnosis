@@ -1,0 +1,33 @@
+{
+  "schema": "collection-campaign-v1",
+  "study_run_id": "dataset-v2-20261122T190232092876Z",
+  "created_at": "2026-12-21T10:54:16.9673472+07:00",
+  "batch_size": 8,
+  "plans": [
+    {
+      "path": "data-manifests/dataset-v2-real700-pytest7432-toml-plan.json",
+      "sha256": "5400a7dc8f1dc87a4034bb67ce19e13a05db271fa37ec03df61bda54bf7e8042"
+    }
+  ],
+  "defer_intakes": true,
+  "intakes": [
+    {
+      "sha256": "cdb29fae65d291bfede570e1c23d76cb64ca2670518399e6cb36bdfd43225143",
+      "limit": 8,
+      "requires_strict_profiles": [
+        "pytest-dev__pytest-7432-ds2-real700-pytest-toml-r1"
+      ],
+      "recipe": "swe-reference",
+      "name": "real700-pytest54-next8",
+      "path": "data-manifests/dataset-v2-real700-pytest54-next8-intake.json"
+    }
+  ],
+  "qualification": "Successor with prospective runtime infrastructure breaker verified by141offline tests. The already-completed correction plan is skipped without a new source run; its exact real strict/fixed result gates deferred fresh8 preparation. Same pinned sources/test refs, one hidden Docker worker, same budgets, no model/automatic labels. Prior raw, statuses and costs immutable.",
+  "predecessor": {
+    "reason": "Fix runtime-startup/P2P-skip circuit-breaker signals before unattended next8; no interrupted profile or experiment replay.",
+    "manifest": "data-manifests/dataset-v2-real700-pytest-toml-then8-campaign.json",
+    "attempt": "98f48bb887164b65b4962d0cf880caed",
+    "sha256": "c65430473a9fc31d934b46608904692d46ab5ee08d37cf03c2dfdf137124b615",
+    "status": "gracefully_stopped_after_completed_strict_correction"
+  }
+}

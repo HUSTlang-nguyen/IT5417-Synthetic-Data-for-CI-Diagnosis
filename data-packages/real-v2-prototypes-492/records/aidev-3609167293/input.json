@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/telegram_poker_bot/shared/config.py\", line 165\nE           if not self.vite_api_url:\nE                                    ^\nE       IndentationError: unindent does not match any outer indentation level\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "telegram_poker_bot/shared/config.py",
+      "function": "Settings.derive_service_urls",
+      "start_line": 160,
+      "end_line": 165,
+      "score": 1100.570352,
+      "text": "telegram_poker_bot/shared/config.py::Settings.derive_service_urls lines 160-165\n    def derive_service_urls(self) -> \"Settings\":\n        \"\"\"Derive domain-dependent URLs from PUBLIC_BASE_URL when not explicitly set.\"\"\"\n        base = self.public_base_url.rstrip(\"/\")\n        if not self.cors_origins:\n            self.cors_origins = base\n          if not self.vite_api_url:\n",
+      "truncated": true,
+      "scope_header_lines": [
+        13,
+        160
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "pokerkit/state.py",
+      "function": "State._end_ante_posting",
+      "start_line": 2928,
+      "end_line": 2931,
+      "score": 1.333333,
+      "text": "pokerkit/state.py::State._end_ante_posting lines 2928-2931\n    def _end_ante_posting(self) -> None:\n        assert not any(self.ante_posting_statuses)\n\n        self._begin_bet_collection()",
+      "truncated": false
+    },
+    {
+      "file": "pokerkit/state.py",
+      "function": "State._end_blind_or_straddle_posting",
+      "start_line": 3303,
+      "end_line": 3306,
+      "score": 1.333333,
+      "text": "pokerkit/state.py::State._end_blind_or_straddle_posting lines 3303-3306\n    def _end_blind_or_straddle_posting(self) -> None:\n        assert not any(self.blind_or_straddle_posting_statuses)\n\n        self._begin_dealing()",
+      "truncated": false
+    },
+    {
+      "file": "pokerkit/state.py",
+      "function": "State._begin_bet_collection",
+      "start_line": 3130,
+      "end_line": 3135,
+      "score": 1.264911,
+      "text": "pokerkit/state.py::State._begin_bet_collection lines 3130-3135\n    def _begin_bet_collection(self) -> None:\n        assert not self.bet_collection_status\n\n        self.bet_collection_status = any(self.bets)\n\n        self._update_bet_collection()",
+      "truncated": false
+    },
+    {
+      "file": "pokerkit/notation.py",
+      "function": "AbsolutePokerParser._get_completion_betting_or_raising_to_amount",
+      "start_line": 1842,
+      "end_line": 1849,
+      "score": 1.206045,
+      "text": "pokerkit/notation.py::AbsolutePokerParser._get_completion_betting_or_raising_to_amount lines 1842-1849\n    def _get_completion_betting_or_raising_to_amount(\n            self,\n            bets: defaultdict[str, int],\n            player: str,\n            completion_betting_or_raising_amount: int,\n            line: str,\n    ) -> int:\n        return bets[player] + completion_betting_or_raising_amount",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3950230318",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "apps/log/admin.py",
+      "function": "EmailTypeAdmin.preview_view"
+    }
+  ],
+  "explanation": "EmailTypeAdmin.preview_view places a standalone logger.exception call inside the dictionary passed to JsonResponse at114. Python3.11 interprets the call as a key without a following colon and rejects the file. The original repair moves the logging statement outside the dictionary into the generic exception branch; the same owned source-compilation check then passes.",
+  "retrieved_locations": [
+    {
+      "file": "apps/log/admin.py",
+      "function": "EmailTypeAdmin.preview_view"
+    },
+    {
+      "file": "apps/log/api/views.py",
+      "function": "EmailTypeViewSet.preview"
+    },
+    {
+      "file": "apps/log/models.py",
+      "function": "EmailType.get_sample_context"
+    },
+    {
+      "file": "apps/log/models.py",
+      "function": "EmailType.render_subject"
+    },
+    {
+      "file": "apps/log/models.py",
+      "function": "EmailType.render_html"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,45 @@
+{
+  "recorded_at": "2026-12-28T06:30:28.1117255+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-basketful3950230318-execution-review.json",
+    "sha256": "6833fececb0a1bc7c61b563de6d707eb8fbdef61360dfca7a1816c5e8a364b31"
+  },
+  "link_proof": {
+    "path": "docs/evidence/dataset-v2-real700-basketful3950230318-link-verification.json",
+    "sha256": "07d5eed1940e10a04280a54427a445fe2a0ecc25e644a2fb635b7d69f34cb5b7"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3950230318",
+      "run_id": "reproduce-20261227T232647633765Z",
+      "manifest_sha256": "18808ae7ea2ae95f80cb84fde0773c56d80996a6d95f82ea0fbf36b592fb1635",
+      "role": "test",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "apps/log/admin.py",
+            "function": "EmailTypeAdmin.preview_view"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "apps/log/admin.py",
+            "function": "EmailTypeAdmin.preview_view"
+          }
+        ],
+        "mechanism": "EmailTypeAdmin.preview_view places a standalone logger.exception call inside the dictionary passed to JsonResponse at114. Python3.11 interprets the call as a key without a following colon and rejects the file. The original repair moves the logging statement outside the dictionary into the generic exception branch; the same owned source-compilation check then passes.",
+        "evidence_reason": "Complete original source/diff and compiler failure/fixed logs reviewed. Saved verification checks original Git blobs and immutable PR/source/license/repair/test hashes, one base-failed/fixed-passed compile test without error/skip/timeout, same isolated image/harness/cleanup and six raw log/XML hashes. Qualified EmailTypeAdmin.preview_view header93 and complete prefix unchanged; no module/test-detector substitution. Independent link proof checks all22base and22head link strings against original Git blobs and saved source_links manifests. No host symlinks, file filtering or retargeting; full regular-file inventories still checked in isolated frozen V5 audit.",
+        "limitations": "Compilation only, no Django/email/browser/node runtime, server, app correctness, historical CI or actor claim. Initial source export failure/cost retained; only one environment correction preserves internal dangling symlinks as original data/Linux links, default path-escape/absolute/cycle/nested safeguards retained. No third source attempt. Similar logging-statement-inside-dict cause exists in unpublished fine-location-held train source aidev-3843855636; link semantic family for final curation and never select both as independent train/test cases. Proposed silver root only; gold/human/train pending; no inferred postcrop/model coverage or functional generator seed.",
+        "label_source": "agent_original_source_diff_compiler_log_original_link_and_saved_hash_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

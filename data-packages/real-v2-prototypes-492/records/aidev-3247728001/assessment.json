@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "payroll_indonesia/config/gl_account_mapper.py",
+      "function": "map_gl_account"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "payroll_indonesia/config/gl_account_mapper.py",
+      "function": "map_gl_account"
+    }
+  ],
+  "mechanism": "Inside map_gl_account, company_abbr is dedented out of the mapping block at line58, while formatted_account_name abruptly returns to a deeper indentation at59 without an opening compound statement. The original repair consistently indents account lookup, creation and return within the intended mapping block.",
+  "evidence_reason": "Original full patch and base source show unchanged map_gl_account header at39. Saved Python3.11 compiler fails at59 with IndentationError:unexpected indent; the identical local harness passes fixed. Both isolated executions are complete, not timed out, with containers removed.",
+  "limitations": "Local syntax compilation only; no Frappe/database/payroll execution or proof of accounting behavior, external services, historical CI or supplied upstream F2P/P2P. The patch adjusts a wider block; only removal of the parser failure is proven. Detection is the compiler at the malformed production block, not the owned test function. Repair/assessment remain references outside input. Comment leakage depends on actual diagnostic input; no automatic rejection based on keywords. Human/gold/training pending.",
+  "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T214544184026Z",
+  "evidence_hashes": {
+    "manifest.json": "b4f65085245909ffb0ec50483bdb5a385e5509ac7e647c81aeead2d35d01e355",
+    "license-evidence.json": "2220d56324398c27cb475f42039984cf70d343861ceadd21ff3bfa2999f1954e",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "8784d1bb15aa0793ea551ebf97ef86253b2005b4d55ee2173b5976a475cce6fb",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "a2230d937fa7c0f6f55f27e5f0424d06786d4c71a39ebc893763b0534bcc45cc",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "edcfbb9e59511d5f600160b552dfc90625ae24cd6d887efe589072ffed28af9c"
+  }
+}

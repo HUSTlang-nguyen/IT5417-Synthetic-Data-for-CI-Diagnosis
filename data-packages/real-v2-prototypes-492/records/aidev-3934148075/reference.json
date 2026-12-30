@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3934148075",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "requirements.txt",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "Original requirements.txt lists11core requirements but omits openai. Original README explicitly installs this file; production suggest_activities locally imports OpenAI after API-key/configuration checks. Resolution of the complete original requirements yields60distributions without openai. Fixed declarations add openai>=1.0 and66distributions, preserving all60baseline packages, adding only openai3.76.1/httpx2/httpcore2/jiter/sniffio/truststore. The owned from openai import OpenAI fails ModuleNotFoundError in the base environment and succeeds fixed. Missing requirements declaration is the supported local root; the full application path and service exception-wrapper change were not executed.",
+  "retrieved_locations": [
+    {
+      "file": "src/mikroabenteuer/gcal_api.py",
+      "function": "<module>"
+    },
+    {
+      "file": "mikroabenteuer/email_templates.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/mikroabenteuer/google_auth.py",
+      "function": "<module>"
+    },
+    {
+      "file": "mikroabenteuer/ics_builder.py",
+      "function": "<module>"
+    },
+    {
+      "file": "mikroabenteuer/ui/table.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

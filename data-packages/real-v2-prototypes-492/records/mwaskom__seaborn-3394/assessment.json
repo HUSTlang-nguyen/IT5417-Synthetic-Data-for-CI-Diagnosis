@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261123T114852579484Z",
+  "evidence_hashes": {
+    "manifest.json": "4bc3a295aa558c952011afa06ef32f9ff1b6bf6db4b3818cd604972981ab6567",
+    "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+    "historical-base.stdout.txt": "48fc9bdab3c3c4ee8c7600fbd5eb67bfff0487846e68429251e5a40c9e8f7777",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "98cc25e583d38214a57e9585bd9388a815e05bd4fb3251bbd12c91ca46d376ab",
+    "historical-fixed.stdout.txt": "ec74cd74c3eca24404890135ed196f9b113674ef8deba432f9a918613696fb03",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fd8f7133ff991ceb0fe41e0c57c34c6d9bb9903bdf4c1d1b3e6f69165f256385"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "seaborn/_core/rules.py",
+      "function": "variable_type"
+    },
+    {
+      "file": "seaborn/_oldcore.py",
+      "function": "VectorPlotter.comp_data"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Null pd.NA values remain during general type inference, so otherwise numeric object data is classified categorical. Converted nullable integer coordinates also retain extension dtype instead of the required plotting float representation. The original repair drops nulls before inference and casts converted coordinates to float.",
+  "evidence_reason": "Saved assertions receive categorical for [1,2,pd.NA] and Int64Dtype rather than float; both fixed tests pass.",
+  "limitations": "Two related representation paths are covered by this source case; do not infer that the source screenshot axis-order symptom was visually retested. Exception/type names alone do not decide taxonomy.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair, issue, references and assessment excluded. Natural comments and traceback locations are not automatic leakage."
+}

@@ -19,6 +19,68 @@ def config(name="example"):
 
 
 class CaseTests(unittest.TestCase):
+    def test_legacy_sklearn_compiler_requires_the_complete_declared_environment(self):
+        case = {**config(), "repo_url": "https://github.com/scikit-learn/scikit-learn",
+                "source_kind": "swebench", "dataset_protocol": "dataset-v2", "source_version": "0.22",
+                "dataset": "princeton-nlp/SWE-bench",
+                "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+                "system_tools": ["build-essential"], "python_image": "python:3.9-slim-bookworm",
+                "dependencies": sorted(multicase.SKLEARN022_DEPENDENCIES),
+                "install_project": True, "scm_build_version": "0.22.0", "stdlib_distutils": True}
+        multicase.validate_case(case)
+        self.assertEqual(multicase.bootstrap_dependencies(case)[:2],
+                         ["setuptools==75.6.0", "wheel==0.45.1"])
+        legacy = {**case, "bootstrap_toolchain": "legacy-sklearn022-v1"}
+        multicase.validate_case(legacy)
+        self.assertEqual(multicase.bootstrap_dependencies(legacy)[:2],
+                         ["setuptools==59.8.0", "wheel==0.38.4"])
+        with self.assertRaises(ValueError):
+            multicase.check_bootstrap_pins({**legacy, "dependencies": legacy["dependencies"] + ["setuptools==75.6.0"]})
+        with self.assertRaises(ValueError):
+            multicase.validate_case({**legacy, "bootstrap_toolchain": "arbitrary"})
+        changes = [{"source_version": "0.21"}, {"dataset": "other"}, {"dataset_revision": "a" * 40},
+                   {"python_image": "python:3.11-slim-bookworm"}, {"stdlib_distutils": False},
+                   {"scm_build_version": "1.3.0"}, {"install_project": False},
+                   {"repo_url": config()["repo_url"]}, {"source_kind": "aidev"}]
+        changes.extend({"dependencies": sorted(multicase.SKLEARN022_DEPENDENCIES - {pin})}
+                       for pin in multicase.SKLEARN022_DEPENDENCIES)
+        for change in changes:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                multicase.validate_case({**case, **change})
+            with self.subTest(legacy_change=change), self.assertRaises(ValueError):
+                multicase.bootstrap_dependencies({**legacy, **change})
+        steps = multicase.project_install_steps(case)
+        self.assertEqual(steps.count('"--no-deps"'), 2)
+        self.assertIn('"/source/base"', steps)
+        self.assertIn('"/source/head"', steps)
+        self.assertIn("ENV SETUPTOOLS_USE_DISTUTILS=stdlib\n", steps)
+
+    def test_native_compiler_scope_and_source_install_keep_runtime_isolated(self):
+        case = {**config(), "repo_url": "https://github.com/scikit-learn/scikit-learn",
+                "source_kind": "swebench", "dataset_protocol": "dataset-v2", "source_version": "1.3",
+                "system_tools": ["build-essential"], "python_image": "python:3.9-slim-bookworm",
+                "install_project": True, "scm_build_version": "1.3.0", "stdlib_distutils": True}
+        multicase.validate_case(case)
+        for change in ({"repo_url": config()["repo_url"]}, {"source_kind": "aidev"},
+                       {"dataset_protocol": "other"}, {"source_version": "0.22"},
+                       {"install_project": False}, {"python_image": "python:3.11-slim-bookworm"},
+                       {"system_tools": ["build-essential", "curl"]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                multicase.validate_case({**case, **change})
+        steps = multicase.project_install_steps(case)
+        self.assertIn("ENV SETUPTOOLS_USE_DISTUTILS=stdlib\n", steps)
+        self.assertEqual(steps.count('"--no-deps"'), 2)
+        self.assertIn('"/source/base"', steps)
+        self.assertIn('"/source/head"', steps)
+        self.assertNotIn("SETUPTOOLS_USE_DISTUTILS", multicase.project_install_steps(config()))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+                multicase, "command", return_value={"exit_code": 0, "timed_out": False}) as command:
+            multicase.execute(case, {"image_id": "sha256:fixture"}, Path(tmp), "test")
+            args = command.call_args_list[0].args[0]
+            for flag in ("--network=none", "--read-only", "--user", "65534:65534", "--cap-drop=ALL"):
+                self.assertIn(flag, args)
+            self.assertNotIn("apt-get", args)
+
     def test_pyvista_opengl_packages_are_scoped_to_pinned_recipe(self):
         case = {**config(), "repo_url": "https://github.com/pyvista/pyvista",
                 "source_kind": "swebench", "dataset_protocol": "dataset-v2",
@@ -194,6 +256,7 @@ class CaseTests(unittest.TestCase):
         case={**config(),'source_kind':'swebench','source_id_matching':'swebench_pytest_whitespace',
               'repo_url':'https://github.com/marshmallow-code/marshmallow'}
         multicase.validate_case(case)
+        multicase.validate_case({**case, 'repo_url': 'https://github.com/sphinx-doc/sphinx'})
         for change in [{'source_kind':'aidev'}, {'repo_url':'https://github.com/example/project'},
                        {'test_reference_policy':'upstream_pr_recovered_v1'}]:
             with self.subTest(change=change),self.assertRaises(ValueError):

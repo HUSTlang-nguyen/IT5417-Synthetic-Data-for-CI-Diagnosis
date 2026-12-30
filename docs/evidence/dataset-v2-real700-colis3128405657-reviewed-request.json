@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-30T14:51:01+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-colis3128405657-execution-review.json",
+    "sha256": "a82f7972483fc9226945b2eeaa2f4ede082424a6bee0ba586c8879b99f4cd7b8"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3128405657",
+      "run_id": "reproduce-20261230T074747830119Z",
+      "role": "test",
+      "manifest_sha256": "c4b6d7d37e6ea9d53e20920f4d420cdb6f39898508c8a7710662e5f8b275b907",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "backend/app/scripts/manage_colis.py",
+            "function": "main"
+          }
+        ],
+        "mechanism": "The delete branch in main has a9space suite at lines245,248,249, with nested usage/return lines at13spaces. The next unchanged ColisService assignment at250 dedents to8spaces, which is not an established indentation level in that suite. Python rejects the module at250. The original repair aligns the delete-suite statements at8spaces and the nested guard at12; the whole file then compiles. The other normalized print indentations in the update branch are not independently proven causes.",
+        "evidence_reason": "Original base/fixed source and one-file whitespace repair manually read. Base fails exactly one owned compilation test with IndentationError unindent does not match any outer indentation level at production250; fixed passes exactly one. Detector is the harness compile call at test_source_compiles.py:6; proposed production cause is main, unchanged header171 and prefix through that header. Read-only saved checker verified source Git blobs/inventories, original metadata/license/patch/harness/image/isolation, no timeouts, removed containers and six stdout/stderr/JUnit hashes. Explicit original-PR provenance preserves API base/head beside original merge-base e84f078bd1c70d1b6fb826c53a2ac96a31a3ae8c; one head commit/parent/file/blob was checked independently by API response and fetched Git graph before first profile.",
+        "limitations": "Local Python3.11 grammar smoke only, not historical CI, database/CLI/application execution, upstream regression or a runtime-passing generator seed. The original API target base3f076b8f2ed742b9ac441f67a2c25a2024405d4b had independently advanced; it is preserved as provenance and not claimed as the tested buggy commit. This is the first allocated source profile, not replacing an old baseline. Repair includes whitespace normalization outside the failing delete branch; no assertion that every changed line caused a separate bug. Semantic/fork/final selection and all human/gold/training approval pending; retrieval visibility is diagnostic only.",
+        "label_source": "manual_original_delete_suite_indentation_and_saved_compiler_log_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "backend/app/scripts/manage_colis.py",
+            "function": "main"
+          }
+        ]
+      }
+    }
+  ]
+}

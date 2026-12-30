@@ -1,0 +1,94 @@
+{
+  "recorded_at": "2026-12-28T05:56:39.1983750+07:00",
+  "run_id": "reproduce-20261227T225341219179Z",
+  "source_case_id": "aidev-3088786121",
+  "role": "test",
+  "manifest_sha256": "0ae4216ae288c7848799cc7571b9260eb9d3643892cced12965df3bae451b7c5",
+  "inspection_sha256": "ca1c5e73c8b93f028328ee916edab28b5559991fed1122bac331585663da9124",
+  "image_id": "sha256:cb84805f721120f207e6d7ceaaeb839980ca9fba755100a8858c6ee013ab32dc",
+  "roles": [
+    {
+      "role": "base",
+      "files_verified": 4681,
+      "original_blobs": [
+        {
+          "path": "functions/pipes/openai_responses_api_pipeline.py",
+          "blob": "d586428432d64fe682afb5b41907f2bb8f7788f8",
+          "original_role": "base"
+        },
+        {
+          "path": ".tests/test_save_base64_image.py",
+          "blob": "fc74e5cb77e6395bc4109be895f08708a42be869",
+          "original_role": "head"
+        },
+        {
+          "path": ".tests/conftest.py",
+          "blob": "943966bf32abb5af718f90a842a6b77afa422554",
+          "original_role": "head"
+        }
+      ],
+      "raw_hashes": [
+        {
+          "path": "runs/reproduce-20261227T225341219179Z/historical-base.stdout.txt",
+          "sha256": "a86eb24b31042edba15ca37b074e3d91f91f5e210fddd720d42b8aa2fd17d50c"
+        },
+        {
+          "path": "runs/reproduce-20261227T225341219179Z/historical-base.stderr.txt",
+          "sha256": "04853076e3f514d37549b5386ea0ff964ca4da0e5cb785391ca46cd4a49576d2"
+        },
+        {
+          "path": "runs/reproduce-20261227T225341219179Z/historical-base.junit.xml",
+          "sha256": "2d2788e9874621fea4e0a343f15cc7d4372cbbc342d9b41d81ba119375bb6670"
+        }
+      ],
+      "testcases": 1,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "role": "head",
+      "files_verified": 4681,
+      "original_blobs": [
+        {
+          "path": "functions/pipes/openai_responses_api_pipeline.py",
+          "blob": "4b5f68cf62ef9a666c197e807a3670d2f7332c59",
+          "original_role": "head"
+        },
+        {
+          "path": ".tests/test_save_base64_image.py",
+          "blob": "fc74e5cb77e6395bc4109be895f08708a42be869",
+          "original_role": "head"
+        },
+        {
+          "path": ".tests/conftest.py",
+          "blob": "943966bf32abb5af718f90a842a6b77afa422554",
+          "original_role": "head"
+        }
+      ],
+      "raw_hashes": [
+        {
+          "path": "runs/reproduce-20261227T225341219179Z/historical-fixed.stdout.txt",
+          "sha256": "c867168020bbfe2dc70f882912f704c666e3d5d2a4d62f4a8a975c8e5f54afeb"
+        },
+        {
+          "path": "runs/reproduce-20261227T225341219179Z/historical-fixed.stderr.txt",
+          "sha256": "04853076e3f514d37549b5386ea0ff964ca4da0e5cb785391ca46cd4a49576d2"
+        },
+        {
+          "path": "runs/reproduce-20261227T225341219179Z/historical-fixed.junit.xml",
+          "sha256": "6722c3458527cd06c47778db0f7e83c943d05787887b708d56e48b6f512a7a4a"
+        }
+      ],
+      "testcases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "assessment": "Original test/conftest bytes unchanged on both revisions. Base passes dict to base64.b64decode and raises TypeError; repair extracts b64_json/data and invokes mocked shared decode helper, same original regression passes.",
+  "qualification": "One selected upstream regression, original mocks, no real API/network/model/server request or historical CI. Coverage reports no-data/module-not-imported because original cov module target is not imported; this warning does not establish statement coverage. Full-suite behavior and external payload contract not measured.",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "source_executions": 0
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3494748759",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "app/auth.py",
+      "function": "_store_persistent_session"
+    }
+  ],
+  "explanation": "In _store_persistent_session the original elif session.username != username at590 is immediately followed by a same-indented extra if at591, leaving the elif suite empty. Python rejects it before session logic executes. Original repair removes the duplicated if, making the already indented storage.delete the elif body; compilation passes.",
+  "retrieved_locations": [
+    {
+      "file": "app/auth.py",
+      "function": "_store_persistent_session"
+    },
+    {
+      "file": "app/settings.py",
+      "function": "_update_config_path"
+    },
+    {
+      "file": "app/session_storage.py",
+      "function": "SessionStorage.delete"
+    },
+    {
+      "file": "app/pages/8_Edge_Agent_Logs.py",
+      "function": "_format_agent_label"
+    },
+    {
+      "file": "app/environment_cache.py",
+      "function": "_cache_path"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

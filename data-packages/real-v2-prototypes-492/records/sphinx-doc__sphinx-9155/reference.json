@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9155",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/util/docfields.py",
+      "function": "Field.make_xref"
+    }
+  ],
+  "explanation": "Field.make_xref builds a generic pending cross-reference without calling the configured domain role; C and C++ tests show repeated warnings for valid builtin int. The repair supplies inline context to run domain roles and assigns expression roles to the affected declarations. The local success is for the combined role and field routing changes.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_object_type"
+    },
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/transforms/__init__.py",
+      "function": "SphinxTransform.app"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_directive"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_role"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

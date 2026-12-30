@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/contrib/admin/options.py",
+      "function": "BaseModelAdmin.formfield_for_manytomany"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The admin form-field builder chooses multiple-selection help text using only isinstance(widget, SelectMultiple) and two subtype exclusions. A SelectMultiple subclass can explicitly disable allow_multiple_selected, but the base branch still appends the Control/Command multi-selection instruction. The original repair checks that widget capability before adding the text.",
+  "evidence_reason": "Original test_m2m_widgets_no_allow_multiple_selected fails at tests/admin_widgets/tests.py:294 because help_text contains the multi-selection instruction instead of the empty string. Base1failure/63passes, fixed64passes, all1F2P/63P2P references match in both roles. The condition at production options.py:317 causes the wrong text; the assertion only detects it.",
+  "limitations": "Local form construction and help-text assertion only, not browser rendering or a new feature. Existing single-selection widget capability is ignored by the original branch. Source comments/stack trace are evidence; repair and assessment excluded from model input. Retrieval visibility not measured. Actor unknown; human/gold/training pending.",
+  "label_source": "agent_original_source_patch_and_saved_local_test_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T024833968403Z",
+  "evidence_hashes": {
+    "manifest.json": "5df6288acbb504c618350a27c42b3d842fa98975df0f8c657271f05bfd5683af",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "c7b6973632c09b29f5eefea37e94dc8a90ede4411c22dd1b82b3906e44194224",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "cc481a57935fb75b1be3dcbdf766808ba8113fa7b1f8f51d617b7a2473b17ba2",
+    "historical-fixed.stdout.txt": "e195f85334430f7be271804a708a1a1b63b1bcb602ae4ac2cadc5ca0188ec50f",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fc5dda78d9fef4f6323c8f350baa073179500065dfe38483db0e42f76bdf341e"
+  }
+}

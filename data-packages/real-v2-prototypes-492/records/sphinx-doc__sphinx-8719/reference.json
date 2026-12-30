@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-8719",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/builders/html/transforms.py",
+      "function": "KeyboardTransform.run"
+    }
+  ],
+  "explanation": "KeyboardTransform.run treats whitespace within Caps Lock as a separator between independent keystrokes, creating a compound container with Caps and Lock children. The repair recognizes known multiword key names and preserves them as one key.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.init"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "accesskey"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render_string"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

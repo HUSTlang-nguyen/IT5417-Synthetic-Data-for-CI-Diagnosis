@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3934547365",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "backend/app/api/v1/zzp_time.py",
+      "function": "invoice_week"
+    }
+  ],
+  "explanation": "The invoice_week SQL-query expression closes execute/where before order_by and then includes another closing parenthesis at282 with no matching open delimiter. The original repair removes the extra delimiter while restructuring the surrounding invoice block.",
+  "retrieved_locations": [
+    {
+      "file": "backend/app/api/v1/zzp_time.py",
+      "function": "invoice_week"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "function": "get_password_hash"
+    },
+    {
+      "file": "spark-worker/processor.py",
+      "function": "DatabaseManager.__init__"
+    },
+    {
+      "file": "worker/processor.py",
+      "function": "DatabaseManager.__init__"
+    },
+    {
+      "file": "backend/app/schemas/zzp.py",
+      "function": "CustomerUpdate.validate_email"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

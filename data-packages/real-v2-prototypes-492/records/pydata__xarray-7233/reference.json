@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-7233",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/rolling.py",
+      "function": "Coarsen.construct"
+    }
+  ],
+  "explanation": "Coarsen.construct restores only original coordinates whose names match the window dimensions. Other existing coordinates, such as day, remain ordinary data variables in the reshaped dataset. The repair includes all original coordinates in the set restored by set_coords.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/variable.py",
+      "function": "IndexVariable.name"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "_DummyGroup.dims"
+    },
+    {
+      "file": "xarray/core/rolling.py",
+      "function": "Coarsen.construct"
+    },
+    {
+      "file": "xarray/core/accessor_dt.py",
+      "function": "DatetimeAccessor.time"
+    },
+    {
+      "file": "xarray/core/coordinates.py",
+      "function": "Coordinates.to_dataset"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-6214",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/setupplan.py",
+      "function": "pytest_fixture_setup"
+    }
+  ],
+  "explanation": "The --setup-plan hook stores cached_result with a None cache key, while FixtureDef.execute compares it with fixturedef.cache_key(request), typically request.param_index or the parameter. The mismatch invalidates persistent fixture entries between tests and prints extra SETUP/TEARDOWN events. Original repair stores the actual cache key.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitem"
+    },
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureRequest.module"
+    },
+    {
+      "file": "src/_pytest/_code/code.py",
+      "function": "Code.source"
+    },
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureRequest.cls"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitems"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

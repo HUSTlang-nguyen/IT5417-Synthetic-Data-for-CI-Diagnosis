@@ -1,0 +1,35 @@
+{
+  "sample_id": "pvlib__pvlib-python-1854",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "pvlib/pvsystem.py",
+      "function": "PVSystem.__init__"
+    }
+  ],
+  "explanation": "PVSystem.__init__ treats every non-None arrays argument as a sized iterable. A single Array has no len(), so len(arrays) raises TypeError before normalization. The repair wraps an Array instance in a one-element tuple.",
+  "retrieved_locations": [
+    {
+      "file": "pvlib/pvsystem.py",
+      "function": "PVSystem.__init__"
+    },
+    {
+      "file": "pvlib/pvsystem.py",
+      "function": "<module>"
+    },
+    {
+      "file": "pvlib/iam.py",
+      "function": "schlick_diffuse"
+    },
+    {
+      "file": "pvlib/pvsystem.py",
+      "function": "Array.__init__"
+    },
+    {
+      "file": "pvlib/pvsystem.py",
+      "function": "Array.__repr__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

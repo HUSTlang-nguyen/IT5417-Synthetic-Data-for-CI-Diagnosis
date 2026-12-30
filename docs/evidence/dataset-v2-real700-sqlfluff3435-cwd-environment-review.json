@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-12-22T06:40:10.8080739+07:00",
+  "source_case_id": "sqlfluff__sqlfluff-3435",
+  "parent_case_id": "sqlfluff__sqlfluff-3435-ds2-real700-sqlfluff-pilot2",
+  "parent_run": "reproduce-20261221T233150429103Z",
+  "parent_manifest_sha256": "426abe1e546de01d2aa5d130a0a39779891ad1c7be4ad0b07212b9a32fc4d973",
+  "parent_case_sha256": "af25dfd1ddc38e80f61a54b65fdd890a212d9cea110fdf354f36a7e128f7fc43",
+  "observed": {
+    "error": "OSError:Specified path does not exist",
+    "old_workdir": "/work",
+    "base": "24failed12passed",
+    "fixed": "24failed12passed",
+    "log_base_sha256": "4791b9056d660d7b6e232d6b84fa2728c3a634d87eac367adfa79ee24e2e766e",
+    "log_fixed_sha256": "2ef484683a02279065a5ca53a053b969f6e1a667d6351ae890c8809382e9b89c"
+  },
+  "original_contract": {
+    "sha256": "2f5364bc53778ba2b2ea465fc0a19f3a1ebfbbb5b17f60a8d7e52c8af52cee2c",
+    "line": 95,
+    "file": "test/rules/std_test.py",
+    "fixtures": [
+      {
+        "sha256_both_roles": "7936310b344b02fd6a54a68948935e29d6c8df0de83b7690c9e38c3d46c7183c",
+        "path": "test/fixtures/linter/indentation_errors.sql"
+      },
+      {
+        "sha256_both_roles": "f2bf3281d9ae568a9f74b84622df0622d2937dd4b3069a39388455723e1c38ea",
+        "path": "test/fixtures/linter/column_references.sql"
+      }
+    ],
+    "expression": "fpath=\"test/fixtures/linter/\" + path"
+  },
+  "correction": {
+    "preserved": [
+      "original source commits and repair/test patch hashes",
+      "every original1F2P/35P2P",
+      "dependencies/Python3.9/resource/timeouts",
+      "network-none/read-only/nonroot runner",
+      "parent cost and raw evidence"
+    ],
+    "only_environment_change": "test_workdir:work -> source, independently selecting /source/base or /source/head",
+    "reason": "Unchanged upstream tests resolve relative fixture paths from repository root. Both sources contain the exact same immutable fixture bytes; /work cannot resolve them.",
+    "new_case_id": "sqlfluff__sqlfluff-3435-ds2-real700-sqlfluff-cwd1",
+    "ordinal": 1
+  },
+  "qualification": "Exactly one evidenced environment correction, not a new source identity or passing environment. No source/test edits, no omitted references, no third attempt. Does not export or label the failed infrastructure result."
+}

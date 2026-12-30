@@ -1,0 +1,18 @@
+{
+  "scope": "One original pytest reporting fault after its single evidenced environment correction",
+  "records": [{
+    "source_case_id": "pytest-dev__pytest-7432", "role": "train",
+    "run_id": "reproduce-20261221T034340613103Z",
+    "manifest_sha256": "84a282cbc576938082d2bfdd68aba158a3f714b8d17e0fa26e1251ee9177cf90",
+    "assessment": {
+      "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "high",
+      "locations": [{"file": "src/_pytest/skipping.py", "function": "pytest_runtest_makereport"}],
+      "missing_definitions": [],
+      "mechanism": "Skip-location normalization is the final elif of the xfail-report handling chain. When runxfail is enabled, an earlier branch executes pass and prevents that normalization, leaving the internal skip implementation location in the report. The original repair makes the skip correction an independent if so the report points to the test definition even in runxfail mode.",
+      "evidence_reason": "Original test_xfail_run_with_skip_mark[test_input1-expected1] expects SKIPPED test_sample.py:2, but saved base nested output reports src/_pytest/skipping.py:239. The assertion fails at testing/test_skipping.py:261. Corrected environment base1failure/78passes, fixed79passes; all1F2P/77P2P references match both roles, with one additional passing test outside those reference lists.",
+      "limitations": "Local Python3.9 pytest self-tests, explicit SCM build metadata5.4.0; not exact historical CI or a new source identity per profile. Parent remains unconfirmed because original setup.cfg declared toml but the no-deps recipe omitted it before collection. The only child correction adds toml==0.10.2 to the common environment; no source/test/reference change, no second correction. Controlled worker stop happened after this complete strict profile, before the deferred batch. Original comments and stack trace are evidence; reference repair/assessment excluded from input. Retrieval visibility pending export; human/gold/training pending.",
+      "label_source": "agent_original_source_test_patch_and_saved_local_test_review", "actor": "unknown",
+      "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+    }
+  }]
+}

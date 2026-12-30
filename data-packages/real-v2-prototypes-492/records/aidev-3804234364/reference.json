@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3804234364",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The dependencies array follows [project.urls], so TOML assigns it as a URL-table value instead of project.dependencies. Hatch1.27 raises TypeError: URL dependencies of field project.urls must be a string. The original one-file repair moves the same array above [project.urls], into [project]; the identical Hatch static-metadata consumer then passes.",
+  "retrieved_locations": [
+    {
+      "file": "src/swap_layer/http.py",
+      "function": "ResilientSession.get"
+    },
+    {
+      "file": "src/swap_layer/management/commands/swaplayer_check.py",
+      "function": "Command._print_config"
+    },
+    {
+      "file": "src/swap_layer/storage/providers/django_storage.py",
+      "function": "DjangoStorageAdapter.upload_file"
+    },
+    {
+      "file": "src/swap_layer/storage/providers/local.py",
+      "function": "LocalFileStorageProvider.list_files"
+    },
+    {
+      "file": "src/swap_layer/communications/email/providers/django_email.py",
+      "function": "DjangoEmailAdapter.send_email"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

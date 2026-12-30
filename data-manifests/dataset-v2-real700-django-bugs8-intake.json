@@ -1,0 +1,26 @@
+{
+  "schema": "django42-reference-intake-v1",
+  "created_at": "2026-12-21T08:24:23.8933088+07:00",
+  "candidate_ids": [
+    "django__django-16255",
+    "django__django-16379",
+    "django__django-15973",
+    "django__django-16117",
+    "django__django-15731",
+    "django__django-15742",
+    "django__django-16041",
+    "django__django-16229"
+  ],
+  "audit_image": "sha256:86adf8dbadc3d6e82ee5dd2c74bec2e1c2467cdad47886280501df722372d2e1",
+  "fault_hypotheses": {
+    "django__django-16255": "get_latest_lastmod calls max on an empty item list without a default, raising ValueError instead of representing no modification date.",
+    "django__django-16379": "FileBasedCache.has_key checks existence before open; deletion in between can raise FileNotFoundError instead of returning a cache miss.",
+    "django__django-15973": "Autodetector resolves the target model instead of the explicit through model when adding dependencies, leaving a cross-app intermediary unresolved.",
+    "django__django-16117": "Migration.suggest_name includes punctuation from operation fragments, making generated filenames invalid or undiscoverable as modules.",
+    "django__django-15731": "Manager proxy methods copy name/doc but lose wrapped-callable metadata; inspect.signature sees generic args instead of the delegated queryset signature.",
+    "django__django-15742": "Blocktranslate asvar stores already escaped output as plain str, losing safe-string metadata and causing a second escape when rendered.",
+    "django__django-16041": "BaseFormSet.empty_form combines explicit empty_permitted with the same key in form kwargs, causing argument construction to fail; merge with fixed empty-form overrides.",
+    "django__django-16229": "BoundField.as_widget uses the bound current value for a hidden initial widget instead of the submitted hidden initial value, breaking propagation of callable defaults."
+  },
+  "selection_basis": "Original cached problem statements and complete repair patches read before trial. Eight fresh fault hypotheses, not labels; costs ranked by repair bytes within the supported Django4.2 family. All original controls required, unresolved mappings held, inherited duplicate descriptions not guessed."
+}

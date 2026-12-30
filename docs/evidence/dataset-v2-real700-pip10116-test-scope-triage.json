@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-30T16:00:03+07:00",
+  "proof": {
+    "path": "docs/evidence/dataset-v2-real700-pip-proof10116.json",
+    "sha256": "413870fa6fbf6a0868097adafce47b9872e42a13427c82d266eb0fb7ca8d3b39",
+    "proofs_passed": 1
+  },
+  "source_case_id": "pypa__pip-10116",
+  "status": "defer_linux_regression_not_established",
+  "source_profiles": 0,
+  "V5_exports": 0,
+  "reason": "The unchanged new test test_read_file_url actually passes reqs.as_posix(), a bare POSIX path, rather than a file URL. Original production repair changes file-scheme HTTP adapter routing and Windows drive normalization. Bare path open/read return behavior is unchanged. This test and patch do not establish a Linux failing/fixed pair; do not fake Windows, edit the test or infer a failure from its name. Other original test coverage may be investigated separately; no execution result or label claimed.",
+  "functional_cases_pending_environment": [
+    "pypa__pip-10158",
+    "pypa__pip-10682"
+  ],
+  "cases_without_original_test_delta": [
+    "pypa__pip-10588",
+    "pypa__pip-10593",
+    "pypa__pip-10671"
+  ]
+}

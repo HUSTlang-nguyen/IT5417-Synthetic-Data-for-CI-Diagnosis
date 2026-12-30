@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T073520487495Z",
+  "evidence_hashes": {
+    "manifest.json": "af3de4f1b428119554bc3717657a2c1fdc8fe13b6131a8c869706383aa1e933f",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "555d054aa090f7348c981aa8303f03d2b80c52596a719fc5ce7134f293ac4353",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "cc5e7804235e769ce530dab4e85260775b81182da1165abf206efbaa73a753be",
+    "historical-fixed.stdout.txt": "c170d5b49a62a7c4c9d2b6b795ff858f493ff79cb4ba7e9ac44c89619af82d45",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "7699200364bab3ef9ce82ee25a0082b821b18ccfe4349b534ac1f7895f117c7b"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/merge.py",
+      "function": "merge_attrs"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "combine_attrs=override returns the first input attributes dictionary by reference. Mutating the merged dataset then mutates the source dataset. The repair returns a shallow dict copy to avoid aliasing the top-level mapping.",
+  "evidence_reason": "Saved test_merge_attrs_override_copy assigns merged attrs x=2 and unexpectedly observes source x=2 instead of0; fixed suite passes. Source issue describes unintended source mutation.",
+  "limitations": "The evidence supports top-level dictionary ownership, not a guarantee that every nested attribute is deep-copied.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

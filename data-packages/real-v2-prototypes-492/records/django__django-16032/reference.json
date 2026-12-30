@@ -1,0 +1,39 @@
+{
+  "sample_id": "django__django-16032",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/models/sql/query.py",
+      "function": "Query.has_select_fields"
+    },
+    {
+      "file": "django/db/models/sql/query.py",
+      "function": "Query.set_values"
+    }
+  ],
+  "explanation": "The has_select_fields property infers explicit select intent from annotation_select_mask. Chaining annotate then alias leaves a nonempty mask and is incorrectly treated as a manually specified selection. IN-subquery preparation therefore keeps model columns plus the annotation instead of selecting only the required target key. Repair uses a default False state set True only by explicit set_values, and the related lookup branch uses set_values consistently.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper.execute"
+    },
+    {
+      "file": "django/db/backends/sqlite3/base.py",
+      "function": "SQLiteCursorWrapper.execute"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute_with_wrappers"
+    },
+    {
+      "file": "django/db/utils.py",
+      "function": "DatabaseErrorWrapper.__exit__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

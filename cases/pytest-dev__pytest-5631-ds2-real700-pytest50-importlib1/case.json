@@ -1,0 +1,97 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "src",
+    "."
+  ],
+  "dependencies": [
+    "atomicwrites==1.4.1",
+    "attrs==23.1.0",
+    "more-itertools==10.1.0",
+    "packaging==23.1",
+    "pluggy==0.13.1",
+    "py==1.11.0",
+    "wcwidth==0.2.6",
+    "setuptools-scm==7.1.0",
+    "tomli==2.0.1",
+    "mock==4.0.3",
+    "importlib-metadata==4.13.0",
+    "zipp==3.15.0"
+  ],
+  "pytest_plugins": [
+    "pytester"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "scm_build_version": "5.0.0",
+  "case_id": "pytest-dev__pytest-5631-ds2-real700-pytest50-importlib1",
+  "source_case_id": "pytest-dev__pytest-5631",
+  "record_id": "pytest-dev__pytest-5631",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/pytest-dev/pytest",
+  "base": "cb828ebe70b4fa35cd5f9a7ee024272237eab351",
+  "head": "base+repair:21f9c28433e251db7f9b2313a75ce5cad6140818a4a6ed0bbab1fc81bfe09605",
+  "allowed_file": "src/_pytest/compat.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "5.0",
+  "fail_to_pass": [
+    "testing/python/integration.py::TestMockDecoration::test_mock_sentinel_check_against_numpy_like"
+  ],
+  "pass_to_pass": [
+    "testing/python/integration.py::test_wrapped_getfslineno",
+    "testing/python/integration.py::TestMockDecoration::test_wrapped_getfuncargnames",
+    "testing/python/integration.py::TestMockDecoration::test_getfuncargnames_patching",
+    "testing/python/integration.py::test_pytestconfig_is_session_scoped",
+    "testing/python/integration.py::TestOEJSKITSpecials::test_funcarg_non_pycollectobj",
+    "testing/python/integration.py::TestOEJSKITSpecials::test_autouse_fixture",
+    "testing/python/integration.py::TestMockDecoration::test_unittest_mock",
+    "testing/python/integration.py::TestMockDecoration::test_unittest_mock_and_fixture",
+    "testing/python/integration.py::TestReRunTests::test_rerun",
+    "testing/python/integration.py::TestNoselikeTestAttribute::test_module_with_global_test",
+    "testing/python/integration.py::TestNoselikeTestAttribute::test_class_and_method",
+    "testing/python/integration.py::TestNoselikeTestAttribute::test_unittest_class",
+    "testing/python/integration.py::TestNoselikeTestAttribute::test_class_with_nasty_getattr",
+    "testing/python/integration.py::TestParameterize::test_idfn_marker",
+    "testing/python/integration.py::TestParameterize::test_idfn_fixture"
+  ],
+  "test_targets": [
+    "testing/python/integration.py"
+  ],
+  "frozen_test_files": [
+    "testing/python/integration.py"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "New declared environment pilot, not previously proven passing. Full fresh base/fixed/reference/image/evidence gates required; no verdict or label transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-5631-ds2-real700-pytest50-46-three/repair.patch",
+  "repair_patch_sha256": "21f9c28433e251db7f9b2313a75ce5cad6140818a4a6ed0bbab1fc81bfe09605",
+  "test_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-5631-ds2-real700-pytest50-46-three/test.patch",
+  "test_patch_sha256": "f1e134c39e77a5645034eddcfef9e210962a795c517bffcc7bbe6deba3cecb9b",
+  "source_record_sha256": "20152b00860b4890903d5f68264d13f51df5277c66044d4aa3fafa53ae7c1095",
+  "recipe_template": {
+    "environment_basis": "new_declared_trial",
+    "evidence": {
+      "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+      "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+    },
+    "qualification": "Declared fresh local environment, not a passing recipe. Pinned original SWE harness declares Python3.9/editable source and version-specific core dependency pins at249-318. SCM version/build helpers and mock4.0.3 for upstream optional mock regression controls are explicit local environment choices. Full original F2P/P2P and whole fixed command required; no source/test/reference changes or inherited verdict."
+  },
+  "profile_parent_case_id": "pytest-dev__pytest-5631-ds2-real700-pytest50-46-three",
+  "environment_correction": "Only add missing declared importlib-metadata4.13.0 and pinned zipp3.15.0; proof docs/evidence/dataset-v2-real700-pytest50-importlib-environment-review.json; correction1 of1, no third attempt"
+}

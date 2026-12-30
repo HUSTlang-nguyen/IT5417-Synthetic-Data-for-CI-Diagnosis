@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/app.py\", line 16\nE           \"\"\"\nE           ^\nE       SyntaxError: unterminated triple-quoted string literal (detected at line 27)\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "app.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 27,
+      "score": 1100.285714,
+      "text": "app.py::<module> lines 1-27\n#!/usr/bin/env python3\n\"\"\"\nFlask application entry point for cloud deployment (Railway, Vercel, etc.)\n\"\"\"\nimport os\nfrom run_web_ui import app\n\n# Export the app for serverless platforms\n# This is automatically imported by platforms like Vercel\n\nif __name__ == \"__main__\":\n    # For Railway and other PaaS platforms\n    port = int(os.getenv('PORT', 5000))\nFlask application entry point for Railway/Vercel deployment\nThis file imports the Flask app from run_web_ui.py for production deployment\n\"\"\"\nimport os\n\n# Import the Flask app from run_web_ui.py\nfrom run_web_ui import app\n\nif __name__ == \"__main__\":\n    # Get port from environment (Railway sets $PORT automatically)\n    port = int(os.getenv('PORT', 5000))\n    \n    # Run the app (Railway requires host='0.0.0.0')\n    app.run(host='0.0.0.0', port=port, debug=False)",
+      "truncated": false
+    },
+    {
+      "file": "src/utils/logger.py",
+      "function": "get_timestamp",
+      "start_line": 83,
+      "end_line": 90,
+      "score": 0.774597,
+      "text": "src/utils/logger.py::get_timestamp lines 83-90\ndef get_timestamp() -> str:\n    \"\"\"\n    Get current timestamp as string\n    \n    Returns:\n        str: Current timestamp in format YYYY-MM-DD HH:MM:SS\n    \"\"\"\n    return datetime.now().strftime('%Y-%m-%d %H:%M:%S')",
+      "truncated": false
+    },
+    {
+      "file": "src/web/__init__.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 15,
+      "score": 0.7698,
+      "text": "src/web/__init__.py::<module> lines 1-15\n\"\"\"\nSIAPS Web Package\nFlask application for web deployment\n\"\"\"\nimport sys\nfrom pathlib import Path\n\n# Add project root to Python path\nROOT_DIR = Path(__file__).parent.parent.parent\nsys.path.insert(0, str(ROOT_DIR))\n\n# Import Flask app from run_web_ui.py\nfrom run_web_ui import app\n\n__all__ = ['app']",
+      "truncated": false
+    },
+    {
+      "file": "src/database/models.py",
+      "function": "DatabaseManager.auto_backup_watchlist",
+      "start_line": 450,
+      "end_line": 463,
+      "score": 0.707107,
+      "text": "src/database/models.py::DatabaseManager.auto_backup_watchlist lines 450-463\n    def auto_backup_watchlist(self):\n        \"\"\"\n        Automatically backup watchlist to a timestamped file\n        \n        Returns:\n            str: Path to the backup file\n        \"\"\"\n        from config.settings import DATA_DIR\n        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')\n        backup_dir = DATA_DIR / \"backups\"\n        backup_dir.mkdir(parents=True, exist_ok=True)\n        \n        filepath = backup_dir / f\"watchlist_backup_{timestamp}.json\"\n        return self.export_watchlist_to_json(str(filepath))",
+      "truncated": false
+    },
+    {
+      "file": "src/gui/main_window.py",
+      "function": "run_app",
+      "start_line": 269,
+      "end_line": 272,
+      "score": 0.707107,
+      "text": "src/gui/main_window.py::run_app lines 269-272\ndef run_app():\n    \"\"\"Run the application\"\"\"\n    app = MainApplication()\n    app.mainloop()",
+      "truncated": false
+    }
+  ]
+}

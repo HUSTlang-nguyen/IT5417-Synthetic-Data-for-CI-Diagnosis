@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/backend/prediction_engine/ensemble/stacking.py\", line 10\nE           @dataclass\nE       IndentationError: unexpected indent\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "backend/prediction_engine/ensemble/stacking.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 26,
+      "score": 1100.447214,
+      "text": "backend/prediction_engine/ensemble/stacking.py::<module> lines 1-26\n\"\"\"Stacked ensemble for 1X2 probabilities.\"\"\"\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom typing import Iterable, Optional\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\n\n\n    @dataclass\n    class StackingEnsemble:\n        meta: LogisticRegression\n\n        @classmethod\n        def fit(\n            cls, base_outputs: Iterable[np.ndarray], labels: np.ndarray, class_weights: Optional[dict] = None\n        ) -> \"StackingEnsemble\":\n            X = np.hstack(list(base_outputs))\n            meta = LogisticRegression(max_iter=200, multi_class=\"multinomial\", class_weight=class_weights)\n            meta.fit(X, labels)\n            return cls(meta=meta)\n\n    def predict(self, base_outputs: Iterable[np.ndarray]) -> np.ndarray:\n        X = np.hstack(list(base_outputs))\n        probs = self.meta.predict_proba(X)\n        return probs / probs.sum(axis=1, keepdims=True)",
+      "truncated": false
+    },
+    {
+      "file": "backend/data_providers/web_scraper.py",
+      "function": "WebScraperProvider._get_cache_path",
+      "start_line": 164,
+      "end_line": 168,
+      "score": 0.944911,
+      "text": "backend/data_providers/web_scraper.py::WebScraperProvider._get_cache_path lines 164-168\n    def _get_cache_path(self, url: str) -> Path:\n        \"\"\"Get cache file path for a URL.\"\"\"\n        # Use SHA-256 for better security and collision resistance\n        url_hash = hashlib.sha256(url.encode()).hexdigest()\n        return self.cache_dir / f\"scraper_{url_hash}.html\"",
+      "truncated": false
+    },
+    {
+      "file": "backend/models.py",
+      "function": "_empty_fixture_list",
+      "start_line": 18,
+      "end_line": 19,
+      "score": 0.894427,
+      "text": "backend/models.py::_empty_fixture_list lines 18-19\ndef _empty_fixture_list() -> list[str]:\n    return []",
+      "truncated": false
+    },
+    {
+      "file": "backend/prediction_engine/__init__.py",
+      "function": "_identity",
+      "start_line": 309,
+      "end_line": 310,
+      "score": 0.894427,
+      "text": "backend/prediction_engine/__init__.py::_identity lines 309-310\ndef _identity(outcome: str) -> str:\n    return outcome",
+      "truncated": false
+    },
+    {
+      "file": "backend/ml_predict.py",
+      "function": "_load_model",
+      "start_line": 32,
+      "end_line": 47,
+      "score": 0.852803,
+      "text": "backend/ml_predict.py::_load_model lines 32-47\ndef _load_model(name: str) -> Dict:\n    \"\"\"\n    Lazy-load model bundle από joblib.\n    Επιστρέφει:\n      {\"model\": sklearn_model, \"feature_columns\": [..]}\n    \"\"\"\n    if name in _model_cache:\n        return _model_cache[name]\n\n    path = MODELS_DIR / f\"{name}.joblib\"\n    if not path.exists():\n        raise FileNotFoundError(f\"ML model file not found: {path}\")\n\n    bundle = load(path)\n    _model_cache[name] = bundle\n    return bundle",
+      "truncated": false
+    }
+  ]
+}

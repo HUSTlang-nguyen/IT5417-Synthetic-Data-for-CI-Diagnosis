@@ -1,0 +1,39 @@
+{
+  "sample_id": "sphinx-doc__sphinx-8551",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/domains/python.py",
+      "function": "PyXrefMixin.make_xref"
+    },
+    {
+      "file": "sphinx/util/docfields.py",
+      "function": "DocFieldTransformer.transform"
+    }
+  ],
+  "explanation": "Python documentation field cross-references are built without the current environment and consequently omit the defining module and class. The base test reports a missing py:module attribute. Fixed forwards the environment and sets the Python context.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "assert_node"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "<module>"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.init"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet.update"
+    }
+  ],
+  "mechanism": "QuerySet.update clones the query and clears annotation definitions while leaving annotation aliases in order_by. Later SQL expression resolution treats those aliases as ordinary model fields and raises FieldError. The repair substitutes annotation expressions into ordering before clearing annotations and explicitly rejects unsupported aggregate ordering.",
+  "evidence_reason": "Two original regressions fail with Cannot resolve keyword 'abs_id' into field and the aggregate-ordering error contract. Base2fail/18pass; fixed20pass. Complete2F2P/16originalP2P identities match; the duplicated P2P description binds all3 original methods, each passing in both roles.",
+  "limitations": "Only local SQLite behavior is established; the repair's MySQL skip declarations do not prove MySQL behavior here. The sql/query.py field-resolution traceback detects an earlier QuerySet.update state mutation, not the root file/function. Classification reflects incorrect query state/order handling rather than exception-name matching. Repair/review excluded from diagnosis input, V5 visibility pending; human/gold/training pending.",
+  "label_source": "agent_original_update_annotation_code_patch_and_saved_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T111815604019Z",
+  "evidence_hashes": {
+    "manifest.json": "32608c907f12d209e492fbb4b6f0fa41d7af9cb50814f40b8a20727f95c58aed",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "aea9a5f62a5f2bbeb0ab203125d178aa0a2fc22c6dddd911859aabb0c8da5dcc",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "cae57a74c8dd249ded19300bfe6268c2a8edfaae033fc803c1c24a07199ac060",
+    "historical-fixed.stdout.txt": "d9e9dfe196db407b4851cb1afab9a7500c24e2fe2e0c5fd3a2821077ce7cc5ca",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "8fd306c6f3be693ace20479036fa9a9f90a99a4c4e1cd67fe3f5b15b4144ec22"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T221544146671Z",
+  "evidence_hashes": {
+    "manifest.json": "2ca75e39fdb7908a7e706984cb75d0c2f93e27a752358b743f280d7d71c4a395",
+    "license-evidence.json": "0461de6c1deab23ff0012dbaa00505feb1d50e6e2be7ad7981234d71b38e4fb2",
+    "historical-base.stdout.txt": "9ddcbc68fccfcca23b6b8f0e2b2e45c5cb085d8e49a078f9c2a0de9e616bdabe",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "bed83324f043e90d3a9661d7b501718aeec90d920b7b24a0ffe53562224dd06e",
+    "historical-fixed.stdout.txt": "72faa3e4f20c9c1f276d18fe22486d48480d252cc9d98e4c2ad54fcd76fbe379",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "c6a1243c3bae3f2f2969ad60c9772df34bfbb5ba58761ccf2e67766429439412"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "approx"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The dispatch accepts any Sized Iterable as an ordered sequence, including unordered sets, and fails to recognize an indexed sequence without an explicit __iter__. Approximate pairwise comparison requires a positional interface; the repair checks __getitem__ and rejects unordered Collections.",
+  "evidence_reason": "Saved tests show a custom indexed MySequence compares incorrectly and set input fails to raise TypeError. The repaired same74test nodes have no failures,16non-reference optional skips retained. Existing source test references satisfy their declared statuses.",
+  "limitations": "This is input-interface/type dispatch, not Python syntax or a dependency absence. No stochastic shuffled-set demonstration rerun; observed assertions plus dispatch code support the proposal. Class rename and doc edits are not separate faults.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozenv4 failing source/log only; issue/repair/test patch/reference/assessment excluded. Natural source comments and tracebacks are not automatically answer leakage."
+}

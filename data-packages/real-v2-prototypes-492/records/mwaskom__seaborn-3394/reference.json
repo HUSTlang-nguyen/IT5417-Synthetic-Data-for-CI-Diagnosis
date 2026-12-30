@@ -1,0 +1,39 @@
+{
+  "sample_id": "mwaskom__seaborn-3394",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/_core/rules.py",
+      "function": "variable_type"
+    },
+    {
+      "file": "seaborn/_oldcore.py",
+      "function": "VectorPlotter.comp_data"
+    }
+  ],
+  "explanation": "Null pd.NA values remain during general type inference, so otherwise numeric object data is classified categorical. Converted nullable integer coordinates also retain extension dtype instead of the required plotting float representation. The original repair drops nulls before inference and casts converted coordinates to float.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/_core/rules.py",
+      "function": "variable_type"
+    },
+    {
+      "file": "seaborn/_core/rules.py",
+      "function": "variable_type.all_numeric"
+    },
+    {
+      "file": "seaborn/_core/rules.py",
+      "function": "variable_type.all_datetime"
+    },
+    {
+      "file": "seaborn/_core/typing.py",
+      "function": "Deprecated.__repr__"
+    },
+    {
+      "file": "seaborn/external/version.py",
+      "function": "Version.release"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

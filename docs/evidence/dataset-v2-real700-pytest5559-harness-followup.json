@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-29T18:55:23.8801261+07:00",
+  "source_case_id": "pytest-dev__pytest-5559",
+  "parent_hold": {
+    "sha256": "5b5d92fc9c03f77a00201d1025d2a9faa6d0c217f1fd3b16dad03fb4b5baa0e8",
+    "path": "docs/evidence/dataset-v2-real700-pytest5559-harness-hold.json"
+  },
+  "decision": "no_correction_allocated_with_current_recipe",
+  "observed": "SWE prepare_case applies original test.patch identically to both roles and full repair.patch only to head. Copying declared head frozen_test_files onto base exists only in non-SWE branch; changing frozen_test_files alone cannot correct this error. Original doc conftest change is in full source repair, not supplied test patch.",
+  "code": {
+    "swe_branch_line": 525,
+    "sha256": "5ce71a6dd8aa2b7175d4f894d4d9141e70360bc33388f0dce0a913b0afba7f9e",
+    "frozen_inventory_guard_line": 413,
+    "head_harness_copy_non_swe_line": 535,
+    "path": "ci_demo/multicase.py"
+  },
+  "qualification": "Do not suppress inventory guard, change original patches or drop references. A future original-byte-bound SWE harness policy needs its own provenance/fixtures before one allowed environment correction. No source rerun, third attempt or fabricated failure log; preserve first failed profile and cost."
+}

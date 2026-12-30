@@ -1,0 +1,100 @@
+{
+  "recorded_at": "2026-12-29T22:52:15+07:00",
+  "checker_sha256": "3380b3056ccfe97007ed6d6c816225c6e2ffe86bd1f4f000210335d23111f3b4",
+  "records": [
+    {
+      "source_case_id": "pylint-dev__astroid-1092",
+      "run_id": "reproduce-20261229T154934055304Z",
+      "manifest_sha256": "403d1616861c0ad1f72490093860803ac632bb39d88bd2bb645ac164549355ac",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "astroid/protocols.py",
+            "function": "_infer_context_manager"
+          },
+          {
+            "file": "astroid/scoped_nodes.py",
+            "function": "FunctionDef.infer_call_result"
+          },
+          {
+            "file": "astroid/bases.py",
+            "function": "Generator.__init__"
+          }
+        ],
+        "mechanism": "The inherited generator contextmanager is inferred without preserving the caller binding for self. FunctionDef.infer_call_result constructs Generator(self) without the current inference context; Generator retains only its parent. _infer_context_manager then infers the yield expression under the later context, so B().get() yields a value inferred as base class A. The original repair copies the initial generator context, carries it into Generator, and uses it when inferring yielded types, preserving the subclass B binding.",
+        "evidence_reason": "Original issue, all three production-file repair deltas, test patch and saved original source read. Base test_issue_1090_infer_yield_type_base_class fails at tests/unittest_inference.py:6175: actual .A versus expected .B; fixed same assertion passes. Saved base1failed324passed2skipped7xfailed, fixed325passed2skipped7xfailed. Complete original1F2P/313P2P required, unrelated whole-file skips/xfails not converted into passing controls. Causal base locations: protocols.py:470/506, scoped_nodes.py:1711/1722, bases.py:538/546; assertion is detection rather than production cause.",
+        "limitations": "Local immutable upstream regression reconstruction under explicitly declared Python3.9 environment, not historical CI. The original repair spans context capture, transport and consumption; proposed locations describe this causal chain, not three independent cases. The test alone does not isolate each changed helper. Original source/test provenance, inventories, logs and references independently checked by saved-evidence checker before audit. No generator/model output or actor attribution. Gold/human/training pending.",
+        "label_source": "manual_original_generator_context_binding_and_saved_subclass_inference_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "image_id": "sha256:b78cce7226aa1469f092dc6fe8fb7e178d76ae554720f1f6e6b7c5a953320bac",
+      "roles": [
+        {
+          "role": "base",
+          "f2p_references": 1,
+          "p2p_references": 313,
+          "testcases": 334,
+          "failures": 1,
+          "errors": 0,
+          "whole_command_skips": 9,
+          "raw_log_hashes": [
+            {
+              "path": "runs/reproduce-20261229T154934055304Z/historical-base.stdout.txt",
+              "sha256": "d2798dae4496a5c9ae19dc1e2babf1e65c78710de4af52148a07838b74b851c2"
+            },
+            {
+              "path": "runs/reproduce-20261229T154934055304Z/historical-base.stderr.txt",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "runs/reproduce-20261229T154934055304Z/historical-base.junit.xml",
+              "sha256": "2c640ba1712069e0f9033e21a0b1a58d1e02f8c07215e40a99cd5cfd0b1e86cf"
+            }
+          ]
+        },
+        {
+          "role": "head",
+          "f2p_references": 1,
+          "p2p_references": 313,
+          "testcases": 334,
+          "failures": 0,
+          "errors": 0,
+          "whole_command_skips": 9,
+          "raw_log_hashes": [
+            {
+              "path": "runs/reproduce-20261229T154934055304Z/historical-fixed.stdout.txt",
+              "sha256": "d0fe0a807971c540eec30fb834674d059e8be30ebbdfe96133bafb5a49903a0e"
+            },
+            {
+              "path": "runs/reproduce-20261229T154934055304Z/historical-fixed.stderr.txt",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "runs/reproduce-20261229T154934055304Z/historical-fixed.junit.xml",
+              "sha256": "5ba2a3eb42d47e1b2bd9d9538e480adf0e10a3cee4e7ff8295e09f8532b2b191"
+            }
+          ]
+        }
+      ],
+      "pinned_license": {
+        "path": "LICENSE",
+        "sha256": "fea16bda9e734dea0d9c8d9f5b909878ef4171626354329609fffcf3db42cb24",
+        "declared_license": "LGPL-2.1-or-later",
+        "qualification": "Pinned full license retained; family marker check, not legal review"
+      },
+      "repair_sha256": "ca23e25bee7c638151859d9f8a822afe0a1617e986e2fdf01e18d19a041aaf22",
+      "test_patch_sha256": "1fcf66a3bca4f7927557a6df79a7e5f7fa1a372527036447df2f696604ac9461",
+      "qualification": "Full original source/test inventories and supplied references verified from saved evidence. Unreferenced whole-command skips reported separately. No target AST/import/execution, source retry or model calls. Qualified causal roots still require isolated export validation."
+    }
+  ],
+  "source_executions": 0,
+  "model_calls": 0
+}

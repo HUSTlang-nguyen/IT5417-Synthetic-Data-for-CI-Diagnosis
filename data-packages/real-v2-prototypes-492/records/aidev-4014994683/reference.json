@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-4014994683",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "requirements.txt",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The required minimum streamlit-cookies-controller version is 0.4.0, while the pinned PyPI history has no release above 0.0.4. Pip cannot choose a distribution for the original requirement. The repair lowers the floor to 0.0.4, so the same resolver selects the pinned wheel.",
+  "retrieved_locations": [
+    {
+      "file": "app/application/ports/knowledge_agent_port.py",
+      "function": "KnowledgeAgentPort.run"
+    },
+    {
+      "file": "app/infrastructure/adapters/knowledge_agent_adapter.py",
+      "function": "KnowledgeAgentAdapter.run"
+    },
+    {
+      "file": "scripts/backfill_summary_embeddings.py",
+      "function": "backfill_tsv_chunks"
+    },
+    {
+      "file": "app/domain/scoring.py",
+      "function": "compute_interest_centroid"
+    },
+    {
+      "file": "dashboard/tabs/discover_tab.py",
+      "function": "render"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

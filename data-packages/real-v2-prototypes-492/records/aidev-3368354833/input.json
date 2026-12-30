@@ -1,0 +1,54 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/fame2pygen/generators.py\", line 180\nE           f\\\"({'-' if op=='-' else ''}pl.col('{sanitize_func_name('p'+var).upper()}'), pl.col('{sanitize_func_name(var).upper()}'))\\\"\nE             ^\nE       SyntaxError: unexpected character after line continuation character\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "fame2pygen/generators.py",
+      "function": "generate_pipeline_script",
+      "start_line": 130,
+      "end_line": 180,
+      "score": 1100.626224,
+      "text": "fame2pygen/generators.py::generate_pipeline_script lines 130-180\ndef generate_pipeline_script(ctx: GenerationContext,\n[... source lines omitted ...]\n            formula = formulas_by_target[t]\n            fn_name = sanitize_func_name(t).upper()\n            if formula.type == \"simple\":\n                deps = sorted(set(formula.refs))\n                arg_exprs = [f'pl.col(\"{sanitize_func_name(r).upper()}\")' for r in deps]\n                cols_to_add.append(f\"    {fn_name}({', '.join(arg_exprs)}).alias('{fn_name}')\")\n            elif formula.type == \"mchain\":\n                pair_str = \", \".join([\n                    f\\\"({'-' if op=='-' else ''}pl.col('{sanitize_func_name('p'+var).upper()}'), pl.col('{sanitize_func_name(var).upper()}'))\\\"\n",
+      "truncated": true,
+      "scope_header_lines": [
+        130
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "fame2pygen/utils.py",
+      "function": "sanitize_func_name",
+      "start_line": 3,
+      "end_line": 5,
+      "score": 31.06066,
+      "text": "fame2pygen/utils.py::sanitize_func_name lines 3-5\ndef sanitize_func_name(name: str) -> str:\n    name = name.replace('$', '_')\n    return re.sub(r'[^a-zA-Z0-9_]', '', name).lower()",
+      "truncated": false
+    },
+    {
+      "file": "fame2pygen/parser.py",
+      "function": "parse_script",
+      "start_line": 124,
+      "end_line": 130,
+      "score": 1.154701,
+      "text": "fame2pygen/parser.py::parse_script lines 124-130\ndef parse_script(lines: List[str]) -> List[ParsedCommand]:\n    results = []\n    for line in lines:\n        pc = parse_fame_formula(line)\n        if pc:\n            results.append(pc)\n    return results",
+      "truncated": false
+    },
+    {
+      "file": "fame2pygen/cli.py",
+      "function": "read_inp",
+      "start_line": 24,
+      "end_line": 27,
+      "score": 1.032796,
+      "text": "fame2pygen/cli.py::read_inp lines 24-27\ndef read_inp(path: Path) -> list[str]:\n    text = path.read_text(encoding=\"utf-8\")\n    lines = [l.rstrip(\"\\n\") for l in text.splitlines()]\n    return lines",
+      "truncated": false
+    },
+    {
+      "file": "fame2pygen/parser.py",
+      "function": "parse_mchain_command",
+      "start_line": 77,
+      "end_line": 86,
+      "score": 0.7698,
+      "text": "fame2pygen/parser.py::parse_mchain_command lines 77-86\ndef parse_mchain_command(line: str) -> Optional[ParsedCommand]:\n    var_pattern = r\"[a-zA-Z0-9_$]+\"\n    mchain_pattern = fr\"^\\s*({var_pattern})\\s*=\\s*\\$mchain\\s*\\(\\s*\\\"(.*?)\\\",\\s*\\\"(\\d{{4}})\\\"\\s*\\)\\s*$\"\n    if mchain_match := re.match(mchain_pattern, line, re.IGNORECASE):\n        target, inner_expr, year = mchain_match.groups()\n        terms = parse_mchain_expression(inner_expr)\n        quantity_vars = [term[1] for term in terms]\n        refs = [var for qv in quantity_vars for var in (qv, 'p' + qv)]\n        return ParsedCommand(type=\"mchain\", raw=line, target=target, refs=refs, terms=terms, year=year)\n    return None",
+      "truncated": false
+    }
+  ]
+}

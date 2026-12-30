@@ -1,0 +1,35 @@
+{
+  "sample_id": "psf__requests-4106",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "requests/packages.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The module imports each installed dependency and creates fully qualified aliases in sys.modules. It omits binding the imported modules to attributes of requests.packages. The repair stores each module in the containing module namespace.",
+  "retrieved_locations": [
+    {
+      "file": "requests/packages.py",
+      "function": "<module>"
+    },
+    {
+      "file": "requests/exceptions.py",
+      "function": "<module>"
+    },
+    {
+      "file": "requests/hooks.py",
+      "function": "<module>"
+    },
+    {
+      "file": "requests/help.py",
+      "function": "info"
+    },
+    {
+      "file": "requests/models.py",
+      "function": "Response.__getstate__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

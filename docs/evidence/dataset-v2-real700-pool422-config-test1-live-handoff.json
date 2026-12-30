@@ -1,0 +1,168 @@
+{
+  "recorded_at": "2026-12-22T05:15:20.8306260+07:00",
+  "goal": "real700",
+  "goal_complete": false,
+  "prior_turn_classification": "progress",
+  "publication": "docs/evidence/dataset-v2-real700-pytest-two-publication-handoff.json",
+  "pool": {
+    "prototypes": 422,
+    "by_role": {
+      "train": 313,
+      "validation": 64,
+      "test": 45
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 37,
+        "dependency/configuration": 5,
+        "API/type": 65,
+        "logic/value": 206
+      },
+      "validation": {
+        "dependency/configuration": 8,
+        "syntax": 12,
+        "API/type": 4,
+        "logic/value": 40
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 4,
+        "logic/value": 26,
+        "API/type": 10
+      }
+    },
+    "repos_per_role": {
+      "train": 52,
+      "validation": 21,
+      "test": 13
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          26
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 313,
+      "validation": 64,
+      "test": 45
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 177,
+      "validation": 41,
+      "test": 60
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 25,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 2,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 6,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "execution_checkpoint": {
+    "study_terminal_profiles": 656,
+    "study_strict_profiles": 352,
+    "study_profiles_by_status": {
+      "finished": 655,
+      "unknown": 1
+    },
+    "charged_seconds": 103017.547407,
+    "execution_limit_seconds": 259200,
+    "unsettled_reservations": [],
+    "volumes": {
+      "C:\\": {
+        "free_bytes": 96501501952,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      },
+      "D:\\": {
+        "free_bytes": 42057793536,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      }
+    },
+    "blockers": []
+  },
+  "screened": {
+    "swebench": 2562,
+    "aidev": 933,
+    "total": 4814,
+    "limit": 10000,
+    "swebench_live": 1319
+  },
+  "metadata40": {
+    "status": "finished",
+    "candidates": 15,
+    "attempted": 40,
+    "sha256": "43fa5e2321d20fe3bff1a02f557984b5ac4c747885b7fd312bc9bc9c1469838f",
+    "followup": "docs/evidence/dataset-v2-real700-config-import40-screen-followup.json",
+    "qualification": "14deferred under current harness, one original source prepared; not15samples or faults.",
+    "result": "data-manifests/dataset-v2-real700-config-import-next40-r1-results.json",
+    "operation": "screen-real700-config-import-next40-r1"
+  },
+  "controller": {
+    "attempt": "23c47f96e83f4a7694c6913a598279a4",
+    "stage": "batch_launched",
+    "status": "running",
+    "campaign": "data-manifests/dataset-v2-real700-config-license-test1-campaign.json",
+    "pid": 22076
+  },
+  "worker": {
+    "attempt": "31570f44b2a04b319b7ccd82ca958e84",
+    "job_id": "a40c5908ea0b4c078f7889734019e685",
+    "progress": {
+      "status": "running",
+      "stage": "historical-base",
+      "case_id": "aidev-3898250971-ds2-real700-config-license-test1",
+      "run_id": "reproduce-20261221T221433298127Z",
+      "error": null
+    },
+    "pid": 25056
+  },
+  "observed_processes": [
+    {
+      "ProcessId": 22076,
+      "CommandLine": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_campaign worker --attempt 23c47f96e83f4a7694c6913a598279a4"
+    },
+    {
+      "ProcessId": 25056,
+      "CommandLine": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_worker worker --attempt 31570f44b2a04b319b7ccd82ca958e84"
+    }
+  ],
+  "runtime_proof": "docs/evidence/dataset-v2-real700-config-license-test1-runtime-proof.json",
+  "next": "Follow exact license-test1 source worker and summary; review saved local metadata error before any export. Do not replay terminal/unknown sources. Then prioritize reusable original missing-dependency/import and upstream unit-test handlers for train dep25/validation API6, with proper pinned evidence/software checks; avoid blindly applying metadata/compile harnesses to valid URLs, comments or runtime fixes.",
+  "invariants": "One Docker, Dsource/temp, C/D20GiB, original72h/100GiBgrowth/10000IDs/2000profiles. All source/tests/raw and frozen V5 immutable. No models, automatic cleanup, Git commit/push or gold/train approval."
+}

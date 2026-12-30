@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "Migration.suggest_name",
+      "file": "django/db/migrations/migration.py"
+    }
+  ],
+  "mechanism": "Migration.suggest_name uses unnormalized operation name fragments. Punctuation in the original constraint name is carried into the suggested migration name; the original repair substitutes each nonword run with an underscore.",
+  "evidence_reason": "Original immutable regression expects person_person_name_unique_ but the base retains punctuation. Saved base1failed/165passed versus fixed166passed, complete original F2P/P2P transitions and whole fixed command pass. This is wrong generated naming, not an observed Python parser SyntaxError.",
+  "limitations": "Local original regression under the declared isolated SQLite recipe, not historical CI or actor attribution. Original repair/tests and this analysis remain reference artifacts outside diagnosis input. No gold, human label or training approval inferred. Final semantic dedup and retrieval visibility remain separate gates.",
+  "label_source": "agent_original_repair_test_and_saved_local_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T225902996526Z",
+  "evidence_hashes": {
+    "manifest.json": "14b209bc32d084c35dadbaeaf9956c0fba5d7bd600d052b63c0bac9518029777",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "0d8a73f4ed80db12c52c0aa970b40eb5c2cb989ba98b515dfc60f7e9757aca07",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "d442fae7474da6c7e8ab911bb4c67c0cdbc1ffaf3289b592316950b8f3ca175c",
+    "historical-fixed.stdout.txt": "0a228f7a2f2008c68c166c889bcc829a49a506e7111958af2039654446558e47",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "1e65b0f33a16167e3cb950ba676f00633cca3271cbd7cfc26b06ac723e684007"
+  }
+}

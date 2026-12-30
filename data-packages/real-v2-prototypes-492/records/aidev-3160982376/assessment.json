@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "client/update_dns.py",
+      "function": "main"
+    }
+  ],
+  "mechanism": "Inside main the while True at44 has no indented body: verify and requests.post remain at the while indentation. Python reports expected an indented block at45. The original patch indents those two statements, and the same owned compilation harness then passes.",
+  "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+  "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No DNS update, network/TLS request or loop behavior was executed. Do not infer transport security or update correctness. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+  "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "unparseable_definitions": [
+    {
+      "file": "client/update_dns.py",
+      "function": "main"
+    }
+  ],
+  "run_id": "reproduce-20261227T051021570452Z",
+  "evidence_hashes": {
+    "manifest.json": "d6c963bd6502fc8361bcf38b7e2f31762a6bf0eef57a3326c94a4f009b78c0b5",
+    "license-evidence.json": "f2c97739b4a48de1d3995f004e4cf2347a482abc346c6be2e402b2af7fa84eaf",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "d9aea78397e5ba29eff8ed78f3b41b5b50357cad2b0f14aa4cc307b51efef68f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "3332edb0f793335a16aed9502e78a0f04b1c9e86c3702fa29a446ed19063a982",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0ceec6b9d0e13188e4e0b7c53acdd39111acdb85796b1900ff2bb65f91c05948"
+  }
+}

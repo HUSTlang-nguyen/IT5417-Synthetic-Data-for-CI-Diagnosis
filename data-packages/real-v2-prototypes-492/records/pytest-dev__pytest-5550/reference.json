@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-5550",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "LogXML.pytest_sessionfinish"
+    }
+  ],
+  "explanation": "The session-finish serializer writes Junit.testsuite directly as the XML document root, omitting the enclosing testsuites container. The original repair builds the suite node and serializes Junit.testsuites([suite_node]); existing cases and suite statistics remain children of the suite. The original DOM regression distinguishes the singular base root from the required aggregate container.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitem"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "testdir"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.makeconftest"
+    },
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureRequest.session"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitems"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

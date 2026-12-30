@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "The original pyproject declares project.optional-dependencies twice. The second explicit table header before docs is invalid TOML even though the dependency-group lists themselves are valid. The repair removes only that redundant header, keeping docs inside the existing optional-dependencies table.",
+  "evidence_reason": "Saved base TOMLDecodeError says Cannot declare ('project','optional-dependencies') twice at line60,column31, detected in stdlib _parser.py:298. Fixed original source passes the identical Setuptools75.6.0 local metadata check,1failure→1pass. Original repair/test hashes match; root Apache2 LICENSE SHA c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4 retained.",
+  "limitations": "This proves original malformed packaging configuration under the pinned local validator, not installation/build/test success of PolyGraph, Sphinx documentation or upstream CI. No application or external service/model executed. The root TOML module is causal; the stdlib parser and owned test are detection sites. dependency/configuration is proposed because Python grammar itself is unaffected. Original repair/review reference-only, parser traceback legitimate; raw V5 visibility pending. Human/gold/training pending.",
+  "label_source": "agent_original_duplicate_TOML_table_patch_and_saved_metadata_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T120532518886Z",
+  "evidence_hashes": {
+    "manifest.json": "342991c843d24fe287779b59304ed66e73ac0291798e3472188d5ec0bc14577c",
+    "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+    "configuration-harness.json": "ac223bf282cc80589476539460481035c43959fdf94a994f212fef596a2cfde8",
+    "historical-base.stdout.txt": "11e30db9277b791237e3392446eeae79890869b06bf0ae184c011f1cd99e523e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "c1dc72362a4d59ffdef70774052268d5430c40d29324b32c14ade6c8169bbb65",
+    "historical-fixed.stdout.txt": "9ce945a7980c54708215decbee179549afa64c2849fcad9fca8e626ac350f634",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "2c5ea4b82b6f50a8d774d1423cee7f7581f4e5f659d1ff75c0cc8c70e340e8b0"
+  }
+}

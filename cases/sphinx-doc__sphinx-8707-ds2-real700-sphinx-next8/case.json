@@ -1,0 +1,88 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    ".",
+    "src"
+  ],
+  "dependencies": [
+    "docutils==0.16",
+    "Jinja2==3.0.3",
+    "Pygments==2.15.1",
+    "babel==2.12.1",
+    "alabaster==0.7.13",
+    "snowballstemmer==2.2.0",
+    "imagesize==1.4.1",
+    "packaging==23.2",
+    "requests==2.31.0",
+    "sphinxcontrib-applehelp==1.0.4",
+    "sphinxcontrib-devhelp==1.0.2",
+    "sphinxcontrib-jsmath==1.0.1",
+    "sphinxcontrib-htmlhelp==2.0.1",
+    "sphinxcontrib-serializinghtml==1.1.5",
+    "sphinxcontrib-qthelp==1.0.3",
+    "importlib-metadata==6.8.0",
+    "html5lib==1.1",
+    "filelock==3.12.4"
+  ],
+  "pytest_plugins": [
+    "sphinx.testing.fixtures"
+  ],
+  "install_project": false,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "system_tools": [
+    "git"
+  ],
+  "case_id": "sphinx-doc__sphinx-8707-ds2-real700-sphinx-next8",
+  "source_case_id": "sphinx-doc__sphinx-8707",
+  "record_id": "sphinx-doc__sphinx-8707",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/sphinx-doc/sphinx",
+  "base": "d5d072bc3a561b0d462aa27b9f85662da1a5bd93",
+  "head": "base+repair:06acf45acd451817a7f323f12d0e500916fc1c37c6316f19103da4c5876a5eba",
+  "allowed_file": "sphinx/ext/viewcode.py",
+  "license": "BSD-2-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "3.5",
+  "fail_to_pass": [
+    "tests/test_ext_viewcode.py::test_viewcode_epub_default"
+  ],
+  "pass_to_pass": [
+    "tests/test_ext_viewcode.py::test_viewcode_epub_enabled",
+    "tests/test_ext_viewcode.py::test_linkcode",
+    "tests/test_ext_viewcode.py::test_local_source_files"
+  ],
+  "test_targets": [
+    "tests/test_ext_viewcode.py"
+  ],
+  "frozen_test_files": [
+    "tests/test_ext_viewcode.py"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "Same repository and source-version passing environment; fresh source, image and evidence gates required. No template result transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/sphinx-doc__sphinx-8707-ds2-real700-sphinx-next8/repair.patch",
+  "repair_patch_sha256": "06acf45acd451817a7f323f12d0e500916fc1c37c6316f19103da4c5876a5eba",
+  "test_patch": ".cache/dataset-v2-source/cases/sphinx-doc__sphinx-8707-ds2-real700-sphinx-next8/test.patch",
+  "test_patch_sha256": "c0440d1a03814d64e9d4731711486077535a84da513cf5ad34ce22c7baf8e575",
+  "source_record_sha256": "728bcc25a45491b94cc5feb0123348eb54d1a3acfcc7a16b77eb3a1878897825",
+  "recipe_template": {
+    "case_id": "sphinx-doc__sphinx-8731-ds2-real700-ready6",
+    "case_sha256": "f4f638944fc906cdc8b4f37ffb9bf40164a55c6d2895899e5cc767fd4312b960",
+    "run_id": "reproduce-20261221T003818790674Z",
+    "manifest_sha256": "cc9a2821867b8d63d47f60526178703325702277617f79b7c02ec3b09b61051c"
+  }
+}

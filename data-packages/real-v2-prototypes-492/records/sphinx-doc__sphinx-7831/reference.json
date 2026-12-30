@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-7831",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "signature"
+    }
+  ],
+  "explanation": "Autodoc renders the implementation wrapper signature (*args, **kwds) for a contextmanager instead of the original parameter names. The old helper passes follow_wrapped=False. The repair recognizes the contextlib wrapper and unwraps it.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.init"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "accesskey"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render_string"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "idgen.current"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

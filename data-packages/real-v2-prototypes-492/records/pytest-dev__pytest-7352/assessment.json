@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "ensure_deletable"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "After stat identifies an old cleanup lock, unlink can raise OSError, which escapes the boolean predicate and interrupts cleanup. The repair suppresses OSError and returns False, while preserving successful removal/True. This is missing exception handling around a valid filesystem call, not a missing dependency or syntax fault.",
+  "evidence_reason": "Original test_suppress_error_removing_lock mocks Path.unlink to raise OSError, expects False, and then verifies normal cleanup. Saved base stack reaches src/_pytest/pathlib.py:293 from testing/test_pathlib.py:129. Base1failure/41passes; fixed42passes; complete1F2P/41P2P references.",
+  "limitations": "Saved local Python3.9 regression, not original historical CI. Same source/test/reference bytes on both roles; common5.4 recipe with explicit SCM build metadata5.4.0. Original repair/assessment excluded from diagnosis input; stack traces are valid evidence and comments assessed against actual input, not rejected by keyword. Path-reporting cases require semantic-family review; no independent-family claim. Retrieval visibility pending export, human/gold/training pending.",
+  "label_source": "agent_original_patch_code_and_saved_local_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T040009976160Z",
+  "evidence_hashes": {
+    "manifest.json": "ae9cb6b94dd0a0c11fb3391b744a4e96dedf1d5a44ad4f0b3aa0c8f03468c7d3",
+    "license-evidence.json": "a7c8402b355e8467dae2d0417e20c2aae3e5049ee653fe7dc375c8709b987173",
+    "historical-base.stdout.txt": "d263b51195d947105800befd9c57aa5fb777175deb4198b0e2a6e814c7082d1b",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "0b55ce306174d67f9c38240a0b9a2f68dae86dc14c7ddc8392efc6b79e5544ee",
+    "historical-fixed.stdout.txt": "5ad1a4d597dd3ff513401d85892c1570dedca073bf5d8d76a4bef156e266d3b6",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "55f356b4905ee926ed9f31fb35f81145b285cd8b6c1c0b3d14d250106c96552c"
+  }
+}

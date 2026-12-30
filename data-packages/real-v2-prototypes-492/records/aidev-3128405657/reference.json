@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3128405657",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "backend/app/scripts/manage_colis.py",
+      "function": "main"
+    }
+  ],
+  "explanation": "The delete branch in main has a9space suite at lines245,248,249, with nested usage/return lines at13spaces. The next unchanged ColisService assignment at250 dedents to8spaces, which is not an established indentation level in that suite. Python rejects the module at250. The original repair aligns the delete-suite statements at8spaces and the nested guard at12; the whole file then compiles. The other normalized print indentations in the update branch are not independently proven causes.",
+  "retrieved_locations": [
+    {
+      "file": "backend/app/scripts/manage_colis.py",
+      "function": "main"
+    },
+    {
+      "file": "backend/app/services/colis_service.py",
+      "function": "ColisService.generate_codebar_image"
+    },
+    {
+      "file": "backend/app/services/colis_service.py",
+      "function": "ColisService.generate_id"
+    },
+    {
+      "file": "backend/app/services/colis_service.py",
+      "function": "ColisService.generate_code_barre"
+    },
+    {
+      "file": "backend/app/services/colis_service.py",
+      "function": "ColisService.delete_colis"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

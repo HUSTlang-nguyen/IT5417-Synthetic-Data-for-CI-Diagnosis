@@ -1,0 +1,40 @@
+{
+  "run_id": "reproduce-20261123T120616750003Z",
+  "evidence_hashes": {
+    "manifest.json": "f5ceb725b8ea1d44c0ea3bc57beb96774419223e125ad326cc97e877cb8a0aac",
+    "license-evidence.json": "0e50870e8136c0537ef7ef31d3598470654646e053563bfdf5951f8b74322fc0",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "51b3dd11023ab2001bf424df8306d5fda6901a00d129964eff91ba863e8d6f27",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "dec50bbf0fdf4145ead5392898834403710ac8ddd913cc633f7d69dd63934a79",
+    "historical-fixed.stdout.txt": "9a395ae88ad7d4eae01fcebc3bc557778ba18840a825e4edfe29c2bce8659542",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "df0e94686fab28276d02c8fcb6feea0b69944409ceb6c1fa954c63b1c34f2889"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "analyse_gui.py",
+      "function": "AstroImageAnalyzerGUI.finalize_analysis"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "analyse_gui.py",
+      "function": "AstroImageAnalyzerGUI.finalize_analysis"
+    }
+  ],
+  "mechanism": "The processed_count branch first indents statements by seventeen spaces, then returns to sixteen spaces at the next if. Sixteen is not an outer indentation level of that block, so Python rejects the module. The repair consistently uses sixteen spaces in that body.",
+  "evidence_reason": "Saved local compilation reports IndentationError at analyse_gui.py:3185 on base; fixed compilation passes. The earlier inconsistent block begins at3180. The qualified function header is unchanged at3117 in the same source prefix; this is an existing unparseable function, not a missing method.",
+  "limitations": "Only local Python3.11 grammar compilation was tested, not GUI import, behavior or the pytest claim in the PR body. AIDev identifies the repair PR author, not the original fault author. Function retrieval may be incomplete; retain its measured coverage without injecting reference into input.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

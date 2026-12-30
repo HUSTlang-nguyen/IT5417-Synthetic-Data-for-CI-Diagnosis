@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261130T185744995062Z",
+  "evidence_hashes": {
+    "manifest.json": "2c363c7401d283c641488a1cebe82114e18d3144a4694614c1424f7c7b28eab5",
+    "license-evidence.json": "0817091f443226bfae2be5eedadc6385a08b0e926b8c160f0ae10c579e91277d",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "92f46ad556be8363383f288bc2b30497681718e283b03e3db5ddc5110a4fa1fb",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "bdf68b3abc7e9e4565b4b8e45f49dd7b5e69320542391dd8d851431df3a6d0a2",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "b6a5697ae97cf798334b00fe984bddb822ec7a93941e15fa32fc847bab095ffb"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "scripts/auto_fixer_logic.py",
+      "function": "AutoFixer.commit_changes"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "scripts/auto_fixer_logic.py",
+      "function": "AutoFixer.commit_changes"
+    }
+  ],
+  "mechanism": "Python 3.11 rejects the backslash in the f-string replacement field that tries to extract the first line. The repair computes the first line in a separate statement before formatting.",
+  "evidence_reason": "The original file fails the pinned Docker compilation test at line 394. The fixed file passes the same test.",
+  "limitations": "This local check verifies parsing. It does not verify the logging or commit workflow.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

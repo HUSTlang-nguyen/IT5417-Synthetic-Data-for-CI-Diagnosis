@@ -1,0 +1,32 @@
+{
+  "run_id": "reproduce-20261129T054426577268Z",
+  "evidence_hashes": {
+    "manifest.json": "37cbe0336b8cf56dff243d7d7687ac1f6a9eb5828172d22df342141453061532",
+    "license-evidence.json": "86df800eb740d9ea0ab7eb622ea1093d35752f701354fd604bbe89e18e092872",
+    "historical-base.stdout.txt": "855f2957b21845e46f18a5898c5fec6377029e7a12852a9a870f1e0af32a2c03",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "2c2e4faeeb70440710716aadcf6a071078964a58ad45014369de3b052077dd61",
+    "historical-fixed.stdout.txt": "2f85eba5f8e6cb3e9d402fd4db3cb014fd2284cf1b892f133781f8c73930522b",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "8b841fc4fa231427088b6c146c91097227537a9e866cdeff882d5a517626f52e"
+  },
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending",
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "signature"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Autodoc renders the implementation wrapper signature (*args, **kwds) for a contextmanager instead of the original parameter names. The old helper passes follow_wrapped=False. The repair recognizes the contextlib wrapper and unwraps it.",
+  "evidence_reason": "Observed saved JUnit failure and passing repaired run; matched immutable references.",
+  "limitations": "Local Sphinx test evidence only. V5 audit and semantic duplicate review pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown"
+}

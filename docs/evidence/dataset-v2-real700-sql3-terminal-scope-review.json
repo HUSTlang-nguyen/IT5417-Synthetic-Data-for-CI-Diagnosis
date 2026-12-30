@@ -1,0 +1,280 @@
+{
+  "recorded_at": "2026-12-25T20:46:56.3409524+07:00",
+  "source_profiles": 3,
+  "strict_profiles": 1,
+  "v5_exports": 0,
+  "source_execution_seconds": 437,
+  "summary": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/a42f7e0781794f6aa966c377069716be-summary.json",
+    "sha256": "c3247376072ff99968d63b90ea7dfca2806c49d2df0318bde3db22bf3c79404f"
+  },
+  "records": [
+    {
+      "source_case_id": "sqlfluff__sqlfluff-4151",
+      "run_id": "reproduce-20261225T133600116545Z",
+      "role": "train",
+      "manifest_sha256": "21d98c9965bdb8c4eb2c40e806e37e9829d10cfad44cfc9c4ffbe815bbbe7725",
+      "strict": false,
+      "head_passed": false,
+      "f2p": 1,
+      "p2p": 121,
+      "reference_mismatches": [
+        {
+          "role": "base",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__command_lint_parse[command25]",
+          "expected": "pass",
+          "observed": "fail"
+        },
+        {
+          "role": "head",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__command_lint_parse[command25]",
+          "expected": "pass",
+          "observed": "fail"
+        }
+      ],
+      "verified_test_role_hashes": [
+        {
+          "role": "base",
+          "file": "test/cli/commands_test.py",
+          "sha256": "818c88cc41d2253741c3944025078f93672fcc7aa8f4fe1ae65fdd599d19df01"
+        },
+        {
+          "role": "head",
+          "file": "test/cli/commands_test.py",
+          "sha256": "818c88cc41d2253741c3944025078f93672fcc7aa8f4fe1ae65fdd599d19df01"
+        }
+      ],
+      "logs": [
+        {
+          "path": "runs/reproduce-20261225T133600116545Z/historical-base.stdout.txt",
+          "sha256": "3a831b782c27a8c46095bfbb6c98ecbab99f327df481c91d7d77345c73d974e5"
+        },
+        {
+          "path": "runs/reproduce-20261225T133600116545Z/historical-base.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/reproduce-20261225T133600116545Z/historical-base.junit.xml",
+          "sha256": "a2855457e07ad38aac5af22876269c7eddd895e5dea565748d54d2619934498d"
+        },
+        {
+          "path": "runs/reproduce-20261225T133600116545Z/historical-fixed.stdout.txt",
+          "sha256": "e2ee6eafdbfe5f41e66ef137e4f4a0699dc0d3dfe107f930bbb8a2d3d7c5d341"
+        },
+        {
+          "path": "runs/reproduce-20261225T133600116545Z/historical-fixed.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/reproduce-20261225T133600116545Z/historical-fixed.junit.xml",
+          "sha256": "bf5e1e64fffe0394427742386bd3ecaafb19bf8283e5de854293eb9289d714b9"
+        }
+      ],
+      "review": {
+        "disposition": "hold_environment_before_export",
+        "observation": "Original deprecated underscore flag F2P fails on base and passes fixed. Both roles fail the same original command25 P2P with OSError30 writing test.csv in read-only source CWD; base2failed125passed/fixed1failed126passed.",
+        "cause_scope": "CLI backward-compatible option recognition is supported, but wholefixed/reference gate is not passed. No fault label exported.",
+        "next": "One evidenced environment correction may provide writable scratch CWD plus read-only original test/fixture access. Keep all1F2P/121P2P and original source/tests. No skip/remap/drop of CSV control. Prove isolation and same fixture resolution before consuming correction."
+      },
+      "proposed_cause_type": null,
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending",
+      "v5_exports": 0
+    },
+    {
+      "source_case_id": "sqlfluff__sqlfluff-2998",
+      "run_id": "reproduce-20261225T133838969732Z",
+      "role": "train",
+      "manifest_sha256": "0550e363835b5fb27c58c9400a9f47691788e535a49c3eeb952c29d0477601b1",
+      "strict": true,
+      "head_passed": true,
+      "f2p": 1,
+      "p2p": 35,
+      "reference_mismatches": [],
+      "verified_test_role_hashes": [
+        {
+          "role": "base",
+          "file": "test/rules/std_test.py",
+          "sha256": "41ca20a9e70e446240f9a43ce7ab538719794f45ca96164d476d5c5ddb9f7914"
+        },
+        {
+          "role": "head",
+          "file": "test/rules/std_test.py",
+          "sha256": "41ca20a9e70e446240f9a43ce7ab538719794f45ca96164d476d5c5ddb9f7914"
+        }
+      ],
+      "logs": [
+        {
+          "path": "runs/reproduce-20261225T133838969732Z/historical-base.stdout.txt",
+          "sha256": "d416641d31d1baedc5c3cddcaafe353f35daca6350f6decf974372cbd9f98a87"
+        },
+        {
+          "path": "runs/reproduce-20261225T133838969732Z/historical-base.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/reproduce-20261225T133838969732Z/historical-base.junit.xml",
+          "sha256": "f767b49f94b091d3b9d8ca38f64df2ec5b5539d127c85e9aab4c289c9d50bb86"
+        },
+        {
+          "path": "runs/reproduce-20261225T133838969732Z/historical-fixed.stdout.txt",
+          "sha256": "82a5ec4f0c995e500c1df5938ae5f209efad5c37f9c72b690adc7571b1befea0"
+        },
+        {
+          "path": "runs/reproduce-20261225T133838969732Z/historical-fixed.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/reproduce-20261225T133838969732Z/historical-fixed.junit.xml",
+          "sha256": "8b0206145e1f30e9ae3eff89a4b182b29e62c535f32ba6f390b0f10f19321622"
+        }
+      ],
+      "review": {
+        "disposition": "hold_rule_policy_extension_before_fault_export",
+        "observation": "Strict1F2P/35P2P; base1failed35passed/fixed36passed. Executed oracle is ANSI column_references.sql, expecting additional L027 at1:11 for b.c; available aliases a,d. New BigQuery/STRUCT YAML fixtures were preserved but are not in executed test targets.",
+        "cause_scope": "Rule_L027 formerly checked only whether multi-table references are qualified; old code matches that narrow docstring. Repair adds existence-of-prefix validation, overlapping L026 in this ANSI fixture; L026 intentionally disables itself in BigQuery. The source issue requests broader L027 diagnostics, but this local oracle does not prove an independently pre-existing L027 alias-validity contract or the BigQuery behavior.",
+        "next": "Retain strict result and original patch/code/log hashes as an environment result/policy-extension example; do not export as an unambiguous fault or label Python syntax. Need explicit pre-existing contract evidence or a separately scoped future policy-change dataset decision; do not rerun or rewrite tests to obtain it."
+      },
+      "proposed_cause_type": null,
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending",
+      "v5_exports": 0
+    },
+    {
+      "source_case_id": "sqlfluff__sqlfluff-4834",
+      "run_id": "reproduce-20261225T134045039153Z",
+      "role": "train",
+      "manifest_sha256": "df2a237d9adea193e018f3e7b48d822164e6ca3ee35af0e32fac500d99921336",
+      "strict": false,
+      "head_passed": false,
+      "f2p": 1,
+      "p2p": 133,
+      "reference_mismatches": [
+        {
+          "role": "base",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__command_lint_parse[command26]",
+          "expected": "pass",
+          "observed": "fail"
+        },
+        {
+          "role": "base",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__command_lint_parse_with_retcode[command3-0]",
+          "expected": "pass",
+          "observed": "fail"
+        },
+        {
+          "role": "base",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__command_lint_parse_with_retcode[command4-0]",
+          "expected": "pass",
+          "observed": "fail"
+        },
+        {
+          "role": "base",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__fix_multiple_errors_quiet_force",
+          "expected": "pass",
+          "observed": "fail"
+        },
+        {
+          "role": "base",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__fix_multiple_errors_quiet_no_force",
+          "expected": "pass",
+          "observed": "fail"
+        },
+        {
+          "role": "head",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__command_lint_parse[command26]",
+          "expected": "pass",
+          "observed": "fail"
+        },
+        {
+          "role": "head",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__command_lint_parse_with_retcode[command3-0]",
+          "expected": "pass",
+          "observed": "fail"
+        },
+        {
+          "role": "head",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__command_lint_parse_with_retcode[command4-0]",
+          "expected": "pass",
+          "observed": "fail"
+        },
+        {
+          "role": "head",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__fix_multiple_errors_quiet_force",
+          "expected": "pass",
+          "observed": "fail"
+        },
+        {
+          "role": "head",
+          "set": "PASS_TO_PASS",
+          "source_id": "test/cli/commands_test.py::test__cli__fix_multiple_errors_quiet_no_force",
+          "expected": "pass",
+          "observed": "fail"
+        }
+      ],
+      "verified_test_role_hashes": [
+        {
+          "role": "base",
+          "file": "test/cli/commands_test.py",
+          "sha256": "5f6a3fb9ebffb00bbe5765f9a137e85981b2a55d2a4fb538d150dfa1862ef287"
+        },
+        {
+          "role": "head",
+          "file": "test/cli/commands_test.py",
+          "sha256": "5f6a3fb9ebffb00bbe5765f9a137e85981b2a55d2a4fb538d150dfa1862ef287"
+        }
+      ],
+      "logs": [
+        {
+          "path": "runs/reproduce-20261225T134045039153Z/historical-base.stdout.txt",
+          "sha256": "1fe8fa6445a968560560aeb90f6097ecd6bfdee76fd49f90326f1c62530d483c"
+        },
+        {
+          "path": "runs/reproduce-20261225T134045039153Z/historical-base.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/reproduce-20261225T134045039153Z/historical-base.junit.xml",
+          "sha256": "f719784f4bbb7315737daf9805e905f65d1ffb913e22b18c6e6e92e31be0e6eb"
+        },
+        {
+          "path": "runs/reproduce-20261225T134045039153Z/historical-fixed.stdout.txt",
+          "sha256": "cfada1d801cbb0117e40094551ab259f4ca0a2bdb725a3b3fbf2c9cc44bfc3b8"
+        },
+        {
+          "path": "runs/reproduce-20261225T134045039153Z/historical-fixed.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/reproduce-20261225T134045039153Z/historical-fixed.junit.xml",
+          "sha256": "5e3fc84ce82791982407492cb25f6d592f416a7539f177d65bb31bfcc6584d66"
+        }
+      ],
+      "review": {
+        "disposition": "hold_environment_before_export",
+        "observation": "Empty stdin F2P fails base/passes fixed, but5original P2P fail on both: test.csv plus generated *_fix.sql temporary/sibling outputs beside source fixtures. Base6failed135passed/fixed5failed136passed. All are actual read-only filesystem errors; no references dropped.",
+        "cause_scope": "Empty-input fix is supported only within the observed F2P; full original1F2P/133P2P/wholefixed gate fails.",
+        "next": "Keep unconfirmed/raw costs. A simple read-only fixture symlink and scratch CWD fixes only test.csv, not sibling output writes, so do not spend a correction claiming that handles all5failures. Need a separately proved isolated runtime-fixture solution preserving original source/test/fixture bytes, or keep this case held. No writable raw/source tree or removal of controls."
+      },
+      "proposed_cause_type": null,
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending",
+      "v5_exports": 0
+    }
+  ],
+  "qualification": "Technical evidence review only; strict reproduction is not automatic genuine-fault, gold or train approval. Two distinct SQL cases share read-only runtime-output infrastructure failures: no further fresh SQL allocation before diagnosis. No source/model call, fixture change, cleanup or implicit retry in this review."
+}

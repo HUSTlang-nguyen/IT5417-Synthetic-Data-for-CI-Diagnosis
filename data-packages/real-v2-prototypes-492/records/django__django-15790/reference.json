@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15790",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/core/checks/templates.py",
+      "function": "check_for_template_tags_with_the_same_name"
+    }
+  ],
+  "explanation": "The check counts configured and discovered paths in a list. The same path is listed twice when explicitly configured and also discoverable, which triggers the duplicate-name error even though both entries are the same library. Deduplicating paths with a set preserves actual conflicts.",
+  "retrieved_locations": [
+    {
+      "file": "django/core/checks/templates.py",
+      "function": "check_for_template_tags_with_the_same_name"
+    },
+    {
+      "file": "django/utils/archive.py",
+      "function": "Archive.list"
+    },
+    {
+      "file": "django/utils/archive.py",
+      "function": "TarArchive.list"
+    },
+    {
+      "file": "django/utils/connection.py",
+      "function": "BaseConnectionHandler.settings"
+    },
+    {
+      "file": "django/utils/archive.py",
+      "function": "ZipArchive.list"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

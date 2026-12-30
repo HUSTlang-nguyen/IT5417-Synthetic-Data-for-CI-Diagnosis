@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-6.2.5, py-1.11.0, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base, configfile: setup.cfg\ncollecting ... collected 25 items\n\n../source/base/tests/test_cli.py::test_lazy_load_error FAILED            [  4%]\n../source/base/tests/test_cli.py::test_prepare_import[test-path0-test] PASSED [  8%]\n../source/base/tests/test_cli.py::test_prepare_import[test.py-path1-test] PASSED [ 12%]\n../source/base/tests/test_cli.py::test_prepare_import[a/test-path2-test] PASSED [ 16%]\n../source/base/tests/test_cli.py::test_prepare_import[test/__init__.py-path3-test] PASSED [ 20%]\n../source/base/tests/test_cli.py::test_prepare_import[test/__init__-path4-test] PASSED [ 24%]\n../source/base/tests/test_cli.py::test_prepare_import[value5-path5-cliapp.inner1] PASSED [ 28%]\n../source/base/tests/test_cli.py::test_prepare_import[value6-path6-cliapp.inner1.inner2] PASSED [ 32%]\n../source/base/tests/test_cli.py::test_prepare_import[test.a.b-path7-test.a.b] PASSED [ 36%]\n../source/base/tests/test_cli.py::test_prepare_import[value8-path8-cliapp.app] PASSED [ 40%]\n../source/base/tests/test_cli.py::test_prepare_import[value9-path9-cliapp.message.txt] PASSED [ 44%]\n../source/base/tests/test_cli.py::test_with_appcontext PASSED            [ 48%]\n../source/base/tests/test_cli.py::test_appgroup PASSED                   [ 52%]\n../source/base/tests/test_cli.py::TestRoutes::test_sort PASSED           [ 56%]\n../source/base/tests/test_cli.py::test_load_dotenv PASSED                [ 60%]\n../source/base/tests/test_cli.py::test_dotenv_path PASSED                [ 64%]\n../source/base/tests/test_cli.py::test_dotenv_optional PASSED            [ 68%]\n../source/base/tests/test_cli.py::test_disable_dotenv_from_env PASSED    [ 72%]\n../source/base/tests/test_cli.py::test_run_cert_path PASSED              [ 76%]\n../source/base/tests/test_cli.py::test_run_cert_adhoc PASSED             [ 80%]\n../source/base/tests/test_cli.py::test_run_cert_import PASSED            [ 84%]\n../source/base/tests/test_cli.py::test_run_cert_no_ssl PASSED            [ 88%]\n../source/base/tests/test_cli.py::test_cli_blueprints PASSED             [ 92%]\n../source/base/tests/test_cli.py::test_cli_empty PASSED                  [ 96%]\n../source/base/tests/test_cli.py::test_click_7_deprecated PASSED         [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_lazy_load_error _____________________________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x765ad6a82eb0>\n\n    def test_lazy_load_error(monkeypatch):\n        \"\"\"When using lazy loading, the correct exception should be\n        re-raised.\n        \"\"\"\n    \n        class BadExc(Exception):\n            pass\n    \n        def bad_load():\n            raise BadExc\n    \n        lazy = DispatchingApp(bad_load, use_eager_loading=False)\n    \n        with pytest.raises(BadExc):\n>           lazy._flush_bg_loading_exception()\n\n/source/base/tests/test_cli.py:328: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <flask.cli.DispatchingApp object at 0x765ad6a82c40>\n\n    def _flush_bg_loading_exception(self):\n        __traceback_hide__ = True  # noqa: F841\n        exc_info = self._bg_loading_exc_info\n        if exc_info is not None:\n            self._bg_loading_exc_info = None\n>           raise exc_info\nE           TypeError: exceptions must derive from BaseException\n\n/source/base/src/flask/cli.py:342: TypeError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/test_cli.py::test_lazy_load_error - TypeError: ex...\n========================= 1 failed, 24 passed in 0.17s =========================\n",
+  "code": [
+    {
+      "file": "src/flask/cli.py",
+      "function": "DispatchingApp._flush_bg_loading_exception",
+      "start_line": 337,
+      "end_line": 342,
+      "score": 1153.464102,
+      "text": "src/flask/cli.py::DispatchingApp._flush_bg_loading_exception lines 337-342\n    def _flush_bg_loading_exception(self):\n        __traceback_hide__ = True  # noqa: F841\n        exc_info = self._bg_loading_exc_info\n        if exc_info is not None:\n            self._bg_loading_exc_info = None\n            raise exc_info",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 994,
+      "score": 1121.286535,
+      "text": "src/flask/cli.py::<module> lines 1-994\n\n[... source lines omitted ...]\nding:\n            self._load_unlocked()\n        else:\n            self._load_in_background()\n\n    def _load_in_background(self):\n        def _load_app():\n            __traceback_hide__ = True  # noqa: F841\n            with self._lock:\n                try:\n                    self._load_unlocked()\n                except Exception:\n                    self._bg_loading_exc_info = sys.exc_info()\n\n        t = Thread(target=_load_app, args=())\n        t.start()\n\n    def _flush_bg_loading_exception(self):\n        __traceback_hide__ = True  # noqa: F841\n        exc_info = self._bg_loading_exc_info\n        if exc_info is not None:\n            self._bg_loading_exc_info = None\n            raise exc_info\n\n    def _load_unlocked(self):\n        __traceback_hide__ = True  # noqa: F841\n        self._app = rv = self.loader()\n        self._bg_loading_exc_info = None\n        return rv\n\n    def __call__(self, environ, start_response):\n        __traceback_hide__ = True  # noqa: F841\n        if self._app is not None:\n            return self._app(environ, start_response)\n        self._flush_bg_loading_exception()\n        with self._lock:\n            if self._app is not None:\n                rv = self._app\n            else:\n                rv = self._load_unlocked()\n            return rv(environ, start_response)\n\n\nclass ScriptInfo:\n    \"\"\"Helper object",
+      "truncated": true
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "DispatchingApp._load_in_background._load_app",
+      "start_line": 326,
+      "end_line": 332,
+      "score": 152.5,
+      "text": "src/flask/cli.py::DispatchingApp._load_in_background._load_app lines 326-332\n        def _load_app():\n            __traceback_hide__ = True  # noqa: F841\n            with self._lock:\n                try:\n                    self._load_unlocked()\n                except Exception:\n                    self._bg_loading_exc_info = sys.exc_info()",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "DispatchingApp.__call__",
+      "start_line": 350,
+      "end_line": 360,
+      "score": 152.357023,
+      "text": "src/flask/cli.py::DispatchingApp.__call__ lines 350-360\n    def __call__(self, environ, start_response):\n        __traceback_hide__ = True  # noqa: F841\n        if self._app is not None:\n            return self._app(environ, start_response)\n        self._flush_bg_loading_exception()\n        with self._lock:\n            if self._app is not None:\n                rv = self._app\n            else:\n                rv = self._load_unlocked()\n            return rv(environ, start_response)",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "DispatchingApp._load_unlocked",
+      "start_line": 344,
+      "end_line": 348,
+      "score": 152.309401,
+      "text": "src/flask/cli.py::DispatchingApp._load_unlocked lines 344-348\n    def _load_unlocked(self):\n        __traceback_hide__ = True  # noqa: F841\n        self._app = rv = self.loader()\n        self._bg_loading_exc_info = None\n        return rv",
+      "truncated": false
+    }
+  ]
+}

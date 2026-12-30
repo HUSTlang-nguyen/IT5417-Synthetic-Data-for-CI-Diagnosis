@@ -1,0 +1,111 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "dependencies": [
+    "numpy==1.23.5",
+    "scipy==1.9.3",
+    "Cython==0.29.36",
+    "pandas==1.5.3",
+    "matplotlib==3.7.5",
+    "joblib==1.2.0",
+    "threadpoolctl==3.1.0"
+  ],
+  "pytest_plugins": [],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 4096,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "scm_build_version": "1.3.0",
+  "stdlib_distutils": true,
+  "system_tools": [
+    "build-essential"
+  ],
+  "case_id": "scikit-learn__scikit-learn-26242-ds2-real700-sklearn-contract3-next",
+  "source_case_id": "scikit-learn__scikit-learn-26242",
+  "record_id": "scikit-learn__scikit-learn-26242",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/scikit-learn/scikit-learn",
+  "base": "b747bacfa1d706bf3c52680566590bfaf0d74363",
+  "head": "base+repair:ecd1fd35957179f1a620f1a895a360a5f775635d5ca98b9350e5e270be4a21df",
+  "allowed_file": "sklearn/ensemble/_base.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "test",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "1.3",
+  "fail_to_pass": [
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_base_estimator_argument_deprecated_none[AdaBoostClassifier]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_base_estimator_argument_deprecated_none[AdaBoostRegressor]"
+  ],
+  "pass_to_pass": [
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_samme_proba",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_oneclass_adaboost_proba",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_classification_toy[SAMME]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_classification_toy[SAMME.R]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_regression_toy",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_iris",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_diabetes[linear]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_diabetes[square]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_diabetes[exponential]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_staged_predict[SAMME]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_staged_predict[SAMME.R]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_gridsearch",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_pickle",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_importances",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_adaboost_classifier_sample_weight_error",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_estimator",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_sample_weights_infinite",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_sparse_classification",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_sparse_regression",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_sample_weight_adaboost_regressor",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_multidimensional_X",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_adaboostclassifier_without_sample_weight[SAMME]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_adaboostclassifier_without_sample_weight[SAMME.R]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_adaboostregressor_sample_weight",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_adaboost_consistent_predict[SAMME]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_adaboost_consistent_predict[SAMME.R]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_adaboost_negative_weight_error[model0-X0-y0]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_adaboost_negative_weight_error[model1-X1-y1]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_adaboost_numerically_stable_feature_importance_with_small_weights",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_base_estimator_argument_deprecated[AdaBoostClassifier-DecisionTreeClassifier]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_base_estimator_argument_deprecated[AdaBoostRegressor-DecisionTreeRegressor]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_base_estimator_property_deprecated[AdaBoostClassifier]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_base_estimator_property_deprecated[AdaBoostRegressor]",
+    "sklearn/ensemble/tests/test_weight_boosting.py::test_deprecated_base_estimator_parameters_can_be_set"
+  ],
+  "test_targets": [
+    "sklearn/ensemble/tests/test_weight_boosting.py"
+  ],
+  "frozen_test_files": [
+    "sklearn/ensemble/tests/test_weight_boosting.py"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "Same repository and source-version passing environment; fresh source, image and evidence gates required. No template result transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/scikit-learn__scikit-learn-26242-ds2-real700-sklearn-contract3-next/repair.patch",
+  "repair_patch_sha256": "ecd1fd35957179f1a620f1a895a360a5f775635d5ca98b9350e5e270be4a21df",
+  "test_patch": ".cache/dataset-v2-source/cases/scikit-learn__scikit-learn-26242-ds2-real700-sklearn-contract3-next/test.patch",
+  "test_patch_sha256": "07820ca4d32e965a3095a53f67eabfa3d1dd9734494647eac2c6199e4bc9d2ca",
+  "source_record_sha256": "ba7dc69172684cbe88bb4a9d8e3b14ed995d85551bb4c5a28ec928f415a2df5a",
+  "recipe_template": {
+    "case_id": "scikit-learn__scikit-learn-26323-ds2-real700-sklearn13-parser1",
+    "case_sha256": "1f313e49af57bcb1a54b585df77fff515d1e12033eea0ef6284fc04199b2fa08",
+    "run_id": "reproduce-20261222T084441826007Z",
+    "manifest_sha256": "5d77a5b6d59f11fc0c2eac826e7178b2074e52668815802f5deb2decee9c8db5",
+    "environment_basis": "strict_reproduction",
+    "qualification": "Environment metadata only; fresh source/image/reference gates required."
+  }
+}

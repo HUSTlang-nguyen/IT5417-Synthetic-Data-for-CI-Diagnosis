@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-7352",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "ensure_deletable"
+    }
+  ],
+  "explanation": "After stat identifies an old cleanup lock, unlink can raise OSError, which escapes the boolean predicate and interrupts cleanup. The repair suppresses OSError and returns False, while preserving successful removal/True. This is missing exception handling around a valid filesystem call, not a missing dependency or syntax fault.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "ensure_deletable"
+    },
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "pytest_configure"
+    },
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "get_lock_path"
+    },
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "make_numbered_dir_with_cleanup"
+    },
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "on_rm_rf_error"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

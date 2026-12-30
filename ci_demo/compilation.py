@@ -20,8 +20,13 @@ def provenance(case):
     return source_provenance(case, POLICY, 'local_compilation_check', 'compilation')
 
 
-def source_provenance(case, policy, flag, prefix, *, pinned_dependencies=()):
-    """Bind a declared owned local check to one original AIDev file change."""
+def source_provenance(case, policy, flag, prefix, *, pinned_dependencies=(), auxiliary_files=()):
+    """Bind a local check; extra original files require a recipe-owned exact allowlist."""
+    from .multicase import safe_relative, is_test
+    if (not isinstance(auxiliary_files, tuple) or len(set(auxiliary_files)) != len(auxiliary_files)
+            or case.get('allowed_file') in auxiliary_files
+            or any(safe_relative(name) != name or is_test(name) for name in auxiliary_files)):
+        raise ValueError('Invalid recipe-owned auxiliary source allowlist')
     if (case.get(flag) is not True or case.get('source_kind') != 'aidev'
             or case.get('dataset_protocol') != 'dataset-v2' or case.get('frozen_test_files') != []
             or case.get('experiment_role') not in {'train', 'validation', 'test'}
@@ -36,20 +41,34 @@ def source_provenance(case, policy, flag, prefix, *, pinned_dependencies=()):
     row = read_json(cached_file(info['source_record'], info['source_record_sha256']))
     pr = read_json(cached_file(info['pr_metadata'], info['pr_metadata_sha256']))
     files = read_json(cached_file(info['pr_files'], info['pr_files_sha256']))
+    names = {item['filename']: item for item in files}
+    auxiliary = info.get('auxiliary_source_blobs', {})
+    expected_names = {case['allowed_file'], *auxiliary_files}
     repo = case['repo_url'].removeprefix('https://github.com/')
+    expected_api_base = case['base']
+    if 'source_base_policy' in case:
+        if policy != POLICY or flag != 'local_compilation_check' or pinned_dependencies or auxiliary_files:
+            raise ValueError('Original PR base resolution is scoped to the explicit compilation recipe')
+        from .pr_comparison import checked_case
+        expected_api_base = checked_case(case, info, pr, files)
     if (info['policy'] != policy or info['source_case_id'] != case['source_case_id']
             or info['source_record_sha256'] != case['source_record_sha256']
             or str(row['id']) != str(case['record_id']) or row['number'] != pr['number']
             or row['repo_url'] != 'https://api.github.com/repos/' + repo
             or pr['base']['repo']['full_name'].lower() != repo.lower()
             or row['merged_at'] != pr['merged_at'] or not pr['merged_at']
-            or pr['base']['sha'] != case['base'] or pr['head']['sha'] != case['head']
-            or pr['changed_files'] != 1 or len(files) != 1
-            or files[0]['filename'] != case['allowed_file'] or files[0]['status'] != 'modified'
+            or pr['base']['sha'] != expected_api_base or pr['head']['sha'] != case['head']
+            or pr['changed_files'] != len(expected_names) or len(files) != len(expected_names)
+            or len(names) != len(files) or set(names) != expected_names
+            or any(item.get('status') != 'modified' for item in files)
+            or set(auxiliary) != set(auxiliary_files)
+            or any(set(blobs) != {'base', 'head'} or any(not isinstance(value, str)
+                       or not re.fullmatch('[0-9a-f]{40}', value) for value in blobs.values())
+                   or names[name].get('sha') != blobs['head'] for name, blobs in auxiliary.items())
             or set(info.get('source_blobs', {})) != {'base', 'head'}
             or any(not isinstance(value, str) or not re.fullmatch('[0-9a-f]{40}', value)
                    for value in info['source_blobs'].values())
-            or files[0].get('sha') != info['source_blobs']['head']
+            or names[case['allowed_file']].get('sha') != info['source_blobs']['head']
             or info['python_image'] != case['python_image'] or not info.get('runtime_qualification')):
         raise ValueError('Compilation source/commit/runtime provenance mismatch')
     return info
@@ -68,14 +87,16 @@ def prepare(case, work, evidence):
 
 
 def verify_sources(case, info, context):
+    files = {case['allowed_file']: info['source_blobs'], **info.get('auxiliary_source_blobs', {})}
     for role in ('base', 'head'):
-        file = Path(context) / role / case['allowed_file']
-        if file.is_symlink() or not file.resolve().is_relative_to((Path(context) / role).resolve()):
-            raise ValueError('Compilation source escaped pinned tree')
-        data = file.read_bytes()
-        digest = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
-        if digest != info['source_blobs'][role]:
-            raise ValueError('Compilation source differs from pinned Git blob')
+        for name, blobs in files.items():
+            file = Path(context) / role / name
+            if file.is_symlink() or not file.resolve().is_relative_to((Path(context) / role).resolve()):
+                raise ValueError('Compilation source escaped pinned tree')
+            data = file.read_bytes()
+            digest = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+            if digest != blobs[role]:
+                raise ValueError('Compilation source differs from pinned Git blob')
 
 
 def check(case, gate):

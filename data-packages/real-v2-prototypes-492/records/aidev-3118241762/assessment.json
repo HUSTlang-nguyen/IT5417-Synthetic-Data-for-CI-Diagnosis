@@ -1,0 +1,39 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "comparateur_jsonV9/app.py",
+      "function": "FaultEditor.run_coherence_check_step"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "comparateur_jsonV9/app.py",
+      "function": "FaultEditor.run_coherence_check_step"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Two statements are joined on base line529: print(result.stdout) followed directly by return. Python cannot parse the method. The repair separates those statements and repairs other malformed lines in the same file.",
+  "evidence_reason": "Saved base compilation raises SyntaxError: invalid syntax at app.py:529; the unchanged compilation harness passes on the fixed revision.",
+  "limitations": "Owned Python3.11 compilation only; no GUI, subprocess, translation API or complete application execution. The repair addresses several syntax sites and exception handling; this sample is one source case, with the first observed compiler failure as primary location.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261220T204929593400Z",
+  "evidence_hashes": {
+    "manifest.json": "bb28da3330a7ddfcb2933f8df1981391aff0cb2c842fc4b0a67a00cd07c80157",
+    "license-evidence.json": "3a1b38d54e0a1b5aab92a928d7d370604aa595f8e56ae67f4fc328d2cb604302",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "ac85c3b863b5a26d5f2490c7b2ad258dbedece0697bc430a0e094a77d2c9f31a",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "712bc8b82db8dffef2e79d450e2ee3ac1177a5f162b154a06e1647bd25b54221",
+    "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "7c4a5579694dbc6afc37141a0f91c93ea62cf4ef861c84e7ff9e1c09d364810b"
+  }
+}

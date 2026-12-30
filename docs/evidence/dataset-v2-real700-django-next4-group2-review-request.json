@@ -1,0 +1,58 @@
+{
+  "confirmation": "Technical silver proposals only; human/gold/training pending",
+  "records": [
+    {
+      "source_case_id": "django__django-15993",
+      "role": "validation",
+      "run_id": "reproduce-20261221T230403408969Z",
+      "manifest_sha256": "764090dd61d8bd6d9bb0e08e4aadcea366c05ef21d45292869433d84c593f4bb",
+      "assessment": {
+        "quality": "silver",
+        "locations": [
+          {
+            "function": "RenameModel.database_forwards",
+            "file": "django/db/migrations/operations/models.py"
+          }
+        ],
+        "disposition": "include",
+        "label_source": "agent_original_repair_test_and_saved_local_regression_review",
+        "limitations": "SQLite local application regression, not historical CI or a no-op optimization. Preserve possible migration/M2M semantic-family overlap for final dedup; distinct source identity alone is insufficient for independent-case claims. Final retrieval visibility and dedup remain separate; gold/human/training pending.",
+        "training_eligibility": "pending",
+        "confidence": "high",
+        "evidence_reason": "Original regression renames Pony to PinkPony while keeping db_table, creates instances and adds an M2M relation. Saved base raises OperationalError:table pony_riders has no column named pinkpony_id. Base1failed/132passed versus fixed133passed; all1F2P/127P2P transitions and whole fixed command pass.",
+        "cause_type": "logic/value",
+        "human_confirmation": "pending",
+        "mechanism": "RenameModel.database_forwards returns immediately when the explicit main db_table name is unchanged. A model rename still changes related auto-created M2M column names, so skipping all remaining operations leaves pony_riders with the old model column rather than pinkpony_id. Removing the early return allows the existing related-table updates.",
+        "actor": "unknown",
+        "gold": "pending"
+      }
+    },
+    {
+      "source_case_id": "django__django-16229",
+      "role": "validation",
+      "run_id": "reproduce-20261221T230632429017Z",
+      "manifest_sha256": "8fbbdba912bfaa39f87e40731a71436df567e8c051e13a26278bbda264a0175c",
+      "assessment": {
+        "quality": "silver",
+        "locations": [
+          {
+            "function": "BoundField.as_widget",
+            "file": "django/forms/boundfield.py"
+          }
+        ],
+        "disposition": "include",
+        "label_source": "agent_original_repair_test_and_saved_local_regression_review",
+        "limitations": "Local original form-rendering regression, not historical CI. Do not claim the truncated assertion prints the full incorrect HTML. No external database, model or service call. Original repair/test and assessment remain reference artifacts. Final retrieval visibility and dedup remain separate; gold/human/training pending.",
+        "training_eligibility": "pending",
+        "confidence": "high",
+        "evidence_reason": "Read full original callable-default regression: submitted integer1000/JSONkey:val coexist with original hidden initial1/empty dict. Base fails assertHTMLEqual for the rendered form,1failed/22passed; fixed23passed. All1F2P/21P2P and whole fixed command pass. The saved assertion display truncates the fullHTMLdiff; the value-flow explanation follows the original source/test and isolated repair comparison.",
+        "cause_type": "logic/value",
+        "human_confirmation": "pending",
+        "mechanism": "BoundField.as_widget always renders self.value(), even for only_initial when bound data contains the hidden original initial field. This uses the submitted current value for the hidden initial widget instead of retrieving the original hidden initial via _widget_data_value. The repair separates these values before rendering.",
+        "actor": "unknown",
+        "gold": "pending"
+      }
+    }
+  ],
+  "scope": "Two fresh original Django behavioral faults, group2 of bugs4-next"
+}

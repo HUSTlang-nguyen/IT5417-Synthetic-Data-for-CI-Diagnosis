@@ -1,0 +1,54 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/app/main.py\", line 325\nE           nonlocal base_url, username, password, api_key\nE           ^^^^^^^^\nE       IndentationError: expected an indented block after function definition on line 324\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "app/main.py",
+      "function": "main",
+      "start_line": 86,
+      "end_line": 325,
+      "score": 1100.601506,
+      "text": "app/main.py::main lines 86-325\ndef main() -> None:\n[... source lines omitted ...]\n                        print_button.disable()\n        # Footer\n        with ui.footer().classes(\"bg-grey-2 shadow-2\"):\n            with ui.expansion(\"Status anzeigen\", value=False):\n                status_log = ui.log(max_lines=100).style(\"background-color:white;color:black;width:100%;\")\n\n    @ui.page(\"/\")\n    def login_page() -> None:\n    nonlocal base_url, username, password, api_key\n",
+      "truncated": true,
+      "scope_header_lines": [
+        86
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "app/calserver_api.py",
+      "function": "fetch_calibration_data",
+      "start_line": 8,
+      "end_line": 47,
+      "score": 0.875,
+      "text": "app/calserver_api.py::fetch_calibration_data lines 8-47\ndef fetch_calibration_data(\n    base_url: str,\n    username: str,\n    password: str,\n    api_key: str,\n    filter_json: Dict[str, Any] | list,\n) -> Dict[str, Any]:\n    \"\"\"Fetch calibration information from the API.\n\n    The function performs a ``GET`` request against ``/api/calibration`` and\n    returns the parsed JSON content of the response.\n\n    Parameters\n    ----------\n    base_url:\n        Base URL of the calServer instance.\n    username:\n        User name for authentication.\n    password:\n        Password for authentication.\n    api_key:\n        Additional API key to use.\n    filter_json:\n        JSON payload used as a query filter.\n\n    Returns\n    -------\n    dict\n        Parsed JSON content of the successful API response.\n    \"\"\"\n    params = {\n        \"HTTP_X_REST_USERNAME\": username,\n        \"HTTP_X_REST_PASSWORD\": password,\n        \"HTTP_X_REST_API_KEY\": api_key,\n        \"filter\": json.dumps(filter_json),\n    }\n    url = f\"{base_url.rstrip('/')}/api/calibration\"\n    response = requests.get(url, params=params, timeout=10)\n    response.raise_for_status()\n    return response.json()",
+      "truncated": false
+    },
+    {
+      "file": "launcher.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 57,
+      "score": 0.673575,
+      "text": "launcher.py::<module> lines 1-57\n\"\"\"Launcher used by packaged binaries to start the NiceGUI app.\n\nDependencies:\n- app.main: Contains the main() function to start the application.\n\nUsage:\nRun this script directly to start the NiceGUI application.\n\nEnvironment:\n- APP_CONFIG (optional): path to an application configuration file.\n\nCommand-line arguments:\n--debug   Run in debug mode (more verbose logging)\n\"\"\"\n\nimport logging\nimport argparse\nimport os\nimport sys\n\nfrom dotenv import load_dotenv\nfrom app.main import main\n\ndef setup_logging(debug: bool):\n    level = logging.DEBUG if debug else logging.INFO\n \n[... source lines omitted ...]\ngs()\n\n# ``ui.run`` needs to be executed even when the script is started via\n# ``multiprocessing`` (e.g. when bundled with PyInstaller).  In such\n# cases the module name is ``\"__mp_main__\"``.  We therefore check for\n# both names here.\nif __name__ in {\"__main__\", \"__mp_main__\"}:  # pragma: no cover - manual start\n    args = parse_args()\n    setup_logging(args.debug)\n    logging.info(\"Launcher started.\")\n    check_environment()\n    try:\n        main()\n    except Exception as e:\n        logging.exception(f\"An error occurred while running the app: {e}\")\n        sys.exit(1)",
+      "truncated": true
+    },
+    {
+      "file": "launcher.py",
+      "function": "parse_args",
+      "start_line": 39,
+      "end_line": 42,
+      "score": 0.485071,
+      "text": "launcher.py::parse_args lines 39-42\ndef parse_args():\n    parser = argparse.ArgumentParser(description=\"Launch NiceGUI app.\")\n    parser.add_argument(\"--debug\", action=\"store_true\", help=\"Run in debug mode.\")\n    return parser.parse_args()",
+      "truncated": false
+    },
+    {
+      "file": "run.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 7,
+      "score": 0.471405,
+      "text": "run.py::<module> lines 1-7\n\"\"\"Entry point for running the NiceGUI application.\"\"\"\n\nfrom app.main import main\n\n\nif __name__ in {\"__main__\", \"__mp_main__\"}:  # pragma: no cover - manual start\n    main()",
+      "truncated": false
+    }
+  ]
+}

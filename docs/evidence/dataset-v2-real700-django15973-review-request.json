@@ -1,0 +1,32 @@
+{
+  "scope": "One fresh original Django separate-app through-model fault",
+  "records": [
+    {
+      "source_case_id": "django__django-15973",
+      "role": "validation",
+      "run_id": "reproduce-20261221T224143577710Z",
+      "manifest_sha256": "aeb7708b8d7f2a20f82631c4754a6e9bcb588e865b81be278335d780d28990f4",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/migrations/autodetector.py",
+            "function": "MigrationAutodetector._get_dependencies_for_foreign_key"
+          }
+        ],
+        "mechanism": "For a many-to-many field with a separate-app through model, dependency discovery resolves remote_field_model instead of field.remote_field.through. This records a dependency on the target rather than the intermediary, so Author and its M2M field are created together instead of delaying AddField until Contract exists. The original one-line repair uses the through model reference.",
+        "evidence_reason": "Read full original repair and separate-app regression. Saved base test expects2authors migrations but sees1, with CreateModel already containing publishers. Fixed has165passed versus base1failed/164passed. All original1F2P/157P2P transitions and whole fixed command pass; isolated execution/container cleanup and source/hash proofs retained.",
+        "limitations": "Local original regression on declared SQLite environment, not historical CI. The local oracle demonstrates a wrong migration graph/count, not the exact AttributeError described in the original issue; do not assign API/type from that exception title. No external database or actor attribution. Original repair/test and this assessment are reference artifacts outside diagnosis input; human/gold/training pending.",
+        "label_source": "agent_original_swe_repair_test_source_and_saved_local_migration_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver proposal only; human/gold/training pending"
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9261",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "getdoc"
+    }
+  ],
+  "explanation": "getdoc calls inspect.getdoc before reading the original inherited method docstring. That normalizes whitespace and strips its leading structure. The fixed path retrieves the raw inherited __doc__ by class and name first; the same test now preserves the original whitespace.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "getdoc"
+    },
+    {
+      "file": "sphinx/testing/path.py",
+      "function": "path.text"
+    },
+    {
+      "file": "sphinx/builders/_epub_base.py",
+      "function": "EpubBuilder.copy_download_files"
+    },
+    {
+      "file": "sphinx/builders/changes.py",
+      "function": "ChangesBuilder.finish"
+    },
+    {
+      "file": "sphinx/builders/dummy.py",
+      "function": "DummyBuilder.init"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-21T08:46:16.5809815+07:00",
+  "scope": "One strict corrected original Django lazy-format fault",
+  "records": [
+    {
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "get_format",
+            "file": "django/utils/formats.py"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "get_format forwards a lazy translation proxy format_type to getattr on a locale module, which requires a concrete str attribute name. Evaluating the proxy with str before building the cache key and resolving attributes avoids the TypeError while preserving the requested format.",
+        "evidence_reason": "Both original lazy-format regressions fail on base with attribute name must be string, not __proxy__. Fixed passes106tests. Every supplied F2P/P2P reference matches after the single nose-compatibility correction, with the same source/test patches and dependencies in both roles.",
+        "limitations": "Local Django4.2 SQLite/Pytest-Django evidence, not historical CI. Parent profile remains unconfirmed because14test setup errors. Only one evidence-backed child correction was run; it disables the runner nose fallback without dropping tests. No model inference, gold or training approval. Retrieval visibility pending unchanged V5 export.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "role": "validation",
+      "run_id": "reproduce-20261221T013750731305Z",
+      "manifest_sha256": "030bb175aa1b157666d12e763fe551852c0473ab9edfebf8f238d2bc908424c0",
+      "source_case_id": "django__django-15741"
+    }
+  ],
+  "environment_review": "docs/evidence/dataset-v2-real700-django15741-environment-review.json",
+  "confirmation": "Technical recommendation only; human, gold and training eligibility pending."
+}

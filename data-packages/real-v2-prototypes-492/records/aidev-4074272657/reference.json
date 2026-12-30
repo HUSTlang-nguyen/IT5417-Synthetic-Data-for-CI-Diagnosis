@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-4074272657",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "agent/parser.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "Class-level dataclass field uses the token pair || in a Python expression. Parsing stops before imports or class initialization. The repair uses a valid empty-string default.",
+  "retrieved_locations": [
+    {
+      "file": "agent/parser.py",
+      "function": "<module>"
+    },
+    {
+      "file": "agent/tools.py",
+      "function": "ToolRegistry.register"
+    },
+    {
+      "file": "agent/tools.py",
+      "function": "ToolRegistry.get"
+    },
+    {
+      "file": "agent/tools.py",
+      "function": "ToolRegistry.__init__"
+    },
+    {
+      "file": "agent/tools.py",
+      "function": "CalculatorTool._evaluate"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

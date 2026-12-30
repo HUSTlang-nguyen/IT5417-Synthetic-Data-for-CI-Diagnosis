@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "ogum/ogum80.py",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "At module level, the original try at44 with scipy import45 has no except/finally clause before the unindented R assignment50. Python cannot parse the module and reports expected except or finally at that assignment. The original patch adds an except ImportError suite with fallback definition, completing the try statement; the same source-compilation test passes on fixed bytes.",
+  "evidence_reason": "Original Git/MIT/source/PR/full single-file repair reviewed. Saved checks verify base/head Git blobs, immutable source/repair/test/license metadata hashes, same owned harness/image/rootless no-network isolation, exactly one failed base and one passed fixed test with no error/skip/timeout and six raw stdout/stderr/JUnit hashes. Cause is module-level try, not the downstream assignment used as parser detection. Frozen full inventory/retrieval/export audit still required.",
+  "limitations": "Local Python3.11 compilation only: no imports of SciPy/pandas/widgets, no numerical fallback correctness, runtime compatibility, application regression, historical CI or actor claim. Import-error title does not establish dependency failure; observed fault is Python grammar. Module scope reflects original cause outside every function, not a substitute for missing fine function evidence. No synthetic generation or usable passing runtime seed demonstrated; no inferred postcrop/model visibility. Final deduplication/selection and all approvals pending.",
+  "label_source": "agent_original_module_try_diff_compiler_log_and_saved_hash_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261227T235242366514Z",
+  "evidence_hashes": {
+    "manifest.json": "f3f0401fadc063970b717b32cabc198756270e8159da6ba0875e5a2665392bdf",
+    "license-evidence.json": "6af98da748cddae327c324446cfffb4c12110c88564c522b17f5856dd09c82ed",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "733602b68dbbdcb5c864efd9219894b37e5b2d77d7c5974fcb49cc9522eaf9d1",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "befa4943d2b1edebbd6186a6a5f40718f0c53f0eafb7ab86d4abed0f01727dd5",
+    "historical-fixed.stdout.txt": "9a395ae88ad7d4eae01fcebc3bc557778ba18840a825e4edfe29c2bce8659542",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "dd338208c6ad946b13bb710c27baa96ac04a3185ebcb0fa481700676cd7b973d"
+  }
+}

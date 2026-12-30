@@ -1,0 +1,63 @@
+{
+  "recorded_at": "2026-12-29T23:23:24+07:00",
+  "source_case_id": "scikit-learn__scikit-learn-14053",
+  "run_id": "reproduce-20261229T161259614448Z",
+  "manifest_sha256": "1dd6bccb7ea8e3eec667e755565afc0484200d06fa4acaa8ed3092fb71dfc3d8",
+  "role": "test",
+  "execution_status": "not_strict_no_export",
+  "original_reference_results": [
+    {
+      "role": "base",
+      "original_f2p_supported": true,
+      "original_p2p_supported": true,
+      "f2p_references": 1,
+      "p2p_references": 5,
+      "whole_command": {
+        "exit_code": 1,
+        "failures": 1,
+        "errors": 2,
+        "testcases": 8
+      },
+      "hashes": {
+        "stdout": "bcca1c1315b01ce20e6e743fb650e8d5a3accdfb7abc9e9a88d455b7224293ce",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "e203a6959e7e669865b84d91160fd93cfeb16055293cdfc07036d8e79d9e0f8f"
+      }
+    },
+    {
+      "role": "head",
+      "original_f2p_supported": true,
+      "original_p2p_supported": true,
+      "f2p_references": 1,
+      "p2p_references": 5,
+      "whole_command": {
+        "exit_code": 1,
+        "failures": 0,
+        "errors": 2,
+        "testcases": 8
+      },
+      "hashes": {
+        "stdout": "943a3b1ad02abf630b2b7221b6c9df74374e22fbe232ecc4b8215a4411af284c",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "d190e0e3b4eb3a3648c54ab49e2d234b828792413be4c9f30e7489929ead7a58"
+      }
+    }
+  ],
+  "cause_observed": "Base export_text indexes feature_names with TREE_UNDEFINED=-2 at a leaf. With a single supplied feature name, this raises IndexError at sklearn/tree/export.py:893, detected by original test_export_text at test_export.py:409. Original repair maps sentinel leaves to None and the target regression passes.",
+  "strict_blocker": "Two original pyplot fixture setup errors remain on both roles: unchanged sklearn/conftest.py:18 calls matplotlib.use(..., warn=False, force=True), incompatible with declared Matplotlib3.4.3. Whole fixed command exits nonzero despite every supplied1F2P/5P2P reference passing.",
+  "original_fixture_sha256": "080ac411fdfae7c93cd469989e8425d5229142a4e6b07d54d29a6dee44b1d22b",
+  "recommendation": "Keep immutable failed evidence only. No V5 export, no test pruning/fixture patch/skip or retrospective strict promotion. Exactly one source correction already used; no third trial.",
+  "proposed_intended_fault": {
+    "cause_type": "logic/value",
+    "file": "sklearn/tree/export.py",
+    "function": "export_text",
+    "quality": "silver",
+    "qualification": "Observed local intended effect only, not an accepted dataset sample or proof complete environment works."
+  },
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "source_executions": 0,
+  "model_calls": 0,
+  "qualification": "Read-only original inventory/log/JUnit checks, preserving full command denominator and two terminal source profiles. Do not conflate supported target references with strict whole-command success. No execution or host source parsing."
+}

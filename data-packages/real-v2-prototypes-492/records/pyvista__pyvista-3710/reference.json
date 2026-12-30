@@ -1,0 +1,35 @@
+{
+  "sample_id": "pyvista__pyvista-3710",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pyvista/utilities/geometric_objects.py",
+      "function": "Circle"
+    }
+  ],
+  "explanation": "The angle linspace includes both zero and 2π. They denote the same geometric point, leaving a nearly zero edge when the polygon closes. Excluding the endpoint supplies equally spaced distinct vertices.",
+  "retrieved_locations": [
+    {
+      "file": "pyvista/utilities/geometric_objects.py",
+      "function": "Circle"
+    },
+    {
+      "file": "pyvista/core/dataset.py",
+      "function": "DataSet.n_points"
+    },
+    {
+      "file": "pyvista/plotting/camera.py",
+      "function": "Camera.roll"
+    },
+    {
+      "file": "pyvista/core/dataset.py",
+      "function": "DataSet.points"
+    },
+    {
+      "file": "pyvista/core/dataset.py",
+      "function": "DataSet.points"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

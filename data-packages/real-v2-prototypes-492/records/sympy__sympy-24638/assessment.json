@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261201T123641559486Z",
+  "evidence_hashes": {
+    "manifest.json": "b28878ac66f3ace5b20679ab3e49ea3c7e2c20ea93e47a332203e6e09d577b1d",
+    "license-evidence.json": "383e107203ff3644e083c71e4d6c89f5b162079aa2e11b2bea2fd5954df365ac",
+    "historical-base.stdout.txt": "61dbcfaf0da3950a939f20d633847a1491091396b419a4150447b3f31f5648f6",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "abb7ec4c8f89dfa1b8657de1bca89e0cba8bfb7e5527a5d49a50bbaec133e7df",
+    "historical-fixed.stdout.txt": "9b5406d760a6fcc7fb0e2f24bb80416e53d22e88e366ec1aaaf7ae06610bb957",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "73bdfb4e6479249819200c6672127c35b4ad40c151863669b7beb171bcd87b17"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sympy/tensor/array/expressions/arrayexpr_derivatives.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The module-level singledispatch registry has no OneMatrix derivative handler. The fallback revisits matrix-to-array conversion and derivative dispatch until recursion overflows. The repair registers the constant derivative as a zero array.",
+  "evidence_reason": "test_one_matrix reports RecursionError through arrayexpr_derivatives. All 10 supplied regression references match in both versions.",
+  "limitations": "Local reconstruction. Gold and training approval remain pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

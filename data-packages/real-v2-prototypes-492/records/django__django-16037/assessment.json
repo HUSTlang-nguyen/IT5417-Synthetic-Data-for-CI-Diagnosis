@@ -1,0 +1,41 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "Subquery.get_group_by_cols",
+      "file": "django/db/models/expressions.py"
+    },
+    {
+      "function": "Exists.get_group_by_cols",
+      "file": "django/db/models/expressions.py"
+    }
+  ],
+  "missing_definitions": [
+    {
+      "function": "Exists.get_group_by_cols",
+      "file": "django/db/models/expressions.py"
+    }
+  ],
+  "mechanism": "Exists inherits Subquery.get_group_by_cols, which delegates to the original query before Exists.as_sql limits it via query.exists(). For multivalued outer references this contributes a multi-column scalar subquery to grouping rather than grouping by the Exists expression. The repair introduces the specialized Exists.get_group_by_cols override. The inherited base method is an existing causal location; the subclass method is a causal absence added by the repair.",
+  "evidence_reason": "Saved original test_aggregation_exists_multivalued_outeref fails at tests/aggregation/tests.py:1667 while evaluating annotated publishers. SQLite reports sub-select returns9columns-expected1, rewrapped as django.db.utils.OperationalError at backend sqlite3/base.py:369. These backend/test lines detect invalid generated SQL, not the grouping cause. Base1failure/98passes; fixed99passes, all1F2P/98P2P references match.",
+  "limitations": "Local original regression with pinned SQLite/Python3.11 bootstrap, not historical CI. Initial metadata hypothesis mentioned EmptyResultSet, but that is not the observed exception; the separate compiler catch in the same repair has no independent causal label here. No source/test changes or replay. Repair and review excluded from diagnosis input; stack trace is valid evidence. Retrieval visibility pending export; human/gold/training pending.",
+  "label_source": "agent_original_grouping_code_patch_and_saved_local_sql_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T041928417886Z",
+  "evidence_hashes": {
+    "manifest.json": "092752b95ffcd1e3ad7736fd5a877cb8253520794241aab5e203977451c96548",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "058b10673e71c95dd6f13b61a593bd32432f1d4eadf05cbf1b9310dd16677b36",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "345aef989aa6539f3b8555d728988c0bb637774715c4dfd8521bbada55bee3b8",
+    "historical-fixed.stdout.txt": "e6273373df91f16c94aa2cbd6c1d2911e73fa37ab74be784a06675e69656930d",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "492c7574cba2960ea08dfa79f2f6d0f07c933a2c179d65c3305bda2d080876ea"
+  }
+}

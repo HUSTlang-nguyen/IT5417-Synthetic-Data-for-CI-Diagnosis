@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T204558280886Z",
+  "evidence_hashes": {
+    "manifest.json": "f9c2506ab833b26abb1a4869d18f37a97c2ec55bd66153eb39af8d74407492a1",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "c2d462281b53fc41c2148c60b7978e0a00ba1380522034c9da6b9ff6ea907c14",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "8cfa40f30a04735c0530de7baa2919e6d52b26e430a5a74a0245f549693968fc",
+    "historical-fixed.stdout.txt": "8e958d32ee43a684ea97a190cb3da61f4386bd2be00778659f79cf3bd160cd67",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "75a80d565fbdfdfd2ee13e00e5a3ef845f54a6c9ac9937e9908e27d29b85bf42"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/formatting.py",
+      "function": "short_data_repr"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The array-function/dask branch returns repr(array.data) without the shortening used by other branches. A narrow multidimensional array can expand to hundreds of lines instead of the compact representation.",
+  "evidence_reason": "Saved test_large_array_repr_length observes601lines against the less-than50 expectation. The repair bounds this branch via limit_lines(...,limit=40); fixed saved suite passes.",
+  "limitations": "Presentation/representation logic, not invalid syntax or numerical data corruption. Random sample values in the saved upstream test are not deterministic across a new execution; only the recorded length failure and fixed result are claimed.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log input only. Reference repair, source issue, assessment and causal label remain separate; natural comments and traceback are not automatically leakage."
+}

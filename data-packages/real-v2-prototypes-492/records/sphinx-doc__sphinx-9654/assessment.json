@@ -1,0 +1,32 @@
+{
+  "run_id": "reproduce-20261129T053112401204Z",
+  "evidence_hashes": {
+    "manifest.json": "a7cd810a57027e1ca38a6d1f32452060e1d71888aa6ea420eb13acdda9b08b7b",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "4552cfa5c1e17ff5f9972202d17d1081bc8f1fee0eafef8ceb4c20d1071753b8",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "c43b51d01943ee29446e8b1565482a0c9f7b976c8af2edaf35f2502182dac3a6",
+    "historical-fixed.stdout.txt": "7fee425051d3fdb2f5475ce98b94696912c63ec9cefc5207a934c6f3344a43a1",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "3b270e4822617505e3255928d14b7832665dd1f21b409d197bf809cc22ff47bd"
+  },
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending",
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "ClassDocumenter.add_directive_header"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The autodoc header reads __orig_bases__ by normal attribute lookup, which can obtain the parent class value instead of the documented subclass bases. The base test emits typing.List in the header where the direct Quux base is expected. Fixed inspects the subclass dictionary and checks the value.",
+  "evidence_reason": "Matched saved fail-to-pass evidence and the pinned source/repair patch.",
+  "limitations": "Local Sphinx test only. Full base/fixed inventory and V5 audit pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown"
+}

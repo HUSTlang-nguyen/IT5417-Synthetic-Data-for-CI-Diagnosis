@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261201T121726409428Z",
+  "evidence_hashes": {
+    "manifest.json": "f4fd6f2d3d409fb2b0c64d539171aee211f9a683eb2816be59e4c24bcbcfd882",
+    "license-evidence.json": "d4facd85a61476bf512b436037f861fe8c4964965c8537e47950136f76545265",
+    "historical-base.stdout.txt": "d3e6eba0fb5a7d07c6679e3440d21bd3c38f9074c6a68444a83779e943b94a05",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "35a482794c3e6176069ea2d5ce03c93094270a4abd37bd86b1eaa34d1b20665e",
+    "historical-fixed.stdout.txt": "65ab11263eef9caf371fbbfd60848c23d77f176d8cc3ac9926e2ee30e64529d3",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "5375cd7adc98bfe653c6ed23875a50843e1eca1f37d1601aa20cf4b665821ea9"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "seaborn/_statistics.py",
+      "function": "Histogram._define_bin_edges"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "When binwidth is supplied, floating-point stepping can leave the last edge below the upper bound, or yield only one edge for a single observation. Numpy then drops a boundary observation or rejects the zero-bin interval. The repair appends one edge when needed.",
+  "evidence_reason": "The pinned tests reproduce an invalid singleton bin definition and a missed observation at the boundary. Both pass on the repair, and all 56 PASS_TO_PASS references match on both sides.",
+  "limitations": "Local reconstruction with exact pinned tests. Gold and training use remain pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

@@ -1,0 +1,39 @@
+{
+  "sample_id": "pallets__flask-4074",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.register"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.register_blueprint"
+    }
+  ],
+  "explanation": "Blueprint.register silently accepts registration of the same blueprint under the same name and validates name collisions using an assertion. Blueprint.register_blueprint blindly appends the child even when it is the same object. The repair introduces explicit registration policies and a self-registration guard.",
+  "retrieved_locations": [
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_app_template_test.register_template"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_app_template_filter.register_template"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_app_template_global.register_template"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_url_rule"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.register_blueprint"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

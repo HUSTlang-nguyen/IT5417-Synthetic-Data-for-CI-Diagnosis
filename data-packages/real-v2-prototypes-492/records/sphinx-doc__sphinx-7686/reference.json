@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-7686",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autosummary/generate.py",
+      "function": "generate_autosummary_content"
+    }
+  ],
+  "explanation": "Autosummary uses an unrestricted name listing when filling module-template members, so imported objects leak into members even with imported members disabled.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.init"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "accesskey"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render_string"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

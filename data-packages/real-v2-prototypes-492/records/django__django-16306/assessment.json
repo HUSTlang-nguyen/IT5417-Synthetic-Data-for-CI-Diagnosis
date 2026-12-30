@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/forms/forms.py",
+      "function": "BaseForm.__getitem__"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "BaseForm.__getitem__ returns a cached BoundField before checking the current self.fields mapping. After a field is removed, its stale cached value remains accessible instead of raising KeyError. The original repair checks self.fields first, then creates or reuses a cached BoundField only for a still-present field.",
+  "evidence_reason": "Original test_remove_cached_field populates the cache by iterating the form, deletes name from fields, and expects KeyError when accessing it again. Both normal and Jinja2 variants fail at tests/forms_tests/tests/test_forms.py:4595 with KeyError not raised. Base2failures/223passes; the same225tests pass on fixed and all2F2P/223P2P references match both roles.",
+  "limitations": "Local form cache-invalidation regression only, not a performance claim despite the original task title. Both supplied template-engine variants and every control retained. No new source modification or environment correction. Reference patch/test/assessment are separate from diagnostic input; natural comments and stack trace are evidence. Retrieval visibility not measured yet; human/gold/training pending.",
+  "label_source": "agent_original_source_patch_and_saved_local_test_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T025208270741Z",
+  "evidence_hashes": {
+    "manifest.json": "66ba656953291ac8f409e6ed9dde9d07762a62f3eb640f31c8d4ea19791e7c17",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "4b0df4d8d2be3107041e23348ece8f1d9aab31ae96999901e24c053c4bc9673d",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "7eb49a151128444f09adbef99dbf6d50d4798e5607fecbf03981866f58e8b2f6",
+    "historical-fixed.stdout.txt": "5a604a7839a2d3df559c4537932f623e8c1eca50747f616fb0c11fe8644baa45",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "12179552b6902de7f1e807f810ada07a31072846c6a46c6251ba2ad93958cc01"
+  }
+}

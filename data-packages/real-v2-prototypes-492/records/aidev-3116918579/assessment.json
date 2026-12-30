@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "backend/scheduler/job_runner.py",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "At module level the try statement36 has no indented suite because the next from-import37 starts atcolumn0. Python rejects the whole file before any imports or scheduling/trading logic executes. The original repair adds exactly four leading spaces to that single import line; its continuation and except block already exist, and the whole fixed file compiles.",
+  "evidence_reason": "Original base/fixed source around the module-level try/import/except and complete one-line repair manually read. Base exactly1failed with IndentationError at production37, referring to try36; fixed exactly1passed. The owned harness compile call at test_source_compiles.py:6 is detection, not production cause. Saved checker verifies original source Git blobs/inventory, exact metadata/MIT license/repair/empty test patch/harness/image/isolation, no error/skip/timeout, removed containers and six log/JUnit hashes. Original three-dot API comparison showed one fix commit/parent and one original file/blob; fetched Git ancestry verified the explicit original PR merge-base before this first source profile.",
+  "limitations": "Local Python3.11 compilation smoke only, not historical CI, strategy/module import, trading behavior, upstream regression or a runtime-passing generator seed. The observed failure is grammar, not a missing dependency inferred from an import title. Scope is truly module-level after completed helper definitions, not a substitute for a missing function. Original independently advanced API base d7bdf456bfeb6ef8b3e2dcdf90b84dd662e591d2 is preserved as provenance, while the tested original PR base is f2a74a7cef039f7d0dd19ef0cc9d6e4c4a578b75. No existing profile baseline replaced. Final semantic/fork selection and all human/gold/training approval pending; raw retrieval visibility diagnostic only.",
+  "label_source": "manual_original_module_try_suite_and_saved_compiler_log_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261230T081301533551Z",
+  "evidence_hashes": {
+    "manifest.json": "3c34bb38ec9bc4295d15bd651080d7ee32dc24ec71781b79586c4610e55fff92",
+    "license-evidence.json": "3e8d1999b8e077dfd8fcd15126f6f5627baa83fce4342b35f50eb0837445aaad",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "b8a4429bb19b184f4c752cc3316a6dee8aeead97539122be529a0def4ae427c4",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "86ad1b4a42c2872d37e5c39f11a4340adb7608a19db4fe3e09bde875aafb7b05",
+    "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0d00f458bf37b6479f8c3b40fc35bbf998b101d40e2c58aab4b0e24c91788fe6"
+  }
+}

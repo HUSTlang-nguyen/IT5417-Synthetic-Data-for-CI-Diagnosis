@@ -1,0 +1,76 @@
+{
+  "recorded_at": "2026-12-29T23:05:12+07:00",
+  "cases": [
+    {
+      "source_case_id": "scikit-learn__scikit-learn-14053",
+      "parent_case_id": "scikit-learn__scikit-learn-14053-ds2-real700-sklearn022-pilot2",
+      "parent_run": "reproduce-20261229T155905048986Z",
+      "parent_manifest_sha256": "9711f1b3ef501b30d924e3aefa94df8f57ab7c989b612ed6f89dcc142a3cb780",
+      "parent_case_sha256": "4387b373f9e5b28c7cfb5704a8713801f9f203f5c5e6416af814c0900fb2ad35",
+      "build_record_sha256": "7392e5bb2a830280195047990c250ea5981252a370ad1101f399538898dae46f",
+      "log": {
+        "path": "runs/reproduce-20261229T155905048986Z/docker-build.stderr.txt",
+        "sha256": "34f36a4f1c4ad0c1254105725a5e056937aa8fef981d238ddcb4a98ba7073109"
+      },
+      "dockerfile": {
+        "path": "D:\\it5417-v2\\case-contexts\\scikit-learn__scikit-learn-14053-ds2-real700-sklearn022-pilot2\\28593061b8d96f0b\\reproduce-20261229T155905048986Z\\Dockerfile",
+        "sha256": "fc544a82e954cca5cbe6bd7bea473353cb5bb7ae548f4f8c3ebad670acc6c392"
+      },
+      "original_unchanged_setup": [
+        {
+          "role": "base",
+          "path": "D:\\it5417-v2\\case-contexts\\scikit-learn__scikit-learn-14053-ds2-real700-sklearn022-pilot2\\28593061b8d96f0b\\reproduce-20261229T155905048986Z\\base\\setup.py",
+          "sha256": "a33603470911cafc82c5506983186480694209c7e90f39094135c4c5acc34f15"
+        },
+        {
+          "role": "head",
+          "path": "D:\\it5417-v2\\case-contexts\\scikit-learn__scikit-learn-14053-ds2-real700-sklearn022-pilot2\\28593061b8d96f0b\\reproduce-20261229T155905048986Z\\head\\setup.py",
+          "sha256": "a33603470911cafc82c5506983186480694209c7e90f39094135c4c5acc34f15"
+        }
+      ],
+      "repair_sha256": "c15f2cddfd5ec4b3d372389bd64b2453a27595b3f5e2dd2d1cbaa5363db257d3",
+      "test_patch_sha256": "c2e36339c3ce91cc91f34f38d5c1ad33e3ed8319d34c33d0527621ca3f475def",
+      "original_f2p": 1,
+      "original_p2p": 5
+    },
+    {
+      "source_case_id": "scikit-learn__scikit-learn-15100",
+      "parent_case_id": "scikit-learn__scikit-learn-15100-ds2-real700-sklearn022-pilot2",
+      "parent_run": "reproduce-20261229T160023255025Z",
+      "parent_manifest_sha256": "4caae724d44cafbbde991844dabc78e2cbe1bf8205ff83e5c82d5f1d52482c11",
+      "parent_case_sha256": "10e795b81d6b6a5dd2e21b04b06d292baed681a27c86363d325ecdffb1773c83",
+      "build_record_sha256": "dc5375d58d309f94d9b2a374b751e2a9626e7c687af6a036ddd892a8f5d106e6",
+      "log": {
+        "path": "runs/reproduce-20261229T160023255025Z/docker-build.stderr.txt",
+        "sha256": "f906656057a29f36cd1138d2c276affe3758c55f6de8bf2430a180465feb42bd"
+      },
+      "dockerfile": {
+        "path": "D:\\it5417-v2\\case-contexts\\scikit-learn__scikit-learn-15100-ds2-real700-sklearn022-pilot2\\003014ab99644b78\\reproduce-20261229T160023255025Z\\Dockerfile",
+        "sha256": "fc544a82e954cca5cbe6bd7bea473353cb5bb7ae548f4f8c3ebad670acc6c392"
+      },
+      "original_unchanged_setup": [
+        {
+          "role": "base",
+          "path": "D:\\it5417-v2\\case-contexts\\scikit-learn__scikit-learn-15100-ds2-real700-sklearn022-pilot2\\003014ab99644b78\\reproduce-20261229T160023255025Z\\base\\setup.py",
+          "sha256": "a33603470911cafc82c5506983186480694209c7e90f39094135c4c5acc34f15"
+        },
+        {
+          "role": "head",
+          "path": "D:\\it5417-v2\\case-contexts\\scikit-learn__scikit-learn-15100-ds2-real700-sklearn022-pilot2\\003014ab99644b78\\reproduce-20261229T160023255025Z\\head\\setup.py",
+          "sha256": "a33603470911cafc82c5506983186480694209c7e90f39094135c4c5acc34f15"
+        }
+      ],
+      "repair_sha256": "2a1360e91f6c9c9e895358e137a5088a1daf3c98eb0b6d5b3028d3960aaaffba",
+      "test_patch_sha256": "3421f1b5641c354047c134d5a6583de1238c5a97aadeba1cee3fc77a859a6494",
+      "original_f2p": 1,
+      "original_p2p": 93
+    }
+  ],
+  "observed": "Two terminal original source profiles,0strict/0exports, no base/fixed tests began. Same setuptools75.6 flat-layout auto-discovery failure at unchanged original setup.py egg_info.",
+  "diagnosis": "Local modern bootstrap compatibility problem. Original legacy setup supplies NumPy configuration for build but metadata-only egg_info uses setuptools without an explicit packages list; modern automatic flat-layout discovery rejects sklearn/build_tools/maint_tools. This is not evidence of the intended tree-export/Unicode project faults.",
+  "proposed_next": "Owned flat-layout fixture must verify a separately declared legacy setuptools59.8.0/wheel0.38.4 bootstrap before any single allowed correction. Do not patch source/tests, infer project labels or replay original profiles. No correction allocated yet; repository infrastructure hold retained.",
+  "source_executions": 0,
+  "model_calls": 0,
+  "gold": "pending",
+  "training_eligibility": "pending"
+}

@@ -1,0 +1,38 @@
+{
+  "run_id": "reproduce-20261122T195036811138Z",
+  "evidence_hashes": {
+    "manifest.json": "1928c8431a2a803fd20dd0665fb5f9c3298cf01a9d791097438bdfc4ac431a9f",
+    "license-evidence.json": "68b449c4825b8435e3b0e32b91b8aa5f9ffa7df8e606fea417eed23a9bd618eb",
+    "historical-base.stdout.txt": "99110999ea1e92f895e93e0a83ca5c2b3a515a580929aa346d577ef199dc5013",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "05239f9d1617abc5d08a14b5307dcb0d586e89458e936f06b61f150b48393e1b",
+    "historical-fixed.stdout.txt": "154a7fb0a721e8aa0616587ad8a7e3bb80591602c00d93f6dfb18c005f6d8de8",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9cbd71264c65e7afe593bd1ffa57c8c8235a83190a11d8e7187055f197555bb4"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pvlib/temperature.py",
+      "function": "fuentes"
+    }
+  ],
+  "mechanism": "Timezone-aware timestamp differences produce Timedelta objects; np.diff(index).astype(float) assumes directly float-convertible values and raises TypeError. The repair uses Series.diff().dt.total_seconds() before conversion to hours.",
+  "evidence_reason": "Saved base JUnit reports TypeError at temperature.py:602; the same frozen harness passes on the repaired source.",
+  "limitations": "This is datetime representation/API compatibility in the pinned environment, not proof that a dependency is missing.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "source_lines": {
+    "file": "pvlib/temperature.py",
+    "start": 602,
+    "end": 603,
+    "revision": "04a523fafbd61bc2e49420963b84ed8e2bd1b3cf"
+  },
+  "leakage_review": "Diagnosis input contains execution log and reference-free retrieved failing code only; repair patch and this assessment are separate. Existing upstream comments are not rejected by keyword."
+}

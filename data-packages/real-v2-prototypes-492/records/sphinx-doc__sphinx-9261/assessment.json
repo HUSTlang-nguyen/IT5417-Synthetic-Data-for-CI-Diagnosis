@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261129T062448857689Z",
+  "evidence_hashes": {
+    "manifest.json": "cfa5e3960df344afc0501604bd3224a6088b777fd0197f710c72d5b3284b933a",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "ba5f0e7b3c83aaf02c757511951c8b368320cfb916df35ebf918c3742eef1b2c",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "028ac64deeacab6074ace451498a665dc91a63c5779189b1f52cc79df487dd8b",
+    "historical-fixed.stdout.txt": "4c707c5e7839d9c634909be3fc0e08d7fb8c73318b4a4ab9f940cb25ee5242bc",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "aebf9754c6a1ec0f3fa0b7485a10e78a73e49b6fee1ab04f2bc642dfa528c9fe"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "getdoc"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "getdoc calls inspect.getdoc before reading the original inherited method docstring. That normalizes whitespace and strips its leading structure. The fixed path retrieves the raw inherited __doc__ by class and name first; the same test now preserves the original whitespace.",
+  "evidence_reason": "Saved base assertions fail and fixed passes under the same pinned tests.",
+  "limitations": "Local reproduction only. Full source and duplicate gates still apply.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending"
+}

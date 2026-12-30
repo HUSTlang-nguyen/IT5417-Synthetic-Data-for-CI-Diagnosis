@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-12-25T21:14:48.9613450+07:00",
+  "scope": "One original real test-role source,1F2P/59P2P, proposed container API fault",
+  "records": [
+    {
+      "source_case_id": "scikit-learn__scikit-learn-25370",
+      "run_id": "reproduce-20261225T140633306340Z",
+      "manifest_sha256": "9db89f84592784e2de62958fabd99d4b206741a30e10c18b8aa2f4263c9e2146",
+      "role": "test",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "TSNE._fit",
+            "file": "sklearn/manifold/_t_sne.py"
+          }
+        ],
+        "mechanism": "TSNE._fit constructs an internal PCA without overriding the global transformer output setting. Under config_context(transform_output=\"pandas\"), PCA.fit_transform returns a DataFrame. Its astype(np.float32, copy=False) succeeds and preserves that container; the subsequent NumPy-style X_embedded[:,0] used for PCA rescaling is an invalid DataFrame column key. Actual base execution fails pandas.errors.InvalidIndexError at _t_sne.py:996 (an inner TypeError is also shown). The repair explicitly sets this internal PCA output to default before fit_transform, retaining ndarray indexing and allowing the embedding test to complete. The production caller TSNE._fit is the proposed root; pandas Index and the regression test are detection sites.",
+        "evidence_reason": "Read the complete original repair and immutable regression test, original PCA initialization/rescaling block, public fit_transform return contract, output-wrapper configuration and actual base/fixed traces. All1F2P/59P2P controls match on both roles; base full command has1failure/63passes/1expected failure, fixed64passes/1expected failure. The pre-existing expected-failure test is outside the supplied required controls; it is not counted as a passed P2P. Four actual product/test hashes, six raw log/XML hashes, common immutable image and runtime cleanup/isolation were checked. Native source build succeeded in315.562seconds; tiny upstream CPU estimator fixtures are not training or evaluating the project diagnosis model.",
+        "limitations": "This is local execution of original supplied SWE regression/control tests with the same test patch, not original historical CI. Related pandas-output omission cases such as IsotonicRegression.predict remain in the same held-out test role; final semantic-family deduplication is still required before selected counts, and this is not an independent model evaluation result. Initial intake text incorrectly called astype ndarray-only: actual evidence shows it succeeds and tuple slicing is the failure point; retain that planning artifact and this explicit correction, do not rewrite it. No source/target/input changes or rerun were used. Raw V5 presence/postcrop/model coverage remain unmeasured before audit. No3stablefail/restoration claim for this base/fixed real experiment. Actor unknown, human/gold/training pending.",
+        "label_source": "agent_original_pca_output_contract_tuple_indexing_and_full_reference_log_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver proposal only, not publication or human/gold/training approval. Current source/audit/metadata queues own execution; no source replay or unqueued overlapping audit."
+}

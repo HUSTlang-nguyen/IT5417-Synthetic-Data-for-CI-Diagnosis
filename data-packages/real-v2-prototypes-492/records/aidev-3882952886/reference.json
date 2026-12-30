@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3882952886",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "script.py",
+      "function": "run_pipeline_for_pdf"
+    }
+  ],
+  "explanation": "The nested run_task_with_verify definition at2078 is accidentally at module indentation, prematurely ending run_pipeline_for_pdf. Its eight-space helper body is followed by the intended four-space pipeline statements at2109, where Python reports an unmatched dedent. The original one-line repair restores the helper definition inside the enclosing pipeline, so its following statements belong to the proper block and the same compilation test passes.",
+  "retrieved_locations": [
+    {
+      "file": "script.py",
+      "function": "run_task_with_verify"
+    },
+    {
+      "file": "paperchecker_utils.py",
+      "function": "dedupe_decisions"
+    },
+    {
+      "file": "paperchecker_utils.py",
+      "function": "normalize_string"
+    },
+    {
+      "file": "paperchecker_utils.py",
+      "function": "extract_page_from_evidence"
+    },
+    {
+      "file": "paperchecker_utils.py",
+      "function": "values_match"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

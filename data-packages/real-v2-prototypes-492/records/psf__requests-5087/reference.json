@@ -1,0 +1,35 @@
+{
+  "sample_id": "psf__requests-5087",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "requests/models.py",
+      "function": "Response.content"
+    }
+  ],
+  "explanation": "The first stream error is raised but not stored on Response. A second property access reads the already exhausted stream and caches empty bytes, hiding the earlier read error. The repair retains the error and raises it again.",
+  "retrieved_locations": [
+    {
+      "file": "requests/adapters.py",
+      "function": "HTTPAdapter.send"
+    },
+    {
+      "file": "requests/api.py",
+      "function": "post"
+    },
+    {
+      "file": "requests/sessions.py",
+      "function": "Session.post"
+    },
+    {
+      "file": "requests/models.py",
+      "function": "Response.content"
+    },
+    {
+      "file": "requests/adapters.py",
+      "function": "BaseAdapter.send"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

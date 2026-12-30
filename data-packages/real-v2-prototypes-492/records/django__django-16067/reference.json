@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-16067",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/core/validators.py",
+      "function": "DecimalValidator.__call__"
+    }
+  ],
+  "explanation": "DecimalValidator counts a positive exponent as trailing digits even when the value is zero. This gives Decimal(\"0E+1\") too many digits before the decimal point. The fixed code retains the single zero digit and counts the exponent only for nonzero values.",
+  "retrieved_locations": [
+    {
+      "file": "django/core/validators.py",
+      "function": "DecimalValidator.__call__"
+    },
+    {
+      "file": "django/core/validators.py",
+      "function": "FileExtensionValidator.__call__"
+    },
+    {
+      "file": "django/core/validators.py",
+      "function": "DecimalValidator.__eq__"
+    },
+    {
+      "file": "django/core/validators.py",
+      "function": "RegexValidator.__call__"
+    },
+    {
+      "file": "django/core/validators.py",
+      "function": "ProhibitNullCharactersValidator.__call__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

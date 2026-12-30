@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-11316",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The regex that distinguishes field types from free text fails to protect an inline link containing a URL colon, causing the parser to start the description after the URL separator.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "GoogleDocstring.lines"
+    },
+    {
+      "file": "doc/usage/extensions/example_google.py",
+      "function": "ExampleClass.readwrite_property"
+    },
+    {
+      "file": "doc/usage/extensions/example_numpy.py",
+      "function": "ExampleClass.readwrite_property"
+    },
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "DefaultValue.__eq__"
+    },
+    {
+      "file": "doc/usage/extensions/example_google.py",
+      "function": "ExampleError.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

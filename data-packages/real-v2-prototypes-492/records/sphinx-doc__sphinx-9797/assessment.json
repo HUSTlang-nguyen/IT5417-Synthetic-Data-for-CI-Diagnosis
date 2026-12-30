@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T022326095823Z",
+  "evidence_hashes": {
+    "manifest.json": "4cf6d2ee153caa20bc95a7d6ae002a58d1dc38c6fce4941e46d52e006cbb8a3e",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "e59562d4423113465132a538dd31bd4116278bebca1b1db93ee48903f417cefe",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "fad9a7ad9f54a76ddd7da4d2367ca9f006ad759c563c096410219f74f09e5aac",
+    "historical-fixed.stdout.txt": "ca4a462ea1db68e56e2485cdf609a37e5731c5cb1bd06110765cc8da9f16fd6d",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "016d09b9e28084aa43dcd0c1d6dcb95554f9b51b3e8348fc47e4bfdeca8be33b"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "getdoc"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The bound classmethod branch returns None immediately if the override has no docstring, so inheritance lookup never examines the parent.",
+  "evidence_reason": "test_getdoc_inherited_classmethod obtains None from the child implementation despite requesting inherited documentation and the parent having a docstring. The repair lets lookup continue.",
+  "limitations": "The case is specifically a bound classmethod with allow_inherited set.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

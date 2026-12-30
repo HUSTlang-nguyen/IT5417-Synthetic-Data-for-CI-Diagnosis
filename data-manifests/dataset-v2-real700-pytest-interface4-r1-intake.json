@@ -1,0 +1,75 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-22T16:41:34.5968971+07:00",
+  "repositories": [
+    "pytest-dev/pytest"
+  ],
+  "candidate_ids": [
+    "pytest-dev__pytest-5254",
+    "pytest-dev__pytest-5262",
+    "pytest-dev__pytest-5550",
+    "pytest-dev__pytest-6368"
+  ],
+  "new_environment_recipes": [
+    {
+      "repository": "pytest-dev/pytest",
+      "source_version": "4.5",
+      "license": "MIT",
+      "dataset": "princeton-nlp/SWE-bench",
+      "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "evidence": {
+        "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+        "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+      },
+      "environment": {
+        "runner_kind": "python-source-v2",
+        "python_image": "python:3.9-slim-bookworm",
+        "python_paths": [
+          "src",
+          "."
+        ],
+        "dependencies": [
+          "atomicwrites==1.4.1",
+          "attrs==23.1.0",
+          "more-itertools==10.1.0",
+          "pluggy==0.13.1",
+          "py==1.11.0",
+          "six==1.16.0",
+          "wcwidth==0.2.6",
+          "packaging==23.1",
+          "setuptools-scm==7.1.0",
+          "tomli==2.0.1",
+          "mock==4.0.3",
+          "importlib-metadata==4.13.0",
+          "zipp==3.15.0"
+        ],
+        "pytest_plugins": [
+          "pytester"
+        ],
+        "install_project": true,
+        "resources": {
+          "memory_mb": 2048,
+          "cpus": 1
+        },
+        "build_timeout": 1200,
+        "test_timeout": 300,
+        "test_workdir": "work",
+        "scm_build_version": "4.5.0"
+      },
+      "qualification": "Fresh declared4.5 pilot, not a passed recipe. Original pinned harness SPECS_PYTEST4.5 declares Python3.9, editable original source and pluggy0.11.0. Local runner installs its fixed pytest7.4.4 bootstrap jointly with dependencies; that bootstrap needs pluggy>=0.12. Use the explicit pluggy0.13.1 compatibility deviation already exercised by neighboring4.6/5.0source environments instead of the known conflicting0.11.0. Source4.5compatibility remains to verify in this first trial, with every original reference and whole fixed command required. Retain the frozen build frontend and local packaging/SCM/mock/importlib-metadata/zipp closure; do not edit application source/tests or inherit a source outcome. No implicit environment retry."
+    }
+  ],
+  "fault_hypotheses": {
+    "pytest-dev__pytest-5254": "Fixture closure still expands a same-name fixture and its parametrized dependency after a direct parametrization shadows it, causing excess executions; original test also preserves ordinary and indirect fixture behavior.",
+    "pytest-dev__pytest-5262": "EncodedFile.write expects text but its mode attribute falls through to a binary underlying stream; the original capfd regression inspects sys.stdout.mode locally and does not contact youtube-dl or any website.",
+    "pytest-dev__pytest-5550": "JUnit serialization emits a testsuite as the document root while the expected aggregate report contract requires testsuites containing testsuite; use the immutable upstream DOM regression, not a fabricated schema run.",
+    "pytest-dev__pytest-6368": "Rewritable-module discovery only recognizes shallow dist-info layouts and also admits setup.py; original synthetic filename-list tests distinguish source-prefixed egg/editable layouts without installing a third-party plugin."
+  },
+  "selection_basis": "Complete original repair and test patches read. Exclude5404warning-only observability,5413explicit str-policy replacement,5495byte-diff presentation enhancement and5559known duplicate/failed-environment family; no replay of any terminal/unknown source. Source5254 introduces a direct-parameter fixture path related to5356; retain a semantic-family hint for final dedup rather than claiming independence. Other records require their own source-result review and provisional taxonomy.",
+  "qualification": "At most4fresh train identities with source roles already pinned, original licenses and full F2P/P2P. Existing strict same-version4.6/5.0 environments qualify only the environment, not a new source outcome.4.5 is an explicit new declared trial. No title-derived labels, automatic V5 publication, models or application/network services. Existing per-family infrastructure breaker and all cost/disk/runtime/isolation gates apply.",
+  "supersedes_unexecuted": {
+    "path": "data-manifests/dataset-v2-real700-pytest-interface4-next-intake.json",
+    "sha256": "12662a1e22d9de984bdb4e13b7b71edf3f89d8570b1bdfc91e4f7bb5682bc52e",
+    "reason": "Known bootstrap/pluggy resolution conflict found before preparation or source execution; old native waiter stopped while waiting, no child started."
+  }
+}

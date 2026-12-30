@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /source/base\ncollecting ... collected 14 items\n\nsympy/printing/tests/test_pycode.py::test_MpmathPrinter FAILED           [  7%]\nsympy/printing/tests/test_pycode.py::test_PythonCodePrinter PASSED       [ 14%]\nsympy/printing/tests/test_pycode.py::test_NumPyPrinter PASSED            [ 21%]\nsympy/printing/tests/test_pycode.py::test_SciPyPrinter PASSED            [ 28%]\nsympy/printing/tests/test_pycode.py::test_pycode_reserved_words PASSED   [ 35%]\nsympy/printing/tests/test_pycode.py::test_printmethod PASSED             [ 42%]\nsympy/printing/tests/test_pycode.py::test_codegen_ast_nodes PASSED       [ 50%]\nsympy/solvers/tests/test_numeric.py::test_nsolve_denominator PASSED      [ 57%]\nsympy/solvers/tests/test_numeric.py::test_nsolve PASSED                  [ 64%]\nsympy/solvers/tests/test_numeric.py::test_issue_6408 PASSED              [ 71%]\nsympy/solvers/tests/test_numeric.py::test_increased_dps PASSED           [ 78%]\nsympy/solvers/tests/test_numeric.py::test_nsolve_precision PASSED        [ 85%]\nsympy/solvers/tests/test_numeric.py::test_nsolve_complex PASSED          [ 92%]\nsympy/solvers/tests/test_numeric.py::test_nsolve_dict_kwarg PASSED       [100%]\n\n=================================== FAILURES ===================================\n______________________________ test_MpmathPrinter ______________________________\n\n    def test_MpmathPrinter():\n        p = MpmathPrinter()\n        assert p.doprint(sign(x)) == 'mpmath.sign(x)'\n>       assert p.doprint(Rational(1, 2)) == 'mpmath.mpf(1)/mpmath.mpf(2)'\nE       AssertionError: assert '1/2' == 'mpmath.mpf(1)/mpmath.mpf(2)'\nE         - mpmath.mpf(1)/mpmath.mpf(2)\nE         + 1/2\n\nsympy/printing/tests/test_pycode.py:43: AssertionError\n=============================== warnings summary ===============================\nsympy/solvers/diophantine.py:3188\n  /source/base/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n    if feasible is 1:  # it's prime and k == 2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n------------------- generated xml file: /results/results.xml -------------------\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/printing/tests/test_pycode.py::test_MpmathPrinter - AssertionErr...\n=================== 1 failed, 13 passed, 1 warning in 0.14s ====================\n",
+  "code": [
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "power_representation",
+      "start_line": 3098,
+      "end_line": 3206,
+      "score": 1101.06341,
+      "text": "sympy/solvers/diophantine.py::power_representation lines 3098-3206\n\n[... source lines omitted ...]\n                    yield (b**d,)\n        return\n\n    if p == 1:\n        for t in partition(n, k, zeros=zeros):\n            yield t\n        return\n\n    if p == 2:\n        feasible = _can_do_sum_of_squares(n, k)\n        if not feasible:\n            return\n        if not zeros and n > 33 and k >= 5 and k <= n and n - k in (\n                13, 10, 7, 5, 4, 2, 1):\n            '''Todd G. Will, \"When Is n^2 a Sum of k Squares?\", [online].\n                Available: https://www.maa.org/sites/default/files/Will-MMz-201037918.pdf'''\n            return\n        if feasible is 1:  # it's prime and k == 2\n            yield prime_as_sum_of_two_squares(n)\n            return\n\n    if k == 2 and p > 2:\n        be = perfect_power(n)\n        if be and be[1] % p == 0:\n            return  # Fermat: a**n + b**n = c**n has no solution for n > 2\n\n    if n >= k:\n        a = integer_nthroot(n - (k - 1), p)[0]\n        for t in pow_rep_recursive(a, k, n, [], p):\n            yield tuple(reversed(t))\n\n    if zeros:\n        a = integer_nthroot(n, p)[0]\n        for i in range(1, k):\n            for t in pow_rep_recu",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 3209,
+      "score": 1100.62167,
+      "text": "sympy/solvers/diophantine.py::<module> lines 1-3209\n\n[... source lines omitted ...]\n not r:\n                    yield (b**d,)\n        return\n\n    if p == 1:\n        for t in partition(n, k, zeros=zeros):\n            yield t\n        return\n\n    if p == 2:\n        feasible = _can_do_sum_of_squares(n, k)\n        if not feasible:\n            return\n        if not zeros and n > 33 and k >= 5 and k <= n and n - k in (\n                13, 10, 7, 5, 4, 2, 1):\n            '''Todd G. Will, \"When Is n^2 a Sum of k Squares?\", [online].\n                Available: https://www.maa.org/sites/default/files/Will-MMz-201037918.pdf'''\n            return\n        if feasible is 1:  # it's prime and k == 2\n            yield prime_as_sum_of_two_squares(n)\n            return\n\n    if k == 2 and p > 2:\n        be = perfect_power(n)\n        if be and be[1] % p == 0:\n            return  # Fermat: a**n + b**n = c**n has no solution for n > 2\n\n    if n >= k:\n        a = integer_nthroot(n - (k - 1), p)[0]\n        for t in pow_rep_recursive(a, k, n, [], p):\n            yield tuple(reversed(t))\n\n    if zeros:\n        a = integer_nthroot(n, p)[0]\n        for i in range(1, k):\n            for t in pow_rep_recursive(a",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "diophantine",
+      "start_line": 96,
+      "end_line": 343,
+      "score": 130.786146,
+      "text": "sympy/solvers/diophantine.py::diophantine lines 96-343\ndef diophantine(eq, param=symbols(\"t\", integer=True), syms=None,\n                permute=False):\n    \"\"\"\n    Simplify the solution procedure of diophantine equation ``eq`` by\n    converting it into a product of terms which should equal zero.\n\n    For example, when solving, `x^2 - y^2 = 0` this is treated as\n    `(x + y)(x - y) = 0` and `x + y = 0` and `x - y = 0` are solved\n    independently and combined. Each term is solved by calling\n    ``diop_solve()``.\n\n    Output of ``diophantine()`` is a set of tuples. The elements of the\n    tuple are the sol\n[... source lines omitted ...]\n.update(permuted_sign)\n            elif permute_few_signs:\n                lst = list(permute_signs(sol))\n                lst = list(filter(lambda x: x[0]*x[1] == sol[1]*sol[0], lst))\n                permuted_sign = set(lst)\n                final_soln.update(permuted_sign)\n            elif do_permute_signs_var:\n                permuted_sign_var = set(signed_permutations(sol))\n                final_soln.update(permuted_sign_var)\n            else:\n                final_soln.add(sol)\n        else:\n                final_soln.add(sol)\n    return final_soln",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "base_solution_linear",
+      "start_line": 806,
+      "end_line": 857,
+      "score": 101.120897,
+      "text": "sympy/solvers/diophantine.py::base_solution_linear lines 806-857\ndef base_solution_linear(c, a, b, t=None):\n    \"\"\"\n    Return the base solution for the linear equation, `ax + by = c`.\n\n    Used by ``diop_linear()`` to find the base solution of a linear\n    Diophantine equation. If ``t`` is given then the parametrized solution is\n    returned.\n\n    Usage\n    =====\n\n    ``base_solution_linear(c, a, b, t)``: ``a``, ``b``, ``c`` are coefficients\n    in `ax + by = c` and ``t`` is the parameter to be used in the solution.\n\n    Examples\n    ========\n\n    >>> from sympy.solvers.diophantine import base_solution_linea\n[... source lines omitted ...]\n\n    a, b, c = _remove_gcd(a, b, c)\n\n    if c == 0:\n        if t is not None:\n            if b < 0:\n                t = -t\n            return (b*t , -a*t)\n        else:\n            return (0, 0)\n    else:\n        x0, y0, d = igcdex(abs(a), abs(b))\n\n        x0 *= sign(a)\n        y0 *= sign(b)\n\n        if divisible(c, d):\n            if t is not None:\n                if b < 0:\n                    t = -t\n                return (c*x0 + b*t, c*y0 - a*t)\n            else:\n                return (c*x0, c*y0)\n        else:\n            return (None, None)",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "cornacchia",
+      "start_line": 1403,
+      "end_line": 1462,
+      "score": 100.92376,
+      "text": "sympy/solvers/diophantine.py::cornacchia lines 1403-1462\ndef cornacchia(a, b, m):\n    r\"\"\"\n    Solves `ax^2 + by^2 = m` where `\\gcd(a, b) = 1 = gcd(a, m)` and `a, b > 0`.\n\n    Uses the algorithm due to Cornacchia. The method only finds primitive\n    solutions, i.e. ones with `\\gcd(x, y) = 1`. So this method can't be used to\n    find the solutions of `x^2 + y^2 = 20` since the only solution to former is\n    `(x, y) = (4, 2)` and it is not primitive. When `a = b`, only the\n    solutions with `x \\leq y` are found. For more details, see the References.\n\n    Examples\n    ========\n\n    >>> from sympy.solvers.di\n[... source lines omitted ...]\n\n    a1 = igcdex(a, m)[0]\n    v = sqrt_mod(-b*a1, m, all_roots=True)\n    if not v:\n        return None\n\n    for t in v:\n        if t < m // 2:\n            continue\n\n        u, r = t, m\n\n        while True:\n            u, r = r, u % r\n            if a*r**2 < m:\n                break\n\n        m1 = m - a*r**2\n\n        if m1 % b == 0:\n            m1 = m1 // b\n            s, _exact = integer_nthroot(m1, 2)\n            if _exact:\n                if a == b and r < s:\n                    r, s = s, r\n                sols.add((int(r), int(s)))\n\n    return sols",
+      "truncated": true
+    }
+  ]
+}

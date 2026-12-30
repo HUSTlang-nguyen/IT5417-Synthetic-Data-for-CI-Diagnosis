@@ -1,0 +1,45 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/client/update_dns.py\", line 45\nE           verify = get_verify_option()\nE           ^^^^^^\nE       IndentationError: expected an indented block after 'while' statement on line 44\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "client/update_dns.py",
+      "function": "main",
+      "start_line": 22,
+      "end_line": 45,
+      "score": 1100.755929,
+      "text": "client/update_dns.py::main lines 22-45\ndef main():\n[... source lines omitted ...]\n        sys.exit(1)\n\n    payload = {'fqdn': fqdn}\n    if ip:\n        payload['ip'] = ip\n\n\n    while True:\n    verify = get_verify_option()\n",
+      "truncated": true,
+      "scope_header_lines": [
+        22
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "backend/app.py",
+      "function": "send_ntfy",
+      "start_line": 30,
+      "end_line": 38,
+      "score": 0.4,
+      "text": "backend/app.py::send_ntfy lines 30-38\ndef send_ntfy(title: str, message: str) -> None:\n    if not NTFY_URL:\n        return\n    headers = {\"Title\": title} if title else {}\n    try:\n        requests.post(f\"{NTFY_URL}/{NTFY_TOPIC}\" if NTFY_TOPIC else NTFY_URL,\n                      headers=headers, data=message)\n    except Exception:\n        app.logger.exception(\"Failed to send ntfy message\")",
+      "truncated": false
+    },
+    {
+      "file": "backend/app.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 144,
+      "score": 0.242536,
+      "text": "backend/app.py::<module> lines 1-144\nimport os\nimport logging\nfrom logging.handlers import RotatingFileHandler\nfrom flask import Flask, request, jsonify, abort\nimport requests\n\napp = Flask(__name__)\n\nHETZNER_TOKEN = os.environ.get(\"HETZNER_TOKEN\")\nNTFY_URL = os.environ.get(\"NTFY_URL\")\nNTFY_TOPIC = os.environ.get(\"NTFY_TOPIC\")\n\n# Logging configuration\nDEBUG_LOGGING = os.environ.get(\"DEBUG_LOGGING\", \"0\").lower() in (\"1\", \"true\", \"yes\")\nLOG_FILE = os.environ.get(\"LOG_FILE\", \"app.log\")\nLOG_MAX_BYTES = int(os.environ.get(\"LOG_MAX_BYTES\", str(1 * 1024 * 1024)))\nLOG_BACKUP_COUNT = int(os.environ.get(\"LOG_BACKUP_COUNT\", \"3\"))\n\nlog_level = logging.DEBUG if DEBUG_LOGGING else logging.INFO\nhandler = RotatingFileHandler(LOG_FILE, maxBytes=LOG_MAX_BYTES,\n                              backupCount=LOG_BACKUP_COUNT)\nlogging.basicConfig(level=log_level,\n                    format=\"%(asctime)s %(levelname)s %(message)s\",\n                    handlers=[handler, logging.StreamHandler()],\n                    force=True)\n\napp.logger.setLevel(log_level)\n\n\ndef send_\n[... source lines omitted ...]\n: 'application/json'},\n            json=payload)\n        action = 'Updated'\n    else:\n        resp = requests.post(\n            'https://dns.hetzner.com/api/v1/records',\n            headers={'Auth-API-Token': HETZNER_TOKEN,\n                     'Content-Type': 'application/json'},\n            json=payload)\n        action = 'Created'\n\n    if resp.ok:\n        app.logger.info(\"%s request from %s for %s -> %s\", action.lower(),\n                        request.remote_addr, url, ip)\n        send_ntfy('DynDNS Success', f'{action} A record for {url} -> {ip}')\n        return jsonify({'status': action.lower(), 'ip': ip}), 200\n    else:\n        app.logger.error(\"Failed to %s record for %s from %s: %s\", action.lower(),\n                         url, request.remote_addr, resp.text)\n        send_ntfy(f'{action} Failed', resp.text)\n        return jsonify({'error': 'API failure', 'detail': resp.text}), 500\n\n\nif __name__ == '__main__':\n    port = int(os.environ.get('LISTEN_PORT', '80'))\n    app.run(host='0.0.0.0', port=port)",
+      "truncated": true
+    },
+    {
+      "file": "backend/app.py",
+      "function": "update",
+      "start_line": 42,
+      "end_line": 139,
+      "score": 0.099015,
+      "text": "backend/app.py::update lines 42-139\ndef update():\n    if not HETZNER_TOKEN:\n        abort(500, 'Backend not configured')\n\n    data = request.get_json(silent=True) or {}\n    if DEBUG_LOGGING:\n        app.logger.debug(\"Request JSON: %s\", data)\n        app.logger.debug(\"Request headers: %s\", dict(request.headers))\n        app.logger.debug(\"Remote address: %s\", request.remote_addr)\n        if 'X-Forwarded-For' in request.headers:\n            app.logger.debug(\"X-Forwarded-For: %s\", request.headers.get('X-Forwarded-For'))\n    url = data.get('fqdn') or data.get('url')\n    if not url:\n        app.logger.error(\"Request from %s missing fqdn\", request.remote_addr)\n        send_ntfy('Param Error', 'Missing FQDN')\n        return jsonify({'error': 'Missing FQDN'}), 400\n\n    ip = data.get('ip')\n    if not ip:\n        ip = request.remote_addr\n\n    domain_parts = url.split('.')\n    if len(domain_parts) < 2:\n        app.logger.error(\"Request from %s invalid fqdn: %s\", request.remote_addr, url)\n        send_ntfy('Param Error', 'Invalid FQDN')\n        return js\n[... source lines omitted ...]\nm/api/v1/records/{record_id}',\n            headers={'Auth-API-Token': HETZNER_TOKEN,\n                     'Content-Type': 'application/json'},\n            json=payload)\n        action = 'Updated'\n    else:\n        resp = requests.post(\n            'https://dns.hetzner.com/api/v1/records',\n            headers={'Auth-API-Token': HETZNER_TOKEN,\n                     'Content-Type': 'application/json'},\n            json=payload)\n        action = 'Created'\n\n    if resp.ok:\n        app.logger.info(\"%s request from %s for %s -> %s\", action.lower(),\n                        request.remote_addr, url, ip)\n        send_ntfy('DynDNS Success', f'{action} A record for {url} -> {ip}')\n        return jsonify({'status': action.lower(), 'ip': ip}), 200\n    else:\n        app.logger.error(\"Failed to %s record for %s from %s: %s\", action.lower(),\n                         url, request.remote_addr, resp.text)\n        send_ntfy(f'{action} Failed', resp.text)\n        return jsonify({'error': 'API failure', 'detail': resp.text}), 500",
+      "truncated": true
+    }
+  ]
+}

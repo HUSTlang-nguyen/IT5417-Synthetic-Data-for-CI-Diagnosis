@@ -1,0 +1,39 @@
+{
+  "sample_id": "pydata__xarray-6857",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/alignment.py",
+      "function": "Aligner.override_indexes"
+    },
+    {
+      "file": "xarray/core/alignment.py",
+      "function": "Aligner._get_indexes_and_vars"
+    }
+  ],
+  "explanation": "Both aligner paths hand off a shared index variable without copying it. Attribute processing during alignment can then modify a variable still owned by another input. Copying at assignment isolates variable metadata.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/common.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords.where"
+    },
+    {
+      "file": "xarray/core/merge.py",
+      "function": "coerce_pandas_values"
+    },
+    {
+      "file": "xarray/core/merge.py",
+      "function": "merge"
+    },
+    {
+      "file": "xarray/core/merge.py",
+      "function": "broadcast_dimension_size"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

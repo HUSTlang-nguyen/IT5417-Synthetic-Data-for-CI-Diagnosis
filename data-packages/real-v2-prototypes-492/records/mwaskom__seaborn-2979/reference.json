@@ -1,0 +1,39 @@
+{
+  "sample_id": "mwaskom__seaborn-2979",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plotter._setup_figure"
+    },
+    {
+      "file": "seaborn/_core/subplots.py",
+      "function": "Subplots._determine_axis_sharing"
+    }
+  ],
+  "explanation": "The axis label visibility condition probes the top-level pair spec even though paired axes are stored in structure, so interior labels disappear in wrapped grids. Separately, wrapping to one row is treated like no wrap, so repeated y-axes share a row scale. The repair uses the nested structure and limits automatic sharing to unwrapped plots.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plotter._finalize_figure"
+    },
+    {
+      "file": "seaborn/cm.py",
+      "function": "<module>"
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.add"
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.theme"
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.plot"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

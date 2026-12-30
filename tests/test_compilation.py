@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from ci_demo import compilation, upstream_tests, multicase, ollama
-from ci_demo.common import write_json, sha256
+from ci_demo.common import write_json, read_json, sha256
 
 
 class CompilationTests(unittest.TestCase):
@@ -91,6 +91,39 @@ class CompilationTests(unittest.TestCase):
         self.assertEqual(names.count('compile'),1)
         self.assertFalse({'exec','eval','__import__'} & set(names))
         compilation.check({}, {})
+
+    def test_auxiliary_original_change_requires_an_explicit_recipe_allowlist(self):
+        with tempfile.TemporaryDirectory() as temporary, ExitStack() as stack:
+            root = Path(temporary); case, paths = self.fixture(root)
+            stack.enter_context(patch.object(upstream_tests, 'ROOT', root))
+            stack.enter_context(patch.object(upstream_tests, 'CACHE', root / '.cache'))
+            info = read_json(paths['provenance'])
+            pr = read_json(paths['pr_metadata']); pr['changed_files'] = 2
+            extra = b'echo inert\n'
+            blob = hashlib.sha1(b'blob ' + str(len(extra)).encode() + b'\0' + extra).hexdigest()
+            files = [{'filename': 'module.py', 'status': 'modified', 'sha': info['source_blobs']['head']},
+                     {'filename': '.codex/setup.sh', 'status': 'modified', 'sha': blob}]
+            write_json(paths['pr_metadata'], pr); write_json(paths['pr_files'], files)
+            info['pr_metadata_sha256'] = sha256(paths['pr_metadata'])
+            info['pr_files_sha256'] = sha256(paths['pr_files'])
+            info['auxiliary_source_blobs'] = {'.codex/setup.sh': {'base': blob, 'head': blob}}
+            write_json(paths['provenance'], info); case['compilation_provenance_sha256'] = sha256(paths['provenance'])
+            with self.assertRaises(ValueError):
+                compilation.provenance(case)
+            valid = compilation.source_provenance(case, compilation.POLICY, 'local_compilation_check', 'compilation',
+                                                  auxiliary_files=('.codex/setup.sh',))
+            work = root / 'work'
+            for role in ('base', 'head'):
+                (work / role / '.codex').mkdir(parents=True)
+                (work / role / 'module.py').write_bytes(b'# inert\n')
+                (work / role / '.codex/setup.sh').write_bytes(extra)
+            compilation.verify_sources(case, valid, work)
+            (work / 'head/.codex/setup.sh').write_bytes(b'echo changed\n')
+            with self.assertRaises(ValueError):
+                compilation.verify_sources(case, valid, work)
+            with self.assertRaises(ValueError):
+                compilation.source_provenance(case, compilation.POLICY, 'local_compilation_check', 'compilation',
+                                              auxiliary_files=('.codex/other.sh',))
 
 
 if __name__=='__main__':

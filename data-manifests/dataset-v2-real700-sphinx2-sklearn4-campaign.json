@@ -1,0 +1,27 @@
+{
+  "schema": "collection-campaign-v1",
+  "study_run_id": "dataset-v2-20261122T190232092876Z",
+  "created_at": "2026-12-22T15:26:27.6777816+07:00",
+  "batch_size": 4,
+  "plans": [],
+  "intakes": [
+    {
+      "sha256": "b0d89eb48bb4f18048023b1df0ff9d1f7c18c7242e1508bd4fb7ac5d15088f27",
+      "path": "data-manifests/dataset-v2-real700-sphinx44-two-intake.json",
+      "name": "real700-sphinx44-two",
+      "limit": 2,
+      "recipe": "swe-reference"
+    },
+    {
+      "sha256": "f3926b2af17a939c686f3ab306da1abbc4eb24834becf2ed64c160f1367c5d24",
+      "path": "data-manifests/dataset-v2-real700-sklearn13-next4-intake.json",
+      "name": "real700-sklearn13-next4",
+      "limit": 4,
+      "requires_strict_profiles": [
+        "scikit-learn__scikit-learn-25747-ds2-real700-sklearn13-native-pilot2"
+      ],
+      "recipe": "swe-reference"
+    }
+  ],
+  "qualification": "Prepared, not launched. Six fresh profiles maximum, one serial Docker worker, start only after scheduledsource/projections/metadata40terminal. Replaces the unlaunched standaloneSphinx2campaign as a combined successor, not a source replay. Full refs, timeouts, storage, hold and cost gates apply; sklearnintake waits for actual strict firstpilot, not mere build success. No automatic review/labels/export."
+}

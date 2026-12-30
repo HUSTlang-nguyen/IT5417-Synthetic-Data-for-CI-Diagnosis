@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9902",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/domains/python.py",
+      "function": "type_to_xref"
+    }
+  ],
+  "explanation": "type_to_xref reuses an unparsed type string for both display text and the reference target. Python-domain modifiers .int and ~builtins.int consequently remain literal name text instead of selecting relative lookup or a shortened display name. The original repair separates normalized target from display text and records refspecific for the leading-dot case.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "assert_node"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "<module>"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__repr__"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.cleanup"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

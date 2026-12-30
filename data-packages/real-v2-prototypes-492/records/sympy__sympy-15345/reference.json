@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-15345",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/printing/mathematica.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The Mathematica printer lacks Max/Min entries in its module-level function mapping, and its special MinMax class hierarchy does not dispatch to the normal function printer. The repair supplies both mappings and the dispatch alias.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "power_representation"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "<module>"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "diophantine"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "base_solution_linear"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "cornacchia"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

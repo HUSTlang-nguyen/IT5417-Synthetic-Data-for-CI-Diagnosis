@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-3677",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "xarray/core/dataset.py",
+      "function": "Dataset.merge"
+    }
+  ],
+  "explanation": "Dataset.merge passes a DataArray directly to dataset_merge_method without converting it to a Dataset. Internal merge code assumes an object with items(), but DataArray does not provide that interface. The repair converts the argument with to_dataset().",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/merge.py",
+      "function": "dataset_merge_method"
+    },
+    {
+      "file": "xarray/core/merge.py",
+      "function": "merge_core"
+    },
+    {
+      "file": "xarray/core/merge.py",
+      "function": "coerce_pandas_values"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "AttrAccessMixin.__getattr__"
+    },
+    {
+      "file": "xarray/core/dataset.py",
+      "function": "Dataset.merge"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

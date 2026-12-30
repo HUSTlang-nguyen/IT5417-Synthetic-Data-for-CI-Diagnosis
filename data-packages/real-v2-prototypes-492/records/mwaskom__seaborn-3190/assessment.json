@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261129T223851149474Z",
+  "evidence_hashes": {
+    "manifest.json": "7fb631f58f8d1e9afb285e38edfacceb659a7bdfb8c58eea4c47b872c48b5b1c",
+    "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+    "historical-base.stdout.txt": "72adaa092694c69b3e76a3838ceee55c233ffd9ed3b764c27f8a3ee74414d4a8",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "2bfe6a65fb6529b0ae6ea4824d0bbe85e780d9a8153520c7ebc620f537469a6e",
+    "historical-fixed.stdout.txt": "f09ec913012280b43899dfc461ec9adac2704fff07be84c51060ccd9004728f0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "43c228ffd68486d0284c84813a5ac4f7a3c2f198c454509c8af1f89503b6bc29"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "seaborn/_core/scales.py",
+      "function": "ContinuousBase._setup"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "Unit conversion leaves boolean endpoints as NumPy booleans. The identity scale transform passes them through and the span computation tries to subtract booleans. The repair casts converted endpoints to floats before computing the span.",
+  "evidence_reason": "test_interval_with_bools raises TypeError at forward(vmax) - forward(vmin), with NumPy reporting unsupported boolean subtraction. Base: 1 failed, 84 passed, 1 xfailed. Fixed: 85 passed, 1 xfailed.",
+  "limitations": "The saved evidence covers the continuous-scale boolean interval on the pinned dependencies.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

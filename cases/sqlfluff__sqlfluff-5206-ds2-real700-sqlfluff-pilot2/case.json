@@ -1,0 +1,102 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "src",
+    "."
+  ],
+  "dependencies": [
+    "sqlfluff==2.2.0",
+    "click==8.1.7",
+    "pytest-mock==3.11.1",
+    "setuptools-scm==7.1.0",
+    "tomli==2.0.1"
+  ],
+  "pytest_plugins": [
+    "pytest_mock"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "scm_build_version": "2.2.0",
+  "case_id": "sqlfluff__sqlfluff-5206-ds2-real700-sqlfluff-pilot2",
+  "source_case_id": "sqlfluff__sqlfluff-5206",
+  "record_id": "sqlfluff__sqlfluff-5206",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "dev",
+  "repo_url": "https://github.com/sqlfluff/sqlfluff",
+  "base": "895e668a0047bd31fb87865fcab50d846bfb88ce",
+  "head": "base+repair:48bb6b5219684ab7989e002f2acb0be2787bba51a5979b462a84103528c587dc",
+  "allowed_file": "src/sqlfluff/core/parser/segments/base.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "2.2",
+  "fail_to_pass": [
+    "test/rules/std_RF01_LT09_test.py::test__rules__std_RF01_LT09_copy"
+  ],
+  "pass_to_pass": [
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_type",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_class_types",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_descendant_type_set",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_direct_descendant_type_set",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_to_tuple_a",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_to_tuple_b",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_to_tuple_c",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_as_record_a",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_as_record_b",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_as_record_c",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_count_segments",
+    "test/core/parser/segments/segments_base_test.py::test__parser_base_segments_find_start_or_end_non_code[list_in0-None]",
+    "test/core/parser/segments/segments_base_test.py::test__parser_base_segments_find_start_or_end_non_code[list_in1--1]",
+    "test/core/parser/segments/segments_base_test.py::test__parser_base_segments_find_start_or_end_non_code[list_in2-0]",
+    "test/core/parser/segments/segments_base_test.py::test__parser_base_segments_find_start_or_end_non_code[list_in3-0]",
+    "test/core/parser/segments/segments_base_test.py::test__parser_base_segments_find_start_or_end_non_code[list_in4-0]",
+    "test/core/parser/segments/segments_base_test.py::test__parser_base_segments_find_start_or_end_non_code[list_in5-None]",
+    "test/core/parser/segments/segments_base_test.py::test__parser_base_segments_compute_anchor_edit_info",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_path_to",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_stubs",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_raw",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_base",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_raw_compare",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_base_compare",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_pickle_safe",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_copy_isolation",
+    "test/core/parser/segments/segments_base_test.py::test__parser__base_segments_parent_ref"
+  ],
+  "test_targets": [
+    "test/core/parser/segments/segments_base_test.py",
+    "test/rules/std_RF01_LT09_test.py"
+  ],
+  "frozen_test_files": [
+    "test/core/parser/segments/segments_base_test.py",
+    "test/rules/std_RF01_LT09_test.py"
+  ],
+  "source_id_matching": "exact",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "New declared environment pilot, not previously proven passing. Full fresh base/fixed/reference/image/evidence gates required; no verdict or label transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/sqlfluff__sqlfluff-5206-ds2-real700-sqlfluff-pilot2/repair.patch",
+  "repair_patch_sha256": "48bb6b5219684ab7989e002f2acb0be2787bba51a5979b462a84103528c587dc",
+  "test_patch": ".cache/dataset-v2-source/cases/sqlfluff__sqlfluff-5206-ds2-real700-sqlfluff-pilot2/test.patch",
+  "test_patch_sha256": "cc37a5fac5c8faf3f28b69d8cb8f80efbf7fecc1e231d329dad0162770dfe592",
+  "source_record_sha256": "c02714002c216597cdff63a1b231de462acf27587ad8dc5de4e503166747354f",
+  "recipe_template": {
+    "environment_basis": "new_declared_trial",
+    "evidence": {
+      "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+      "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+    },
+    "qualification": "New declared local pilot, not a proven environment. Pinned original SWE harness declares Python3.9, requirements-based dependency installation and editable project installation. Released SQLFluff pin supplies runtime dependency resolution only; both immutable original base/fixed sources are installed editable without deps afterward with explicit local SCM version, and role PYTHONPATH selects source under test. Do not use installed release source as oracle or claim historical CI. All supplied exact F2P/P2P and whole fixed command required."
+  }
+}

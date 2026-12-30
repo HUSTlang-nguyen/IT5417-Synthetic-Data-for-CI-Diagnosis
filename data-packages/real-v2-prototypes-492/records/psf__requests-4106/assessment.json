@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261130T184309409539Z",
+  "evidence_hashes": {
+    "manifest.json": "e304536c3456281bc1db7fdfb9c8e26b6ff4bd65be7f09df56405795f746737b",
+    "license-evidence.json": "d32e526e8eb4c42696914c22aad1c50094496a4381c013ac9045f10dd55f3662",
+    "historical-base.stdout.txt": "cd63ce5b99f274e8cd3a9bdc87dcbe0a9bb3ce6d8d2ac5d8e0a896511545cb09",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "0909a24bf837d364462eb910291c903c5cb4814f7384a3a22a15226d54381534",
+    "historical-fixed.stdout.txt": "78a8a7bc1401beba3f0c54cc386a8f9f4fe360049f28bf9f7f89ee4ff24c3b13",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0d404449a49fe30c262d28206aa70e39bd557040afa5ef7919f8a6cf5d274447"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "requests/packages.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The module imports each installed dependency and creates fully qualified aliases in sys.modules. It omits binding the imported modules to attributes of requests.packages. The repair stores each module in the containing module namespace.",
+  "evidence_reason": "All three original attribute access tests raise AttributeError on base and pass on fixed. The dataset supplies no PASS_TO_PASS references for this case.",
+  "limitations": "Only the three supplied package attribute checks were reproduced. The dependency versions were present in both phases.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

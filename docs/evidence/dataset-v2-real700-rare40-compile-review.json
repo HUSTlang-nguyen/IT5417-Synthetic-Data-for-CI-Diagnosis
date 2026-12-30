@@ -1,0 +1,38 @@
+{
+  "scope": "Two original AIDev validation faults, reviewed from saved source, patch and compilation logs; no rerun",
+  "records": [
+    {
+      "source_case_id": "aidev-3533803259",
+      "role": "validation",
+      "run_id": "reproduce-20261221T022548753505Z",
+      "manifest_sha256": "793091a7e7cef97e739330bb397697aeed6afadb03d7f268fc2f2bbae9cecf72",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "syntax", "confidence": "high",
+        "locations": [{"file": "gemini_integration/gemini.py", "function": "generate_chat_response.process_response_stream"}],
+        "unparseable_definitions": [{"file": "gemini_integration/gemini.py", "function": "generate_chat_response.process_response_stream"}],
+        "mechanism": "After the tool_function call the response-handling statements are indented an extra level without a preceding compound-statement header. Python rejects is_confident_search at line715. The original repair dedents that response-handling block to the surrounding tool-call suite.",
+        "evidence_reason": "Saved base compilation raises IndentationError: unexpected indent at gemini_integration/gemini.py:715; the same owned Python3.11 compile harness passes on fixed. The enclosing original generate_chat_response and nested process_response_stream headers precede the repair and are unchanged.",
+        "limitations": "Compilation only; no imports, Gemini/API/model requests, application execution, tool invocation or behavioral regression coverage. No original F2P/P2P supplied. Natural original comments and the compiler line are diagnostic evidence; repair and this assessment remain separate from input. Actor unknown. Human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_compiler_review", "actor": "unknown",
+        "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "aidev-3676618714",
+      "role": "validation",
+      "run_id": "reproduce-20261221T022741394715Z",
+      "manifest_sha256": "00516e07eb27c70a0c4a748486e67e7efb74314d4becdab073050d44a903658b",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "syntax", "confidence": "high",
+        "locations": [{"file": ".github/scripts/context_chunker.py", "function": "<module>"}],
+        "missing_definitions": [],
+        "mechanism": "The base file starts with a module-scope self.config annotation followed by an indented configuration-loading suite without any enclosing class or function. The parser fails on cfg_file at line4. The original repair restores imports, ContextChunker and its initializer and restructures the remaining script so it compiles. The causal location is module structure, not the test harness or a function absent from base.",
+        "evidence_reason": "Saved base compilation raises IndentationError: unexpected indent at .github/scripts/context_chunker.py:4. The same owned Python3.11 compile test passes on fixed; the original repair adds the missing structural context around the indented suite.",
+        "limitations": "Compilation only, no module imports, dependency checks, context processing or application/model execution. Repair also changes implementation beyond the first syntax fault, so no claim of complete behavioral correctness. Original pinned license is Apache2.0 despite a differing current-repository hint. Natural comments are not automatic leakage; reference repair and assessment are excluded from diagnostic input. Human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_compiler_review", "actor": "unknown",
+        "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver recommendations only; no human, gold or training approval."
+}

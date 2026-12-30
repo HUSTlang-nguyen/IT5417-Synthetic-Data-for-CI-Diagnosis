@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3893757307",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "backend/app/api/v1/bank.py",
+      "function": "import_bank_file"
+    }
+  ],
+  "explanation": "The import_bank_file declaration puts a required parameter after parameters that have defaults. Python rejects the signature before any request code runs. The repair moves the required arguments before the defaulted ones.",
+  "retrieved_locations": [
+    {
+      "file": "backend/app/api/v1/bank.py",
+      "function": "<module>"
+    },
+    {
+      "file": "backend/app/services/evidence_pack.py",
+      "function": "DecimalEncoder.default"
+    },
+    {
+      "file": "backend/app/api/v1/auth.py",
+      "function": "get_me"
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "function": "get_password_hash"
+    },
+    {
+      "file": "spark-worker/processor.py",
+      "function": "DatabaseManager.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,39 @@
+{
+  "sample_id": "gitpython-developers__GitPython-1547",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "git/objects/util.py",
+      "function": "utctz_to_altz"
+    },
+    {
+      "file": "git/objects/util.py",
+      "function": "altz_to_utctz_str"
+    }
+  ],
+  "explanation": "Timezone offsets encode hours and minutes as HHMM, but conversion divides/multiplies by100 as if the digits were decimal hours. This mis-scales non-hour minute offsets in both directions.",
+  "retrieved_locations": [
+    {
+      "file": "git/util.py",
+      "function": "IndexFileSHA1Writer.__init__"
+    },
+    {
+      "file": "git/util.py",
+      "function": "CallableRemoteProgress.__init__"
+    },
+    {
+      "file": "git/util.py",
+      "function": "Actor.__init__"
+    },
+    {
+      "file": "git/util.py",
+      "function": "Stats.__init__"
+    },
+    {
+      "file": "git/util.py",
+      "function": "LockFile.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

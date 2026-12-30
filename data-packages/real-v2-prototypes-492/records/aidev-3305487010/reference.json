@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3305487010",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "config_handler.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The module-level default settings dictionary is missing a comma after the dashboard_api_token entry. The next nmap_options key at100 is therefore not a legal adjacent dictionary entry, and Python reports invalid syntax. Original repair adds the comma; compilation passes. The root is the module literal, not load_settings or a dependency failure merely because the filename contains config.",
+  "retrieved_locations": [
+    {
+      "file": "config_handler.py",
+      "function": "<module>"
+    },
+    {
+      "file": "resource_monitor.py",
+      "function": "run_metrics_path"
+    },
+    {
+      "file": "network_scanner.py",
+      "function": "scan_target"
+    },
+    {
+      "file": "main_window.py",
+      "function": "SecurityScanDialog.browse_target_file"
+    },
+    {
+      "file": "main_window.py",
+      "function": "MainWindow.open_tool_manager"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

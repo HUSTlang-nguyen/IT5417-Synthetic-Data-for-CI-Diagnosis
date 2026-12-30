@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-12-21T10:39:21.6435505+07:00",
+  "source_case_id": "pytest-dev__pytest-7432",
+  "parent_case_id": "pytest-dev__pytest-7432-ds2-real700-pytest54-pilot2",
+  "parent_run_id": "reproduce-20261221T032738994913Z",
+  "parent_manifest_sha256": "a08077ed9889c494951c67f997ff05c7a118a095524abd0a4a8550a24a6f0d4c",
+  "parent_case_sha256": "0ca1b826825afe6522da7bd7add5ef180abf2797e77c061883a079c2c2b88c7b",
+  "classification": "Infrastructure: declared runtime dependency absent, before test collection",
+  "observations": [
+    "Both base and fixed stderr report ModuleNotFoundError: No module named toml in original src/_pytest/config/findpaths.py:64",
+    "Original setup.cfg install_requires includes toml at49; declaration bytes identical in base/fixed",
+    "The explicit no-deps editable-install recipe omitted toml. Other initial pilot source7205 passed without it, so this is one source correction, not two failed sources or an application diagnosis."
+  ],
+  "original_setup_cfg_sha256": "c0c83668425604b13b3133730c95b2e39fe29fdfae29c5892dedaf26ad15b7ca",
+  "base_stderr_sha256": "7d1cbb785105fdc7ff85fbbca19daf89569b877eb2b26da49ef168612c380c0b",
+  "head_stderr_sha256": "954c736c3e6300a08e125ac736a8646815de8d32469307862276443f8bd09993",
+  "correction": {
+    "roles": [
+      "base",
+      "head"
+    ],
+    "only_dependency_addition": "toml==0.10.2",
+    "maximum_corrections": 1,
+    "source_tests_references_unchanged": true,
+    "qualification": "Pinned local dependency choice, not a historical runtime measurement. Original first trial retained, no model/source edit or P2P removal."
+  },
+  "next": "One exact child profile; only if strict and fixed pass may the worker prepare fresh remaining sources using the now-proven richer same-version recipe."
+}

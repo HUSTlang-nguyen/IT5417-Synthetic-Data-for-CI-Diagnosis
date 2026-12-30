@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3264450668",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "services/gpt.py",
+      "function": "fetch_order_suggestions"
+    }
+  ],
+  "explanation": "The unindented prompt and summary block closes the async function early, leaving await at module scope in the saved base log. The repair indents the block into fetch_order_suggestions and the full file compiles.",
+  "retrieved_locations": [
+    {
+      "file": "services/gpt.py",
+      "function": "<module>"
+    },
+    {
+      "file": "services/gpt.py",
+      "function": "cached_chat_completion"
+    },
+    {
+      "file": "services/gpt.py",
+      "function": "strip_number_prefix"
+    },
+    {
+      "file": "services/gpt.py",
+      "function": "prompt_fingerprint"
+    },
+    {
+      "file": "services/gpt.py",
+      "function": "gpt_suggest_validated"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

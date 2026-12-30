@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-12-21T09:06:44.3999812+07:00",
+  "scope": "Two previously analyzed strict original Django faults; reuse unchanged assessments",
+  "records": [
+    {
+      "role": "validation",
+      "manifest_sha256": "f2b4eafc9cc33ade74582796bfcea57e37e18a745e9c31ac26f154fe542b2b84",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "UserCreationForm.save",
+            "file": "django/contrib/auth/forms.py"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "UserCreationForm.save calls the ModelForm parent with commit=False, which defers many-to-many persistence to save_m2m. Its commit=True branch saves the user instance but never calls that deferred method, so selected organizations are silently absent. The repair invokes the available save_m2m after user.save.",
+        "evidence_reason": "Original regression creates an organization, submits its primary key through a custom UserCreationForm and checks user.orgs.all(). Base produces an empty queryset and the assertion fails at tests/auth_tests/test_forms.py:273; fixed passes the same test. All supplied controls pass on both revisions.",
+        "limitations": "Local SQLite upstream unittest nodes under isolated Pytest-Django; no historical CI or complete authentication/security evaluation. Only the missing related-form data is diagnosed. Input retrieval visibility is measured after unchanged V5 export; no model inference performed.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "source_case_id": "django__django-16333",
+      "run_id": "reproduce-20261221T012255571774Z"
+    },
+    {
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "get_format",
+            "file": "django/utils/formats.py"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "get_format forwards a lazy translation proxy format_type to getattr on a locale module, which requires a concrete str attribute name. Evaluating the proxy with str before building the cache key and resolving attributes avoids the TypeError while preserving the requested format.",
+        "evidence_reason": "Both original lazy-format regressions fail on base with attribute name must be string, not __proxy__. Fixed passes106tests. Every supplied F2P/P2P reference matches after the single nose-compatibility correction, with the same source/test patches and dependencies in both roles.",
+        "limitations": "Local Django4.2 SQLite/Pytest-Django evidence, not historical CI. Parent profile remains unconfirmed because14test setup errors. Only one evidence-backed child correction was run; it disables the runner nose fallback without dropping tests. No model inference, gold or training approval. Retrieval visibility pending unchanged V5 export.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "role": "validation",
+      "run_id": "reproduce-20261221T013750731305Z",
+      "manifest_sha256": "030bb175aa1b157666d12e763fe551852c0473ab9edfebf8f238d2bc908424c0",
+      "source_case_id": "django__django-15741"
+    }
+  ],
+  "confirmation": "Technical silver recommendations only; gold/human/training pending."
+}

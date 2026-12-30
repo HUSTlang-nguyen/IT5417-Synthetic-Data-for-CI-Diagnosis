@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nlibraries: Sphinx-4.1.0, docutils-0.17.1\nbase tempdir: /tmp/pytest-of-nobody/pytest-0\nrootdir: /source/base\nconfigfile: setup.cfg\ncollecting ... collected 14 items\n\ntests/test_ext_autodoc_autoclass.py::test_classes PASSED                 [  7%]\ntests/test_ext_autodoc_autoclass.py::test_instance_variable PASSED       [ 14%]\ntests/test_ext_autodoc_autoclass.py::test_inherited_instance_variable PASSED [ 21%]\ntests/test_ext_autodoc_autoclass.py::test_uninitialized_attributes PASSED [ 28%]\ntests/test_ext_autodoc_autoclass.py::test_undocumented_uninitialized_attributes PASSED [ 35%]\ntests/test_ext_autodoc_autoclass.py::test_decorators PASSED              [ 42%]\ntests/test_ext_autodoc_autoclass.py::test_properties PASSED              [ 50%]\ntests/test_ext_autodoc_autoclass.py::test_slots_attribute PASSED         [ 57%]\ntests/test_ext_autodoc_autoclass.py::test_show_inheritance_for_subclass_of_generic_type PASSED [ 64%]\ntests/test_ext_autodoc_autoclass.py::test_class_doc_from_class PASSED    [ 71%]\ntests/test_ext_autodoc_autoclass.py::test_class_doc_from_init PASSED     [ 78%]\ntests/test_ext_autodoc_autoclass.py::test_class_doc_from_both PASSED     [ 85%]\ntests/test_ext_autodoc_autoclass.py::test_class_alias PASSED             [ 92%]\ntests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment FAILED [100%]\n\n=================================== FAILURES ===================================\n______________________ test_class_alias_having_doccomment ______________________\n\napp = <SphinxTestApp buildername='html'>\n\n    def test_class_alias_having_doccomment(app):\n        actual = do_autodoc(app, 'class', 'target.classes.OtherAlias')\n>       assert list(actual) == [\n            '',\n            '.. py:attribute:: OtherAlias',\n            '   :module: target.classes',\n            '',\n            '   docstring',\n            '',\n        ]\nE       AssertionError: assert ['', '.. py:a...ing', '', ...] == ['', '.. py:a...ocstring', '']\nE         Left contains one more item: '   alias of :class:`target.classes.Bar`'\nE         Full diff:\nE           [\nE            '',\nE            '.. py:attribute:: OtherAlias',\nE            '   :module: target.classes',\nE            '',...\nE         \nE         ...Full output truncated (4 lines hidden), use '-vv' to show\n\ntests/test_ext_autodoc_autoclass.py:334: AssertionError\n--------------------------- Captured stdout teardown ---------------------------\n# testroot: root\n# builder: html\n# srcdir: /tmp/pytest-of-nobody/pytest-0/root\n# outdir: /tmp/pytest-of-nobody/pytest-0/root/_build/html\n# status: \n\u001b[01mRunning Sphinx v4.1.0\u001b[39;49;00m\n\n# warning: \n\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED tests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment\n========================= 1 failed, 13 passed in 0.69s =========================\n",
+  "code": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app",
+      "start_line": 141,
+      "end_line": 158,
+      "score": 31.833333,
+      "text": "sphinx/testing/fixtures.py::app lines 141-158\ndef app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,\n        shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:\n    \"\"\"\n    provides sphinx.application.Sphinx object\n    \"\"\"\n    args, kwargs = app_params\n    app_ = make_app(*args, **kwargs)\n    yield app_\n\n    print('# testroot:', kwargs.get('testroot', 'root'))\n    print('# builder:', app_.builder.name)\n    print('# srcdir:', app_.srcdir)\n    print('# outdir:', app_.outdir)\n    print('# status:', '\\n' + app_._status.getvalue())\n    print('# warning:', '\\n' + app_._warning.getvalue())\n\n    if test_params['shared_result']:\n        shared_result.store(test_params['shared_result'], app_)",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/transforms/__init__.py",
+      "function": "SphinxTransform.app",
+      "start_line": 55,
+      "end_line": 57,
+      "score": 31.264911,
+      "text": "sphinx/transforms/__init__.py::SphinxTransform.app lines 55-57\n    def app(self) -> \"Sphinx\":\n        \"\"\"Reference to the :class:`.Sphinx` object.\"\"\"\n        return self.env.app",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "status",
+      "start_line": 162,
+      "end_line": 166,
+      "score": 31.069045,
+      "text": "sphinx/testing/fixtures.py::status lines 162-166\ndef status(app: SphinxTestApp) -> StringIO:\n    \"\"\"\n    compat for testing with previous @with_app decorator\n    \"\"\"\n    return app._status",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "warning",
+      "start_line": 170,
+      "end_line": 174,
+      "score": 31.069045,
+      "text": "sphinx/testing/fixtures.py::warning lines 170-174\ndef warning(app: SphinxTestApp) -> StringIO:\n    \"\"\"\n    compat for testing with previous @with_app decorator\n    \"\"\"\n    return app._warning",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__",
+      "start_line": 105,
+      "end_line": 135,
+      "score": 31.032796,
+      "text": "sphinx/testing/util.py::SphinxTestApp.__init__ lines 105-135\n    def __init__(self, buildername: str = 'html', srcdir: path = None, freshenv: bool = False,\n                 confoverrides: Dict = None, status: IO = None, warning: IO = None,\n                 tags: List[str] = None, docutilsconf: str = None, parallel: int = 0) -> None:\n\n        if docutilsconf is not None:\n            (srcdir / 'docutils.conf').write_text(docutilsconf)\n\n        builddir = srcdir / '_build'\n        confdir = srcdir\n        outdir = builddir.joinpath(buildername)\n        outdir.makedirs(exist_ok=True)\n        doctreedir = builddir.joinpath('doctrees')\n        doctreedir.makedirs(exist_ok=True)\n        if confoverrides is None:\n            confoverrides = {}\n        warningiserror = False\n\n        self._saved_path = sys.path[:]\n        self._saved_directives = directives._directives.copy()  # type: ignore\n        self._saved_roles = roles._roles.copy()  # type: ignore\n\n        self._saved_nodeclasses = {v for v in dir(nodes.GenericNodeVisitor)\n                                   if v.startswith('visit_')}\n\n        try:\n            super().__init__(srcdir, confdir, outdir, doctreedir,\n                             buildername, confoverrides, status, warning,\n                             freshenv, warningiserror, tags, parallel=parallel)\n        except Exception:\n            self.cleanup()\n            raise",
+      "truncated": false
+    }
+  ]
+}

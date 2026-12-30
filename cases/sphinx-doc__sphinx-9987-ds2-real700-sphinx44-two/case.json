@@ -1,0 +1,94 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    ".",
+    "src"
+  ],
+  "dependencies": [
+    "docutils==0.17.1",
+    "Jinja2==3.0.3",
+    "Pygments==2.15.1",
+    "babel==2.12.1",
+    "alabaster==0.7.13",
+    "snowballstemmer==2.2.0",
+    "imagesize==1.4.1",
+    "packaging==23.2",
+    "requests==2.31.0",
+    "sphinxcontrib-applehelp==1.0.4",
+    "sphinxcontrib-devhelp==1.0.2",
+    "sphinxcontrib-jsmath==1.0.1",
+    "sphinxcontrib-htmlhelp==2.0.1",
+    "sphinxcontrib-serializinghtml==1.1.5",
+    "sphinxcontrib-qthelp==1.0.3",
+    "importlib-metadata==6.8.0",
+    "html5lib==1.1",
+    "filelock==3.12.4",
+    "MarkupSafe==2.1.3"
+  ],
+  "pytest_plugins": [
+    "sphinx.testing.fixtures"
+  ],
+  "install_project": false,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "source",
+  "case_id": "sphinx-doc__sphinx-9987-ds2-real700-sphinx44-two",
+  "source_case_id": "sphinx-doc__sphinx-9987",
+  "record_id": "sphinx-doc__sphinx-9987",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/sphinx-doc/sphinx",
+  "base": "5adc109b72ce42f6938191c7ad027a4913eaba1d",
+  "head": "base+repair:308733d3f084906513ab88068febca7fc0a0924793a159ef96f17b6dfa097df5",
+  "allowed_file": "sphinx/pycode/parser.py",
+  "license": "BSD-2-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.4",
+  "fail_to_pass": [
+    "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+  ],
+  "pass_to_pass": [
+    "tests/test_pycode.py::test_ModuleAnalyzer_get_module_source",
+    "tests/test_pycode.py::test_ModuleAnalyzer_for_string",
+    "tests/test_pycode.py::test_ModuleAnalyzer_for_file",
+    "tests/test_pycode.py::test_ModuleAnalyzer_for_module",
+    "tests/test_pycode.py::test_ModuleAnalyzer_for_file_in_egg",
+    "tests/test_pycode.py::test_ModuleAnalyzer_for_module_in_egg",
+    "tests/test_pycode.py::test_ModuleAnalyzer_find_tags",
+    "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs"
+  ],
+  "test_targets": [
+    "tests/test_pycode.py"
+  ],
+  "frozen_test_files": [
+    "tests/test_pycode.py"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "New declared environment pilot, not previously proven passing. Full fresh base/fixed/reference/image/evidence gates required; no verdict or label transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/sphinx-doc__sphinx-9987-ds2-real700-sphinx44-two/repair.patch",
+  "repair_patch_sha256": "308733d3f084906513ab88068febca7fc0a0924793a159ef96f17b6dfa097df5",
+  "test_patch": ".cache/dataset-v2-source/cases/sphinx-doc__sphinx-9987-ds2-real700-sphinx44-two/test.patch",
+  "test_patch_sha256": "f277e76486a45a431ec6966fab69853d7fb0ce835adedfaa080bd92f86bd52ca",
+  "source_record_sha256": "2e0721f059a1bef09786bf0ed325d5e7d6386a4556e113ca5d44965350bd6db6",
+  "recipe_template": {
+    "environment_basis": "new_declared_trial",
+    "evidence": {
+      "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+      "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+    },
+    "qualification": "Fresh declared4.4environment, not a passing recipe. Original pinned harness475-505 declares Python3.9/Sphinx testing dependencies for4.4. Explicit local pins reuse dependency closure from passed4.3recipe, add MarkupSafe2.1.3, and import original base/fixed pure Python sources directly with no project install or source modifications. This differs from upstream harness sed/install steps; those sed edits are not applied. No template outcome, image or gate transfer. All original F2P/P2P and fullfixed command required."
+  }
+}

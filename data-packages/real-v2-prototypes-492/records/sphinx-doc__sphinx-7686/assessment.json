@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T073705271814Z",
+  "evidence_hashes": {
+    "manifest.json": "5bc482a43fee6460cfeeaa8f7f929e5965aa1c294fa74eec25e72521e7b65f3b",
+    "license-evidence.json": "86df800eb740d9ea0ab7eb622ea1093d35752f701354fd604bbe89e18e092872",
+    "historical-base.stdout.txt": "8600dc721e5913ac4ee8203ba0d8566f009ceb445f658920996069beb699ff17",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "cd24ba5ef4d67d8c112b6b8a828e47418eaf21f31c73bcf37b3069a97006d06f",
+    "historical-fixed.stdout.txt": "3e7d4749f25269594a21dd774879e46c9ea7a4c37f5eceb38e45026320827b3f",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "97730756d5909e0aba2adb06c4dcbc6dc9cc2beb098d2b10e90c7cfb09a308ef"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autosummary/generate.py",
+      "function": "generate_autosummary_content"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Autosummary uses an unrestricted name listing when filling module-template members, so imported objects leak into members even with imported members disabled.",
+  "evidence_reason": "test_autosummary_generate_content_for_module sees extra entries including Union; the repair classifies members by defining module and honors the setting.",
+  "limitations": "This is inappropriate member filtering, separate from explicit template selection in 7578.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

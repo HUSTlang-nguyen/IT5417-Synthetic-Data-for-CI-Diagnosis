@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-11178",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxMapping._repr_compare"
+    }
+  ],
+  "explanation": "Approximate-mapping mismatch formatting subtracts expected and observed values to compute maximum differences without excluding None. A None/float mismatch triggers a secondary TypeError instead of the intended mismatch details.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxMapping._repr_compare"
+    },
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxMapping.__repr__"
+    },
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxSequenceLike.__repr__"
+    },
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxBase.__repr__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

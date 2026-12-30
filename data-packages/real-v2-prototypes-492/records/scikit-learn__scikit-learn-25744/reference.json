@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-25744",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "sklearn/tree/_classes.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "BaseDecisionTree._parameter_constraints intends min_samples_split to be either an integer at least2 or a floating fraction in(0,1]. Its second branch uses numbers.Real, which also accepts integer1, so that invalid integer bypasses the first branch's lower bound. The original repair uses an internal real_not_int discriminator and corresponding Interval support, keeping1.0 valid while rejecting1. Generic Interval's former isinstance(val,Real) check is correct for the declared Real set; the tree's overly broad declaration is the primary public-contract cause, not an arbitrary generic-validator frame.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/utils/_param_validation.py",
+      "function": "validate_parameter_constraints"
+    },
+    {
+      "file": "sklearn/utils/_param_validation.py",
+      "function": "make_constraint"
+    },
+    {
+      "file": "sklearn/utils/_param_validation.py",
+      "function": "validate_params.decorator.wrapper"
+    },
+    {
+      "file": "sklearn/multioutput.py",
+      "function": "_BaseChain.fit"
+    },
+    {
+      "file": "sklearn/utils/_param_validation.py",
+      "function": "Interval._check_params"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

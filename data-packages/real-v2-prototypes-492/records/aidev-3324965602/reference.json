@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3324965602",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "custom_components/thessla_green_modbus/config_flow.py",
+      "function": "ConfigFlow.async_step_confirm"
+    }
+  ],
+  "explanation": "A duplicate method call has a stray run of backticks immediately after its closing parentheses. The parser rejects that token sequence. The fix removes the malformed duplicate and preserves the previous valid call.",
+  "retrieved_locations": [
+    {
+      "file": "custom_components/thessla_green_modbus/config_flow.py",
+      "function": "ConfigFlow.async_step_confirm"
+    },
+    {
+      "file": "custom_components/thessla_green_modbus/device_scanner.py",
+      "function": "DeviceCapabilities.as_dict"
+    },
+    {
+      "file": "custom_components/thessla_green_modbus/entity.py",
+      "function": "ThesslaGreenEntity.__init__"
+    },
+    {
+      "file": "custom_components/thessla_green_modbus/select.py",
+      "function": "ThesslaGreenSelect.current_option"
+    },
+    {
+      "file": "custom_components/thessla_green_modbus/sensor.py",
+      "function": "_load_translation_keys"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

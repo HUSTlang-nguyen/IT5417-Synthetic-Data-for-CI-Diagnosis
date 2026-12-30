@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T07:24:18.6735126+07:00",
-  "status": "real_collection_checkpoint_ready_next_batch",
+  "updated_at": "2026-12-22T06:31:21.497177+07:00",
+  "status": "doing",
   "goal_complete": false,
   "plan": "docs/dataset-v2-plan.md",
   "specification": "data-manifests/dataset-v2.json",
@@ -27,68 +27,19 @@
   "new_case_attempts": 438,
   "new_generator_requests": 0,
   "live_worker": {
-    "study_id": "dataset-v2-20261122T190232092876Z",
+    "canonical_status": "scripts/collect.ps1 CampaignStatus",
+    "status": "running",
+    "checked_at": "2026-12-21T09:31:00.3441807+07:00",
+    "controller_pid": 16208,
     "worker_live": false,
-    "progress": {
-      "status": "completed",
-      "stage": "case_finished",
-      "pid": 10404,
-      "skipped": [],
-      "case_id": "aidev-3971396388-ds2-isolated-agp-excel-import",
-      "run_id": "reproduce-20261214T234634023632Z",
-      "last_finished": {
-        "case_id": "aidev-3971396388-ds2-isolated-agp-excel-import",
-        "run_id": "reproduce-20261214T234634023632Z",
-        "duration_seconds": 95.579,
-        "admission_and_guards_seconds": 73.685,
-        "source_preparation_and_other_seconds": 4.769,
-        "docker_command_seconds": {
-          "docker-build": 15.562,
-          "historical-base": 0.829,
-          "historical-fixed": 0.734
-        }
-      },
-      "summary": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\runs\\dataset-v2-20261122T190232092876Z\\collection\\2231d791d9264f32a8b50191ee41e4e3-summary.json",
-      "updated_at": "2026-12-15T06:47:51+07:00"
-    },
-    "stop_requested": false,
-    "plan": "data-manifests/dataset-v2-dec15-dependency-trio-plan.json",
-    "log": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\runs\\dataset-v2-20261122T190232092876Z\\collection\\2231d791d9264f32a8b50191ee41e4e3.log",
-    "job_profiles": 3,
-    "job_finished": 3,
-    "job_strict_reproduced": 3,
-    "job_seconds": 303.0,
-    "job_strict_per_hour": 35.64,
-    "job_pending": 0,
-    "study_terminal_profiles": 584,
-    "study_profiles_by_status": {
-      "finished": 583,
-      "unknown": 1
-    },
-    "study_strict_profiles": 304,
-    "review_pending": 43,
-    "review_index_at": "2026-12-02T00:58:53+07:00",
-    "review_awaiting_export": 0,
-    "silver_prototype_exports": 378,
-    "charged_seconds": 85050.674996,
-    "execution_limit_seconds": 172800,
-    "unsettled_reservations": [],
-    "volumes": {
-      "C:\\": {
-        "free_bytes": 27454242816,
-        "required_bytes": 21474836480,
-        "shortfall_bytes": 0
-      },
-      "D:\\": {
-        "free_bytes": 56561250304,
-        "required_bytes": 21474836480,
-        "shortfall_bytes": 0
-      }
-    },
-    "blockers": []
+    "plan": "data-manifests/dataset-v2-real700-rare40-license-plan.json",
+    "run_id": "reproduce-20261221T022741394715Z",
+    "pid": 21396,
+    "case_id": "aidev-3676618714-ds2-real700-rare40-license",
+    "stage": "case_finished"
   },
   "collection_budget_initialized": true,
-  "next_task": "Continue source intake from frozen splits after this Git checkpoint; prioritize missing dependency/configuration and API/type groups, use one hidden Docker worker and Docker-only V5 audit, and retain all existing holds. Target 700/150/150 is not complete.",
+  "next_task": "Follow exact existing controller and worker first. One Pytest plan followed by two SQLFluff pilots, one serial Docker worker; queue already handed off, do not restart it or screen40. Read source summaries when terminal, then causal review and isolated audit/export. Only after guarded jobs terminal consider source/reusable-recipe code changes. Prioritize remaining classes/roles and preserve Xarray hold until diagnosed.",
   "qualification": "Prototype exports and additional saved assessments are not final selected v2 or approved training data. Fixed pass includes heldout/compile/config-only sources, not generator eligibility. New7B/3B/train/modeltest0; no mainmerge.",
   "study_run_id": "dataset-v2-20261122T190232092876Z",
   "execution_enabled": true,
@@ -125,7 +76,7 @@
     "publication": "incorporated_into_published_portable_v1_1"
   },
   "artifact_baseline_complete": true,
-  "execution_seconds_charged": 71668.0,
+  "execution_seconds_charged": 103888.547407,
   "source_roles": {
     "path": "data-manifests/dataset-v2-source-roles.json",
     "sha256": "7da64e4b3ac941e5ab213cdfede1fdbd67d51e920fd7417a20ed88aabdf292da",
@@ -158,7 +109,7 @@
     "gold": "pending"
   },
   "new_cases_strict_reproduced": 266,
-  "new_real_silver_prototype_exports": 378.0,
+  "new_real_silver_prototype_exports": 428,
   "first_batch": {
     "status": "finished",
     "plan": "data-manifests/dataset-v2-first-recipes-ready.json",
@@ -284,10 +235,10 @@
     "final_selected": 0
   },
   "eligibility_screen_count": {
-    "swebench": 2562,
-    "aidev": 659,
-    "total": 4540,
-    "limit": 5000,
+    "swebench": 2602,
+    "aidev": 2619,
+    "total": 6540,
+    "limit": 10000,
     "swebench_live": 1319
   },
   "storage_snapshot": {
@@ -737,7 +688,7 @@
     "qualification": "File/function/config-value presence only; no diagnosis accuracy, model requests or heldout tuning."
   },
   "pending_input_migration": null,
-  "uniform_v5_exports": 288,
+  "uniform_v5_exports": 428,
   "input_v5_migration": {
     "receipt": "docs/evidence/dataset-v2-input-v5-migration-config-export.json",
     "prior_records_byte_equivalent": 78,
@@ -6773,9 +6724,9 @@
     "requested": 40
   },
   "new_real_silver_prototype_exports_by_role": {
-    "train": 293,
-    "validation": 42,
-    "test": 43
+    "train": 313,
+    "validation": 69,
+    "test": 46
   },
   "verified_git_checkpoint": {
     "at": "2026-12-02T08:38:05+07:00",
@@ -6797,63 +6748,63 @@
   },
   "new_real_silver_prototype_exports_by_role_class": {
     "train": {
+      "syntax": 37,
+      "dependency/configuration": 5,
       "API/type": 65,
-      "dependency/configuration": 4,
-      "logic/value": 192,
-      "syntax": 32
+      "logic/value": 206
     },
     "validation": {
-      "logic/value": 27,
-      "dependency/configuration": 6,
-      "API/type": 1,
-      "syntax": 8
+      "dependency/configuration": 8,
+      "syntax": 12,
+      "API/type": 4,
+      "logic/value": 45
     },
     "test": {
-      "logic/value": 25,
-      "dependency/configuration": 3,
-      "API/type": 10,
-      "syntax": 5
+      "syntax": 5,
+      "dependency/configuration": 5,
+      "logic/value": 26,
+      "API/type": 10
     }
   },
   "current_real_execution_totals": {
-    "terminal_profiles": 584,
-    "distinct_terminal_sources": 547,
-    "strict_profiles": 304,
-    "unknown_profiles": 1
+    "unknown_profiles": 1,
+    "distinct_terminal_sources": 618,
+    "terminal_profiles": 662,
+    "strict_profiles": 358
   },
   "v5_pool_bounds_by_repo_cap": {
-    "checked_at": "2026-12-15T07:20:09.5234213+07:00",
-    "maximum_current_pool_by_role": {
-      "train": 288,
-      "validation": 42,
-      "test": 43
-    },
-    "minimum_shortfall_against_target": {
-      "train": 412,
-      "validation": 108,
-      "test": 107
-    },
+    "checked_at": "2026-12-21T12:13:01.9720987+07:00",
     "raw_class_counts_by_role": {
       "train": {
+        "syntax": 34,
+        "dependency/configuration": 5,
         "API/type": 65,
-        "dependency/configuration": 4,
-        "logic/value": 192,
-        "syntax": 32
+        "logic/value": 204
       },
       "validation": {
-        "logic/value": 27,
-        "dependency/configuration": 6,
-        "API/type": 1,
-        "syntax": 8
+        "dependency/configuration": 7,
+        "syntax": 10,
+        "logic/value": 34,
+        "API/type": 3
       },
       "test": {
-        "logic/value": 25,
+        "syntax": 5,
         "dependency/configuration": 3,
-        "API/type": 10,
-        "syntax": 5
+        "logic/value": 26,
+        "API/type": 10
       }
     },
-    "qualification": "Current V5 pool only, before near-duplicate, class and final approval checks."
+    "maximum_current_pool_by_role": {
+      "train": 308,
+      "validation": 54,
+      "test": 44
+    },
+    "minimum_shortfall_against_target": {
+      "train": 182,
+      "validation": 51,
+      "test": 61
+    },
+    "qualification": "Before semantic deduplication, class/quality/selection gates. Not approved training data."
   },
   "last_safe_cleanup": {
     "files": 75,
@@ -6914,5 +6865,1005 @@
   "strict_unexported_review_index": {
     "path": "docs/evidence/dataset-v2-dec15-strict-unexported-index.json",
     "sha256": "7d77a4be9ecbfade0c477a43044cd765d4d69c55bbd86ba1f7396c0abc8b860f"
+  },
+  "active_metadata_job": {
+    "operation": "dec15-container-train40-metadata",
+    "container_id": "151fa993998029a6e019ba68adaedd208373560ca902ac31156fc87f3665455a",
+    "container_name": "it5417-metadata-dec15-train40",
+    "running": false,
+    "status": "completed_reconciled",
+    "checked_at": "2026-12-20T13:39:46.4298797+07:00",
+    "requested": 40,
+    "output": "D:\\it5417-v2\\audit-staging\\dec15-container-train40",
+    "worklist": "data-manifests/dataset-v2-dec15-container-train40-worklist.json",
+    "implementation_sha256": "38aafef5c20d33992ed3fc355909808446318a9e9758e1c025188cb9133184cb",
+    "ledger": "runs/dataset-v2-20261122T190232092876Z/manifest.json"
+  },
+  "c_environment_cleanup": {
+    "receipt": "docs/evidence/dataset-v2-c-cleanup-20261220.json",
+    "sha256": "e462e633c636cd5d01b5e6a194619289250f5285fef37b3db76a75f2ead47afa",
+    "status": "completed",
+    "freed_bytes": 9879515136,
+    "free_c_after": 34976595968,
+    "ml_environment_removed": true,
+    "source_clones_removed": 118,
+    "protected_hashes_verified": 2890,
+    "pool": 378,
+    "no_d_relocation": true,
+    "docker_cleanup_performed": false
+  },
+  "docker_cleanup_dec20": {
+    "receipt": "docs/evidence/dataset-v2-docker-cleanup-20261220.json",
+    "sha256": "4547513d6ba44217aaa24e433677b8dbfe193b679f517475c8c334e1c224bf16",
+    "status": "completed",
+    "image_tags_removed": 926,
+    "containers_removed": 2,
+    "other_resources_unchanged": true,
+    "protected_hashes_verified": 2890,
+    "windows_free_c_after": 41044750336,
+    "vhdx_bytes": 128058392576,
+    "build_cache_pruned": false,
+    "vhdx_compacted": false,
+    "historical_image_ids_preserved": true,
+    "reproduction_requires_image_rebuild": true
+  },
+  "docker_compaction_dec20": {
+    "receipt": "docs/evidence/dataset-v2-docker-compaction-20261220.json",
+    "sha256": "67df76e53ca810790f47615786fa41e3c818f6341be2ec5f66391995a9d0274f",
+    "status": "completed",
+    "disk_bytes_reclaimed": 56709087232,
+    "windows_free_c_after": 97566146560,
+    "vhdx_bytes_after": 71327285248,
+    "docker_healthy": true,
+    "resource_identities_unchanged": true,
+    "protected_hashes_verified": 2890,
+    "pool": 378,
+    "shared_build_cache_pruned": false
+  },
+  "real700_policy": {
+    "amendment": "data-manifests/dataset-v2-real700-amendment.json",
+    "sha256": "08b296501ebfac37fabd9eb957e8d15b8d147e60f1e51838b2e7df5cf2878e38",
+    "targets": {
+      "train": 490,
+      "validation": 105,
+      "test": 105
+    },
+    "maximum_per_repository": {
+      "train": 147,
+      "validation": 42,
+      "test": 42
+    },
+    "execution_seconds": 259200,
+    "screened_source_identities": 10000,
+    "profile_limit": 2000,
+    "generator_requests": 0,
+    "diagnoser_requests": 0,
+    "goal_prompt": "docs/goal-real700.md",
+    "software_tests": {
+      "skipped": 1,
+      "total": 158,
+      "passed": 157,
+      "image": "sha256:b2e12567352c6e87974aa1f4d40e1b9cb5d759ee9ffe03d16d70dc5d0eb70437",
+      "qualification": "Offline readonly Linux Docker, owned AST/JUnit/reproduction/Git fixtures, temporary test-lock tmpfs only; one Windows fixture skipped. No source/model execution.",
+      "sha256": "44937bb02aa845fec464c7a575c407001341147bb93b1bf24af56fccfc8ec25d",
+      "path": ".cache/real700-tests/django-control-groups-v2/owned-full-r1.stderr.txt"
+    }
+  },
+  "compact_checkpoint": "data-manifests/dataset-v2-checkpoint.json",
+  "real700_controller": {
+    "pid": 16080,
+    "attempt": "3e97a721f9dc40c5b174f8dd905acd53",
+    "campaign": "data-manifests/dataset-v2-real700-expression-sqlfluff3-campaign.json",
+    "observed_command": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_campaign worker --attempt 3e97a721f9dc40c5b174f8dd905acd53"
+  },
+  "legacy_count_fields": {
+    "qualification": "Retained earlier snapshots with differing scope. Current totals are current_real_execution_totals and compact_checkpoint; current V5 pool is new_real_silver_prototype_exports_by_role.",
+    "fields": [
+      "new_case_attempts",
+      "new_reproduction_profiles",
+      "new_cases_strict_reproduced",
+      "new_passing_fixed_sources",
+      "by_role",
+      "proposed_silver_class_counts"
+    ]
+  },
+  "latest_real700_milestone": {
+    "recorded_at": "2026-12-22T06:30:36.1413835+07:00",
+    "goal_complete": false,
+    "classification": "progress",
+    "publication": "docs/evidence/dataset-v2-real700-django-next4-publication-handoff.json",
+    "pool": {
+      "prototypes": 428,
+      "by_role": {
+        "train": 313,
+        "validation": 69,
+        "test": 46
+      },
+      "by_role_class": {
+        "train": {
+          "syntax": 37,
+          "dependency/configuration": 5,
+          "API/type": 65,
+          "logic/value": 206
+        },
+        "validation": {
+          "dependency/configuration": 8,
+          "syntax": 12,
+          "API/type": 4,
+          "logic/value": 45
+        },
+        "test": {
+          "syntax": 5,
+          "dependency/configuration": 5,
+          "logic/value": 26,
+          "API/type": 10
+        }
+      },
+      "repos_per_role": {
+        "train": 52,
+        "validation": 21,
+        "test": 14
+      },
+      "largest_repo_by_role": {
+        "train": [
+          [
+            "https://github.com/sympy/sympy",
+            145
+          ]
+        ],
+        "validation": [
+          [
+            "https://github.com/django/django",
+            31
+          ]
+        ],
+        "test": [
+          [
+            "https://github.com/pydata/xarray",
+            28
+          ]
+        ]
+      },
+      "repo_cap_upper_bound": {
+        "train": 313,
+        "validation": 69,
+        "test": 46
+      },
+      "minimum_missing_before_further_curation": {
+        "train": 177,
+        "validation": 36,
+        "test": 59
+      },
+      "class_shortfalls": {
+        "train": {
+          "syntax": 0,
+          "dependency/configuration": 25,
+          "API/type": 0,
+          "logic/value": 0
+        },
+        "validation": {
+          "syntax": 0,
+          "dependency/configuration": 2,
+          "API/type": 6,
+          "logic/value": 0
+        },
+        "test": {
+          "syntax": 5,
+          "dependency/configuration": 5,
+          "API/type": 0,
+          "logic/value": 0
+        }
+      },
+      "artifact_errors": [],
+      "training_eligibility": "pending",
+      "gold": "pending",
+      "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+    },
+    "final_selected": 0,
+    "source_ledger_through_django4": {
+      "unknown_profiles": 1,
+      "distinct_terminal_sources": 618,
+      "terminal_profiles": 662,
+      "strict_profiles": 358
+    },
+    "screened": {
+      "swebench": 2562,
+      "aidev": 1013,
+      "total": 4894,
+      "limit": 10000,
+      "swebench_live": 1319
+    },
+    "execution": {
+      "study_terminal_profiles": 663,
+      "study_strict_profiles": 359,
+      "study_profiles_by_status": {
+        "finished": 662,
+        "unknown": 1
+      },
+      "charged_seconds": 105422.547407,
+      "execution_limit_seconds": 259200,
+      "unsettled_reservations": [],
+      "volumes": {
+        "C:\\": {
+          "free_bytes": 95502684160,
+          "required_bytes": 21474836480,
+          "shortfall_bytes": 0
+        },
+        "D:\\": {
+          "free_bytes": 41355800576,
+          "required_bytes": 21474836480,
+          "shortfall_bytes": 0
+        }
+      },
+      "blockers": []
+    },
+    "metadata40": {
+      "qualification": "All5deferred under current recipe, not5faults or samples.11HTTP404no retry;21unresolvedlicenses retained.",
+      "candidates": 5,
+      "sha256": "25578289c8c3c645f2c9f32b42726fdaa825ed98ad9ab8f65a43663d53a2c6a8",
+      "status": "finished",
+      "attempted": 40,
+      "new_v5": 0,
+      "source_profiles": 0,
+      "result": "data-manifests/dataset-v2-real700-dependency-groups07-fresh40-results.json",
+      "followup": "docs/evidence/dataset-v2-real700-dependency40-contract-followup.json"
+    },
+    "finite_queue": {
+      "checkpoint": ".cache/real700-tests/real700-reviewed-queue-r1-20261222-checkpoint.json",
+      "first_queue_failure": "Preserved prior pre-reservation counter-schema error, original nested4854restored; first actual screen finished40/40 and nestedtotal4894confirmed. No source/audit replay.",
+      "status": "finished_handoff"
+    },
+    "controller": {
+      "pid": 16080,
+      "attempt": "3e97a721f9dc40c5b174f8dd905acd53",
+      "campaign": "data-manifests/dataset-v2-real700-expression-sqlfluff3-campaign.json",
+      "observed_command": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_campaign worker --attempt 3e97a721f9dc40c5b174f8dd905acd53"
+    },
+    "worker": {
+      "pid": 14364,
+      "attempt": "6347cb775080432eaa4a591019fb6c43",
+      "job_id": "6d82d9a213b540b0a1a9b0091f582264",
+      "progress": {
+        "status": "completed",
+        "stage": "case_finished",
+        "pid": 14364,
+        "skipped": [],
+        "case_id": "pytest-dev__pytest-7324-ds2-real700-pytest-expression1",
+        "run_id": "reproduce-20261221T232922267062Z",
+        "last_finished": {
+          "case_id": "pytest-dev__pytest-7324-ds2-real700-pytest-expression1",
+          "run_id": "reproduce-20261221T232922267062Z",
+          "duration_seconds": 86.422,
+          "admission_and_guards_seconds": 72.732,
+          "source_preparation_and_other_seconds": 5.659,
+          "docker_command_seconds": {
+            "docker-build": 6.828,
+            "historical-base": 0.688,
+            "historical-fixed": 0.515
+          }
+        },
+        "summary": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\runs\\dataset-v2-20261122T190232092876Z\\collection\\6347cb775080432eaa4a591019fb6c43-summary.json",
+        "updated_at": "2026-12-22T06:30:30+07:00"
+      },
+      "observed_command": null
+    },
+    "next": "Follow exact existing controller and worker first. One Pytest plan followed by two SQLFluff pilots, one serial Docker worker; queue already handed off, do not restart it or screen40. Read source summaries when terminal, then causal review and isolated audit/export. Only after guarded jobs terminal consider source/reusable-recipe code changes. Prioritize remaining classes/roles and preserve Xarray hold until diagnosed.",
+    "gold": "pending",
+    "human_confirmation": "pending",
+    "training_eligibility": "pending",
+    "models": 0,
+    "cleanup": 0,
+    "git_commit_push": false,
+    "checkpoint_observed_now": {
+      "recorded_at": "2026-12-22T06:31:21.4933844+07:00",
+      "controller": {
+        "live": true,
+        "status": "running",
+        "stage": "batch_launched",
+        "attempt": "3e97a721f9dc40c5b174f8dd905acd53"
+      },
+      "worker": {
+        "live": true,
+        "status": "starting",
+        "stage": null,
+        "plan": "data-manifests/dataset-v2-real700-sqlfluff-pilot2-plan.json",
+        "case_id": null,
+        "run_id": null
+      },
+      "execution": {
+        "study_terminal_profiles": 663,
+        "study_strict_profiles": 359,
+        "study_profiles_by_status": {
+          "finished": 662,
+          "unknown": 1
+        },
+        "charged_seconds": 105422.547407,
+        "execution_limit_seconds": 259200,
+        "unsettled_reservations": [],
+        "volumes": {
+          "C:\\": {
+            "free_bytes": 95502450688,
+            "required_bytes": 21474836480,
+            "shortfall_bytes": 0
+          },
+          "D:\\": {
+            "free_bytes": 41355800576,
+            "required_bytes": 21474836480,
+            "shortfall_bytes": 0
+          }
+        },
+        "blockers": []
+      }
+    }
+  },
+  "real700_24h_checkpoint": {
+    "pool": 385,
+    "screened": 4580,
+    "next": "Missing191train/63validation/61test before curation. Prioritize dependency and heldout API/type; follow live Django bugs campaign.",
+    "qualification": "Observed after cumulative24h, not an exact crossing timestamp. Source preparation/reproduction/audit cost charged, chat time excluded; no measured token-saving claim.",
+    "charged_seconds": 87987.547407,
+    "charged_hours": 24.441,
+    "observed_at": "2026-12-21T08:22:45.6984576+07:00",
+    "by_role": {
+      "train": 299,
+      "validation": 42,
+      "test": 44
+    },
+    "terminal_profiles": 602,
+    "strict_profiles": 314
+  },
+  "real700_django_bugs4": {
+    "correction_evidence": "docs/evidence/dataset-v2-real700-django15741-environment-review.json",
+    "source_execution_seconds": 436,
+    "strict": 1,
+    "prepared": 2,
+    "v5_exported": 0,
+    "attempted": 2,
+    "summary": "runs/dataset-v2-20261122T190232092876Z/collection/6de6f743ff154c11bdec45ed9b99e349-summary.json",
+    "requested": 4,
+    "held": 2,
+    "scope_holds": "docs/evidence/dataset-v2-real700-other-repos-scope-review.json",
+    "strict_per_source_execution_hour": 8.26,
+    "ready_assessment": "docs/evidence/dataset-v2-real700-django16333-review-request.json"
+  },
+  "latest_metadata_screen": {
+    "path": "data-manifests/dataset-v2-real700-config-after-docstrings40-results.json",
+    "sha256": "d0e6a6774edc14014a72f489d9b65f1864cd14d17641c076eafd4f175502e39a"
+  },
+  "scheduled_metadata_followup": {
+    "old_sidecar_status": "stopped_before_launch_missing_Get-FileHash",
+    "status": "finished_via_reviewed_python_orchestration",
+    "attempted": 40,
+    "boundary_proof": "docs/evidence/dataset-v2-real700-metadata-boundary-proof.json",
+    "operation": "screen-real700-dependency40-v3",
+    "pid_at_execution": 3116,
+    "result": "data-manifests/dataset-v2-real700-dependency40-v3-results.json",
+    "screened_total": 4660
+  },
+  "real700_goal_observation": {
+    "status": "active",
+    "controller_pid": 27016,
+    "recorded_at": "2026-12-21T19:04:41.1224053+07:00",
+    "metadata_screen_finished": true,
+    "source_pid": 18756
+  },
+  "real700_milestone_history": [
+    {
+      "archived_at": "2026-12-22T05:04:08.9290268+07:00",
+      "latest_real700_milestone": {
+        "checked_at": "2026-12-22T04:40:17.7343912+07:00",
+        "status": "active_resumed_knownfirst_intake",
+        "goal_complete": false,
+        "pool": {
+          "prototypes": 415,
+          "validation": 62,
+          "train": 308,
+          "training_eligibility": "pending",
+          "final_selected": 0,
+          "gold": "pending",
+          "test": 45
+        },
+        "execution_checkpoint": {
+          "path": "data-manifests/dataset-v2-checkpoint.json",
+          "strict_profiles": 345,
+          "screened": 4774,
+          "charged_seconds": 101530.547407,
+          "terminal_profiles": 644,
+          "qualification": "Checkpoint at prior safe stop; future costs remain in cumulative original ledger"
+        },
+        "controller": {
+          "observed_stage": "preparing_intake",
+          "previous_status": "stopped",
+          "previous_attempt": "73abb8ffd0944d9090f77c163b225c58",
+          "pid": 17992,
+          "attempt": "4657aa04b75a4577aca38ed172542c69",
+          "campaign": "data-manifests/dataset-v2-real700-knownfirst-syntax27-campaign.json",
+          "qualification": "Exact current CIM command verified. Snapshot is an observation, not future liveness guarantee."
+        },
+        "pylint_correction_terminal": "docs/evidence/dataset-v2-real700-pylint-corrections-terminal.json",
+        "next_action": "Follow exact resumed controller, review new terminal evidence and export only after assessed restricted audit. No completed/unknown replay. Next fresh SWE2 request prepared but not launched."
+      },
+      "current_real_execution_totals": {
+        "qualification": "After serial5source cohort and406publication. No source executions after control-group code deployment.",
+        "terminal_profiles": 631,
+        "distinct_terminal_sources": 589,
+        "strict_profiles": 336,
+        "unknown_profiles": 1
+      },
+      "new_real_silver_prototype_exports_by_role": {
+        "train": 308,
+        "validation": 54,
+        "test": 44
+      }
+    },
+    {
+      "archived_at": "2026-12-22T05:15:20.8636555+07:00",
+      "latest_real700_milestone": {
+        "checked_at": "2026-12-22T05:04:08.8871122+07:00",
+        "status": "pool420_swe2_running",
+        "handoff": {
+          "path": "docs/evidence/dataset-v2-real700-pool420-swe2-live-handoff.json",
+          "sha256": "e53318918eaa9b34bbb50bb8daf02bf63e58ae561652901ef5c4d018d9865a0c"
+        },
+        "pool": {
+          "train": 311,
+          "selected": 0,
+          "test": 45,
+          "total": 420,
+          "validation": 64
+        },
+        "missing_before_curation": {
+          "train": 179,
+          "test": 60,
+          "validation": 41
+        },
+        "classes": {
+          "train": {
+            "syntax": 37,
+            "dependency/configuration": 5,
+            "API/type": 65,
+            "logic/value": 204
+          },
+          "validation": {
+            "dependency/configuration": 8,
+            "syntax": 12,
+            "API/type": 4,
+            "logic/value": 40
+          },
+          "test": {
+            "syntax": 5,
+            "dependency/configuration": 4,
+            "logic/value": 26,
+            "API/type": 10
+          }
+        },
+        "controller": {
+          "stage": "batch_launched",
+          "campaign": "data-manifests/dataset-v2-real700-pytest-fresh2-next-campaign.json",
+          "pid": 18792,
+          "attempt": "932c7ea628354840b2470c1870ad6ae5",
+          "status": "running"
+        },
+        "worker": {
+          "job_id": "6a8dc0a1ff6d4e25956b0a4dfcb24ad2",
+          "pid": 23644,
+          "attempt": "99d6c40689394d538ba9e6fbfdf1a424",
+          "progress": {
+            "status": "running",
+            "stage": "base-fetch",
+            "case_id": "pytest-dev__pytest-7236-ds2-real700-pytest-fresh2-next",
+            "run_id": "reproduce-20261221T220405395391Z",
+            "error": null
+          }
+        },
+        "source_denominator": "docs/evidence/dataset-v2-real700-knownfirst-source-denominator.json",
+        "next": "Follow the exact live SWE2 job, summarize before raw logs and causally review only new finished profiles. When Docker free, assess/export eligible sources and screen config/import40-r1. No replay of terminal/unknown sources. Continue toward full700 and all class/repo/dedup/portable gates.",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "current_real_execution_totals": {
+        "terminal_profiles": 654,
+        "distinct_terminal_sources": 610,
+        "strict_profiles": 350,
+        "unknown_profiles": 1,
+        "checked_at": "2026-12-22T05:01:34+07:00",
+        "evidence": "docs/evidence/dataset-v2-real700-knownfirst-source-denominator.json",
+        "qualification": "Terminal real_reproduction ledger only, through knownfirst10. Fresh SWE2 active profiles excluded until terminal; not V5 or final selection."
+      },
+      "new_real_silver_prototype_exports_by_role": {
+        "train": 311,
+        "validation": 64,
+        "test": 45
+      }
+    },
+    {
+      "new_real_silver_prototype_exports_by_role": {
+        "train": 313,
+        "validation": 64,
+        "test": 45
+      },
+      "latest_real700_milestone": {
+        "checked_at": "2026-12-22T05:15:20.830626+07:00",
+        "status": "pool422_config_license_test1_running",
+        "goal_complete": false,
+        "handoff": {
+          "path": "docs/evidence/dataset-v2-real700-pool422-config-test1-live-handoff.json",
+          "sha256": "45275a509c7fcdb0e616577c4b9128f46295b91ea83a9d08db3df822ddad5b9b"
+        },
+        "pool": {
+          "selected": 0,
+          "train": 313,
+          "validation": 64,
+          "total": 422,
+          "test": 45
+        },
+        "missing_before_curation": {
+          "validation": 41,
+          "train": 177,
+          "test": 60
+        },
+        "class_shortfalls": {
+          "train": {
+            "syntax": 0,
+            "dependency/configuration": 25,
+            "API/type": 0,
+            "logic/value": 0
+          },
+          "validation": {
+            "syntax": 0,
+            "dependency/configuration": 2,
+            "API/type": 6,
+            "logic/value": 0
+          },
+          "test": {
+            "syntax": 5,
+            "dependency/configuration": 6,
+            "API/type": 0,
+            "logic/value": 0
+          }
+        },
+        "metadata40": {
+          "status": "finished",
+          "candidates": 15,
+          "attempted": 40,
+          "sha256": "43fa5e2321d20fe3bff1a02f557984b5ac4c747885b7fd312bc9bc9c1469838f",
+          "followup": "docs/evidence/dataset-v2-real700-config-import40-screen-followup.json",
+          "qualification": "14deferred under current harness, one original source prepared; not15samples or faults.",
+          "result": "data-manifests/dataset-v2-real700-config-import-next40-r1-results.json",
+          "operation": "screen-real700-config-import-next40-r1"
+        },
+        "controller": {
+          "attempt": "23c47f96e83f4a7694c6913a598279a4",
+          "stage": "batch_launched",
+          "status": "running",
+          "campaign": "data-manifests/dataset-v2-real700-config-license-test1-campaign.json",
+          "pid": 22076
+        },
+        "worker": {
+          "attempt": "31570f44b2a04b319b7ccd82ca958e84",
+          "job_id": "a40c5908ea0b4c078f7889734019e685",
+          "progress": {
+            "status": "running",
+            "stage": "historical-base",
+            "case_id": "aidev-3898250971-ds2-real700-config-license-test1",
+            "run_id": "reproduce-20261221T221433298127Z",
+            "error": null
+          },
+          "pid": 25056
+        },
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "next": "Follow exact license-test1 source worker and summary; review saved local metadata error before any export. Do not replay terminal/unknown sources. Then prioritize reusable original missing-dependency/import and upstream unit-test handlers for train dep25/validation API6, with proper pinned evidence/software checks; avoid blindly applying metadata/compile harnesses to valid URLs, comments or runtime fixes."
+      },
+      "current_real_execution_totals": {
+        "strict_profiles": 352,
+        "publication_evidence": "docs/evidence/dataset-v2-real700-pytest-two-publication-handoff.json",
+        "terminal_profiles": 656,
+        "qualification": "Through terminal SWE6202/7236 cohort, before the new config-license first trial.656ledger profiles =654previous +2fresh unique SWE sources; failed/unknown and correction profiles remain counted. Counts are not V5 or final selection.",
+        "distinct_terminal_sources": 612,
+        "unknown_profiles": 1
+      },
+      "archived_at": "2026-12-22T05:21:02.9320149+07:00"
+    },
+    {
+      "archived_at": "2026-12-22T06:01:19.2825528+07:00",
+      "latest_real700_milestone": {
+        "checked_at": "2026-12-22T05:21:02.9058417+07:00",
+        "status": "pool423_api_title_discovery",
+        "goal_complete": false,
+        "handoff": {
+          "sha256": "7729cbce9b07fea887497a53d03e4a76e33ba6d20f2761e2661945db991fe00c",
+          "path": "docs/evidence/dataset-v2-real700-pool423-api-discovery-handoff.json"
+        },
+        "pool": {
+          "selected": 0,
+          "total": 423,
+          "train": 313,
+          "test": 46,
+          "validation": 64
+        },
+        "missing_before_curation": {
+          "train": 177,
+          "test": 59,
+          "validation": 41
+        },
+        "class_shortfalls": {
+          "train": {
+            "syntax": 0,
+            "dependency/configuration": 25,
+            "API/type": 0,
+            "logic/value": 0
+          },
+          "validation": {
+            "syntax": 0,
+            "dependency/configuration": 2,
+            "API/type": 6,
+            "logic/value": 0
+          },
+          "test": {
+            "syntax": 5,
+            "dependency/configuration": 5,
+            "API/type": 0,
+            "logic/value": 0
+          }
+        },
+        "metadata_job": {
+          "operation": "project-real700-api-groups3-10",
+          "status": "finished",
+          "pid": 13296,
+          "recorded_at": "2026-12-22T05:19:40+07:00",
+          "groups_requested": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "checkpoint": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\.cache\\dataset-v2-aidev-api-title-index-real700-api-groups3-10-checkpoint.json",
+          "kind": "aidev_title_projection",
+          "requested_unit": "row_groups",
+          "requested": 8,
+          "progress": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\.cache\\dataset-v2-aidev-api-title-index-real700-api-groups3-10-checkpoint.json",
+          "output": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\.cache\\dataset-v2-aidev-api-title-index-real700-api-groups3-10.json",
+          "qualification": "Original pinned column projection and title hypotheses only; no causal labels, eligibility reviews, source executions or model calls. Partial reads do not reverify the full Parquet LFS hash; provenance binds the pinned revision and the actual saved projection hash. Detailed screening counts separately.",
+          "finished_at": "2026-12-22T05:20:28+07:00",
+          "receipt": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\data-manifests\\dataset-v2-real700-api-groups3-10-projection.json"
+        },
+        "next": "Follow exact API projection PID13296/operation from pointer. If finished use its receipt and saved original index to prepare up to40fresh eligibility IDs, preserving all existing prospective/cohort roles before outcomes. Next implementation priority is reusable evidence-bound missing-dependency/import and original upstream unit-test intake for class/split gaps; only edit/test pipeline when all guarded jobs terminal. Never rerun terminal/unknown sources, force labels or autoapprove gold/train.",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "archived_at": "2026-12-22T06:31:21.4816535+07:00",
+      "latest_real700_milestone": {
+        "gold": "pending",
+        "pool": {
+          "prototypes": 424,
+          "by_role": {
+            "train": 313,
+            "validation": 65,
+            "test": 46
+          },
+          "by_role_class": {
+            "train": {
+              "syntax": 37,
+              "dependency/configuration": 5,
+              "API/type": 65,
+              "logic/value": 206
+            },
+            "validation": {
+              "dependency/configuration": 8,
+              "syntax": 12,
+              "API/type": 4,
+              "logic/value": 41
+            },
+            "test": {
+              "syntax": 5,
+              "dependency/configuration": 5,
+              "logic/value": 26,
+              "API/type": 10
+            }
+          },
+          "repos_per_role": {
+            "train": 52,
+            "validation": 21,
+            "test": 14
+          },
+          "largest_repo_by_role": {
+            "train": [
+              [
+                "https://github.com/sympy/sympy",
+                145
+              ]
+            ],
+            "validation": [
+              [
+                "https://github.com/django/django",
+                27
+              ]
+            ],
+            "test": [
+              [
+                "https://github.com/pydata/xarray",
+                28
+              ]
+            ]
+          },
+          "repo_cap_upper_bound": {
+            "train": 313,
+            "validation": 65,
+            "test": 46
+          },
+          "minimum_missing_before_further_curation": {
+            "train": 177,
+            "validation": 40,
+            "test": 59
+          },
+          "class_shortfalls": {
+            "train": {
+              "syntax": 0,
+              "dependency/configuration": 25,
+              "API/type": 0,
+              "logic/value": 0
+            },
+            "validation": {
+              "syntax": 0,
+              "dependency/configuration": 2,
+              "API/type": 6,
+              "logic/value": 0
+            },
+            "test": {
+              "syntax": 5,
+              "dependency/configuration": 5,
+              "API/type": 0,
+              "logic/value": 0
+            }
+          },
+          "artifact_errors": [],
+          "training_eligibility": "pending",
+          "gold": "pending",
+          "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+        },
+        "api40_followup": "docs/evidence/dataset-v2-real700-api40-contract-followup.json",
+        "software": "docs/evidence/dataset-v2-real700-source-inspection-holds-software-check.json",
+        "status": "doing",
+        "checked_at": "2026-12-22T06:01:19.2972109+07:00",
+        "controller": {
+          "attempt": "cdb0050d363646bd93de08d20a3a20ab",
+          "qualification": "Historical PID observation; check exact live command before acting",
+          "manifest": "data-manifests/dataset-v2-real700-django-bugs4-next-campaign.json",
+          "live_observed_at": "2026-12-22T05:59:03+07:00",
+          "pid": 17744
+        },
+        "handoff": "docs/evidence/dataset-v2-real700-django15973-publication-handoff.json",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "next": "Follow exact current Django4 worker and summary; assess strict genuine faults then Docker audit/export. Prepare reusable original dependency/API tests for class gaps; no replay terminal/unknown, no manufactured compiler/schema oracle for runtime changes.",
+        "goal_complete": false,
+        "missing_before_curation": {
+          "train": 177,
+          "validation": 40,
+          "test": 59
+        },
+        "class_shortfalls": {
+          "train": {
+            "syntax": 0,
+            "dependency/configuration": 25,
+            "API/type": 0,
+            "logic/value": 0
+          },
+          "validation": {
+            "syntax": 0,
+            "dependency/configuration": 2,
+            "API/type": 6,
+            "logic/value": 0
+          },
+          "test": {
+            "syntax": 5,
+            "dependency/configuration": 5,
+            "API/type": 0,
+            "logic/value": 0
+          }
+        }
+      }
+    }
+  ],
+  "live_collection": {
+    "updated_at": "2026-12-30T20:09:02+07:00",
+    "study_run_id": "dataset-v2-20261122T190232092876Z",
+    "policy": {
+      "amendment": {
+        "path": "data-manifests/dataset-v2-real700-amendment.json",
+        "sha256": "08b296501ebfac37fabd9eb957e8d15b8d147e60f1e51838b2e7df5cf2878e38"
+      },
+      "targets": {
+        "train": 490,
+        "validation": 105,
+        "test": 105
+      },
+      "maximum_per_repository": {
+        "real_train": 147,
+        "synthetic_train": 140,
+        "validation": 42,
+        "test": 42
+      },
+      "execution_seconds": 259200,
+      "screened_source_limit": 10000,
+      "profile_limit": 2000
+    },
+    "pool": {
+      "prototypes": 492,
+      "by_role": {
+        "train": 346,
+        "validation": 80,
+        "test": 66
+      },
+      "by_role_class": {
+        "train": {
+          "syntax": 51,
+          "dependency/configuration": 7,
+          "API/type": 66,
+          "logic/value": 222
+        },
+        "validation": {
+          "dependency/configuration": 10,
+          "syntax": 19,
+          "logic/value": 47,
+          "API/type": 4
+        },
+        "test": {
+          "syntax": 10,
+          "dependency/configuration": 7,
+          "logic/value": 32,
+          "API/type": 17
+        }
+      },
+      "repos_per_role": {
+        "train": 68,
+        "validation": 29,
+        "test": 21
+      },
+      "largest_repo_by_role": {
+        "train": [
+          [
+            "https://github.com/sympy/sympy",
+            145
+          ]
+        ],
+        "validation": [
+          [
+            "https://github.com/django/django",
+            33
+          ]
+        ],
+        "test": [
+          [
+            "https://github.com/pydata/xarray",
+            28
+          ]
+        ]
+      },
+      "repo_cap_upper_bound": {
+        "train": 346,
+        "validation": 80,
+        "test": 66
+      },
+      "minimum_missing_before_further_curation": {
+        "train": 144,
+        "validation": 25,
+        "test": 39
+      },
+      "class_shortfalls": {
+        "train": {
+          "syntax": 0,
+          "dependency/configuration": 23,
+          "API/type": 0,
+          "logic/value": 0
+        },
+        "validation": {
+          "syntax": 0,
+          "dependency/configuration": 0,
+          "API/type": 6,
+          "logic/value": 0
+        },
+        "test": {
+          "syntax": 0,
+          "dependency/configuration": 3,
+          "API/type": 0,
+          "logic/value": 0
+        }
+      },
+      "artifact_errors": [],
+      "training_eligibility": "pending",
+      "gold": "pending",
+      "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+    },
+    "final_selected": 0,
+    "screened": {
+      "swebench": 2602,
+      "aidev": 2619,
+      "total": 6540,
+      "limit": 10000,
+      "swebench_live": 1319
+    },
+    "execution": {
+      "study_terminal_profiles": 761,
+      "study_strict_profiles": 431,
+      "study_profiles_by_status": {
+        "finished": 760,
+        "unknown": 1
+      },
+      "charged_seconds": 142624.547407,
+      "execution_limit_seconds": 259200,
+      "unsettled_reservations": [],
+      "volumes": {
+        "C:\\": {
+          "free_bytes": 106034790400,
+          "required_bytes": 21474836480,
+          "shortfall_bytes": 0
+        },
+        "D:\\": {
+          "free_bytes": 25518264320,
+          "required_bytes": 21474836480,
+          "shortfall_bytes": 0
+        }
+      },
+      "blockers": []
+    },
+    "worker": {
+      "live": false,
+      "status": "completed",
+      "stage": "case_finished",
+      "plan": "data-manifests/dataset-v2-real700-piphawk-original-pr1-plan.json",
+      "case_id": "aidev-3116918579-ds2-real700-piphawk-original-pr1",
+      "run_id": "reproduce-20261230T081301533551Z"
+    },
+    "controller": {
+      "live": false,
+      "status": "queue_completed",
+      "stage": "awaiting_review_or_more_prepared_sources",
+      "attempt": "65b98bdb41ba4aa199ad6341472a227e"
+    },
+    "metadata_job": {
+      "operation": "pip10459-functional-fixture-scope",
+      "kind": "pinned_functional_environment_scope",
+      "recorded_at": "2026-12-30T16:03:15+07:00",
+      "status": "finished",
+      "live_observed": false,
+      "process": null,
+      "source_profiles": 0,
+      "implementation_sha256": "a9f81c84c5b04462b9f056aa6140f99fe8ce82c9b767a9bc4b6812f7221e250d",
+      "stdout": ".cache/real700-tests/pip-functional-fixture-scope-v1.stdout.txt",
+      "stderr": ".cache/real700-tests/pip-functional-fixture-scope-v1.stderr.txt",
+      "result": {
+        "path": "docs/evidence/dataset-v2-real700-pip10459-functional-fixture-scope.json",
+        "sha256": "a388b207f08f4ee68eca01afbd62c65c13955a78bbbec0c67c854133e02700cc",
+        "source_profiles": 0
+      }
+    },
+    "latest_batch": {
+      "summary": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\runs\\dataset-v2-20261122T190232092876Z\\collection\\c373d03c70994605bc72f64b9e568a26-summary.json",
+      "summary_sha256": "85613b9bd775204e66112c15709c39fa6d3dd7c39c58fa1d84112d464c4382d1",
+      "attempted": 1,
+      "strict": 1,
+      "execution_seconds": 122.0,
+      "strict_per_execution_hour": 29.51,
+      "v5_at_execution_checkpoint": 0,
+      "qualification": "Execution denominator excludes source preparation, review and chat idle time"
+    },
+    "codex_usage_reduction": "Not quantitatively measured; no token-saving claim",
+    "next_action": "Follow the existing live job; if queue is complete review packets and prepare missing split/class sources. Never replay terminal or unknown profiles.",
+    "checkpoint": {
+      "path": "data-manifests/dataset-v2-checkpoint.json",
+      "sha256": "a9cfef09da3b9767fa6d938f734d1978c9921b0658d11000bf19fb39298c5b2b"
+    },
+    "qualification": "Rolling metadata snapshot; historical fields remain historical. Counts do not approve gold, selection or training."
   }
 }

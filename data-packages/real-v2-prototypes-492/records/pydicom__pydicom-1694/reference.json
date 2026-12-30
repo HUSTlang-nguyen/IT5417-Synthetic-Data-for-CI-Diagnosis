@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydicom__pydicom-1694",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pydicom/dataset.py",
+      "function": "Dataset.to_json_dict"
+    }
+  ],
+  "explanation": "Dataset.to_json_dict dereferences self[key] outside its exception handler. Lazy conversion of an invalid IS value therefore raises before suppress_invalid_tags can skip that tag. Moving dereference into the existing try block applies suppression to conversion as well as serialization.",
+  "retrieved_locations": [
+    {
+      "file": "pydicom/valuerep.py",
+      "function": "IS.__new__"
+    },
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_value"
+    },
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement_from_raw"
+    },
+    {
+      "file": "pydicom/dataset.py",
+      "function": "Dataset.__getitem__"
+    },
+    {
+      "file": "pydicom/valuerep.py",
+      "function": "MultiString"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

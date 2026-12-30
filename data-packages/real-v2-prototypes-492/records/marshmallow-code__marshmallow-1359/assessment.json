@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T061549756477Z",
+  "evidence_hashes": {
+    "manifest.json": "1e1d655ac7b5102ba4425b725a9507bca1fdf603baed1717df012f8497d61f78",
+    "license-evidence.json": "26bca2caa2ea75474dbdb047e086505a82efe5b7051e20614b993030a3d833a4",
+    "historical-base.stdout.txt": "e10a2489fc5832e15d8bb6dc4fc2f79eb807f64aa64463250b5ccc86cf7d496d",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4bfdfb132dcc3fae9fd310d37cdc8a8e66c8a1b2f9940b2ff165f1eb1abc2f50",
+    "historical-fixed.stdout.txt": "709880e555424e5cf50cde929169fec7d776055301dc1c95bc373b538ee4ab7a",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fdf9bb70d70c3e0a43750ab03e3414f551b3dfd8c7667bbf0c8d9872a86f4878"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/marshmallow/fields.py",
+      "function": "DateTime._bind_to_schema"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "DateTime binding reads schema.opts although the immediate schema argument is a List/Tuple container when nested. That container lacks opts; self.root is the actual root Schema. The repair reads self.root.opts.",
+  "evidence_reason": "Saved nested-DateTime test raises AttributeError List has no opts at fields.py:1117, fixed harness passes. Source issue explicitly documents a regression from rc8 to rc9.",
+  "limitations": "Parent/container interface mismatch is the proposed API/type cause; caller schema initialization is the detector, not a missing dependency.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-29T22:56:55+07:00",
+  "repositories": [
+    "scikit-learn/scikit-learn"
+  ],
+  "candidate_ids": [
+    "scikit-learn__scikit-learn-14053",
+    "scikit-learn__scikit-learn-15100"
+  ],
+  "new_environment_recipes": [
+    {
+      "repository": "scikit-learn/scikit-learn",
+      "source_version": "0.22",
+      "license": "BSD-3-Clause",
+      "dataset": "princeton-nlp/SWE-bench",
+      "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "evidence": {
+        "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+        "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+      },
+      "environment": {
+        "runner_kind": "python-source-v2",
+        "python_image": "python:3.9-slim-bookworm",
+        "python_paths": [
+          "."
+        ],
+        "dependencies": [
+          "Cython==0.29.36",
+          "joblib==1.0.1",
+          "matplotlib==3.4.3",
+          "numpy==1.19.5",
+          "pandas==1.3.5",
+          "scipy==1.6.3",
+          "six==1.16.0",
+          "threadpoolctl==2.2.0"
+        ],
+        "pytest_plugins": [],
+        "install_project": true,
+        "system_tools": [
+          "build-essential"
+        ],
+        "stdlib_distutils": true,
+        "scm_build_version": "0.22.0",
+        "resources": {
+          "memory_mb": 4096,
+          "cpus": 1
+        },
+        "build_timeout": 1200,
+        "test_timeout": 300,
+        "test_workdir": "work"
+      },
+      "qualification": "New local compatibility trial under Python3.9 for original SWE version0.22. Cached upstream harness declares Python3.6 for0.22; this is explicitly not that historical environment. All declared direct dependency wheels resolved under actual3.9; original source compiled in isolated image with stdlib distutils, no source edits or released sklearn substitute. Full original test controls and source/image/hash gates required, no verdict inherited."
+    }
+  ],
+  "wheel_metadata": {
+    "path": "docs/evidence/dataset-v2-real700-sklearn022-wheel-metadata.json",
+    "sha256": "fa8597da1680543a1ed54dda1ff0b03add154c8a79ac7997f45e1e4731af7831"
+  },
+  "software_validation": {
+    "path": "docs/evidence/dataset-v2-real700-sklearn022-environment-software-check.json",
+    "sha256": "e0a2b439da1aed2564cfcaece5a7e0f44cdf1576d85605f1621cfa779157e449"
+  },
+  "fault_hypotheses": {
+    "scikit-learn__scikit-learn-14053": "Leaf-node sentinel TREE_UNDEFINED is used to index a single feature-name list, producing IndexError during text export.",
+    "scikit-learn__scikit-learn-15100": "NFKD-equality shortcut returns already decomposed strings without removing combining accents, inconsistent with equivalent composed strings."
+  },
+  "qualification": "Two original untried test-role sources, entire repair/test patches read. Preserve1F2P/5P2P and1F2P/93P2P respectively, whole fixed commands, no data downloads/services/GPU/models. Tiny upstream estimator fixture is a source regression, not diagnosis training. Two matching infrastructure failures halt group. All labels/gold/human/training pending."
+}

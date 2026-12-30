@@ -1,0 +1,32 @@
+{
+  "run_id": "reproduce-20261129T055811926011Z",
+  "evidence_hashes": {
+    "manifest.json": "7856f14f61f1507fb24ed97021e6bea9793f0c6e7fd606eaa9239bd13254a1c0",
+    "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+    "historical-base.stdout.txt": "468399a4800b987d94d217588b4c2e9263b8c4b2e5cc06bfca9d3f5d73d8c9ee",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "b748653551da451c948de94c7b97f47d6e2b8c1452eeb7261ae19daa1f5d34e3",
+    "historical-fixed.stdout.txt": "99bcbf45e27e8aba1e3e6cb6dad225386ed72755893b24cf0b9f72e29c7364d6",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "dcb3a7186cc8eb89cda65f70cd0b002c2a1948dc1eb8906a2d4e85b383d1bf7a"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/transforms/post_transforms/__init__.py",
+      "function": "ReferencesResolver.warn_missing_reference"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The fixture has one missing label and one existing anonymous label without a usable caption. The base uses its generic dangling-reference warning for both and fails the assertion for the existing label. The repair distinguishes the two conditions using the standard domain anonymous labels. The test proves corrected warning classification; it does not prove that the reference can be rendered without a title.",
+  "evidence_reason": "Saved base assertions fail and the repaired run passes the same frozen reference sets.",
+  "limitations": "Local reproduction only. V5 export audit, duplicate review and human confirmation pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending"
+}

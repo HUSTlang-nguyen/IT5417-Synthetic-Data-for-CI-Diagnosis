@@ -1,0 +1,26 @@
+{
+  "scope": "Technical silver assessment of one completed strict SWE-bench test-role reproduction; no gold or training approval",
+  "records": [
+    {
+      "source_case_id": "scikit-learn__scikit-learn-25500",
+      "run_id": "reproduce-20261225T130028225797Z",
+      "manifest_sha256": "9a00da60bedc57b4ea3e7b24a4f2a6a3c13209c535dcec187107cab564424967",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [{"file": "sklearn/isotonic.py", "function": "IsotonicRegression.predict"}],
+        "mechanism": "IsotonicRegression.predict promises an ndarray but returns self.transform(T). The existing _SetOutputMixin dynamically wraps transform/fit_transform, and _wrap_data_with_container converts their result to a DataFrame under transform_output=pandas. Calling that wrapped transform from predict therefore leaks a transformer output-container policy into a prediction API whose documented return type remains ndarray. The original repair extracts unwrapped _transform and makes predict call it, while transform still receives the normal wrapper.",
+        "evidence_reason": "Read full original repair/test patches, base predict docstring/body at isotonic.py:400-413, transform interpolation body and _set_output.py:99-207 wrapper/configuration contract. Actual unchanged regression uses ten upstream fixture samples, checks transform is DataFrame and predict is ndarray. Baseline reaches test_isotonic.py:704: predict is a ten-row isotonicregression0 DataFrame, causing the ndarray isinstance assertion to fail; fixed46passed. All1F2P/45P2P have exact canonical reference outcomes, base1failed45passed and fixed46passed, exit1/0, no timeout. The failing assertion is detection; predict's delegation is the production cause. Both roles use immutable native-build image sha256:0e1c901fdbbbb204c9229234d6974aa941736b79315ec37a394b0fbae16482f9. Test file SHA311c105c1f0ebbb50cd1ad00b9a436c6c019a5f9363117375fce0d1d0c21f35f matches base/head/manifest. Product SHA282869cc2ba40712d06f28319e36495977aa5171e3e1e05beba1c1619d3e04cb/base and8b9c7abc86772e3f27d91a3c91be1b6ca985d8fd9681d1aebf724a07ad70cdae/head match saved inventories. Source433.688seconds includes336.015native build,2.547base and1.484fixed; other guards/preparation remain charged.",
+        "limitations": "This proves the tiny original IsotonicRegression return-type regression, not the entire reported CalibratedClassifierCV workflow, every estimator/output mode or historical CI. The wrapper intentionally transforms transformer output and is not itself a defect. The test comment describes output types imprecisely; its two executable assertions distinguish transform and predict unambiguously. No project diagnoser/generator model was called or trained: fitting the tiny upstream regression estimator is only the source test. Actual frozen V5 retrieval visibility/leakage remains to be inspected after audit; do not alter the input or move the root to the assertion/wrapper to improve coverage. Gold/human/training pending, actor unknown.",
+        "label_source": "agent_original_prediction_return_contract_wrapper_trace_and_local_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Reviewed technical silver proposal, not yet V5 publication. Other scikit sources and the two queued Git/full-core metadata chains remain live. Audit only at a verified free boundary; do not replay source or call models."
+}

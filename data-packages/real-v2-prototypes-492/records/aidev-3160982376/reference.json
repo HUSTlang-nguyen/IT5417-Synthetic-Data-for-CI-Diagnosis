@@ -1,0 +1,31 @@
+{
+  "sample_id": "aidev-3160982376",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "client/update_dns.py",
+      "function": "main"
+    }
+  ],
+  "explanation": "Inside main the while True at44 has no indented body: verify and requests.post remain at the while indentation. Python reports expected an indented block at45. The original patch indents those two statements, and the same owned compilation harness then passes.",
+  "retrieved_locations": [
+    {
+      "file": "client/update_dns.py",
+      "function": "main"
+    },
+    {
+      "file": "backend/app.py",
+      "function": "send_ntfy"
+    },
+    {
+      "file": "backend/app.py",
+      "function": "<module>"
+    },
+    {
+      "file": "backend/app.py",
+      "function": "update"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

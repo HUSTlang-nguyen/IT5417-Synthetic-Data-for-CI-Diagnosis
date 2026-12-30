@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261123T063740574254Z",
+  "evidence_hashes": {
+    "manifest.json": "c3ac707f5616087ae0d2ae54f3c8d5cf6d7ca3b608c7caae10a7c7d0f7795727",
+    "license-evidence.json": "8dd0765a115cdb8942009d9cd8c4d4f8a9c2d128e5a114cbd873c13cb176f354",
+    "historical-base.stdout.txt": "6d207714cef351fa714133da0527c663129f195e957a22a4dce50d32663a7ebd",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "851ca845a9eb961616c064a0f122684992ee414f254eb9012081cf56d9811571",
+    "historical-fixed.stdout.txt": "6041f6d0a98bbd9d5a8d2520fd79053e578a3b6b95411504f490783f2660e74b",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "b28e2642f4793ed48cb824583f0eefb0daf93bf9b88928a2933626bb19782b63"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "GoogleDocstring._parse_attributes_section"
+    },
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "GoogleDocstring._parse_methods_section"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Napoleon emits attribute and method directives without propagating the existing noindex option. The repair inserts the noindex option into the generated directive text when it is set.",
+  "evidence_reason": "Saved docstring test expects noindex on both directives but base output lacks it; fixed harness passes. Source issue describes Attributes ignoring an existing noindex option.",
+  "limitations": "This repairs ignored-option propagation; output mismatch is measured text generation, not historical CI evidence or a newly invented feature requirement.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

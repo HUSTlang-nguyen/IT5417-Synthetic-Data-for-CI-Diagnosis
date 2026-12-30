@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3796889321",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "backend/main.py",
+      "function": "search_movies"
+    }
+  ],
+  "explanation": "A standalone print call is placed between parameters of search_movies. A call expression cannot appear as a parameter declaration. Moving it into the function body restores valid Python grammar.",
+  "retrieved_locations": [
+    {
+      "file": "backend/main.py",
+      "function": "<module>"
+    },
+    {
+      "file": "merge_csv_files.py",
+      "function": "main"
+    },
+    {
+      "file": "wikidata_to_dbpedia_movies.py",
+      "function": "main.normalize_qid"
+    },
+    {
+      "file": "wikidata_to_dbpedia_movies.py",
+      "function": "main"
+    },
+    {
+      "file": "merge_csv_files.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

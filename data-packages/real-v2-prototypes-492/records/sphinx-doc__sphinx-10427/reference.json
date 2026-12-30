@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-10427",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/preserve_defaults.py",
+      "function": "update_defvalue"
+    }
+  ],
+  "explanation": "The signature-preservation path treats a bound classmethod like a writable function object. Direct __signature__ assignment is unsupported and caught by the broad AttributeError/TypeError handler, leaving evaluated defaults; a signature attached through the function dictionary also needs the bound cls parameter restored.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_stylesheet"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.__init__"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__repr__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

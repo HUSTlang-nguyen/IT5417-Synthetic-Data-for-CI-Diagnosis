@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-12-28T06:54:36+07:00",
+  "request_sha256": "8717f2312dd3f1e84638dc02f8a01fbaf74a0f34e042fc7b9575df495dce4e1c",
+  "records": [
+    {
+      "source_case_id": "aidev-3214587303",
+      "run_id": "reproduce-20261227T235242366514Z",
+      "manifest_sha256": "f3f0401fadc063970b717b32cabc198756270e8159da6ba0875e5a2665392bdf",
+      "role": "validation",
+      "function": "<module>",
+      "module_scope": true,
+      "module_root_reason": "The original module-level try at line44/import45 has no except or finally before the unindented R assignment. No function owns the faulty clause; the R line detects the incomplete try.",
+      "observed_failure": "SyntaxError: expected 'except' or 'finally' block",
+      "image_id": "sha256:1d2efd4e0534fec77018c47187b79909ca48c6123ee87ae2ed9696b93f5028ee",
+      "roles": [
+        {
+          "role": "base",
+          "source_sha256": "f69fed8ea1e8929e5c6f43b5702a8d2fa8f46c001f868a08b75771fd05f0cf07",
+          "original_git_blob": "d106d71aad05d9bf00caed64fd876648ec16c09a",
+          "testcases": 1,
+          "failures": 1,
+          "raw_log_hashes": [
+            {
+              "path": "runs/reproduce-20261227T235242366514Z/historical-base.stdout.txt",
+              "sha256": "733602b68dbbdcb5c864efd9219894b37e5b2d77d7c5974fcb49cc9522eaf9d1"
+            },
+            {
+              "path": "runs/reproduce-20261227T235242366514Z/historical-base.stderr.txt",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "runs/reproduce-20261227T235242366514Z/historical-base.junit.xml",
+              "sha256": "befa4943d2b1edebbd6186a6a5f40718f0c53f0eafb7ab86d4abed0f01727dd5"
+            }
+          ]
+        },
+        {
+          "role": "head",
+          "source_sha256": "b8a63641c2e5c7513f6904bd12f6a79401c58bcbff9e2197931ec09b739285ea",
+          "original_git_blob": "0da1d3903c00b3e1fdeb36c9ecbe288198bff072",
+          "testcases": 1,
+          "failures": 0,
+          "raw_log_hashes": [
+            {
+              "path": "runs/reproduce-20261227T235242366514Z/historical-fixed.stdout.txt",
+              "sha256": "9a395ae88ad7d4eae01fcebc3bc557778ba18840a825e4edfe29c2bce8659542"
+            },
+            {
+              "path": "runs/reproduce-20261227T235242366514Z/historical-fixed.stderr.txt",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "runs/reproduce-20261227T235242366514Z/historical-fixed.junit.xml",
+              "sha256": "dd338208c6ad946b13bb710c27baa96ac04a3185ebcb0fa481700676cd7b973d"
+            }
+          ]
+        }
+      ],
+      "harness_sha256": "800f6805524a82e715681c295488f7146cb7eb435e85783f8d9a1a19cab4ce3f",
+      "unchanged_header_prefix_lines": null,
+      "qualification": "Target bytes treated only as data. Full frozen real_evidence/qualified-name verifier still runs in isolated audit; no source/model calls or approval."
+    }
+  ],
+  "source_executions": 0,
+  "model_calls": 0,
+  "label_assignment": "none_by_checker"
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261210T193037712705Z",
+  "evidence_hashes": {
+    "manifest.json": "84fd02908fd17cdde89bc1718f8b5b5ce97ed8f0ec550ab8413b7031a53cd9d5",
+    "license-evidence.json": "7541af92f475e65299e04c83fe3d7c700e865cf5142b2fd9a00ba511273d08cb",
+    "historical-base.stdout.txt": "aeb0133a23d0d1a4a5194f59c072f428a9e5d25de5c405d97f85be68a4a31069",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "eddae832b69f1e9c449de686ff8dbd65d990a3c5ce7fc5a6d3c5555fee28c0e7",
+    "historical-fixed.stdout.txt": "41004349c318d3d4d54b61d055fc42009df6212a15e54b5df67ee66d1f9e904c",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "92281f6d3bacc4360f53d3e9e75540a121091d63791357574a04f04dc5ae1d2d"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "mesa/experimental/cell_space/grid.py",
+      "function": "HexGrid._connect_cells_2d"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The old HexGrid uses offsets and parity indexed by the first coordinate, misaligning neighbors with the row-based hex orientation. The fixed method uses second-coordinate parity and corresponding offsets.",
+  "evidence_reason": "Both pinned topology regressions see two neighbors where three are expected on the base. Both pass on the fixed revision, and all 250 PASS_TO_PASS identifiers pass on both revisions.",
+  "limitations": "The references check topology and boundary counts, rather than rendering an interactive visualization. Evidence is local.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

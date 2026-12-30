@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-7578",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autosummary/generate.py",
+      "function": "generate_autosummary_content"
+    }
+  ],
+  "explanation": "The content generator renders by document type even when the caller provides a template name, so the default body overrides the selected template.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/ext/autosummary/generate.py",
+      "function": "generate_autosummary_docs"
+    },
+    {
+      "file": "sphinx/ext/autosummary/generate.py",
+      "function": "<module>"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.init"
+    },
+    {
+      "file": "sphinx/ext/autosummary/generate.py",
+      "function": "AutosummaryRenderer.__init__"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "idgen.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

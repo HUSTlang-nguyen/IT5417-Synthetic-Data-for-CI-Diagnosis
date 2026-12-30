@@ -1,0 +1,41 @@
+{
+  "run_id": "reproduce-20261124T070743719484Z",
+  "evidence_hashes": {
+    "manifest.json": "237292b1cb7d1c4565491b58d67edd7b49575f3c5e82a8036adb8c30c97dfdde",
+    "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+    "historical-base.stdout.txt": "55cca8bc662455b4b7c44d37f39a5d53adc20beb56a257cae9e5f72d98a55109",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "5266d58736fbf0e2a61b8951b70a31a815d438675c2da2f25f714cb6a166ff25",
+    "historical-fixed.stdout.txt": "91b1ab2da2f8662f130d18ecb8c940e2893a2d98925ae8665eb4edb8e0434f95",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "b16934a48588debf0e4238377ce2d226d8cae78fea4cfe4ef5c9041663aa36f3"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "FunctionDocumenter.format_signature"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "ClassDocumenter.format_signature"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "MethodDocumenter.format_signature"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Overload signature formatting is selected solely by the existence of overloads in several documenters, so it bypasses autodoc_typehints=none.",
+  "evidence_reason": "test_autodoc_typehints_none_for_overload shows an annotated Bar signature and extra annotated sum signatures. The patch only takes the overload rendering branch in signature mode.",
+  "limitations": "This is existing setting handling with successful rendering of incorrect content. The observed failure is not a missing configuration file or a lack of overload support.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

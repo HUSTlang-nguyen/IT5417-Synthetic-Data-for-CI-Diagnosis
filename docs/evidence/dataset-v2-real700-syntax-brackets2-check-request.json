@@ -1,0 +1,24 @@
+{
+  "records": [
+    {
+      "source_case_id": "aidev-3838162284",
+      "run_id": "reproduce-20261229T121525203230Z",
+      "role": "train",
+      "manifest_sha256": "f6c4c99da76bcc174bb9c7c0923b53d9e001029a818c09a9d3fc9b2c7c127a7d",
+      "function": "<module>",
+      "module_scope": true,
+      "module_root_reason": "The dataclass decorator and StackingEnsemble class declaration are indented at module level without any enclosing block, before every function; cause is module class placement, not fit/predict behavior or test detection.",
+      "observed_failure": "IndentationError: unexpected indent"
+    },
+    {
+      "source_case_id": "aidev-4030043057",
+      "run_id": "reproduce-20261229T121725178414Z",
+      "role": "validation",
+      "manifest_sha256": "e3a2442be789108f60529a990734770858616c46f2ee9583f807e92ed5e0a6aa",
+      "function": "lower_selu",
+      "header_line": 178,
+      "header_text": "def lower_selu(graph: Graph, node: Node) -> UnaryOp:",
+      "observed_failure": "SyntaxError: '(' was never closed"
+    }
+  ]
+}

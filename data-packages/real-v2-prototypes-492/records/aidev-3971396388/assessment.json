@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261214T234634023632Z",
+  "evidence_hashes": {
+    "manifest.json": "66c5dcb211d90215b88b77a32fba8f45f8db11368c8cf4e243ddf67b5b8265cd",
+    "license-evidence.json": "3344eb13596b16230d764ba8963e43afd871a59cc890d7f047bd97ac927431b8",
+    "configuration-harness.json": "7086bae30941ad0694df35fce49daf8ea3b16dc1c9b025c45311f88bcb2c4e14",
+    "historical-base.stdout.txt": "21aa056ea92f84a36d91728437bb903ba8ab1ca611ddb37691c93752c08d761e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "a90da490c33363c625a6255f94ab90e5e1507ced083d8ca86c75cf99f1f5c6ab",
+    "historical-fixed.stdout.txt": "cdaee51404fd0721c3d15e1efef3c5594dd2a00e3dda9b9d52d1a236489eb558",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "a3637ab1d7c9623d09c61e12827574061052d61313569793428a0e1bf2ae7409"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "PEP 621 dependencies omit the Excel engines referenced by unchanged agp/data.py. Resolved metadata lacks xlrd/odfpy before repair and adds xlrd/odfpy/defusedxml afterwards with unchanged common versions. Missing odfpy is metadata evidence; a separate base odf import was not executed.",
+  "evidence_reason": "Base fails at the first xlrd import. Fixed imports both xlrd and odf successfully. Original source, patch, harness, JUnit and logs are hash verified.",
+  "limitations": "requirements.txt already declares the engines, so the omission concerns the PEP 621 path. No spreadsheet or patient data read, full application replay or historical CI claim. V5 localization visibility remains limited.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

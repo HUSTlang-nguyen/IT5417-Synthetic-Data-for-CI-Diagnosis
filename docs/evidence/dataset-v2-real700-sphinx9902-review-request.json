@@ -1,0 +1,21 @@
+{
+  "scope": "Original Sphinx Python-domain type-field cross-reference regression, train role; local reconstruction only",
+  "records": [
+    {
+      "source_case_id": "sphinx-doc__sphinx-9902",
+      "run_id": "reproduce-20261222T090325276825Z",
+      "manifest_sha256": "5a2f4051b5a804ff7f1d211cc214f041a67134b89496ae4c903600de119e5a6e",
+      "role": "train",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "high",
+        "locations": [{"file": "sphinx/domains/python.py", "function": "type_to_xref"}],
+        "mechanism": "type_to_xref reuses an unparsed type string for both display text and the reference target. Python-domain modifiers .int and ~builtins.int consequently remain literal name text instead of selecting relative lookup or a shortened display name. The original repair separates normalized target from display text and records refspecific for the leading-dot case.",
+        "evidence_reason": "Read complete original repair/test patch and original helper. The saved base structural doctree assertion expects text int but receives .int, failing in sphinx/testing/util.py:70 during test_type_field. That assertion helper is detection, not the production cause. Fixed test checks the displayed int for both modifiers, reftarget int/builtins.int and refspecific True/False. Base1failed47passed, fixed48passed; all original1F2P/47P2P match and whole fixed command exits0.",
+        "limitations": "This verifies the original parsed doctree contract in SphinxTestApp, not browser interaction, external URL availability or every annotation combination. No network linkchecker or LaTeX build is used. Modifiers are domain reference syntax, not invalid Python grammar; do not label syntax from the title or input punctuation. The repaired helper also serves other callers, but no exhaustive behavior claim follows. Gold/human/training pending and input visibility unknown until verified export.",
+        "label_source": "agent_original_reference_target_display_conversion_and_saved_doctree_assertion_review",
+        "actor": "unknown", "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver recommendation only. Do not overlap the active source/postbatch queue; export through the existing verifier when guarded work is free."
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "sqlfluff__sqlfluff-3066",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/sqlfluff/core/templaters/slicers/tracer.py",
+      "function": "JinjaAnalyzer.update_inside_set_or_macro"
+    }
+  ],
+  "explanation": "The analyzer assumes a standalone set assignment has an equals token at a fixed index. With the valid multi-target Jinja assignment set a, b = 1, 2, it instead enters opaque set/macro block state and suppresses slice breadcrumbs for subsequent template content. This leaves the final rendered slice boundary inconsistent with the rendered string. The repair uses the Jinja parser to distinguish a complete standalone tag from an unfinished block opener.",
+  "retrieved_locations": [
+    {
+      "file": "src/sqlfluff/core/templaters/base.py",
+      "function": "TemplatedFile.__init__"
+    },
+    {
+      "file": "src/sqlfluff/core/templaters/jinja.py",
+      "function": "JinjaTemplater.process"
+    },
+    {
+      "file": "src/sqlfluff/core/templaters/base.py",
+      "function": "RawTemplater.process"
+    },
+    {
+      "file": "src/sqlfluff/core/templaters/base.py",
+      "function": "TemplatedFile.templated_slice_to_source_slice"
+    },
+    {
+      "file": "src/sqlfluff/core/templaters/base.py",
+      "function": "TemplatedFile.is_source_slice_literal"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

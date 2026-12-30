@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/builders/html/transforms.py",
+      "function": "KeyboardTransform.run"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The keyboard transform creates nested literal kbd nodes for a key combination but does not mark the containing node as compound. Parent and child HTML elements therefore receive the same CSS classes. The repair adds compound to the container before constructing its children.",
+  "evidence_reason": "The supplied Control+X and M-x M-s HTML assertions fail on base because compound is absent, and pass on fixed. All29original P2P references pass in both roles.",
+  "limitations": "Local structural HTML assertions, not browser/theme rendering or historical CI. Same KeyboardTransform family as8621/8719; keep as a prototype pending semantic deduplication and input visibility checks.",
+  "label_source": "agent_original_source_patch_and_saved_local_test_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T003300013210Z",
+  "evidence_hashes": {
+    "manifest.json": "0b0411be7e576b35c01bc1b255027e953f13a096f65dd5195ba269b487803cda",
+    "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+    "historical-base.stdout.txt": "b024ad0ae2f22e945b397925a289f883a416bc13dd890800d3d21da60bd5f6aa",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "17347cf081bb9957cdd64dff8ad92c9772e6bbc3ac473d459ece67b930d38258",
+    "historical-fixed.stdout.txt": "dcb59e562e7c510bb97f497a644f999d1dba51729b02332432e77043d32d0a18",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "d9b96a2a95fc53a08113d82b75f599e99ec6f776a43c8e89ee5297ba0b085dc4"
+  }
+}

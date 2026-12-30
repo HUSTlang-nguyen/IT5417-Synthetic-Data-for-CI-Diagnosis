@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T111321721548Z",
+  "evidence_hashes": {
+    "manifest.json": "7065d165ac772b537ddae7ecab60e91a164acd867743e754ccbc06ed9e2b952d",
+    "license-evidence.json": "33c381e6fd544e86ee047b9063265bcdd4bacf287b0282bb2e0001e7a8afd21a",
+    "historical-base.stdout.txt": "020727b4c6330e8d46e54e5842bafeb4c745d12b72663348335ac43a2cf5725e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "6647b30f5137b956a6e068924f0b1a958d67ddc0025a537bbf06c199867d2b80",
+    "historical-fixed.stdout.txt": "9f22dc86c6d98f048a804d63e01fe174aafc25742a4c83024e42f967d02cd330",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "85e4ed1bb9b9f2c1132e3fb2e7e53ae7312fff933aad4ba3c3d4a5f9a4ec7242"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Dict.getitem"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "For dictionary unpacking, Dict.getitem calls getitem directly on an AST Name expression rather than inferring the expression to its dictionary value. Name has no getitem interface. The repair infers the value, checks it is a Dict and handles unsupported inference.",
+  "evidence_reason": "Two saved tests fail with Name has no attribute getitem at node_classes.py:2364; fixed suite passes. Source issue distinguishes inferable references and uninferable unpacked values.",
+  "limitations": "A causal missing inference/type check is proposed, rather than a claim that every dictionary-unpacking pattern is supported. Existing source TODO about overriding remains a separate limitation.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

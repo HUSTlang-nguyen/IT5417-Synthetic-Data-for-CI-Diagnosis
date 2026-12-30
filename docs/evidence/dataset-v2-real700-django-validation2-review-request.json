@@ -1,0 +1,72 @@
+{
+  "scope": "Two original validation SQL generation faults, full source/F2P/P2P/harness proof preserved",
+  "records": [
+    {
+      "source_case_id": "django__django-16037",
+      "role": "validation",
+      "run_id": "reproduce-20261221T041928417886Z",
+      "manifest_sha256": "092752b95ffcd1e3ad7736fd5a877cb8253520794241aab5e203977451c96548",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "Subquery.get_group_by_cols",
+            "file": "django/db/models/expressions.py"
+          },
+          {
+            "function": "Exists.get_group_by_cols",
+            "file": "django/db/models/expressions.py"
+          }
+        ],
+        "missing_definitions": [
+          {
+            "function": "Exists.get_group_by_cols",
+            "file": "django/db/models/expressions.py"
+          }
+        ],
+        "mechanism": "Exists inherits Subquery.get_group_by_cols, which delegates to the original query before Exists.as_sql limits it via query.exists(). For multivalued outer references this contributes a multi-column scalar subquery to grouping rather than grouping by the Exists expression. The repair introduces the specialized Exists.get_group_by_cols override. The inherited base method is an existing causal location; the subclass method is a causal absence added by the repair.",
+        "evidence_reason": "Saved original test_aggregation_exists_multivalued_outeref fails at tests/aggregation/tests.py:1667 while evaluating annotated publishers. SQLite reports sub-select returns9columns-expected1, rewrapped as django.db.utils.OperationalError at backend sqlite3/base.py:369. These backend/test lines detect invalid generated SQL, not the grouping cause. Base1failure/98passes; fixed99passes, all1F2P/98P2P references match.",
+        "limitations": "Local original regression with pinned SQLite/Python3.11 bootstrap, not historical CI. Initial metadata hypothesis mentioned EmptyResultSet, but that is not the observed exception; the separate compiler catch in the same repair has no independent causal label here. No source/test changes or replay. Repair and review excluded from diagnosis input; stack trace is valid evidence. Retrieval visibility pending export; human/gold/training pending.",
+        "label_source": "agent_original_grouping_code_patch_and_saved_local_sql_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "django__django-16032",
+      "role": "validation",
+      "run_id": "reproduce-20261221T042312432083Z",
+      "manifest_sha256": "61a884bcd53c4ccb38852cdcb788afac6de141c9add58269d7655a0b3dd65121",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "Query.has_select_fields",
+            "file": "django/db/models/sql/query.py"
+          },
+          {
+            "function": "Query.set_values",
+            "file": "django/db/models/sql/query.py"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "The has_select_fields property infers explicit select intent from annotation_select_mask. Chaining annotate then alias leaves a nonempty mask and is incorrectly treated as a manually specified selection. IN-subquery preparation therefore keeps model columns plus the annotation instead of selecting only the required target key. Repair uses a default False state set True only by explicit set_values, and the related lookup branch uses set_values consistently.",
+        "evidence_reason": "Two original regressions at tests/annotations/tests.py:999 and1010 evaluate pk__in and book__in querysets. Base SQLite reports sub-select returns4columns-expected1 and10columns-expected1 respectively; these backend exceptions detect incorrect query projection. Base2failures/77passes; fixed79passes; all2F2P/77P2P references match. Both causal Query functions were read in original base; initial whole-patch hypothesis is now supported by concrete generated-query width errors.",
+        "limitations": "Local Python3.11 SQLite source tests, not historical CI. Query.has_select_fields is a base property removed by repair, not a missing base method. RelatedIn change is described but no third location is asserted beyond observed Query selection mechanism. Different operator/path from16037 Exists grouping despite similar SQL width symptoms; semantic relation pending, no automatic duplicate rejection. Original test/repair bytes immutable, input excludes reference repair/review; retrieval visibility pending export; human/gold/training pending.",
+        "label_source": "agent_original_query_selection_code_patch_and_saved_local_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

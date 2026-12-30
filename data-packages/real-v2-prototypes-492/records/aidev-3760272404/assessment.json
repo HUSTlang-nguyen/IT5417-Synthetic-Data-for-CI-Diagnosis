@@ -1,0 +1,33 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The original [project.urls] table contains placeholder text instead of a URL, including Documentation=\"TODO: add documentation URL\" at line58. The owned Setuptools75.6 metadata validator rejects that field. The original repair removes the unfinished URLs and the same validator accepts the repaired metadata.",
+  "evidence_reason": "Saved base test_project_metadata_validates fails with ValueError invalid pyproject.toml config: project.urls.Documentation must be url; fixed same harness1pass. Source/PR/blob/license provenance is pinned to base f2a9edc607c9cf063e054fd45dd747a2faddd3d7 and head5e176b19871020520b6376d0d31dab52b2b7755b. This is one owned local configuration check, not source-supplied F2P/P2P or multiple independent metadata faults.",
+  "limitations": "Setuptools read_configuration(expand=False) only: no project/dependency installation, wheel build, backend hook, app/service/GPU/model execution or historical CI claim. Other author/maintainer/license/description edits accompany the original repair, but the saved failure directly proves only the first invalid URL rejection; do not label their independent effect. Reference repair/review excluded from diagnosis input; direct validation field/log is legitimate evidence, not automatic leakage. Retrieval visibility pending export; human/gold/training pending.",
+  "label_source": "agent_original_toml_diff_and_saved_local_metadata_validator_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T044020514463Z",
+  "evidence_hashes": {
+    "manifest.json": "4ec17a087fbb7bccff5db89c8ae847a27b870e0fa54b545370e15bf52730bccc",
+    "license-evidence.json": "7895fb76824476d0e6e00e0b72026174a04da5d54e00269bbd3faab23ad48f06",
+    "configuration-harness.json": "ac223bf282cc80589476539460481035c43959fdf94a994f212fef596a2cfde8",
+    "historical-base.stdout.txt": "dc05c89d9898263a12cbfb59c565b3501f56001ecb5d944c45cd27fa06fb2424",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4aadbe50474a25c341f0b67da86af13881dabfefaff93094ccc237bb8f7ff6d0",
+    "historical-fixed.stdout.txt": "7dd0b19b3df8e408118caef402ce07d443f5b6b5b8a3455325ab740e0ed31a88",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9a29e53638d66e51abd21a4a1f9e67b1cbe0fd8931f0d9e6de327cd9e57fd8f1"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-6889",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/concat.py",
+      "function": "_dataset_concat"
+    }
+  ],
+  "explanation": "The merge candidate set removes every dimension name, even if it is a labeled index level that must be retained. Concatenating along a new dimension drops both component coordinates of the input MultiIndex. The repair excludes only unlabeled dimensions.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/concat.py",
+      "function": "concat"
+    },
+    {
+      "file": "xarray/core/concat.py",
+      "function": "concat"
+    },
+    {
+      "file": "xarray/core/concat.py",
+      "function": "concat"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "IndexVariable.level_names"
+    },
+    {
+      "file": "xarray/core/dataarray.py",
+      "function": "DataArray.xindexes"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

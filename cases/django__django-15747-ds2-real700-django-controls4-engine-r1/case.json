@@ -1,0 +1,135 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.11-slim-bookworm",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0",
+    "Pillow==10.0.0",
+    "Jinja2==3.1.2",
+    "MarkupSafe==2.1.5"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "django_sqlite": true,
+  "django_disable_nose": true,
+  "case_id": "django__django-15747-ds2-real700-django-controls4-engine-r1",
+  "source_case_id": "django__django-15747",
+  "record_id": "django__django-15747",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "e286ce17ff8bf72a248ce3177bbd5163c50a6ded",
+  "head": "base+repair:80919fb741ff3af4fe169ba71f3d09822bd5696d543488f9173ef817d73454be",
+  "allowed_file": "django/db/backends/mysql/features.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "fail_to_pass": [
+    "test_update_ordered_by_m2m_aggregation_annotation (update.tests.AdvancedTests)",
+    "test_update_ordered_by_m2m_annotation (update.tests.AdvancedTests)"
+  ],
+  "pass_to_pass": [
+    "Objects are updated by first filtering the candidates into a queryset",
+    "In the rare case you want to update every instance of a model, update()",
+    "Update of a queryset that's been annotated and involves multiple tables.",
+    "Update of a queryset that's been annotated.",
+    "Foreign key fields can also be updated, although you can only update",
+    "test_update_m2m_field (update.tests.AdvancedTests)",
+    "Multiple fields can be updated at once",
+    "We can update multiple objects at once.",
+    "test_update_ordered_by_inline_m2m_annotation (update.tests.AdvancedTests)",
+    "Update of an FK field which specifies a to_field works.",
+    "We do not support update on already sliced query sets.",
+    "test_update_transformed_field (update.tests.AdvancedTests)",
+    "test_update_with_joined_field_annotation (update.tests.AdvancedTests)",
+    "Update changes the right number of rows for an empty queryset",
+    "Update works using <field>_id for foreign keys",
+    "Update changes the right number of rows for a nonempty queryset"
+  ],
+  "test_targets": [
+    "tests/update/tests.py::AdvancedTests::test_update",
+    "tests/update/tests.py::AdvancedTests::test_update_all",
+    "tests/update/tests.py::AdvancedTests::test_update_annotated_multi_table_queryset",
+    "tests/update/tests.py::AdvancedTests::test_update_annotated_queryset",
+    "tests/update/tests.py::AdvancedTests::test_update_fk",
+    "tests/update/tests.py::AdvancedTests::test_update_m2m_field",
+    "tests/update/tests.py::AdvancedTests::test_update_multiple_fields",
+    "tests/update/tests.py::AdvancedTests::test_update_multiple_objects",
+    "tests/update/tests.py::AdvancedTests::test_update_ordered_by_inline_m2m_annotation",
+    "tests/update/tests.py::AdvancedTests::test_update_ordered_by_m2m_aggregation_annotation",
+    "tests/update/tests.py::AdvancedTests::test_update_ordered_by_m2m_annotation",
+    "tests/update/tests.py::AdvancedTests::test_update_respects_to_field",
+    "tests/update/tests.py::AdvancedTests::test_update_slice_fail",
+    "tests/update/tests.py::AdvancedTests::test_update_transformed_field",
+    "tests/update/tests.py::AdvancedTests::test_update_with_joined_field_annotation",
+    "tests/update/tests.py::SimpleTest::test_empty_update",
+    "tests/update/tests.py::SimpleTest::test_empty_update_with_inheritance",
+    "tests/update/tests.py::SimpleTest::test_foreign_key_update_with_id",
+    "tests/update/tests.py::SimpleTest::test_nonempty_update",
+    "tests/update/tests.py::SimpleTest::test_nonempty_update_with_inheritance"
+  ],
+  "frozen_test_files": [
+    "tests/update/models.py",
+    "tests/update/tests.py"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "Same repository and source-version passing environment; fresh source, image and evidence gates required. No template result transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-15747-ds2-real700-django-controls4-engine-r1/repair.patch",
+  "repair_patch_sha256": "80919fb741ff3af4fe169ba71f3d09822bd5696d543488f9173ef817d73454be",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-15747-ds2-real700-django-controls4-engine-r1/test.patch",
+  "test_patch_sha256": "4977e68296f7ef36d61b28a33f19b7f505fcc2904266669c08a1c75e039272af",
+  "django_test_descriptions": {
+    "Objects are updated by first filtering the candidates into a queryset": "tests/update/tests.py::AdvancedTests::test_update",
+    "In the rare case you want to update every instance of a model, update()": "tests/update/tests.py::AdvancedTests::test_update_all",
+    "Update of a queryset that's been annotated and involves multiple tables.": "tests/update/tests.py::AdvancedTests::test_update_annotated_multi_table_queryset",
+    "Update of a queryset that's been annotated.": "tests/update/tests.py::AdvancedTests::test_update_annotated_queryset",
+    "Foreign key fields can also be updated, although you can only update": "tests/update/tests.py::AdvancedTests::test_update_fk",
+    "Multiple fields can be updated at once": "tests/update/tests.py::AdvancedTests::test_update_multiple_fields",
+    "We can update multiple objects at once.": "tests/update/tests.py::AdvancedTests::test_update_multiple_objects",
+    "Update of an FK field which specifies a to_field works.": "tests/update/tests.py::AdvancedTests::test_update_respects_to_field",
+    "We do not support update on already sliced query sets.": "tests/update/tests.py::AdvancedTests::test_update_slice_fail",
+    "Update works using <field>_id for foreign keys": "tests/update/tests.py::SimpleTest::test_foreign_key_update_with_id",
+    "Update changes the right number of rows for a nonempty queryset": "tests/update/tests.py::SimpleTest::test_nonempty_update"
+  },
+  "django_test_description_groups": {
+    "Update changes the right number of rows for an empty queryset": [
+      "tests/update/tests.py::SimpleTest::test_empty_update",
+      "tests/update/tests.py::SimpleTest::test_empty_update_with_inheritance",
+      "tests/update/tests.py::SimpleTest::test_nonempty_update_with_inheritance"
+    ]
+  },
+  "source_record_sha256": "01276e9ecebc463982d5330085f28071bdce9267042019d9d0d3039a85b5ab38",
+  "django_upstream_test_apps": [
+    "update"
+  ],
+  "recipe_template": {
+    "case_id": "django__django-16306-ds2-real700-django-fresh8",
+    "run_id": "reproduce-20261221T025208270741Z",
+    "manifest_sha256": "66ba656953291ac8f409e6ed9dde9d07762a62f3eb640f31c8d4ea19791e7c17"
+  },
+  "django_preserve_warning_filters": true,
+  "django_test_provenance": ".cache/dataset-v2-source/cases/django__django-15747-ds2-real700-django-controls4-engine-r1/django-test-provenance.json",
+  "django_test_provenance_sha256": "f743ac4e1b2aca8d6614dfd578c6d2ea70cb17f9fb78b4ca161f2c0f8ac2a61f"
+}

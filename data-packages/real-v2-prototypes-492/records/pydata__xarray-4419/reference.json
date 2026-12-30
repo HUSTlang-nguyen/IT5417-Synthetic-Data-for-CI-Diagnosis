@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-4419",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/concat.py",
+      "function": "_dataset_concat"
+    }
+  ],
+  "explanation": "Merged variables are inserted into result_vars before the concatenated-variable loop. Existing nonconcatenated entries are not reinserted in first-dataset order, so output variable/dimension ordering changes. The repair pops/reinserts those entries during the same ordered traversal.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/alignment.py",
+      "function": "align"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "_unique_and_monotonic"
+    },
+    {
+      "file": "xarray/core/dask_array_compat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/pdcompat.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

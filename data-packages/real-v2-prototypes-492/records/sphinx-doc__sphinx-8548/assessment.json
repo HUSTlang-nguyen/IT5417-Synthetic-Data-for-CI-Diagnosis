@@ -1,0 +1,32 @@
+{
+  "run_id": "reproduce-20261129T054718524053Z",
+  "evidence_hashes": {
+    "manifest.json": "02acae0861b55cc9f0d60d56886b24e114dd8c097a02d933d4bae5b5f91b7a1f",
+    "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+    "historical-base.stdout.txt": "86ce9fa0da39cf166322fab8e818d534f6f061305022f61ed20622adb4623965",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "fd77e1716e477c4911c65e898cc820e27ed29c01aa34e2faa480a5769b7ba3f5",
+    "historical-fixed.stdout.txt": "61fcdfa067d02089fe803d8a2c8e6bf88bd59b8bb5e215a0df6e909233a3f8e9",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "75d334f0126af8bd027660b82441428aab0c558387dcf8160a84309066616ecf"
+  },
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending",
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/importer.py",
+      "function": "get_class_members"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The subclass documentation misses an inherited instance attribute. The old member collector uses the supplied analyzer for the documented class, while the repair analyzes definitions for each owning base in the MRO. The base assertion shows missing attribute directives.",
+  "evidence_reason": "Observed saved JUnit failure and passing repaired run; matched immutable references.",
+  "limitations": "Local Sphinx test evidence only. V5 audit and semantic duplicate review pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown"
+}

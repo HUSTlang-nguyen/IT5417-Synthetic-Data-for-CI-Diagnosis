@@ -1,0 +1,36 @@
+{
+  "schema": "original-pr-comparison-probe-v1",
+  "created_at": "2026-12-29T19:34:45.6633492+07:00",
+  "operation": "pr-compare-original-real700-pilot1-v2",
+  "records": [
+    {
+      "screen": {
+        "path": "data-manifests/dataset-v2-real700-syntax-unhinted07-more40-results.json",
+        "sha256": "077076b623841acd496dfdab6f3cb11a6d437ac3ef2699e7d9796fec16b1ab3f"
+      },
+      "dataset_id": 3505673394
+    },
+    {
+      "screen": {
+        "path": "data-manifests/dataset-v2-real700-import-errors2431-fresh40-results.json",
+        "sha256": "a25d0e6548d71079640596ebb6a45ac49a24af64209ba1dd6bded7fc531e6fde"
+      },
+      "dataset_id": 3230401142
+    }
+  ],
+  "image": "sha256:86adf8dbadc3d6e82ee5dd2c74bec2e1c2467cdad47886280501df722372d2e1",
+  "worker": {
+    "sha256": "ed5cc4afd99035da3203be2d7d8d31147756a4d3ee95327184c1c9eb055532ad",
+    "path": ".cache/real700-tests/pr_compare_worker_v1.py"
+  },
+  "driver": {
+    "path": ".cache/real700-tests/pr_compare_probe_v2.py",
+    "sha256": "9a08683f513f9718f58875e2636e4e37a38f32f9885a7db5a1fecd0e8462cee2"
+  },
+  "qualification": "Read-only metadata of exact previously pinned API base/head, two held cases. No alternate baseline selection, source checkout, hold release, source retry, labels or eligibility. Original API bytes/hash saved; no secrets persisted.",
+  "preflight_correction": {
+    "previous_spec": "data-manifests/dataset-v2-real700-original-pr-compare1.json",
+    "previous_spec_sha256": "ecbb639db4a02b0a97e6a97d52a97d02d030f56ff79f3d10fc87058a144532f2",
+    "reason": "Initial input used selection subsets without original worklist binding. Failed during validation before reservation/HTTP/container/source calls. Bind unchanged original full screen receipts instead; old driver/spec retained."
+  }
+}

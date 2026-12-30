@@ -1,0 +1,39 @@
+{
+  "sample_id": "pytest-dev__pytest-9624",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "src/_pytest/python.py",
+      "function": "Function._getobj"
+    },
+    {
+      "file": "src/_pytest/unittest.py",
+      "function": "TestCaseFunction._getobj"
+    }
+  ],
+  "explanation": "Traceback pruning requests the test item object. The generic Function lookup instantiates the parent test class with no argument; a unittest.TestCase subclass may require a test_method argument.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/unittest.py",
+      "function": "TestCaseFunction._prunetraceback"
+    },
+    {
+      "file": "src/_pytest/reports.py",
+      "function": "TestReport.from_item_and_call"
+    },
+    {
+      "file": "src/_pytest/skipping.py",
+      "function": "pytest_runtest_makereport"
+    },
+    {
+      "file": "src/_pytest/python.py",
+      "function": "Function._prunetraceback"
+    },
+    {
+      "file": "src/_pytest/runner.py",
+      "function": "runtestprotocol"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

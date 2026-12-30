@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-12-21T08:31:52.9274135+07:00",
+  "source_plan": "data-manifests/dataset-v2-real700-other-repos8-plan.json",
+  "source_plan_sha256": "9aa557e3f667b553eec424f81b779c34c1870fb22287c56259e6914a990c7811",
+  "records": [
+    {
+      "execution": "not_attempted",
+      "source_case_id": "pallets__flask-5063",
+      "role": "train",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "gold": "pending",
+      "disposition": "exclude_feature_request",
+      "basis": "Original issue explicitly requests a domain/subdomain column in flask routes; repair adds a new CLI sort/column and F2P tests the new output."
+    },
+    {
+      "execution": "not_attempted",
+      "source_case_id": "pyvista__pyvista-3747",
+      "role": "validation",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "gold": "pending",
+      "disposition": "defer_api_contract_change",
+      "basis": "Original issue asks to make MultiBlock.bounds immutable to match meshes; patch changes list return to tuple. No demonstrated wrong numerical bounds under the prior contract."
+    },
+    {
+      "execution": "not_attempted",
+      "source_case_id": "pyvista__pyvista-3750",
+      "role": "validation",
+      "training_eligibility": "pending",
+      "human_confirmation": "pending",
+      "gold": "pending",
+      "disposition": "defer_mixed_new_api_and_bugfix",
+      "basis": "Issue describes incorrect threshold inversion, but supplied F2P invokes the new method keyword before the numeric assertions. Base failure could reflect unsupported new API rather than the claimed numerical fault; do not replace or narrow immutable tests."
+    }
+  ],
+  "source_executions": 0,
+  "v5_exports": 0,
+  "qualification": "Technical pretrial scope review from original problem, repair and test patches. Prepared metadata is retained, no source profile allocated, no forced labels. Do not replay the intake or trial these held records implicitly."
+}

@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "app/auth.py",
+      "function": "_store_persistent_session"
+    }
+  ],
+  "mechanism": "In _store_persistent_session the original elif session.username != username at590 is immediately followed by a same-indented extra if at591, leaving the elif suite empty. Python rejects it before session logic executes. Original repair removes the duplicated if, making the already indented storage.delete the elif body; compilation passes.",
+  "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+  "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No session authentication, cookie deletion, login flow or deployed security behavior was exercised. Syntax proof is distinct from authentication-correctness evidence. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+  "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "unparseable_definitions": [
+    {
+      "file": "app/auth.py",
+      "function": "_store_persistent_session"
+    }
+  ],
+  "run_id": "reproduce-20261227T052722766559Z",
+  "evidence_hashes": {
+    "manifest.json": "e8c5970a744bca210d7a429dd3868f7b40d8932e87f9a518c6e4081f82122e62",
+    "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "4aff3f1ccfc5d5707e996302bcf5a0628c32a26e7554ca772bb36ac8835df288",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "b563d412f4837b9b59a119ed5b14665a7d2f943ff985117ca3ba5da4380aa055",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0b08301a4669c49364bb7e3d4ec901cd72d8665f9cfc42cc557cfaad2c2f2944"
+  }
+}

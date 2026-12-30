@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/config/__init__.py",
+      "function": "_iter_rewritable_modules"
+    }
+  ],
+  "mechanism": "Module discovery recognizes only a root .py file or a package __init__.py at exactly one slash. Source-prefixed editable/egg layouts such as src/bar/__init__.py are missed, while setup.py is incorrectly offered as a rewritable module. The original repair excludes setup, remembers whether a usable module was found, and recursively strips one prefix level when no usable names were found.",
+  "evidence_reason": "Read full original repair/test patch and base helper. Saved immutable list-based regressions at test_config.py:448 observe no bar for foo/bar.py and src/bar/__init__.py, setup instead of an empty result for setup.py, and setup instead of bar in mixed prefixed layouts. Base5failed114passed1xfailed, fixed119passed1xfailed; every original5F2P/114P2P matches expected outcomes and whole fixed exits0 without timeout. Original expected xfail is retained, not counted as a passing control. Production hash13a132c10c8b50a6ac70b61eb36d6c8863676ead1458d755a116ce2b210a755b matches inventory, test hashe817e3992d74ea3167b2ea2fea239b8f1aa18fe0b59701ce60b1c7b2e5fa9cb8 matches both roles/manifest.",
+  "limitations": "The executable oracle is discovery from synthetic filename lists in the original upstream unit test. No real pytest-mock installation, RPM build, assertion-rewrite end-to-end or historical CI was replayed. Root cause is path classification/control flow rather than a missing installed dependency, despite the packaging context. The upstream test patch changes some older list expectations and adds source-layout cases; the same complete patch and all supplied controls are retained on both revisions. Scope does not prove every package layout or mixed distribution flavor. Raw V5 visibility/leakage still needs inspection; human/gold/training pending.",
+  "label_source": "agent_original_rewritable_module_path_classifier_and_saved_list_oracle_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T100425636863Z",
+  "evidence_hashes": {
+    "manifest.json": "d88c6e064b588a9fc854a1bb95f07d940143b3697e54f68a19f959c8d74a78b4",
+    "license-evidence.json": "fb366f3b49a0f17cb6ace411aadaf8a7ba6d727202e04892ea0d4b5d9c6978af",
+    "historical-base.stdout.txt": "a91121d65a6bfb0a3d03e7770da19587e082d20a14df01eebd6ba255f96aecdf",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "e37074d692acfecf8887dc123dd85fa6688a00c64d9305469e5b30d26ea4d4d0",
+    "historical-fixed.stdout.txt": "b8acb542b7cb337f939a42886e6505c5641920a7a62b278460476e3409e7926a",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "4bf3fa3139e465188b8dbeda49783ace1571962b722a4460bb08111de3e291b3"
+  }
+}

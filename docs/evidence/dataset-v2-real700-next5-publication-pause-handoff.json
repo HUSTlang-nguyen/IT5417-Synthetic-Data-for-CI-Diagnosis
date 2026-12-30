@@ -1,0 +1,109 @@
+{
+  "recorded_at": "2026-12-21T12:11:04.4318764+07:00",
+  "goal_status": "paused",
+  "goal_complete": false,
+  "worker_live": false,
+  "controller_live": false,
+  "pool": 406,
+  "by_role": {
+    "train": 308,
+    "validation": 54,
+    "test": 44
+  },
+  "minimum_missing_before_further_curation": {
+    "train": 182,
+    "validation": 51,
+    "test": 61
+  },
+  "final_selected": 0,
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "cohort": {
+    "v5_per_source_hour": 12.12,
+    "source_seconds": 891,
+    "exported": 3,
+    "qualification": "Source ledger unions135+463+293seconds; excludes metadata/review/audit. Two Django cases each have an originally supplied F2P already passing on base; references were not altered or retried.",
+    "strict_per_source_hour": 12.12,
+    "held_after_trial": 2,
+    "profiles": 5,
+    "strict": 3,
+    "source_identities": 5
+  },
+  "publication": {
+    "old403_unchanged": true,
+    "operation": "review-14667cb59314469da288b2effedc830f",
+    "sha256": "fc1e86770ba1070f4f93b35d6ed3d2b0fe1905cca9d34e316a9aea5d307bcd2f",
+    "new_json_hashes_verified": 12,
+    "report": "D:\\it5417-v2\\audit-staging\\review-14667cb59314469da288b2effedc830f\\audit-results.json"
+  },
+  "visibility": {
+    "records": [
+      {
+        "source_case_id": "aidev-3760272404",
+        "exact_pair_visible": false,
+        "visible_pairs": []
+      },
+      {
+        "source_case_id": "pytest-dev__pytest-6214",
+        "exact_pair_visible": false,
+        "visible_pairs": []
+      },
+      {
+        "source_case_id": "pytest-dev__pytest-6197",
+        "exact_pair_visible": false,
+        "visible_pairs": []
+      }
+    ],
+    "qualification": "Raw input.code top5 before token crop, not model performance; frozen V5 inputs unchanged."
+  },
+  "execution": {
+    "study_terminal_profiles": 631,
+    "study_strict_profiles": 336,
+    "study_profiles_by_status": {
+      "finished": 630,
+      "unknown": 1
+    },
+    "charged_seconds": 96278.547407,
+    "execution_limit_seconds": 259200,
+    "unsettled_reservations": [],
+    "volumes": {
+      "C:\\": {
+        "free_bytes": 97121497088,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      },
+      "D:\\": {
+        "free_bytes": 43562098688,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      }
+    },
+    "blockers": []
+  },
+  "screened": 4660,
+  "source_holds": "docs/evidence/dataset-v2-real700-django15774-16027-reference-holds.json",
+  "review": "docs/evidence/dataset-v2-real700-next5-publish3-review-request.json",
+  "software": "docs/evidence/dataset-v2-real700-django-control-groups-deployment.json",
+  "new_control_policy": {
+    "status": "deployed_tested_not_source_piloted",
+    "qualification": "Explicit P2P all_exact_members_v2, default unique_v1 unchanged. All original AST members must pass, F2P and whole fixed gates retained. No source trials after deployment.",
+    "tests": {
+      "passed": 157,
+      "total": 158,
+      "skipped": 1
+    }
+  },
+  "blocked_launch": {
+    "reason": "User goal paused before fresh campaign creation/start; automatic approval rejected command before execution.",
+    "source_execution_started": false,
+    "campaign_file_created": false,
+    "requested_source_ids": [
+      "django__django-15648",
+      "django__django-15747",
+      "django__django-16256",
+      "django__django-16100"
+    ]
+  },
+  "next_when_reactivated": "Check no existing live job, then create a fresh four-source control-group intake/campaign with explicit all_exact_members_v2 and pinned parser/harness/code. These source identities have only metadata holds, no reproduction trials. Never replay terminal/unknown or edit raw evidence."
+}

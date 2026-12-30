@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /source/base\nconfigfile: pytest.ini\ncollecting ... collected 5 items\n\nsympy/stats/tests/test_matrix_distributions.py::test_MatrixNormal FAILED [ 20%]\nsympy/stats/tests/test_matrix_distributions.py::test_MatrixPSpace PASSED [ 40%]\nsympy/stats/tests/test_matrix_distributions.py::test_MatrixGamma PASSED  [ 60%]\nsympy/stats/tests/test_matrix_distributions.py::test_Wishart PASSED      [ 80%]\nsympy/stats/tests/test_matrix_distributions.py::test_MatrixStudentT PASSED [100%]\n\n=================================== FAILURES ===================================\n______________________________ test_MatrixNormal _______________________________\n\n    def test_MatrixNormal():\n        M = MatrixNormal('M', [[5, 6]], [4], [[2, 1], [1, 2]])\n        assert M.pspace.distribution.set == MatrixSet(1, 2, S.Reals)\n        X = MatrixSymbol('X', 1, 2)\n        term1 = exp(-Trace(Matrix([[ S(2)/3, -S(1)/3], [-S(1)/3, S(2)/3]])*(\n                Matrix([[-5], [-6]]) + X.T)*Matrix([[S(1)/4]])*(Matrix([[-5, -6]]) + X))/2)\n>       assert density(M)(X).doit() == (sqrt(3)) * term1/(24*pi)\nE       assert exp(-Trace(Matrix([\\n[ 2/3, -1/3],\\n[-1/3,  2/3]])*(Matrix([\\n[-5],\\n[-6]]) + X.T)*Matrix([[1/4]])*(Matrix([[-5, -6]]) + X))/2)/(24*pi) == ((sqrt(3) * exp(-Trace(Matrix([\\n[ 2/3, -1/3],\\n[-1/3,  2/3]])*(Matrix([\\n[-5],\\n[-6]]) + X.T)*Matrix([[1/4]])*(Matrix([[-5, -6]]) + X))/2)) / (24 * pi))\nE        +  where exp(-Trace(Matrix([\\n[ 2/3, -1/3],\\n[-1/3,  2/3]])*(Matrix([\\n[-5],\\n[-6]]) + X.T)*Matrix([[1/4]])*(Matrix([[-5, -6]]) + X))/2)/(24*pi) = <bound method AssocOp.doit of 2*exp(-Trace(Matrix([\\n[ 2/3, -1/3],\\n[-1/3,  2/3]])*(Matrix([\\n[-5],\\n[-6]]) + X.T)*Matrix([[1/4]])*(Matrix([[-5, -6]]) + X))/2)/(pi*Determinant(Matrix([[4]]))**2*Determinant(Matrix([\\n[2, 1],\\n[1, 2]])))>()\nE        +    where <bound method AssocOp.doit of 2*exp(-Trace(Matrix([\\n[ 2/3, -1/3],\\n[-1/3,  2/3]])*(Matrix([\\n[-5],\\n[-6]]) + X.T)*Matrix([[1/4]])*(Matrix([[-5, -6]]) + X))/2)/(pi*Determinant(Matrix([[4]]))**2*Determinant(Matrix([\\n[2, 1],\\n[1, 2]])))> = 2*exp(-Trace(Matrix([\\n[ 2/3, -1/3],\\n[-1/3,  2/3]])*(Matrix([\\n[-5],\\n[-6]]) + X.T)*Matrix([[1/4]])*(Matrix([[-5, -6]]) + X))/2)/(pi*Determinant(Matrix([[4]]))**2*Determinant(Matrix([\\n[2, 1],\\n[1, 2]]))).doit\nE        +      where 2*exp(-Trace(Matrix([\\n[ 2/3, -1/3],\\n[-1/3,  2/3]])*(Matrix([\\n[-5],\\n[-6]]) + X.T)*Matrix([[1/4]])*(Matrix([[-5, -6]]) + X))/2)/(pi*Determinant(Matrix([[4]]))**2*Determinant(Matrix([\\n[2, 1],\\n[1, 2]]))) = MatrixNormalDistribution(Matrix([[5, 6]]), Matrix([[4]]), Matrix([\\n[2, 1],\\n[1, 2]]))(X)\nE        +        where MatrixNormalDistribution(Matrix([[5, 6]]), Matrix([[4]]), Matrix([\\n[2, 1],\\n[1, 2]])) = density(M)\nE        +  and   sqrt(3) = sqrt(3)\n\nsympy/stats/tests/test_matrix_distributions.py:82: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/stats/tests/test_matrix_distributions.py::test_MatrixNormal - as...\n========================= 1 failed, 4 passed in 0.31s ==========================\n",
+  "code": [
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "MatrixNormal",
+      "start_line": 456,
+      "end_line": 504,
+      "score": 51.648327,
+      "text": "sympy/stats/matrix_distributions.py::MatrixNormal lines 456-504\ndef MatrixNormal(symbol, location_matrix, scale_matrix_1, scale_matrix_2):\n    \"\"\"\n    Creates a random variable with Matrix Normal Distribution.\n\n    The density of the said distribution can be found at [1].\n\n    Parameters\n    ==========\n\n    location_matrix: Real ``n x p`` matrix\n        Represents degrees of freedom\n    scale_matrix_1: Positive definite matrix\n        Scale Matrix of shape ``n x n``\n    scale_matrix_2: Positive definite matrix\n        Scale Matrix of shape ``p x p``\n\n    Returns\n    =======\n\n    RandomSymbol\n\n    Examples\n   \n[... source lines omitted ...]\n3, 4]]).doit()\n    2*exp(-4)/pi\n\n    References\n    ==========\n\n    .. [1] https://en.wikipedia.org/wiki/Matrix_normal_distribution\n\n    \"\"\"\n    if isinstance(location_matrix, list):\n        location_matrix = ImmutableMatrix(location_matrix)\n    if isinstance(scale_matrix_1, list):\n        scale_matrix_1 = ImmutableMatrix(scale_matrix_1)\n    if isinstance(scale_matrix_2, list):\n        scale_matrix_2 = ImmutableMatrix(scale_matrix_2)\n    args = (location_matrix, scale_matrix_1, scale_matrix_2)\n    return rv(symbol, MatrixNormalDistribution, args)",
+      "truncated": true
+    },
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "MatrixGammaDistribution.set",
+      "start_line": 256,
+      "end_line": 258,
+      "score": 51.414214,
+      "text": "sympy/stats/matrix_distributions.py::MatrixGammaDistribution.set lines 256-258\n    def set(self):\n        k = self.scale_matrix.shape[0]\n        return MatrixSet(k, k, S.Reals)",
+      "truncated": false
+    },
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "WishartDistribution.set",
+      "start_line": 342,
+      "end_line": 344,
+      "score": 51.414214,
+      "text": "sympy/stats/matrix_distributions.py::WishartDistribution.set lines 342-344\n    def set(self):\n        k = self.scale_matrix.shape[0]\n        return MatrixSet(k, k, S.Reals)",
+      "truncated": false
+    },
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "MatrixNormalDistribution.set",
+      "start_line": 435,
+      "end_line": 437,
+      "score": 51.414214,
+      "text": "sympy/stats/matrix_distributions.py::MatrixNormalDistribution.set lines 435-437\n    def set(self):\n        n, p = self.location_matrix.shape\n        return MatrixSet(n, p, S.Reals)",
+      "truncated": false
+    },
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "MatrixStudentTDistribution.set",
+      "start_line": 534,
+      "end_line": 536,
+      "score": 51.414214,
+      "text": "sympy/stats/matrix_distributions.py::MatrixStudentTDistribution.set lines 534-536\n    def set(self):\n        n, p = self.location_matrix.shape\n        return MatrixSet(n, p, S.Reals)",
+      "truncated": false
+    }
+  ]
+}

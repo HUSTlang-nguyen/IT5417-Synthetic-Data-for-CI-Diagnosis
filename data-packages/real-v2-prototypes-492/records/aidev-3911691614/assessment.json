@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261130T072012873966Z",
+  "evidence_hashes": {
+    "manifest.json": "609a82de13f6ac04411bb442c8cae182cc73fd35a3c98fc2e7b283e590e8a0f5",
+    "license-evidence.json": "fac246b435dbc5ae855992bff483d71e8649afe0e38d83c25b01d36bafcecd40",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "daa1f5eefbfeb16dce98a9a74e5d530e0f2349c02f10281d9e26d886231da26e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "fa9a80d0ebdfab553197cbe721bbc194de3cdfdb38c3f7f03471053834036b62",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "4117a582a5d38eb1194b12be780235037b9a4a15c739473200244fc7b5a059bd"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "cogs/economy.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The constructor is dedented out of EconomyCog; the indented statements that follow no longer have the intended class nesting. Re-indenting the constructor restores the class suite.",
+  "evidence_reason": "The base compile smoke reports IndentationError on the following decorator at line 28. The repair only indents the constructor signature and the fixed single-file compile smoke passes.",
+  "limitations": "The cause is the class/module scope boundary. The base contains no valid qualified constructor. Local compilation only; no historical CI or runtime verification.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

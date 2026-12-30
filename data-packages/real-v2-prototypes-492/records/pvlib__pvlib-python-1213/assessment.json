@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T211236450786Z",
+  "evidence_hashes": {
+    "manifest.json": "278e4098dc6c361c9352f0277144a9951bcac53907be3430986dedb89944bde0",
+    "license-evidence.json": "3ecd4e968788db9923d687487a9bbc060933ed62a17cf2d878011a336f014412",
+    "historical-base.stdout.txt": "d2f6ee37360b7b7077b07e4da3e74d09a7e4900d1d8d0a7021a1bec696fb657f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "0a129570c739dd6d4827e73a251253694bfefe16140571012ecf806a863557ea",
+    "historical-fixed.stdout.txt": "155d6db4100738df1a351b86be173c7dd5476d9dfe917b93758db99758e09aad",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "785120a3708d4e9f8108cd4d173c2d300cdae4eb4cb714949828978b423a2392"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pvlib/scaling.py",
+      "function": "_compute_wavelet"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The smallest scale starts with an averaged signal instead of the original signal, losing the highest-frequency detail coefficient. Scale count and cropping/rolling alignment also omit or shift the expected detail structure.",
+  "evidence_reason": "Saved tests show12time scales instead of13 including the original unit scale, plus wrong coefficients/reconstruction and smoothed output. Source repair retains the original signal at scale0 and adjusts averaging/alignment; all13saved tests pass fixed.",
+  "limitations": "Algorithmic numerical defect, not a changed external API. Multiple coupled indexing/scale edits, so no isolated contribution claim. No extra random signal or MATLAB experiment run.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair/test patch, source issue and causal review remain outside diagnosis input. No automatic exclusion for natural comments or traceback."
+}

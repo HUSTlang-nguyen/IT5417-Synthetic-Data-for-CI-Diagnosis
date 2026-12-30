@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-12-27T11:58:10.1700315+07:00",
+  "source_case_id": "aidev-3070649186",
+  "run_id": "reproduce-20261227T045547132369Z",
+  "manifest_sha256": "2a27efb240d2cf9bdfb9c4c8b22b57f0e2b8d259f3d31f9c31b879225b45f735",
+  "strict_local_compilation": true,
+  "proposed_cause_type": "syntax",
+  "proposed_location": {
+    "file": "requests.py",
+    "function": "post"
+  },
+  "observed": "Unexpected indent at16: orphaned instance-field initialization inserted after a top-level post stub raise at15. Original file also repeats get/post definitions. Repair rebuilds the test-support requests stub, restores class method structure and moves headers.",
+  "reason": "Fine root post is ambiguous across duplicate original definitions; repaired prefix differs. Existing unparseable-definition validator cannot support the same qualified header with unchanged prefix. Do not substitute module/testdetector to satisfy export, treat duplicate stubs as several independent cases, or infer network/API/application functionality from compilepass.",
+  "disposition": "hold_pending_localization_protocol",
+  "v5_export": "not_started",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "source_retry": false,
+  "qualification": "Read original complete patch/base code and actual1test basefail/fixedpass; full raw hash/assessment export still pending. This hold does not change raw source, old results, labels or inputV5."
+}

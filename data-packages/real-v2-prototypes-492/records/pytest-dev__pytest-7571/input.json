@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-6.0.0rc2.dev12+gd466cc25a, py-1.11.0, pluggy-1.0.0 -- /opt/venv/bin/python\nrootdir: /source/base, configfile: pyproject.toml\ncollecting ... collected 15 items\n\ntesting/logging/test_fixture.py::test_change_level PASSED                [  6%]\ntesting/logging/test_fixture.py::test_with_statement PASSED              [ 13%]\ntesting/logging/test_fixture.py::test_log_access PASSED                  [ 20%]\ntesting/logging/test_fixture.py::test_messages PASSED                    [ 26%]\ntesting/logging/test_fixture.py::test_record_tuples PASSED               [ 33%]\ntesting/logging/test_fixture.py::test_unicode PASSED                     [ 40%]\ntesting/logging/test_fixture.py::test_clear PASSED                       [ 46%]\ntesting/logging/test_fixture.py::test_caplog_captures_for_all_stages PASSED [ 53%]\ntesting/logging/test_fixture.py::test_fixture_help PASSED                [ 60%]\ntesting/logging/test_fixture.py::test_change_level_undo PASSED           [ 66%]\ntesting/logging/test_fixture.py::test_change_level_undos_handler_level FAILED [ 73%]\ntesting/logging/test_fixture.py::test_ini_controls_global_log_level PASSED [ 80%]\ntesting/logging/test_fixture.py::test_caplog_can_override_global_log_level PASSED [ 86%]\ntesting/logging/test_fixture.py::test_caplog_captures_despite_exception PASSED [ 93%]\ntesting/logging/test_fixture.py::test_log_report_captures_according_to_config_option_upon_failure PASSED [100%]\n\n=================================== FAILURES ===================================\n____________________ test_change_level_undos_handler_level _____________________\n\ntestdir = <Testdir local('/tmp/pytest-of-nobody/pytest-0/test_change_level_undos_handler_level0')>\n\n    def test_change_level_undos_handler_level(testdir: Testdir) -> None:\n        \"\"\"Ensure that 'set_level' is undone after the end of the test (handler).\n    \n        Issue #7569. Tests the handler level specifically.\n        \"\"\"\n        testdir.makepyfile(\n            \"\"\"\n            import logging\n    \n            def test1(caplog):\n                assert caplog.handler.level == 0\n                caplog.set_level(41)\n                assert caplog.handler.level == 41\n    \n            def test2(caplog):\n                assert caplog.handler.level == 0\n    \n            def test3(caplog):\n                assert caplog.handler.level == 0\n                caplog.set_level(43)\n                assert caplog.handler.level == 43\n        \"\"\"\n        )\n        result = testdir.runpytest()\n>       result.assert_outcomes(passed=3)\nE       AssertionError: assert {'errors': 0,...pped': 0, ...} == {'errors': 0,...pped': 0, ...}\nE         Omitting 4 identical items, use -vv to show\nE         Differing items:\nE         {'failed': 2} != {'failed': 0}\nE         {'passed': 1} != {'passed': 3}\nE         Full diff:\nE           {\nE            'errors': 0,...\nE         \nE         ...Full output truncated (13 lines hidden), use '-vv' to show\n\n/source/base/testing/logging/test_fixture.py:81: AssertionError\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-6.0.0rc2.dev12+gd466cc25a, py-1.11.0, pluggy-1.0.0\nrootdir: /tmp/pytest-of-nobody/pytest-0/test_change_level_undos_handler_level0\ncollected 3 items\n\ntest_change_level_undos_handler_level.py .FF                             [100%]\n\n=================================== FAILURES ===================================\n____________________________________ test2 _____________________________________\n\ncaplog = <_pytest.logging.LogCaptureFixture object at 0x7e2f91853e50>\n\n    def test2(caplog):\n>       assert caplog.handler.level == 0\nE       assert 41 == 0\nE        +  where 41 = <LogCaptureHandler (Level 41)>.level\nE        +    where <LogCaptureHandler (Level 41)> = <_pytest.logging.LogCaptureFixture object at 0x7e2f91853e50>.handler\n\ntest_change_level_undos_handler_level.py:9: AssertionError\n____________________________________ test3 _____________________________________\n\ncaplog = <_pytest.logging.LogCaptureFixture object at 0x7e2f918b3070>\n\n    def test3(caplog):\n>       assert caplog.handler.level == 0\nE       assert 41 == 0\nE        +  where 41 = <LogCaptureHandler (Level 41)>.level\nE        +    where <LogCaptureHandler (Level 41)> = <_pytest.logging.LogCaptureFixture object at 0x7e2f918b3070>.handler\n\ntest_change_level_undos_handler_level.py:12: AssertionError\n=========================== short test summary info ============================\nFAILED test_change_level_undos_handler_level.py::test2 - assert 41 == 0\nFAILED test_change_level_undos_handler_level.py::test3 - assert 41 == 0\n========================= 2 failed, 1 passed in 0.01s ==========================\n=============================== warnings summary ===============================\nsrc/_pytest/junitxml.py:421\n  /source/base/src/_pytest/junitxml.py:421: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0. See:\n    https://docs.pytest.org/en/stable/deprecations.html#junit-family-default-value-change-to-xunit2\n  for more information.\n    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED testing/logging/test_fixture.py::test_change_level_undos_handler_level\n=================== 1 failed, 14 passed, 1 warning in 0.21s ====================\n",
+  "code": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "RunResult.assert_outcomes",
+      "start_line": 487,
+      "end_line": 518,
+      "score": 31.859339,
+      "text": "src/_pytest/pytester.py::RunResult.assert_outcomes lines 487-518\n    def assert_outcomes(\n        self,\n        passed: int = 0,\n        skipped: int = 0,\n        failed: int = 0,\n        errors: int = 0,\n        xpassed: int = 0,\n        xfailed: int = 0,\n    ) -> None:\n        \"\"\"Assert that the specified outcomes appear with the respective\n        numbers (0 means it didn't occur) in the text output from a test run.\n        \"\"\"\n        __tracebackhide__ = True\n\n        d = self.parseoutcomes()\n        obtained = {\n            \"passed\": d.get(\"passed\", 0),\n            \"skipped\": d.get(\"skipped\", 0),\n            \"failed\": d.get(\"failed\", 0),\n            \"errors\": d.get(\"errors\", 0),\n            \"xpassed\": d.get(\"xpassed\", 0),\n            \"xfailed\": d.get(\"xfailed\", 0),\n        }\n        expected = {\n            \"passed\": passed,\n            \"skipped\": skipped,\n            \"failed\": failed,\n            \"errors\": errors,\n            \"xpassed\": xpassed,\n            \"xfailed\": xfailed,\n        }\n        assert obtained == expected",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureRequest.session",
+      "start_line": 532,
+      "end_line": 534,
+      "score": 31.511858,
+      "text": "src/_pytest/fixtures.py::FixtureRequest.session lines 532-534\n    def session(self):\n        \"\"\" pytest session object. \"\"\"\n        return self._pyfuncitem.session",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/_code/code.py",
+      "function": "Code.source",
+      "start_line": 96,
+      "end_line": 99,
+      "score": 31.5,
+      "text": "src/_pytest/_code/code.py::Code.source lines 96-99\n    def source(self) -> \"Source\":\n        \"\"\"Return a _pytest._code.Source object for the code object's source only.\"\"\"\n        # return source only for that part of code\n        return Source(self.raw)",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "caplog",
+      "start_line": 462,
+      "end_line": 475,
+      "score": 31.490712,
+      "text": "src/_pytest/logging.py::caplog lines 462-475\ndef caplog(request: FixtureRequest) -> Generator[LogCaptureFixture, None, None]:\n    \"\"\"Access and control log capturing.\n\n    Captured logs are available through the following properties/methods::\n\n    * caplog.messages        -> list of format-interpolated log messages\n    * caplog.text            -> string containing formatted log output\n    * caplog.records         -> list of logging.LogRecord instances\n    * caplog.record_tuples   -> list of (logger_name, level, message) tuples\n    * caplog.clear()         -> clear captured records and formatted log output string\n    \"\"\"\n    result = LogCaptureFixture(request.node)\n    yield result\n    result._finalize()",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureHandler.handleError",
+      "start_line": 332,
+      "end_line": 338,
+      "score": 31.441153,
+      "text": "src/_pytest/logging.py::LogCaptureHandler.handleError lines 332-338\n    def handleError(self, record: logging.LogRecord) -> None:\n        if logging.raiseExceptions:\n            # Fail the test if the log message is bad (emit failed).\n            # The default behavior of logging is to print \"Logging error\"\n            # to stderr with the call stack and some extra details.\n            # pytest wants to make such mistakes visible during testing.\n            raise",
+      "truncated": false
+    }
+  ]
+}

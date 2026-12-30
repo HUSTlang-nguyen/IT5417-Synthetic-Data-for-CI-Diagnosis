@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3803310684",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "imogi_finance/imogi_finance/doctype/expense_request/expense_request.py",
+      "function": "ExpenseRequest.before_submit"
+    }
+  ],
+  "explanation": "The before_submit body mixes tabs and spaces at the same logical level. Python cannot parse the file at the call to _ensure_route_ready. The repair uses consistent space indentation.",
+  "retrieved_locations": [
+    {
+      "file": "imogi_finance/imogi_finance/doctype/expense_request/expense_request.py",
+      "function": "ExpenseRequest.before_submit"
+    },
+    {
+      "file": "imogi_finance/imogi_finance/doctype/branch_expense_request/branch_expense_request.py",
+      "function": "BranchExpenseRequest._ensure_route_ready"
+    },
+    {
+      "file": "imogi_finance/workflows/workflow_engine.py",
+      "function": "WorkflowEngine.__init__"
+    },
+    {
+      "file": "imogi_finance/imogi_finance/indonesia_tax_setup.py",
+      "function": "AccountResolver._record"
+    },
+    {
+      "file": "imogi_finance/branching.py",
+      "function": "doc_supports_branch"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

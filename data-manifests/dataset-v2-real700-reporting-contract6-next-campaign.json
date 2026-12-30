@@ -1,0 +1,24 @@
+{
+  "schema": "collection-campaign-v1",
+  "study_run_id": "dataset-v2-20261122T190232092876Z",
+  "created_at": "2026-12-25T19:52:09.3672720+07:00",
+  "batch_size": 3,
+  "plans": [],
+  "intakes": [
+    {
+      "path": "data-manifests/dataset-v2-real700-pytest-reporting3-next-intake.json",
+      "sha256": "50fd3b56561105c4407cc3430f790ac2b1ce7f488e08e62d9da517e4a234f03e",
+      "name": "real700-pytest-reporting3-next",
+      "limit": 3,
+      "recipe": "swe-reference"
+    },
+    {
+      "path": "data-manifests/dataset-v2-real700-sklearn-contract3-next-intake.json",
+      "sha256": "12826e77a7061ab5d7ba853be6d3bae1cc7f69d43aa6c1895fcdb74858e13962",
+      "name": "real700-sklearn-contract3-next",
+      "limit": 3,
+      "recipe": "swe-reference"
+    }
+  ],
+  "qualification": "At most6fresh profiles,3Pytest train and3scikit-learn test, serial subbatches<=3. Actual intake may hold sources; no guarantee of6samples. All controls, immutable evidence, one correction, infrastructure breaker and resource/time gates retained. No models, automatic label/export/gold, cleanup, Git or terminal/unknown replay."
+}

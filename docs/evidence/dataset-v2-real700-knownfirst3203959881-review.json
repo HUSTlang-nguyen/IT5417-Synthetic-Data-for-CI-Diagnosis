@@ -1,0 +1,38 @@
+{
+  "scope": "Original source/patch and terminal saved compilation evidence",
+  "records": [
+    {
+      "source_case_id": "aidev-3203959881",
+      "role": "train",
+      "run_id": "reproduce-20261221T215534888066Z",
+      "manifest_sha256": "f8b3b1457543a33c2a054d5106e4d059396a34946e7f91420fd3957fc2b05dd5",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "zippy.py",
+            "function": "extract_words_from_stardict"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "zippy.py",
+            "function": "extract_words_from_stardict"
+          }
+        ],
+        "mechanism": "A raw branch-name-like line is left at column0 inside extract_words_from_stardict immediately after an if header at1255. It interrupts the required indented suite, so the parser stops at1256. The original one-line repair removes that stray text and restores the original nested block.",
+        "evidence_reason": "Read full original one-line repair, base function header at1126 and lines1251-1261. The identical Python3.11 compilation harness fails base with expected an indented block after if1255, then passes fixed. All isolated execution artifacts are complete.",
+        "limitations": "Compilation only; no dictionary extraction, model/agent behavior or historical CI claim, and no supplied F2P/P2P. The branch-like text is source evidence, not an instruction or proof of who caused the bug. If present in diagnostic input it may be an artifact-specific cue; no automatic comment/keyword leakage rejection. Repair and assessment remain separate references. Human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Silver technical recommendation only; human/gold/training pending"
+}

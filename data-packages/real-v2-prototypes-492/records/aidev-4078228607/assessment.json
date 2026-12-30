@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "app.py",
+      "function": "start_camera"
+    }
+  ],
+  "mechanism": "In start_camera the if runtime_state[\"camera_started_at\"] is None statement at original line602 has no indented suite. The next add_log at604 returns to the function indentation. Python3.11 therefore rejects the module with IndentationError before any import or endpoint execution. The original repair adds an indented timestamp assignment at603; the same owned compiler harness then passes. The causal site is the empty conditional in start_camera, not the add_log detector or pipeline test_source_compiles.",
+  "evidence_reason": "Read original full one-file repair patch and actual base source around the causal block, local compiler error and fixed pass. Read-only execution proof docs/evidence/dataset-v2-real700-language-syntax2-execution-review.json SHA939bcaa57c904c4d2a0ccb60340a588514fdc56dea46c7e5c898dd81af4731cf checks actual base/head SHA256 against inventories and original Git blobs, unchanged owned compile harness, same immutable image, one actual test per role, base1failure/fixed1pass/no skips/errors/timeouts and removed containers. Existing verified real_evidence packet reportSHA819fe9b157c5efdb2aa6e8c016177f7eb5054b46cf816d9fee8b55cd5f9ca249 and packetSHAca52d8ac3f5983f158a288c2e35d71815c13b17b1e33cb4af954c63ce68393a2 bind original license/provenance/evidence; no experiment rerun. Explicit unparseable_definitions records the same causal function: original base/head lines1-593 including the exact module-level def start_camera header are unchanged; only the later empty suite receives a statement. This is not a missing method or detector substitution.",
+  "limitations": "Owned Python3.11 compilation smoke only: no imports, full upstream application regression, original CI log, source F2P/P2P suite, repeated candidate failures or generator passing seed. Neither camera/GPU/model/endpoint execution nor chart/financial calculations were run. Syntax incompatibility is an empty suite/unexpected indent, not a title-derived or Python3.12-only assumption. Keep source actor unknown; PR repair metadata does not prove who caused the fault. Preserve raw source/tests/logs/inputV5 and causal roots; report actual retrieval presence after audit without inferring postcrop/model coverage or training eligibility. Human/gold/training decisions remain pending.",
+  "label_source": "agent_original_code_patch_and_local_compile_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "unparseable_definitions": [
+    {
+      "file": "app.py",
+      "function": "start_camera"
+    }
+  ],
+  "run_id": "reproduce-20261226T064331537859Z",
+  "evidence_hashes": {
+    "manifest.json": "9ef0e361d13998f3f631a789394f46115806a9c803a4157d6d52d6bd28b02743",
+    "license-evidence.json": "94203c773e90d00abdf810aa6b3c9a426ca764d6e45c25b4d80a5942db15a6e8",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "b64f2e2eb9a00f16ab279a910193d1e0752ca52ab852439e19d030aa47155058",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "b0cb3cd4fc75845ac88c89104fdf38439815e2a2b67c71d77738fec79793f154",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "677b2655533cd168c0e19200e9357782f4beb575150c09922d34101f7d133641"
+  }
+}

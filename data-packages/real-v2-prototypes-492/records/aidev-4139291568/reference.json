@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-4139291568",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The pyproject optional-dependencies repeats the test key. The TOML parser rejects the repeated assignment before it can resolve the build backend. The repair consolidates the list and the pinned Hatchling module exposes the wheel-build hook.",
+  "retrieved_locations": [
+    {
+      "file": "hiperforge/domain/value_objects/message.py",
+      "function": "Message.system"
+    },
+    {
+      "file": "hiperforge/application/container.py",
+      "function": "Container.build"
+    },
+    {
+      "file": "hiperforge/application/services/executor.py",
+      "function": "ExecutorService._arg_fingerprint.normalize"
+    },
+    {
+      "file": "hiperforge/tools/code_analysis.py",
+      "function": "CodeAnalysisTool._extract_imports"
+    },
+    {
+      "file": "hiperforge/tools/code_analysis.py",
+      "function": "CodeAnalysisTool._extract_symbols"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

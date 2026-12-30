@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base\ncollecting ... collected 17 items\n\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_tag_not_found PASSED [  5%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_repeaters PASSED [ 11%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_dict_has_tag FAILED [ 17%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_repeater_has_tag PASSED [ 23%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_repeater_has_keyword PASSED [ 29%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_get_private_entry PASSED [ 35%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_add_entry PASSED [ 41%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_add_entry_raises_for_private_tag PASSED [ 47%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_add_entries PASSED [ 52%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_add_entries_raises_for_private_tags PASSED [ 58%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_add_private_entry PASSED [ 64%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_add_private_entry_raises_for_non_private_tag PASSED [ 70%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_add_private_entries PASSED [ 76%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_add_private_entries_raises_for_non_private_tags PASSED [ 82%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_dictionary_VM PASSED [ 88%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_private_dict_VR PASSED [ 94%]\n../source/base/pydicom/tests/test_dictionary.py::TestDict::test_private_dict_VM PASSED [100%]\n\n=================================== FAILURES ===================================\n__________________________ TestDict.test_dict_has_tag __________________________\n\nself = <pydicom.tests.test_dictionary.TestDict object at 0x77e32ba74160>\n\n    def test_dict_has_tag(self):\n        \"\"\"Test dictionary_has_tag\"\"\"\n        assert dictionary_has_tag(0x00100010)\n        assert not dictionary_has_tag(0x11110010)\n>       assert dictionary_has_tag(\"PatientName\")\nE       AssertionError: assert False\nE        +  where False = dictionary_has_tag('PatientName')\n\n/source/base/pydicom/tests/test_dictionary.py:33: AssertionError\n=============================== warnings summary ===============================\n../source/base/pydicom/cli/main.py:11\n  /source/base/pydicom/cli/main.py:11: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/pydicom/tests/test_dictionary.py::TestDict::test_dict_has_tag\n=================== 1 failed, 16 passed, 1 warning in 0.13s ====================\n",
+  "code": [
+    {
+      "file": "pydicom/cli/main.py",
+      "function": "<module>",
+      "start_line": 2,
+      "end_line": 182,
+      "score": 1100.538138,
+      "text": "pydicom/cli/main.py::<module> lines 2-182\n\n[... source lines omitted ...]\n\"\"\"Pydicom command line interface program\n\nEach subcommand is a module within pydicom.cli, which\ndefines an add_subparser(subparsers) function to set argparse\nattributes, and calls set_defaults(func=callback_function)\n\n\"\"\"\n\nimport argparse\nimport pkg_resources\nimport re\nfrom typing import Tuple, cast, List, Any, Dict, Optional, Callable\n\nfrom pydicom import dcmread\nfrom pydicom.data.data_manager import get_testdata_file\nfrom pydicom.dataset import Dataset\n\n\nsubparsers: Optional[argparse._SubParsersAction] = None\n\n\n# Restrict the allowed syntax tightly, since use Python `eval`\n# on the expression. Do not allow callables, or assignment, for example.\nre_kywd_or_item = (\n    r\"\\w+\"  # Keyword (\\w allows underscore, needed for file_meta)\n    r\"(\\[(-)?\\d+\\])?\"  # Optional [index] or [-index]\n)\n\nre_file_spec_object = re.compile(\n    re_kywd_or_item + r\"(\\.\" + re_kywd_or_item + r\")*$\"\n)\n\nfilespec_help = (\n    \"File specification, in format [pydicom::]filename[::element]. \"\n    \"If `pydicom::` prefix is present, then use the pydicom \"\n    \"test file with that name. If `element` is given, \"\n    \"use only that data elem",
+      "truncated": true
+    },
+    {
+      "file": "pydicom/cli/main.py",
+      "function": "main",
+      "start_line": 193,
+      "end_line": 226,
+      "score": 130.529813,
+      "text": "pydicom/cli/main.py::main lines 193-226\ndef main(args: Optional[List[str]] = None) -> None:\n    \"\"\"Entry point for 'pydicom' command line interface\n\n    Parameters\n    ----------\n    args : List[str], optional\n        Command-line arguments to parse.  If ``None``, then :attr:`sys.argv`\n        is used.\n    \"\"\"\n    global subparsers\n\n    parser = argparse.ArgumentParser(\n        prog=\"pydicom\", description=\"pydicom command line utilities\"\n    )\n    subparsers = parser.add_subparsers(help=\"subcommand help\")\n\n    help_parser = subparsers.add_parser(\n        \"help\", help=\"display help for subcommands\"\n    )\n    help_parser.add_argument(\n        \"subcommand\", nargs=\"?\", help=\"Subcommand to show help for\"\n    )\n    help_parser.set_defaults(func=help_command)\n\n    # Get subcommands to register themselves as a subparser\n    subcommands = get_subcommand_entry_points()\n    for subcommand in subcommands.values():\n        subcommand(subparsers)\n\n    ns = parser.parse_args(args)\n    if not vars(ns):\n        parser.print_help()\n    else:\n        ns.func(ns)",
+      "truncated": false
+    },
+    {
+      "file": "pydicom/cli/main.py",
+      "function": "get_subcommand_entry_points",
+      "start_line": 185,
+      "end_line": 190,
+      "score": 100.57735,
+      "text": "pydicom/cli/main.py::get_subcommand_entry_points lines 185-190\ndef get_subcommand_entry_points() -> SubCommandType:\n    subcommands = {}\n    for entry_point in pkg_resources.iter_entry_points(\"pydicom_subcommands\"):\n        subcommands[entry_point.name] = entry_point.load()\n\n    return subcommands",
+      "truncated": false
+    },
+    {
+      "file": "pydicom/cli/main.py",
+      "function": "filespec_parser",
+      "start_line": 84,
+      "end_line": 165,
+      "score": 100.510754,
+      "text": "pydicom/cli/main.py::filespec_parser lines 84-165\ndef filespec_parser(filespec: str) -> List[Tuple[Dataset, Any]]:\n    \"\"\"Utility to return a dataset and an optional data element value within it\n\n    Note: this is used as an argparse 'type' for adding parsing arguments.\n\n    Parameters\n    ----------\n    filespec: str\n        A filename with optional `pydicom::` prefix and optional data element,\n        in format:\n            [pydicom::]<filename>[::<element>]\n        If an element is specified, it must be a path to a data element,\n        sequence item (dataset), or a sequence.\n        Examples:\n            your_file.dcm\n            your_file.dcm::StudyDate\n            pydicom::rtplan.dcm::BeamSequence[0]\n            pydicom::rtplan.dcm::BeamSequence[0].BeamLimitingDeviceSequence\n\n    Returns\n    -------\n    List[Tuple[Dataset, Any]]\n        Matching pairs\n[... source lines omitted ...]\nment and not re_file_spec_object.match(element):\n        raise argparse.ArgumentTypeError(\n            f\"Component '{element}' is not valid syntax for a \"\n            \"data element, sequence, or sequence item\"\n        )\n\n    # Read DICOM file\n    try:\n        ds = dcmread(filename, force=True)\n    except FileNotFoundError:\n        extra = (\n            (f\", \\nbut 'pydicom::{filename}' test data file is available\")\n            if pydicom_filename\n            else \"\"\n        )\n        raise argparse.ArgumentTypeError(f\"File '{filename}' not found{extra}\")\n    except Exception as e:\n        raise argparse.ArgumentTypeError(\n            f\"Error reading '{filename}': {str(e)}\"\n        )\n\n    if not element:\n        return [(ds, None)]\n\n    data_elem_val = eval_element(ds, element)\n\n    return [(ds, data_elem_val)]",
+      "truncated": true
+    },
+    {
+      "file": "pydicom/cli/main.py",
+      "function": "filespec_parts",
+      "start_line": 60,
+      "end_line": 81,
+      "score": 100.480384,
+      "text": "pydicom/cli/main.py::filespec_parts lines 60-81\ndef filespec_parts(filespec: str) -> Tuple[str, str, str]:\n    \"\"\"Parse the filespec format into prefix, filename, element\n\n    Format is [prefix::filename::element]\n\n    Note that ':' can also exist in valid filename, e.g. r'c:\\temp\\test.dcm'\n    \"\"\"\n\n    *prefix_file, last = filespec.split(\"::\")\n\n    if not prefix_file:  # then only the filename component\n        return \"\", last, \"\"\n\n    prefix = \"pydicom\" if prefix_file[0] == \"pydicom\" else \"\"\n    if prefix:\n        prefix_file.pop(0)\n\n    # If list empty after pop above, then have pydicom::filename\n    if not prefix_file:\n        return prefix, last, \"\"\n\n    return prefix, \"\".join(prefix_file), last",
+      "truncated": false
+    }
+  ]
+}

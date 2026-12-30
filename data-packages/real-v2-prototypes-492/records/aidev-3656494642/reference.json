@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3656494642",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "backend/automated_stream_manager.py",
+      "function": "ChangelogManager._load_changelog"
+    }
+  ],
+  "explanation": "A normally quoted f-string crosses a source line within its replacement field. Python 3.11 rejects that form. The fix puts that f-string on one line and repairs similar sites.",
+  "retrieved_locations": [
+    {
+      "file": "backend/automated_stream_manager.py",
+      "function": "ChangelogManager._load_changelog"
+    },
+    {
+      "file": "backend/dead_streams_tracker.py",
+      "function": "DeadStreamsTracker._load_dead_streams"
+    },
+    {
+      "file": "backend/stream_checker_service.py",
+      "function": "StreamCheckConfig.__init__"
+    },
+    {
+      "file": "backend/api_utils.py",
+      "function": "_get_base_url"
+    },
+    {
+      "file": "backend/groups_upload.py",
+      "function": "_get_base_url"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

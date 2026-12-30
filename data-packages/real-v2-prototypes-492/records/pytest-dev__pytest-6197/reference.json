@@ -1,0 +1,39 @@
+{
+  "sample_id": "pytest-dev__pytest-6197",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/python.py",
+      "function": "Package.collect"
+    },
+    {
+      "file": "src/_pytest/python.py",
+      "function": "PyobjMixin._mount_obj_if_needed"
+    }
+  ],
+  "explanation": "Package.collect unconditionally mounts the package object before deciding which tests to collect; the mount calls _getobj and imports unrelated package __init__.py. This can trigger unrelated assertions and add src directories to sys.path prematurely. The original repair removes eager mounting in collection and retains lazy property access when an object is actually needed.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getmodulecol"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "RunResult.__repr__"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getnode"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "RunResult.__init__"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.inline_run"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

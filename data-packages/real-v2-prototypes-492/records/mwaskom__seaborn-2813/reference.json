@@ -1,0 +1,35 @@
+{
+  "sample_id": "mwaskom__seaborn-2813",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/_statistics.py",
+      "function": "Histogram._define_bin_edges"
+    }
+  ],
+  "explanation": "When binwidth is supplied, floating-point stepping can leave the last edge below the upper bound, or yield only one edge for a single observation. Numpy then drops a boundary observation or rejects the zero-bin interval. The repair appends one edge when needed.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/_statistics.py",
+      "function": "Histogram.__call__"
+    },
+    {
+      "file": "seaborn/_statistics.py",
+      "function": "Histogram._eval_univariate"
+    },
+    {
+      "file": "seaborn/cm.py",
+      "function": "<module>"
+    },
+    {
+      "file": "seaborn/_statistics.py",
+      "function": "Histogram.define_bin_params"
+    },
+    {
+      "file": "seaborn/_statistics.py",
+      "function": "Histogram.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

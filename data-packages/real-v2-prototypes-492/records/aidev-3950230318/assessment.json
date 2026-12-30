@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "apps/log/admin.py",
+      "function": "EmailTypeAdmin.preview_view"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "apps/log/admin.py",
+      "function": "EmailTypeAdmin.preview_view"
+    }
+  ],
+  "mechanism": "EmailTypeAdmin.preview_view places a standalone logger.exception call inside the dictionary passed to JsonResponse at114. Python3.11 interprets the call as a key without a following colon and rejects the file. The original repair moves the logging statement outside the dictionary into the generic exception branch; the same owned source-compilation check then passes.",
+  "evidence_reason": "Complete original source/diff and compiler failure/fixed logs reviewed. Saved verification checks original Git blobs and immutable PR/source/license/repair/test hashes, one base-failed/fixed-passed compile test without error/skip/timeout, same isolated image/harness/cleanup and six raw log/XML hashes. Qualified EmailTypeAdmin.preview_view header93 and complete prefix unchanged; no module/test-detector substitution. Independent link proof checks all22base and22head link strings against original Git blobs and saved source_links manifests. No host symlinks, file filtering or retargeting; full regular-file inventories still checked in isolated frozen V5 audit.",
+  "limitations": "Compilation only, no Django/email/browser/node runtime, server, app correctness, historical CI or actor claim. Initial source export failure/cost retained; only one environment correction preserves internal dangling symlinks as original data/Linux links, default path-escape/absolute/cycle/nested safeguards retained. No third source attempt. Similar logging-statement-inside-dict cause exists in unpublished fine-location-held train source aidev-3843855636; link semantic family for final curation and never select both as independent train/test cases. Proposed silver root only; gold/human/train pending; no inferred postcrop/model coverage or functional generator seed.",
+  "label_source": "agent_original_source_diff_compiler_log_original_link_and_saved_hash_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261227T232647633765Z",
+  "evidence_hashes": {
+    "manifest.json": "18808ae7ea2ae95f80cb84fde0773c56d80996a6d95f82ea0fbf36b592fb1635",
+    "license-evidence.json": "3392bc81a5123eb3aebc992bf7fdf02cee97d39189c16d986d489f79e5848c27",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "7ded75726be238798f658fcfed9c6b2815acf917db1862286a9f8253a056eee4",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "747d8c96fbcdb76387b522cf97e55aaa6da3c4d6894c54a2e2c6bc1938f457b0",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e5a3908fe82e2b55f2f3623503e6ba62cd8877a7b4475d948de64b38dd5de68c"
+  }
+}

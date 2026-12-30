@@ -1,0 +1,34 @@
+{
+  "schema": "collection-campaign-v1",
+  "study_run_id": "dataset-v2-20261122T190232092876Z",
+  "created_at": "2026-12-21T19:01:26.3573123+07:00",
+  "batch_size": 5,
+  "plans": [
+    {
+      "sha256": "aaf86e280c833b1a525b691d0848cd414726fecbda72a7f8b3859f92754e030f",
+      "path": "data-manifests/dataset-v2-real700-rootmetadata3-v4-plan.json"
+    },
+    {
+      "sha256": "36e9a3b0da17728f30f62eec9cff4509332c70e4001937233e9deb6a486965a0",
+      "path": "data-manifests/dataset-v2-real700-django-groups3-next-plan.json"
+    }
+  ],
+  "defer_intakes": true,
+  "intakes": [
+    {
+      "recipe": "swe-reference",
+      "sha256": "e755c7422cb1e5d36d6c83f6549da3d8e1ba3d4b9dc39749be1bdc425ab3f07b",
+      "name": "real700-pylint215-pilot2-r1",
+      "path": "data-manifests/dataset-v2-real700-pylint215-pilot2-intake-r1.json",
+      "limit": 2
+    }
+  ],
+  "predecessor": {
+    "source_trials_replayed": 0,
+    "prepared_plans_reused": 2,
+    "attempt": "39f9c50bcfec4d0b926a1c21e51c9cc0",
+    "campaign": "data-manifests/dataset-v2-real700-rootmetadata3-django3-pylint2-campaign-r1.json",
+    "stage": "failed metadata configuration before any source trials"
+  },
+  "qualification": "Run the2rootmetadata+3Django already-prepared fresh sources first, then prepare2Pylint first source trials with missing workdir field restored. Pylint prior failure was metadata validation only; cost/artifacts retained. Kortana pinned-license hold remains outside. All quality/storage/budget/ref gates unchanged; one sequential Docker worker. Never resume the predecessor blocked campaign."
+}

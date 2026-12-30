@@ -1,0 +1,87 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "src",
+    "."
+  ],
+  "dependencies": [
+    "py==1.11.0",
+    "packaging==23.1",
+    "attrs==23.1.0",
+    "more-itertools==10.1.0",
+    "pluggy==0.13.1",
+    "wcwidth==0.2.6",
+    "iniconfig==2.0.0",
+    "tomli==2.0.1",
+    "setuptools-scm==7.1.0",
+    "toml==0.10.2"
+  ],
+  "pytest_plugins": [
+    "pytester"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "scm_build_version": "5.4.0",
+  "case_id": "pytest-dev__pytest-7168-ds2-real700-pytest-reporting3-next",
+  "source_case_id": "pytest-dev__pytest-7168",
+  "record_id": "pytest-dev__pytest-7168",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/pytest-dev/pytest",
+  "base": "4787fd64a4ca0dba5528b5651bddd254102fe9f3",
+  "head": "base+repair:6461134e72ddd5997decb656090500402441f32d12bc9f583a9bce0e2f3e806b",
+  "allowed_file": "src/_pytest/_io/saferepr.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "5.4",
+  "fail_to_pass": [
+    "testing/io/test_saferepr.py::test_simple_repr",
+    "testing/io/test_saferepr.py::test_maxsize",
+    "testing/io/test_saferepr.py::test_maxsize_error_on_instance",
+    "testing/io/test_saferepr.py::test_exceptions",
+    "testing/io/test_saferepr.py::test_baseexception",
+    "testing/io/test_saferepr.py::test_buggy_builtin_repr",
+    "testing/io/test_saferepr.py::test_big_repr",
+    "testing/io/test_saferepr.py::test_repr_on_newstyle",
+    "testing/io/test_saferepr.py::test_unicode",
+    "testing/io/test_saferepr.py::test_pformat_dispatch",
+    "testing/io/test_saferepr.py::test_broken_getattribute"
+  ],
+  "pass_to_pass": [],
+  "test_targets": [
+    "testing/io/test_saferepr.py"
+  ],
+  "frozen_test_files": [
+    "testing/io/test_saferepr.py"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "Same repository and source-version passing environment; fresh source, image and evidence gates required. No template result transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-7168-ds2-real700-pytest-reporting3-next/repair.patch",
+  "repair_patch_sha256": "6461134e72ddd5997decb656090500402441f32d12bc9f583a9bce0e2f3e806b",
+  "test_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-7168-ds2-real700-pytest-reporting3-next/test.patch",
+  "test_patch_sha256": "ae6288ce2b11af1e23717c3234930c64a88181491124fa236253fdd7634ccc18",
+  "source_record_sha256": "53681d1035544e8c4086dbdcc6e0be0e12006a6ad6a470d431395c00dee41ff2",
+  "recipe_template": {
+    "case_id": "pytest-dev__pytest-7186-ds2-real700-pytest54-next8",
+    "case_sha256": "ff0f6011abf7c0310b1e72321bd1e0c2715b6ce0122376b6cd8b13ce41750666",
+    "run_id": "reproduce-20261221T040215801015Z",
+    "manifest_sha256": "ee25f5cba479a3d2590a55d0bf5c0f5dc89172ee98e4ea6fadb7d463538a9111",
+    "environment_basis": "strict_reproduction",
+    "qualification": "Environment metadata only; fresh source/image/reference gates required."
+  }
+}

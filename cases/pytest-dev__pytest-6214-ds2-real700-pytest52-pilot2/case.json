@@ -1,0 +1,79 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "src",
+    "."
+  ],
+  "dependencies": [
+    "atomicwrites==1.4.1",
+    "attrs==23.1.0",
+    "more-itertools==10.1.0",
+    "packaging==23.1",
+    "pluggy==0.13.1",
+    "py==1.11.0",
+    "wcwidth==0.2.6",
+    "setuptools-scm==7.1.0",
+    "tomli==2.0.1"
+  ],
+  "pytest_plugins": [
+    "pytester"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "scm_build_version": "5.2.0",
+  "case_id": "pytest-dev__pytest-6214-ds2-real700-pytest52-pilot2",
+  "source_case_id": "pytest-dev__pytest-6214",
+  "record_id": "pytest-dev__pytest-6214",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/pytest-dev/pytest",
+  "base": "f24f20a46e0efd8b375ab3457e9f6864e59979e5",
+  "head": "base+repair:6fe2556f9b0f8f04ac3c9491faca60740bfef8e53a0c54fa1f2d3be7680494f6",
+  "allowed_file": "src/_pytest/setupplan.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "5.2",
+  "fail_to_pass": [
+    "testing/python/setup_plan.py::test_show_multi_test_fixture_setup_and_teardown_correctly_simple",
+    "testing/python/setup_plan.py::test_show_multi_test_fixture_setup_and_teardown_same_as_setup_show"
+  ],
+  "pass_to_pass": [
+    "testing/python/setup_plan.py::test_show_fixtures_and_test"
+  ],
+  "test_targets": [
+    "testing/python/setup_plan.py"
+  ],
+  "frozen_test_files": [
+    "testing/python/setup_plan.py"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "New declared environment pilot, not previously proven passing. Full fresh base/fixed/reference/image/evidence gates required; no verdict or label transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-6214-ds2-real700-pytest52-pilot2/repair.patch",
+  "repair_patch_sha256": "6fe2556f9b0f8f04ac3c9491faca60740bfef8e53a0c54fa1f2d3be7680494f6",
+  "test_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-6214-ds2-real700-pytest52-pilot2/test.patch",
+  "test_patch_sha256": "fc521e74521821128b0616f799d08619b17f39f93a62cb709f96b166056d470d",
+  "source_record_sha256": "5ba555e368d2ea1de0d73f12c99d1f130739bc6f3df34897c89d57acf3271b20",
+  "recipe_template": {
+    "environment_basis": "new_declared_trial",
+    "evidence": {
+      "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+      "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+    },
+    "qualification": "New local recipe, not a passing environment. Original pinned SWE harness lines309-318 supplies Python3.9 and seven core pins for5.0/5.1/5.2; SCM build version5.2.0 and packaging helpers are explicit local choices. No source alteration, label or gate transfer; full original F2P/P2P and fixed command required."
+  }
+}

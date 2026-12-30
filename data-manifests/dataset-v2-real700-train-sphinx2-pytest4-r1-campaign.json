@@ -1,0 +1,37 @@
+{
+  "schema": "collection-campaign-v1",
+  "study_run_id": "dataset-v2-20261122T190232092876Z",
+  "created_at": "2026-12-22T16:41:34.6469836+07:00",
+  "batch_size": 4,
+  "plans": [],
+  "intakes": [
+    {
+      "path": "data-manifests/dataset-v2-real700-sphinx44-index-log-next2-intake.json",
+      "sha256": "d8021cc0a4efcc6b4f5bbec29b15f4cdf727677b1222f5bc048252799d6e0682",
+      "name": "real700-sphinx44-index-log-next2",
+      "limit": 2,
+      "recipe": "swe-reference",
+      "requires_strict_profiles": [
+        "sphinx-doc__sphinx-9987-ds2-real700-sphinx44-two",
+        "sphinx-doc__sphinx-9902-ds2-real700-sphinx44-two"
+      ]
+    },
+    {
+      "path": "data-manifests/dataset-v2-real700-pytest-interface4-r1-intake.json",
+      "sha256": "f9b8884ee36bbf0608e1360b76c7a838cef8ab70a9b6bf10526a78ad3e6d6b16",
+      "name": "real700-pytest-interface4-r1",
+      "limit": 4,
+      "recipe": "swe-reference",
+      "requires_strict_profiles": [
+        "pytest-dev__pytest-5356-ds2-real700-pytest46-importlib-new",
+        "pytest-dev__pytest-5631-ds2-real700-pytest50-importlib1"
+      ]
+    }
+  ],
+  "qualification": "At most6fresh train profiles in serial subbatches<=4, not six guaranteed samples. Start only after existing source, reviewed-publication and heldout-syntax queues finish. New4.5declaredrecipe is not already passed. Full references, immutable evidence, split/hold/resource/budget gates, one correction per source and infrastructure breaker retained. No models, cleanup or automatic label/export/gold approval.",
+  "supersedes_unexecuted": {
+    "path": "data-manifests/dataset-v2-real700-train-sphinx2-pytest4-next-campaign.json",
+    "sha256": "349d61d3142a6d9fffcb6c848990b1ccaad759c9495408e1c5011d12d11dc4cc",
+    "reason": "Only pretrial4.5pluggy pin/qualification changed; source identities, tests, references, roles, resources and gates unchanged."
+  }
+}

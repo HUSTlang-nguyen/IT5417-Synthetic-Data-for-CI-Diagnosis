@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T072148217672Z",
+  "evidence_hashes": {
+    "manifest.json": "2e3e02ab2164870b619f9b8a469ed865acd852d6cfc18986a278aff9f87d5122",
+    "license-evidence.json": "86df800eb740d9ea0ab7eb622ea1093d35752f701354fd604bbe89e18e092872",
+    "historical-base.stdout.txt": "f7bc16b9b96e63c43e352efbf051a4ff49f1a60521e62c33dde96c7e853b2271",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "13f3c985b410c009881e903f3bff1fe191d0e4f0e868f89d19e93bb08fc3daf7",
+    "historical-fixed.stdout.txt": "02d381d5c16be764699642f9fb0e500e6ee0ee3e619d6672fb3f3c8519dcb1e5",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "7b8e0809f0c6d0d55626fdfa07c82d16d89c71538cb64706f5e5bab5a107d7e6"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autosummary/generate.py",
+      "function": "generate_autosummary_content"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The content generator renders by document type even when the caller provides a template name, so the default body overrides the selected template.",
+  "evidence_reason": "test_autosummary_template expects the sentinel EMPTY but gets the full default Foo stub. The fix passes the requested template when present.",
+  "limitations": "The local test proves template selection rather than every broken cross-reference from the issue narrative.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

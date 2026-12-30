@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/palletizer_core/selector.py\", line 195\nE           acc += max(0.0, min(1.0, clearance / norm))\nE       IndentationError: unexpected indent\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "palletizer_core/selector.py",
+      "function": "PatternSelector._edge_buffer_score",
+      "start_line": 178,
+      "end_line": 195,
+      "score": 1100.504695,
+      "text": "palletizer_core/selector.py::PatternSelector._edge_buffer_score lines 178-195\n    def _edge_buffer_score(self, pattern: Pattern) -> float:\n[... source lines omitted ...]\n                self.pallet.width - (x + w),\n                self.pallet.length - (y + length),\n            )\n            min_clearance = min(min_clearance, clearance)\n            acc += max(0.0, min(1.0, clearance / norm))\n        if math.isinf(min_clearance):\n            min_clearance = 0.0\n        return acc / len(pattern), min_clearance\n            acc += max(0.0, min(1.0, clearance / norm))\n",
+      "truncated": true,
+      "scope_header_lines": [
+        126,
+        178
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "packing_app/core/pattern_io.py",
+      "function": "pattern_path",
+      "start_line": 16,
+      "end_line": 17,
+      "score": 1.0,
+      "text": "packing_app/core/pattern_io.py::pattern_path lines 16-17\ndef pattern_path(name: str) -> str:\n    return os.path.join(PATTERN_DIR, f\"{name}.json\")",
+      "truncated": false
+    },
+    {
+      "file": "palletizer_core/sequencer.py",
+      "function": "EvenOddSequencer._score_candidate",
+      "start_line": 77,
+      "end_line": 120,
+      "score": 0.912871,
+      "text": "palletizer_core/sequencer.py::EvenOddSequencer._score_candidate lines 77-120\n    def _score_candidate(self, candidate: Pattern, dx: float, dy: float) -> float:\n        if not candidate:\n            return -1.0\n        interlock = 0.0\n        if self.carton.width > 0:\n            interlock += min(1.0, abs(dx) / self.carton.width)\n        if self.carton.length > 0:\n            interlock += min(1.0, abs(dy) / self.carton.length)\n        interlock /= 2.0\n\n        contact = 0.0\n        perimeter = 0.0\n        for x, y, w, l in candidate:\n            perimeter += 2.0 * (w + l)\n        for i, (x1, y1, w1, l1) in enumerate(candidate):\n            for x2, y2, w2, l2 in candidate[i + 1 :]:\n                if abs((x1 + w1) - x2) < EPS or abs((x2 + w2) - x1) < EPS:\n                    overlap = max(\n[... source lines omitted ...]\ner if perimeter > EPS else 0.0\n\n        edge_buffer = 0.0\n        norm = max(1.0, min(self.carton.width, self.carton.length))\n        for x, y, w, l in candidate:\n            clearance = min(\n                x,\n                y,\n                self.pallet.width - (x + w),\n                self.pallet.length - (y + l),\n            )\n            edge_buffer += max(0.0, min(1.0, clearance / norm))\n        edge_buffer /= len(candidate)\n\n        mix_ratio = sum(1 for _, _, w, l in candidate if (w >= l) != (self.carton.width >= self.carton.length)) / len(candidate)\n\n        return (\n            0.4 * interlock\n            + 0.3 * contact_fraction\n            + 0.2 * edge_buffer\n            + 0.1 * mix_ratio\n        )",
+      "truncated": true
+    },
+    {
+      "file": "pack_layer.py",
+      "function": "score_short_side",
+      "start_line": 164,
+      "end_line": 165,
+      "score": 0.816497,
+      "text": "pack_layer.py::score_short_side lines 164-165\ndef score_short_side(fr: Rect, w: int, h: int) -> int:\n    return min(fr.w - w, fr.h - h)",
+      "truncated": false
+    },
+    {
+      "file": "core/utils.py",
+      "function": "save_slip_sheets",
+      "start_line": 263,
+      "end_line": 270,
+      "score": 0.755929,
+      "text": "core/utils.py::save_slip_sheets lines 263-270\ndef save_slip_sheets(weights: list) -> None:\n    \"\"\"Save slip sheet weights to slip_sheets.xml.\"\"\"\n    root = ET.Element('slip_sheets')\n    for w in weights:\n        ET.SubElement(root, 'slip', weight=str(w))\n    tree = ET.ElementTree(root)\n    tree.write(os.path.join(DATA_DIR, 'slip_sheets.xml'), encoding='utf-8', xml_declaration=True)\n    load_slip_sheets.cache_clear()",
+      "truncated": false
+    }
+  ]
+}

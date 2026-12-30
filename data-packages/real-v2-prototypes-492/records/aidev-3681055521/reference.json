@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3681055521",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "lemonsqueezy/lemonsqueezy/api.py",
+      "function": "lemonsqueezy_checkout"
+    }
+  ],
+  "explanation": "lemonsqueezy_checkout mixes space-indented try statements with tab-indented conditional logic at412, so Python reports TabError: inconsistent use of tabs and spaces. Original repair normalizes this function to spaces; same owned compiler harness passes. A whitespace-insensitive full-file diff leaves only an added blank line after the unchanged function header, supporting that the observed repair is indentation-focused.",
+  "retrieved_locations": [
+    {
+      "file": "lemonsqueezy/lemonsqueezy/api.py",
+      "function": "lemonsqueezy_checkout"
+    },
+    {
+      "file": "lemonsqueezy/lemonsqueezy/doctype/lemonsqueezy_settings/lemonsqueezy_settings.py",
+      "function": "LemonSqueezySettings.get_api_checkout_url"
+    },
+    {
+      "file": "lemonsqueezy/templates/pages/lemonsqueezy_checkout.py",
+      "function": "get_context"
+    },
+    {
+      "file": "lemonsqueezy/lemonsqueezy/doctype/lemonsqueezy_settings/lemonsqueezy_settings.py",
+      "function": "LemonSqueezySettings.get_payment_url"
+    },
+    {
+      "file": "lemonsqueezy/lemonsqueezy/doctype/lemonsqueezy_settings/lemonsqueezy_settings.py",
+      "function": "LemonSqueezySettings.get_customer_portal_url"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

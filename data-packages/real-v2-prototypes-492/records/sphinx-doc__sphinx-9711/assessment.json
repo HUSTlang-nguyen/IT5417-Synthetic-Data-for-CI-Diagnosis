@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T205112700937Z",
+  "evidence_hashes": {
+    "manifest.json": "fe92d9930907a8ec62620d643f6242332d1d00a731de633d7d87872765a9f91d",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "5f000e05dd61aad85f35f9daca5c1a740c936ff97df8f9a16407d8e0bc97e994",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "808d3f2209fd272cb85264772020e43bc1830cdab0789faec2bb0fca4a2ad289",
+    "historical-fixed.stdout.txt": "4936bcff9489bda8efdc35137d0562d3086c9876c2a8ca2d296d29ec9381f2d4",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "c7d4bfd361d976517a98a6a0e97494801eaa93493983b2c19cf13f720caea513"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/extension.py",
+      "function": "verify_needs_extensions"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Minimum extension versions are compared lexicographically as strings. Required3.9 sorts above installed3.10, so a sufficient installed version is rejected.",
+  "evidence_reason": "Saved test_needs_extensions raises VersionRequirementError for required3.9/installed3.10. Fixed same test passes using parsed Version comparisons, including the insufficient3.11 control.",
+  "limitations": "Not a missing or outdated installed dependency: observed version satisfies the requested numeric ordering. Nonstandard-version fallback is present in repair but not separately measured by this one saved test.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only. Repair/test patch, issue and review labels remain outside input; natural comments and traceback locations are not automatic leakage."
+}

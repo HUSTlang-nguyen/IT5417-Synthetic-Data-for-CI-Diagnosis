@@ -1,0 +1,35 @@
+{
+  "sample_id": "gitpython-developers__GitPython-1314",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "git/util.py",
+      "function": "Actor._main_actor"
+    }
+  ],
+  "explanation": "The default() argument is evaluated eagerly before config_reader.get_value, even when the configured name/email exist. The fallback reaches getpass.getuser unnecessarily; the repair queries configuration first and calls fallback only on failure.",
+  "retrieved_locations": [
+    {
+      "file": "git/util.py",
+      "function": "Actor.__repr__"
+    },
+    {
+      "file": "git/util.py",
+      "function": "Actor.__init__"
+    },
+    {
+      "file": "git/util.py",
+      "function": "Actor._from_string"
+    },
+    {
+      "file": "git/util.py",
+      "function": "Actor.__hash__"
+    },
+    {
+      "file": "git/util.py",
+      "function": "Actor._main_actor"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

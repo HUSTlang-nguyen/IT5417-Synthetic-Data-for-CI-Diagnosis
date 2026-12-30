@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3750825784",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "src/app/services/index_service.py",
+      "function": "IndexService.rebuild_for_files"
+    }
+  ],
+  "explanation": "The f-string uses escaped quote characters outside an enclosing string, leaving a backslash before the quote after f. Python treats it as an invalid line continuation. Repair replaces the escaped delimiters with ordinary f-string quotes.",
+  "retrieved_locations": [
+    {
+      "file": "src/app/services/index_service.py",
+      "function": "IndexService.rebuild_for_files"
+    },
+    {
+      "file": "src/app/services/render_service.py",
+      "function": "RenderService._thumb_path"
+    },
+    {
+      "file": "src/app/services/search_service.py",
+      "function": "SearchService._build_slide_views"
+    },
+    {
+      "file": "src/app/services/catalog_service.py",
+      "function": "CatalogService._normalize_dir"
+    },
+    {
+      "file": "src/app/ui/tabs/chat_tab.py",
+      "function": "ChatTab._append_user"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

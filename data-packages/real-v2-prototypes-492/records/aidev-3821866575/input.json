@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/pdf_processor.py\", line 1796\nE           \"\"\"\nE           ^\nE       SyntaxError: unterminated triple-quoted string literal (detected at line 1879)\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "pdf_processor.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 1879,
+      "score": 1100.220527,
+      "text": "pdf_processor.py::<module> lines 1-1879\n\n[... source lines omitted ...]\noin(code_lines)\n\n\ndef main():\n    \"\"\"Main entry point for the PDF processor\"\"\"\n    parser = argparse.ArgumentParser(\n        description=\"Extract herbal medicine data from PDF documents\",\n        formatter_class=argparse.RawDescriptionHelpFormatter,\n        epilog=\"\"\"\nExamples:\n  # Process all PDFs in current directory\n  python pdf_processor.py\n  \n  # Process PDFs in specific directory with custom output\n  python pdf_processor.py --directory ./docs --output herbs_data.json\n  \n  # Generate Python code for integration\n  python pdf_processor.py --generate-code\n        \"\"\"\n    )\n    \n    parser.add_argument(\n        '-d', '--directory',\n        default='.',\n        help='Directory containing PDF files (default: current directory)'\n    )\n    \n    parser.add_argument(\n        '-o', '--output',\n        default='extracted_herbs.json',\n        help='Output JSON file path (default: extracted_herbs.json)'\n    )\n    \n    parser.add_argument(\n        '-g', '--generate-code',\n        action='store_true',\n        help='Generate Python code for apothecary.py integration'\n    )\n    \n    parser.add_argument(\n        '-v', '--ver",
+      "truncated": true
+    },
+    {
+      "file": "apothecary.py",
+      "function": "InteractionDatabase.__init__",
+      "start_line": 60,
+      "end_line": 63,
+      "score": 0.603023,
+      "text": "apothecary.py::InteractionDatabase.__init__ lines 60-63\n    def __init__(self):\n        self.substances: Dict[str, Substance] = {}\n        self.interactions: List[Interaction] = []\n        self._initialize_database()",
+      "truncated": false
+    },
+    {
+      "file": "apothecary.py",
+      "function": "InteractionDatabase.find_substance",
+      "start_line": 284,
+      "end_line": 286,
+      "score": 0.534522,
+      "text": "apothecary.py::InteractionDatabase.find_substance lines 284-286\n    def find_substance(self, name: str) -> Optional[Substance]:\n        \"\"\"Find a substance by name or common name\"\"\"\n        return self.substances.get(name.lower())",
+      "truncated": false
+    },
+    {
+      "file": "apothecary.py",
+      "function": "ApothecaryDaemon.__init__",
+      "start_line": 321,
+      "end_line": 322,
+      "score": 0.5,
+      "text": "apothecary.py::ApothecaryDaemon.__init__ lines 321-322\n    def __init__(self):\n        self.db = InteractionDatabase()",
+      "truncated": false
+    },
+    {
+      "file": "apothecary.py",
+      "function": "main",
+      "start_line": 486,
+      "end_line": 496,
+      "score": 0.436436,
+      "text": "apothecary.py::main lines 486-496\ndef main():\n    \"\"\"Main entry point\"\"\"\n    app = ApothecaryDaemon()\n    \n    if len(sys.argv) > 1:\n        # Batch mode - check substances from command line\n        substances = sys.argv[1:]\n        app.batch_check(substances)\n    else:\n        # Interactive mode\n        app.interactive_mode()",
+      "truncated": false
+    }
+  ]
+}

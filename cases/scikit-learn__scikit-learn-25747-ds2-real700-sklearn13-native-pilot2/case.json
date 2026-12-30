@@ -1,0 +1,90 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "dependencies": [
+    "numpy==1.23.5",
+    "scipy==1.9.3",
+    "Cython==0.29.36",
+    "pandas==1.5.3",
+    "matplotlib==3.7.5",
+    "joblib==1.2.0",
+    "threadpoolctl==3.1.0"
+  ],
+  "pytest_plugins": [],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 4096,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "scm_build_version": "1.3.0",
+  "stdlib_distutils": true,
+  "system_tools": [
+    "build-essential"
+  ],
+  "case_id": "scikit-learn__scikit-learn-25747-ds2-real700-sklearn13-native-pilot2",
+  "source_case_id": "scikit-learn__scikit-learn-25747",
+  "record_id": "scikit-learn__scikit-learn-25747",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/scikit-learn/scikit-learn",
+  "base": "2c867b8f822eb7a684f0d5c4359e4426e1c9cfe0",
+  "head": "base+repair:cd985cfd10afb83adb9d714fb81873b001a56de5938d93b5a9c7dbb641d3c9b3",
+  "allowed_file": "sklearn/utils/_set_output.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "test",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "1.3",
+  "fail_to_pass": [
+    "sklearn/utils/tests/test_set_output.py::test_set_output_pandas_keep_index"
+  ],
+  "pass_to_pass": [
+    "sklearn/utils/tests/test_set_output.py::test__wrap_in_pandas_container_dense",
+    "sklearn/utils/tests/test_set_output.py::test__wrap_in_pandas_container_dense_update_columns_and_index",
+    "sklearn/utils/tests/test_set_output.py::test__wrap_in_pandas_container_error_validation",
+    "sklearn/utils/tests/test_set_output.py::test__safe_set_output",
+    "sklearn/utils/tests/test_set_output.py::test_set_output_mixin",
+    "sklearn/utils/tests/test_set_output.py::test__safe_set_output_error",
+    "sklearn/utils/tests/test_set_output.py::test_set_output_method",
+    "sklearn/utils/tests/test_set_output.py::test_set_output_method_error",
+    "sklearn/utils/tests/test_set_output.py::test__get_output_config",
+    "sklearn/utils/tests/test_set_output.py::test_get_output_auto_wrap_false",
+    "sklearn/utils/tests/test_set_output.py::test_auto_wrap_output_keys_errors_with_incorrect_input",
+    "sklearn/utils/tests/test_set_output.py::test_set_output_mixin_custom_mixin",
+    "sklearn/utils/tests/test_set_output.py::test__wrap_in_pandas_container_column_errors",
+    "sklearn/utils/tests/test_set_output.py::test_set_output_mro"
+  ],
+  "test_targets": [
+    "sklearn/utils/tests/test_set_output.py"
+  ],
+  "frozen_test_files": [
+    "sklearn/utils/tests/test_set_output.py"
+  ],
+  "source_id_matching": "exact",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "New declared environment pilot, not previously proven passing. Full fresh base/fixed/reference/image/evidence gates required; no verdict or label transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/scikit-learn__scikit-learn-25747-ds2-real700-sklearn13-native-pilot2/repair.patch",
+  "repair_patch_sha256": "cd985cfd10afb83adb9d714fb81873b001a56de5938d93b5a9c7dbb641d3c9b3",
+  "test_patch": ".cache/dataset-v2-source/cases/scikit-learn__scikit-learn-25747-ds2-real700-sklearn13-native-pilot2/test.patch",
+  "test_patch_sha256": "a3294d6c41c9d144ff8d52010455e6b624ec2b32a1e385f9e672cac30ce018b3",
+  "source_record_sha256": "712d8b18ba83cc7e67bc4653471de8f9299f455511b6ad57264fc72f0bbd0e1b",
+  "recipe_template": {
+    "environment_basis": "new_declared_trial",
+    "evidence": {
+      "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+      "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+    },
+    "qualification": "Fresh declared local source-build environment, not a passing recipe. Original pinned SWE harness lines20-45 declares Python3.9/editable source/numpy/scipy/cython/pandas/matplotlib/joblib/threadpoolctl. Concrete compatible Python3.9 wheel versions are local choices, not historical CI pins. Cython0.29.36 and stdlib distutils are explicit conservative source-build choices; compiler package versions recorded by dpkg in the Docker build. Both source revisions built from their original bytes; no released sklearn wheel used as the subject. All original F2P/P2P and whole fixed command required, no passing or label transfer."
+  }
+}

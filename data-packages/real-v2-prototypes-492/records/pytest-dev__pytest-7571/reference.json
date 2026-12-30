@@ -1,0 +1,43 @@
+{
+  "sample_id": "pytest-dev__pytest-7571",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureFixture._finalize"
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureFixture.set_level"
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureFixture.__init__"
+    }
+  ],
+  "explanation": "set_level changes both logger and handler levels, but fixture state/finalization save and restore only logger levels. The handler level leaks into subsequent tests. The repair captures initial handler level and restores it during finalization.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "RunResult.assert_outcomes"
+    },
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureRequest.session"
+    },
+    {
+      "file": "src/_pytest/_code/code.py",
+      "function": "Code.source"
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "caplog"
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureHandler.handleError"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

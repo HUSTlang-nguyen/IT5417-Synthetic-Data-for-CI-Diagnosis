@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "Rule_L027._lint_references_and_aliases",
+      "file": "src/sqlfluff/rules/L027.py"
+    }
+  ],
+  "mechanism": "L027 is defined to require qualification of ambiguous unqualified references in multi-table SELECTs. Its extra qualified-reference alias-validity branch also emits an L027 result for already-qualified b.c when b is not a local alias, duplicating reference-validity responsibility rather than the qualification rule. Removing that branch leaves the intended single L027 finding.",
+  "evidence_reason": "Read original Rule_L027 contract, branch, column_references.sql fixture and set-valued assertion. After the single working-directory correction, base returns L027 positions1:8 and1:11 while the immutable regression expects only1:8; fixed36pass versus base1fail35pass. All1F2P/35P2P and whole fixed command pass. Comparison is a set of rule/location tuples, so the observed change is an extra core lint finding, not string order or wording.",
+  "limitations": "Narrow local oracle verifies lint-rule scope/count. The repair test patch also adds correlated-query YAML examples, but the supplied test command executes std_test.py, not those additional YAML case runners; do not claim direct runtime reproduction of every original issue example. Initial base/fixed24fail12pass in /work was an environment failure, retained with costs and not a dataset fault. Only one permitted correction used, test_workdir source; no more attempts. Potential overlap with the inverse L027 change2998 must be reviewed in final semantic dedup. Gold/human/training pending.",
+  "label_source": "agent_original_lint_rule_contract_and_saved_rule_location_set_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T234330083629Z",
+  "evidence_hashes": {
+    "manifest.json": "41da2eec2b7b163c92c3a888eac2d8ee44ba4b5b456419075388236042ebaf1b",
+    "license-evidence.json": "3140da9eeeba9d1340d7d849c835a13a0e521634608f0551f89ecfc88201edbb",
+    "historical-base.stdout.txt": "75dee25a5a9f8a63b0ba9d530d5f34fc12fd7dc2d0b799522e6807c55f4deca5",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "e30ac30a31b54f547fb592d2fc599b64e88f36bb19333513102d1a350ce571e9",
+    "historical-fixed.stdout.txt": "f539b5bb7b3b14ca91123a9104f97c1bfd628ef26c465b518bb383c5bed757fd",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "7ae6d7ab17ec890af3d48cab05e4bfb527541bf8893846ded8e676cab4cdc17c"
+  }
+}

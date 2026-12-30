@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3821866575",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "pdf_processor.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The module has a duplicate documentation section pasted as bare prose after MedicineTradition. Its remaining triple quote opens a string instead of closing a docstring and disrupts subsequent tokenization. The compiler detects an unterminated string farther down the file. The pinned repair removes the duplicate prose and quote along with other duplicate material.",
+  "retrieved_locations": [
+    {
+      "file": "pdf_processor.py",
+      "function": "<module>"
+    },
+    {
+      "file": "apothecary.py",
+      "function": "InteractionDatabase.__init__"
+    },
+    {
+      "file": "apothecary.py",
+      "function": "InteractionDatabase.find_substance"
+    },
+    {
+      "file": "apothecary.py",
+      "function": "ApothecaryDaemon.__init__"
+    },
+    {
+      "file": "apothecary.py",
+      "function": "main"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

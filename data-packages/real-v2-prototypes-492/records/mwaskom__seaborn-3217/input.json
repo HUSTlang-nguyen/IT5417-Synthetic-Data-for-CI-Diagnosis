@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base\ncollecting ... collected 16 items\n\n../source/base/tests/_marks/test_bar.py::TestBar::test_categorical_positions_vertical PASSED [  6%]\n../source/base/tests/_marks/test_bar.py::TestBar::test_categorical_positions_horizontal PASSED [ 12%]\n../source/base/tests/_marks/test_bar.py::TestBar::test_numeric_positions_vertical PASSED [ 18%]\n../source/base/tests/_marks/test_bar.py::TestBar::test_numeric_positions_horizontal PASSED [ 25%]\n../source/base/tests/_marks/test_bar.py::TestBar::test_set_properties PASSED [ 31%]\n../source/base/tests/_marks/test_bar.py::TestBar::test_mapped_properties PASSED [ 37%]\n../source/base/tests/_marks/test_bar.py::TestBar::test_zero_height_skipped PASSED [ 43%]\n../source/base/tests/_marks/test_bar.py::TestBar::test_artist_kws_clip PASSED [ 50%]\n../source/base/tests/_marks/test_bar.py::TestBars::test_positions PASSED [ 56%]\n../source/base/tests/_marks/test_bar.py::TestBars::test_positions_horizontal PASSED [ 62%]\n../source/base/tests/_marks/test_bar.py::TestBars::test_width PASSED     [ 68%]\n../source/base/tests/_marks/test_bar.py::TestBars::test_mapped_color_direct_alpha PASSED [ 75%]\n../source/base/tests/_marks/test_bar.py::TestBars::test_mapped_edgewidth PASSED [ 81%]\n../source/base/tests/_marks/test_bar.py::TestBars::test_auto_edgewidth PASSED [ 87%]\n../source/base/tests/_marks/test_bar.py::TestBars::test_unfilled PASSED  [ 93%]\n../source/base/tests/_marks/test_bar.py::TestBars::test_log_scale FAILED [100%]\n\n=================================== FAILURES ===================================\n___________________________ TestBars.test_log_scale ____________________________\n\nself = <tests._marks.test_bar.TestBars object at 0x7ee233c98a30>\n\n    def test_log_scale(self):\n    \n        x = y = [1, 10, 100, 1000]\n        p = Plot(x, y).add(Bars()).scale(x=\"log\").plot()\n        ax = p._figure.axes[0]\n    \n        paths = ax.collections[0].get_paths()\n        for a, b in zip(paths, paths[1:]):\n>           assert a.vertices[1, 0] == pytest.approx(b.vertices[0, 0])\nE           assert 2.4230249470757705 == -4.230249470757709 ± 4.2e-06\nE             comparison failed\nE             Obtained: 2.4230249470757705\nE             Expected: -4.230249470757709 ± 4.2e-06\n\n/source/base/tests/_marks/test_bar.py:212: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/_marks/test_bar.py::TestBars::test_log_scale - as...\n========================= 1 failed, 15 passed in 1.93s =========================\n",
+  "code": [
+    {
+      "file": "seaborn/_marks/bar.py",
+      "function": "Bars._plot",
+      "start_line": 203,
+      "end_line": 250,
+      "score": 50.712069,
+      "text": "seaborn/_marks/bar.py::Bars._plot lines 203-250\n    def _plot(self, split_gen, scales, orient):\n\n        ori_idx = [\"x\", \"y\"].index(orient)\n        val_idx = [\"y\", \"x\"].index(orient)\n\n        patches = defaultdict(list)\n        for _, data, ax in split_gen():\n            bars, _ = self._make_patches(data, scales, orient)\n            patches[ax].extend(bars)\n\n        collections = {}\n        for ax, ax_patches in patches.items():\n\n            col = mpl.collections.PatchCollection(ax_patches, match_original=True)\n            col.sticky_edges[val_idx][:] = (0, np.inf)\n            ax.add_collection(col, a\n[... source lines omitted ...]\n            min_width = np.inf\n            for ax, col in collections.items():\n                edges, widths = get_dimensions(col)\n                points = 72 / ax.figure.dpi * abs(\n                    ax.transData.transform([edges + widths] * 2)\n                    - ax.transData.transform([edges] * 2)\n                )\n                min_width = min(min_width, min(points[:, ori_idx]))\n\n            linewidth = min(.1 * min_width, mpl.rcParams[\"patch.linewidth\"])\n            for _, col in collections.items():\n                col.set_linewidth(linewidth)",
+      "truncated": true
+    },
+    {
+      "file": "seaborn/regression.py",
+      "function": "_LinearPlotter.plot",
+      "start_line": 66,
+      "end_line": 67,
+      "score": 31.341641,
+      "text": "seaborn/regression.py::_LinearPlotter.plot lines 66-67\n    def plot(self, ax):\n        raise NotImplementedError",
+      "truncated": false
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.__add__",
+      "start_line": 269,
+      "end_line": 275,
+      "score": 31.0,
+      "text": "seaborn/_core/plot.py::Plot.__add__ lines 269-275\n    def __add__(self, other):\n\n        if isinstance(other, Mark) or isinstance(other, Stat):\n            raise TypeError(\"Sorry, this isn't ggplot! Perhaps try Plot.add?\")\n\n        other_type = other.__class__.__name__\n        raise TypeError(f\"Unsupported operand type(s) for +: 'Plot' and '{other_type}\")",
+      "truncated": false
+    },
+    {
+      "file": "seaborn/categorical.py",
+      "function": "_PointPlotter.plot",
+      "start_line": 1733,
+      "end_line": 1738,
+      "score": 31.0,
+      "text": "seaborn/categorical.py::_PointPlotter.plot lines 1733-1738\n    def plot(self, ax):\n        \"\"\"Make the plot.\"\"\"\n        self.draw_points(ax)\n        self.annotate_axes(ax)\n        if self.orient == \"h\":\n            ax.invert_yaxis()",
+      "truncated": false
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.plot",
+      "start_line": 816,
+      "end_line": 821,
+      "score": 30.970143,
+      "text": "seaborn/_core/plot.py::Plot.plot lines 816-821\n    def plot(self, pyplot: bool = False) -> Plotter:\n        \"\"\"\n        Compile the plot spec and return the Plotter object.\n        \"\"\"\n        with theme_context(self._theme_with_defaults()):\n            return self._plot(pyplot)",
+      "truncated": false
+    }
+  ]
+}

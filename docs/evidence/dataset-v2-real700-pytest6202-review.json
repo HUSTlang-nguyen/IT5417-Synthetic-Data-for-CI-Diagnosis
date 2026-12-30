@@ -1,0 +1,32 @@
+{
+  "scope": "Fresh SWE6202 technical review from original issue/patch/source and terminal artifacts",
+  "records": [
+    {
+      "source_case_id": "pytest-dev__pytest-6202",
+      "role": "train",
+      "run_id": "reproduce-20261221T220233177578Z",
+      "manifest_sha256": "f6ea05878bd4eac17512dd308330b4a0bc9fedff16a26b9aa8b45173ddb5a5f1",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/_pytest/python.py",
+            "function": "PyobjMixin.getmodpath"
+          }
+        ],
+        "mechanism": "getmodpath joins collected item names and then globally replaces .[ with [. That also removes a real dot inside the parameter value .[, corrupting the returned module/test identifier. The original two-line repair returns the joined names unchanged.",
+        "evidence_reason": "Read original issue, complete repair/test patch and saved source atPyobjMixin.getmodpath271-289. Original regression uses the already-existing method: expected TestY.testmethod_two[.[] but base returns TestY.testmethod_two[[]. Base1failed/72passed/1xfailed, fixed73passed/1xfailed; all original1F2P/72P2P resolve to required outcomes on both sides.",
+        "limitations": "Local upstream regression under declared Python3.9/Pytest5.2 environment, not historical CI. Covers getmodpath parameter identity; does not execute VSCode integration or prove all report/discovery paths. Dataset supplies repair/tests/transitions, not this taxonomy/location/explanation. Original test failure is detection; production getmodpath is cause. Test patch/reference assessment stay outside input. Human/gold/training pending.",
+        "label_source": "agent_original_swe_issue_repair_source_and_saved_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Silver technical proposal only; pending human/gold/training"
+}

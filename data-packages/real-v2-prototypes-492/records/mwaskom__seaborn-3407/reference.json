@@ -1,0 +1,35 @@
+{
+  "sample_id": "mwaskom__seaborn-3407",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "PairGrid.map_diag"
+    }
+  ],
+  "explanation": "Converting a list of tuple MultiIndex column labels to an object ndarray makes individual labels array-like rather than preserving each tuple key. Downstream DataFrame lookup interprets the label as multiple keys. Keeping the original list preserves tuple identity.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "pairplot"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "Grid.tight_layout"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "PairGrid.map_diag"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "<module>"
+    },
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "_BaseGrid.figure"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

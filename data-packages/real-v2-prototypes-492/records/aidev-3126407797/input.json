@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/main.py\", line 260\nE           bids = [[b[\"price\"], b[\"volume\"]] for b in order_book.get(\"bids\", []) if b.get(\"volume\")]\nE       IndentationError: unexpected indent\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "main.py",
+      "function": "TradingApp.loop",
+      "start_line": 53,
+      "end_line": 260,
+      "score": 1100.60404,
+      "text": "main.py::TradingApp.loop lines 53-260\n    def loop(self):\n[... source lines omitted ...]\n                \"return_rate\": return_rate,\n            }\n\n        logs = load_logs(\"log\")\n        stats = analyze_logs(logs)\n        cumulative_return = stats.get(\"cumulative_return\", 0.0)\n\n        self.learning_agent.update()\n            bids = [[b[\"price\"], b[\"volume\"]] for b in order_book.get(\"bids\", []) if b.get(\"volume\")]\n",
+      "truncated": true,
+      "scope_header_lines": [
+        33,
+        53
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "run_with_ngrok.py",
+      "function": "main",
+      "start_line": 16,
+      "end_line": 36,
+      "score": 31.183216,
+      "text": "run_with_ngrok.py::main lines 16-36\ndef main():\n    app = TradingApp()\n    start_status_server(\n        position_manager=app.position_manager, logger_agent=app.logger\n    )\n    public_url = ngrok.connect(5000)\n    print(f\"\\N{link symbol} 외부 접속 주소: {public_url}\")\n\n    symbol = SYMBOL\n    while True:\n        orderbook = get_upbit_orderbook(symbol)\n        update_state(\n            bids=[[b[\"price\"], b[\"volume\"]] for b in orderbook.get(\"bids\", []) if b.get(\"volume\")],\n            asks=[[a[\"price\"], a[\"volume\"]] for a in orderbook.get(\"asks\", []) if a.get(\"volume\")],\n            bid_volume=orderbook.get(\"bid_volume\"),\n            ask_volume=orderbook.get(\"ask_volume\"),\n            buy_count=app.position_manager.total_buys,\n            sell_count=app.position_manager.total_sells,\n        )\n        app.loop()\n        time.sleep(2)",
+      "truncated": false
+    },
+    {
+      "file": "src/agents/entry_decision.py",
+      "function": "EntryDecisionAgent.normalize_orderbook_strength",
+      "start_line": 24,
+      "end_line": 31,
+      "score": 1.309307,
+      "text": "src/agents/entry_decision.py::EntryDecisionAgent.normalize_orderbook_strength lines 24-31\n    def normalize_orderbook_strength(self, bids, asks):\n        \"\"\"Return normalized strength score from orderbook price-volume lists.\"\"\"\n        bid_strength = sum(b.get(\"price\", 0) * b.get(\"volume\", 0) for b in bids)\n        ask_strength = sum(a.get(\"price\", 0) * a.get(\"volume\", 0) for a in asks)\n        total = bid_strength + ask_strength\n        if total == 0:\n            return 0.0\n        return (bid_strength - ask_strength) / total",
+      "truncated": false
+    },
+    {
+      "file": "report_server.py",
+      "function": "load_log",
+      "start_line": 17,
+      "end_line": 19,
+      "score": 1.290994,
+      "text": "report_server.py::load_log lines 17-19\ndef load_log(path: Path):\n    with open(path, encoding=\"utf-8\") as f:\n        return [json.loads(line) for line in f.read().splitlines()]",
+      "truncated": false
+    },
+    {
+      "file": "src/agents/strategy_generator.py",
+      "function": "StrategyGenerator.load",
+      "start_line": 104,
+      "end_line": 111,
+      "score": 1.279204,
+      "text": "src/agents/strategy_generator.py::StrategyGenerator.load lines 104-111\n    def load(self, path: str | Path) -> List[Dict[str, Any]]:\n        try:\n            with open(path, \"r\", encoding=\"utf-8\") as f:\n                data = json.load(f)\n            self.generated = data.get(\"strategies\", [])\n        except FileNotFoundError:\n            self.generated = []\n        return self.generated",
+      "truncated": false
+    }
+  ]
+}

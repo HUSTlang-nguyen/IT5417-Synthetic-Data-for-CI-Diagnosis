@@ -1,0 +1,37 @@
+{
+  "scope": "Two first-trial original Sphinx4.4 train sources; saved-artifact causal review only",
+  "records": [
+    {
+      "source_case_id": "sphinx-doc__sphinx-10097",
+      "run_id": "reproduce-20261222T095527055939Z",
+      "manifest_sha256": "2c7f73a16f8f5387a1d1607f212e7c3560fb535a560f04b4a4f2932172a11419",
+      "role": "train",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "high",
+        "locations": [{"file": "sphinx/domains/std.py", "function": "Cmdoption.add_target_and_index"}],
+        "mechanism": "handle_signature has already separated option names from their argument text and stored the names in signode.allnames. add_target_and_index uses those names for IDs/domain registration but reconstructs index entries from sig.split(', '), reintroducing optional argument text or values. The original repair uses the same parsed allnames for indexing, so -j[=N] indexes as -j and -o/--output entries omit their directory arguments.",
+        "evidence_reason": "Read complete original repair/test patch and base handle_signature/add_target_and_index. Saved base assertion helper at sphinx/testing/util.py:82 shows '-j[=N]' rather than '-j' and '-o directory'/'--output directory' rather than the two option names. The immutable test patch applies the same new optional-value assertion and revised multiple-option expectation to both source roles. Base2failed18passed, fixed20passed; every original2F2P/18P2P matches the required outcomes, full fixed exit0 and no timeout. Base production hash f262a879cc4205f448536aada09482a712a251f9067ce7a26b210125198c9186 matches inventory. Test hash83c469ffb6bba02fb00bfbffb177a827a8c7af54afba46635a72936731a3b5fa matches both roles and manifest.",
+        "limitations": "Local oracle is doctree/index-node content produced by the existing HTML-oriented test app; no XeLaTeX executable, visual overflow, PDF rendering or historical CI was reproduced. An old test expected argument-bearing labels and is deliberately revised in the upstream patch; this is an indexing-policy regression repair at the option-name contract level, not a claim that the old assertion already required the new wording. Scope is the two supplied optional-value/multiple-option cases, not every option syntax or downstream builder. Distinct from prior Python type-xref fixes, but semantic-family dedup remains required before selection. Actual V5 visibility/leakage must be checked after publication. Gold/human/training remain pending.",
+        "label_source": "agent_original_parsed_option_names_vs_raw_signature_and_saved_index_review",
+        "actor": "unknown", "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "sphinx-doc__sphinx-9982",
+      "run_id": "reproduce-20261222T095805293266Z",
+      "manifest_sha256": "8e13e124d2bf722f67a4a8dcb375966847cbbab85622209b923c1544a59f4389",
+      "role": "train",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "medium",
+        "locations": [{"file": "sphinx/util/logging.py", "function": "SphinxWarningLogRecord.prefix"}],
+        "missing_definitions": [{"file": "sphinx/util/logging.py", "function": "SphinxWarningLogRecord.prefix"}],
+        "mechanism": "The warning-output record class has a constant prefix='WARNING: ' even when record.levelno denotes ERROR or CRITICAL. The inherited getMessage method prepends that prefix to every such message, making different real severities all appear as warnings despite their existing distinct colors. The original repair replaces the constant with a property that selects CRITICAL, ERROR or WARNING from levelno.",
+        "evidence_reason": "Read original logging record classes, inherited getMessage and complete repair/tests. Saved base strings contain WARNING: message4/5/6 for actual logger.critical/logger.error calls; immutable tests at test_util_logging.py:45/:308 detect the incorrect severity prefixes. Base2failed15passed, fixed17passed; all original2F2P/15P2P meet required outcomes, full fixed exit0 and no timeout. Base product hash01836c6868a3b32034643e52b0a9868ad074ca86289d74ee5e1bb44c4c9c7794 matches inventory; full test hashdff9786d22c7e1adc63bb7773b8bd2da513c85e6c81af6ea7e5311418c4278a2 matches base/fixed/manifest. The fixed file explicitly defines the qualified @property prefix getter while base has only the constant class attribute.",
+        "limitations": "Location uses the existing reviewed missing-definition convention: SphinxWarningLogRecord.prefix names the level-aware getter introduced by the repair; it is not claimed to be a function present in base. Base causal assignment is the class constant near logging.py:114. A module/class-attribute-level reference is an alternative granularity to resolve before gold; inherited getMessage is the consumer, not the faulty constant policy. Mechanism is clear but location granularity/diagnostic-output contract makes confidence medium. Tests prove corrected severity text and preservation of existing colors, not that all warnings now share one color or that terminal rendering was visually inspected. The original issue reports differing warning colors, whereas this patch distinguishes actual ERROR/CRITICAL prefixes; keep that narrower executed interpretation. No broad observability/CI, actor or model claim. V5 input visibility remains to inspect; gold/human/training pending.",
+        "label_source": "agent_original_log_record_constant_and_reviewed_new_prefix_property_absence",
+        "actor": "unknown", "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver recommendations with explicit contract/location qualifications, not user approval or final membership. Source subbatch2strict/302execution seconds is complete; wait for the active Pytest and scheduled metadata39 jobs before bounded Docker audit/export. No source rerun, model call or evidence edit."
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T110438250093Z",
+  "evidence_hashes": {
+    "manifest.json": "7fba53774eef86c2194945915f7b76cde8a9e7552d1ddab5a8092ef9de09ab44",
+    "license-evidence.json": "5f51625933f7f52926b8deaa0cf240b51b41c1586c10d3dfa42bbf22d4c0a5e6",
+    "historical-base.stdout.txt": "384eb7e8c19a079f0449c208caa001d5a1012b233be9556a2b60d855b5e279af",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "499cf38a2a919adede828029a46bb30868a13fe8e974c3939bbe7c1aac7465d7",
+    "historical-fixed.stdout.txt": "61ea1035a5d939c162973b04e9b0148ff66def9addc21a186c19d1a74fc59ac6",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "01e5e78bb91679cf36b5a11260c86109d53ec759dba6687c71a76be679e35015"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "requests/utils.py",
+      "function": "prepend_scheme_if_needed"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The function unpacks parsed auth separately but builds urlunparse using parsed.netloc, which omits auth. Credentials disappear even when the URL already has a scheme. The repair rejoins auth and netloc before reconstructing the URL.",
+  "evidence_reason": "Two saved URL utility tests lose user or user:pass in actual output; fixed suite passes and original F2P/P2P resolve under the separately declared official source-parser conventions.",
+  "limitations": "Local tests verify URL credential preservation without a proxy/network request. The reported remote407 is source issue context, not a locally reproduced HTTP result. Existing comments are natural source documentation; repair explanation remains outside diagnosis input.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

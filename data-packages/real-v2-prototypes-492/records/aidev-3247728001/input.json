@@ -1,0 +1,54 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/payroll_indonesia/config/gl_account_mapper.py\", line 59\nE           formatted_account_name = f\"{account_info['account_name']} - {company_abbr}\"\nE       IndentationError: unexpected indent\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "payroll_indonesia/config/gl_account_mapper.py",
+      "function": "map_gl_account",
+      "start_line": 39,
+      "end_line": 59,
+      "score": 1100.533333,
+      "text": "payroll_indonesia/config/gl_account_mapper.py::map_gl_account lines 39-59\ndef map_gl_account(company: str, account_key: str, category: str) -> str:\n[... source lines omitted ...]\n                if mapping.account_key == account_key and mapping.category == category:\n                    account_info = {\n                        \"account_name\": mapping.account_name,\n                        \"account_type\": mapping.account_type,\n                        \"root_type\": mapping.root_type,\n                        \"is_group\": mapping.is_group\n                    }\n        company_abbr = frappe.get_cached_value(\"Company\", company, \"abbr\")\n                    formatted_account_name = f\"{account_info['account_name']} - {company_abbr}\"\n",
+      "truncated": true,
+      "scope_header_lines": [
+        39
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "scripts/audit_defaults.py",
+      "function": "main",
+      "start_line": 104,
+      "end_line": 115,
+      "score": 1.0,
+      "text": "scripts/audit_defaults.py::main lines 104-115\ndef main(path: str = None) -> None:\n    \"\"\"Audit a defaults.json file and print results.\"\"\"\n    data = load_defaults(path)\n    errors = validate_defaults(data)\n\n    if errors:\n        print(\"\\n--- AUDIT FAILED ---\")\n        for err in errors:\n            print(f\"❌ {err}\")\n        sys.exit(1)\n\n    print(f\"\\nAll checks passed for defaults.json! ✅\")",
+      "truncated": false
+    },
+    {
+      "file": "scripts/audit_defaults.py",
+      "function": "get_default_path",
+      "start_line": 10,
+      "end_line": 27,
+      "score": 0.973329,
+      "text": "scripts/audit_defaults.py::get_default_path lines 10-27\ndef get_default_path() -> Path:\n    \"\"\"Get the default path to defaults.json based on script location.\"\"\"\n    # Get the directory where this script is located\n    script_dir = Path(__file__).parent.absolute()\n    \n    # Navigate to the payroll_indonesia/config directory\n    default_path = script_dir.parent / \"payroll_indonesia\" / \"config\" / \"defaults.json\"\n    \n    # Also check for the file in the root directory of the app\n    alternate_path = script_dir.parent / \"defaults.json\"\n    \n    if default_path.exists():\n        return default_path\n    elif alternate_path.exists():\n        return alternate_path\n    else:\n        # Fall back to the original default\n        return Path(\"payroll_indonesia/config/defaults.json\")",
+      "truncated": false
+    },
+    {
+      "file": "scripts/audit_defaults.py",
+      "function": "load_defaults",
+      "start_line": 30,
+      "end_line": 42,
+      "score": 0.96225,
+      "text": "scripts/audit_defaults.py::load_defaults lines 30-42\ndef load_defaults(path: str | Path = None) -> dict:\n    \"\"\"Load defaults.json from the given path.\"\"\"\n    if path is None:\n        path = get_default_path()\n    \n    path = Path(path)\n    if not path.exists():\n        print(f\"Error: File not found at {path}\")\n        sys.exit(1)\n        \n    print(f\"Loading defaults from: {path}\")\n    with path.open() as f:\n        return json.load(f)",
+      "truncated": false
+    },
+    {
+      "file": "payroll_indonesia/setup/settings_migration.py",
+      "function": "_load_defaults",
+      "start_line": 189,
+      "end_line": 214,
+      "score": 0.937043,
+      "text": "payroll_indonesia/setup/settings_migration.py::_load_defaults lines 189-214\ndef _load_defaults() -> Dict[str, Any]:\n    \"\"\"\n    Load defaults from defaults.json.\n\n    Returns:\n        Dict: Configuration from defaults.json\n    \"\"\"\n    try:\n        # Get app path\n        app_path = frappe.get_app_path(\"payroll_indonesia\")\n        config_path = Path(app_path) / \"config\"\n        defaults_file = config_path / \"defaults.json\"\n\n        if not defaults_file.exists():\n            logger.warning(f\"defaults.json not found at {defaults_file}\")\n            return {}\n\n        with open(defaults_file, \"r\") as f:\n            defaults = json.load(f)\n\n        logger.info(f\"Loaded defaults.json with {len(defaults)} sections\")\n        return defaults\n\n    except Exception as e:\n        logger.error(f\"Error loading defaults.json: {str(e)}\")\n        return {}",
+      "truncated": false
+    }
+  ]
+}

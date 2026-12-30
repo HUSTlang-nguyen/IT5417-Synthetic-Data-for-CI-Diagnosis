@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-6721",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/common.py",
+      "function": "get_chunksizes"
+    }
+  ],
+  "explanation": "Checking hasattr(v.data, chunks) first evaluates the data property, which materializes a lazy variable merely to inspect chunk metadata. The supplied test uses an array that rejects unintended data access, raising UnexpectedDataAccess. Reading v._data inspects the internal lazy storage without triggering the data property.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/indexing.py",
+      "function": "MemoryCachedArray.__array__"
+    },
+    {
+      "file": "xarray/core/indexing.py",
+      "function": "LazilyIndexedArray.__array__"
+    },
+    {
+      "file": "xarray/core/indexing.py",
+      "function": "CopyOnWriteArray.__array__"
+    },
+    {
+      "file": "xarray/core/indexing.py",
+      "function": "MemoryCachedArray._ensure_cached"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "Variable.values"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

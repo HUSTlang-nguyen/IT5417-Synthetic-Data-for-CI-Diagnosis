@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-8633",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "NonDataDescriptorMixin.get_doc"
+    }
+  ],
+  "explanation": "The non-data descriptor path returns an empty list where the documented suppression signal is None. Documenter.add_content adds an empty placeholder for the list and emits autodoc-process-docstring. The repair records descriptor status and returns None on that path so the documenter skips emission.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/events.py",
+      "function": "EventManager.emit"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.emit"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "Documenter.process_doc"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "Documenter.add_content"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "Documenter.generate"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

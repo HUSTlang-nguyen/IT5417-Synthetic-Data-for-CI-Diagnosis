@@ -1,0 +1,128 @@
+{
+  "recorded_at": "2026-12-25T21:23:04.4563049+07:00",
+  "records": [
+    {
+      "source_case_id": "aidev-3934148075",
+      "role": "train",
+      "publication": {
+        "recorded_at": "2026-12-25T21:23:04+07:00",
+        "operation": "review-be3d1bc99d7f4547af2c67c44f34424f",
+        "published": [
+          "aidev-3934148075",
+          "aidev-3125859928"
+        ],
+        "report": "D:\\it5417-v2\\audit-staging\\review-be3d1bc99d7f4547af2c67c44f34424f\\audit-results.json",
+        "sha256": "82609fae4b12c975096631502e8d2b9dec50608aabe3aab8f657eea498eeeafc"
+      },
+      "actual_json_hashes": [
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/aidev-3934148075/manifest.json",
+          "sha256": "76113b029de6b60912f30718129f917272d0107276708d3c746655bc2d33ca66"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/aidev-3934148075/input.json",
+          "sha256": "bf33f7d015b3c36c59b119862e83dcf787c183c11de95d9c69cc623908adc6ab"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/aidev-3934148075/reference.json",
+          "sha256": "502774bc180986fb3d2861f5566523d750bfe081fb8988d80ed0b7d2d34d4f7f"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/aidev-3934148075/assessment.json",
+          "sha256": "5df36f4d605b9e0d0386577ae16b6072858ec7cd29d15d583d70fb5492a4ba33"
+        }
+      ],
+      "old_pool_unchanged": true,
+      "retrieved_pairs": [
+        {
+          "file": "src/mikroabenteuer/gcal_api.py",
+          "function": "<module>"
+        },
+        {
+          "file": "mikroabenteuer/email_templates.py",
+          "function": "<module>"
+        },
+        {
+          "file": "src/mikroabenteuer/google_auth.py",
+          "function": "<module>"
+        },
+        {
+          "file": "mikroabenteuer/ics_builder.py",
+          "function": "<module>"
+        },
+        {
+          "file": "mikroabenteuer/ui/table.py",
+          "function": "<module>"
+        }
+      ],
+      "proposed_root": [
+        {
+          "file": "requirements.txt",
+          "function": "<module>"
+        }
+      ]
+    },
+    {
+      "source_case_id": "aidev-3125859928",
+      "role": "test",
+      "publication": {
+        "recorded_at": "2026-12-25T21:23:04+07:00",
+        "operation": "review-be3d1bc99d7f4547af2c67c44f34424f",
+        "published": [
+          "aidev-3934148075",
+          "aidev-3125859928"
+        ],
+        "report": "D:\\it5417-v2\\audit-staging\\review-be3d1bc99d7f4547af2c67c44f34424f\\audit-results.json",
+        "sha256": "82609fae4b12c975096631502e8d2b9dec50608aabe3aab8f657eea498eeeafc"
+      },
+      "actual_json_hashes": [
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/aidev-3125859928/manifest.json",
+          "sha256": "117001e2a594b6748f1ef79fb611a7252a1ede4fb98614d695179b4bde3f2098"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/aidev-3125859928/input.json",
+          "sha256": "d2244cdf2bb8af59f22ec0ba0987ad73999b1f00fcf368d4f6eab874eaa65aa8"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/aidev-3125859928/reference.json",
+          "sha256": "3388298aa5f2d97a2d8971aea47c24048ce76973af95d7025318c778d6d63d2f"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/aidev-3125859928/assessment.json",
+          "sha256": "a21e1bc651b9d3967e4279c62ea9933230af0b58f89d2a7654aa9100a8ab8883"
+        }
+      ],
+      "old_pool_unchanged": true,
+      "retrieved_pairs": [
+        {
+          "file": "src/compact_memory/model_utils.py",
+          "function": "download_embedding_model"
+        },
+        {
+          "file": "src/compact_memory/package_utils.py",
+          "function": "import_module_from_path"
+        },
+        {
+          "file": "src/compact_memory/chunker.py",
+          "function": "AgenticChunker.chunk"
+        },
+        {
+          "file": "src/compact_memory/memory_creation.py",
+          "function": "AgenticMemoryCreator.create_all"
+        },
+        {
+          "file": "examples/sample_engine_package/engine.py",
+          "function": "<module>"
+        }
+      ],
+      "proposed_root": [
+        {
+          "file": "pyproject.toml",
+          "function": "<module>"
+        }
+      ]
+    }
+  ],
+  "qualification": "Two actual publications/eightJSONhashes and old452 invariance verified. Local import-availability fault scope only; raw retrieval presence is not postcrop/full-cause/model coverage. Reference roots, frozeninput and gold/human/trainingpending preserved; no source/model execution/retry."
+}

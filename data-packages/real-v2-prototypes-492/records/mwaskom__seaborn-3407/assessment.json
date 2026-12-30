@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T073036547595Z",
+  "evidence_hashes": {
+    "manifest.json": "032778dfe2d36a12d6040b2ddf475818c6f07fc56056375073bf5d8433fe556f",
+    "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+    "historical-base.stdout.txt": "6c69331a93abb1fa31b8f4d162a3e511e2754d234414afc36c9df2990fbacb3f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "d6f3c212a86311be5fae8d2ee92c6d715b6135c5512dfaf48b1acb3c80eb1025",
+    "historical-fixed.stdout.txt": "612dd94e23fed5582e4e9c2c1d2b7cb7dd291dfb15561f8e6a7f04d24c8469d3",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "d7467443fa35ea83d400a234b4da93b8c6991b6bfb6370bd0f3ebcfe0d567719"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "seaborn/axisgrid.py",
+      "function": "PairGrid.map_diag"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Converting a list of tuple MultiIndex column labels to an object ndarray makes individual labels array-like rather than preserving each tuple key. Downstream DataFrame lookup interprets the label as multiple keys. Keeping the original list preserves tuple identity.",
+  "evidence_reason": "Saved pairplot MultiIndex regression raises KeyError [1] not in index; fixed harness passes. The repair removes the ndarray conversion at axisgrid.py:1475; pandas is the detection site, not the production cause.",
+  "limitations": "Representation-preservation logic is the proposed cause. NumPy/pandas are present; do not call this a dependency error just because the final exception occurs in pandas.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

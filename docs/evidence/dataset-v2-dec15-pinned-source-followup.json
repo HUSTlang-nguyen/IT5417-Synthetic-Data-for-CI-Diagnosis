@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-12-15T07:29:55.2063115+07:00",
+  "metadata_only": true,
+  "new_trials": 0,
+  "new_exports": 0,
+  "pool": 378,
+  "proof_checkpoint": {
+    "path": "D:/it5417-v2/audit-staging/dec15-pcobra-lafleur-source-proof/checkpoint.json",
+    "sha256": "fb53a91375180ab5e7492e60847a3611e5d45baa4f4c59ce9513123af2716cc1"
+  },
+  "sources": [
+    {
+      "source_case_id": "aidev-4165380682",
+      "role": "validation",
+      "repo": "Alphonsus411/pCobra",
+      "base": "c0e5de2882ade13fcff5ce026bb62a39fbdbfdfb",
+      "head": "edb14e9313abb42ea76f4dfd7c3b518fe884e84c",
+      "actual_changed_files": [
+        "src/pcobra/cobra/cli/commands/bench_cmd.py"
+      ],
+      "metadata_changed_files": [
+        "src/pcobra/cobra/cli/commands/bench_cmd.py"
+      ],
+      "root_license_paths": [
+        "LICENSE"
+      ],
+      "bare_objects": "D:\\it5417-v2\\audit-staging\\dec15-pcobra-lafleur-source-proof\\4165380682.git",
+      "status": "fetched_for_causal_review",
+      "qualification": "Git objects are canonical bytes; UTF8 text previews are reading aids only. No source execution, test or trial."
+    },
+    {
+      "source_case_id": "aidev-3808532793",
+      "role": "test",
+      "repo": "devdanzin/lafleur",
+      "base": "d6fe18f49bdd07612aabda68fd14ab5a744f9bd7",
+      "head": "5bd54351ebb8e3d40f5c181a6f4651ed77b02698",
+      "actual_changed_files": [
+        "lafleur/orchestrator.py"
+      ],
+      "metadata_changed_files": [
+        "lafleur/orchestrator.py"
+      ],
+      "root_license_paths": [
+        "LICENSE"
+      ],
+      "bare_objects": "D:\\it5417-v2\\audit-staging\\dec15-pcobra-lafleur-source-proof\\3808532793.git",
+      "status": "fetched_for_causal_review",
+      "qualification": "Git objects are canonical bytes; UTF8 text previews are reading aids only. No source execution, test or trial."
+    }
+  ],
+  "decisions": [
+    {
+      "source": "aidev-4165380682",
+      "status": "pending_natural_regression_oracle",
+      "reason": "Exact one-file diff preserves nested ModuleNotFoundError rather than falling back. Existing upstream bench tests do not target this path; do not introduce a fabricated missing dependency and present it as historical CI."
+    },
+    {
+      "source": "aidev-3808532793",
+      "status": "pending_declared_runtime_and_oracle",
+      "reason": "Original module imports compression.zstd; Python 3.11 runner cannot import unchanged module. No compilation-only surrogate or copied function."
+    },
+    {
+      "source": "aidev-3945879215",
+      "status": "pending_python314_recipe_and_license_marker",
+      "reason": "Exact diff includes upstream regression tests plus artifacts.py. pyproject requires Python >=3.14 and explicitly GPL-2.0-only; current runner image allowlist stops at 3.11 and license checker lacks this exact identifier. Do not relabel GPL-2.0-or-later or patch source imports.",
+      "proof": {
+        "source_case_id": "aidev-3945879215",
+        "role": "test",
+        "base": "79f3e91b5fc6da30242f6e8622968c9a9788e3af",
+        "head": "59e19d9fd95a7540b2c68e6332379aca2ad6dbb1",
+        "actual_changed_files": [
+          "lafleur/artifacts.py",
+          "tests/orchestrator/test_crash_detection.py"
+        ],
+        "bare_objects": "D:\\it5417-v2\\audit-staging\\dec15-pcobra-lafleur-source-proof\\3808532793.git",
+        "source_executed": false,
+        "test_executed": false,
+        "status": "source_fetched_pending_runtime_recipe",
+        "previews_are_canonical": false
+      },
+      "test_reference": "tests/orchestrator/test_crash_detection.py::TestCheckForCrash::test_signal_crash_not_suppressed_by_incidental_syntax_error",
+      "hypothesis": "Signal crash should not be suppressed by incidental SyntaxError text; proposed logic/value remains unconfirmed until execution.",
+      "missing_optional_preview": "tests/conftest.py does not exist at pinned head; no claim of full fixture review"
+    }
+  ],
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "next_task": "Use source-compatible existing recipes from the frozen backlog or add a source-bound Python3.14 recipe for Lafleur after checking dependencies and unchanged upstream test isolation. No replay of terminal sources."
+}

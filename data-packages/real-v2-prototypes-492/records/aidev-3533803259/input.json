@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/gemini_integration/gemini.py\", line 715\nE           \t\t\t\t\t\tis_confident_search = (\nE           \t\t\t\t\t^\nE       IndentationError: unexpected indent\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "gemini_integration/gemini.py",
+      "function": "generate_chat_response.process_response_stream",
+      "start_line": 660,
+      "end_line": 715,
+      "score": 1100.446304,
+      "text": "gemini_integration/gemini.py::generate_chat_response.process_response_stream lines 660-715\n\tdef process_response_stream(current_stream):\n[... source lines omitted ...]\n\n\t\t\t\t\t# Execute the tool function\n\t\t\t\t\ttool_function = mcp._tool_registry[tool_name][\"fn\"]\n\t\t\t\t\ttool_result_obj = tool_function(**tool_args)\n\n\t\t\t\t\t\t# --- UNIFIED RESPONSE HANDLING ---\n\n\t\t\t\t\t\t# Case 1: Safe Synthesis for confident, structured data\n\t\t\t\t\t\tis_confident_search = (\n",
+      "truncated": true,
+      "scope_header_lines": [
+        409,
+        660
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "gemini.py",
+      "function": "generate_chat_response",
+      "start_line": 602,
+      "end_line": 788,
+      "score": 1100.279946,
+      "text": "gemini.py::generate_chat_response lines 602-788\n\n[... source lines omitted ...]\npt)\n\t\thas_function_call = False\n\n\t\t# Check parts for a function call\n\t\tfor part in response.candidates[0].content.parts:\n\t\t\tif part.function_call:\n\t\t\t\thas_function_call = True\n\t\t\t\tfunction_call = part.function_call\n\t\t\t\ttool = mcp._tool_registry.get(function_call.name)\n\n\t\t\t\t# Debug log: Log the raw function call received from the model\n\t\t\t\tfrappe.log_error(\n\t\t\t\t\tmessage=f\"Gemini Function Call: {function_call.name} with args {function_call.args}\",\n\t\t\t\t\ttitle=\"Gemini Debug\",\n\t\t\t\t)\n\n\t\t\t\tif not tool:\n\t\t\t\t\t# If the model hallucinates a tool that doesn't exist\n\t\t\t\t\tresult_content = f\"Error: Tool '{function_call.name}' not found.\"\n\t\t\t\telse:\n\t\t\t\t\ttry:\n\t\t\t\t\t\t# Execute the actual tool function\n\t\t\t\t\t\tresult = tool[\"fn\"](**function_call.args)\n\t\t\t\t\t\tresult_content = result\n\t\t\t\t\texcept Exception:\n\t\t\t\t\t\t# Catch errors during tool execution\n\t\t\t\t\t\tresult_content = \"Error: An exception occurred while executing the tool.\"\n\t\t\t\t\t\tfrappe.log_error(\n\t\t\t\t\t\t\tmessage=frappe.get_traceback(),\n\t\t\t\t\t\t\ttitle=f\"Gemini Tool Execution Error: {function_call.name}\",\n\t\t\t\t\t\t)\n\n\t\t\t\t# Prepare the response to send back to the model\n\t\t\t\tfunction",
+      "truncated": true
+    },
+    {
+      "file": "gemini.py",
+      "function": "generate_text",
+      "start_line": 57,
+      "end_line": 100,
+      "score": 100.46188,
+      "text": "gemini.py::generate_text lines 57-100\ndef generate_text(prompt, model_name=None, uploaded_files=None, generation_config=None):\n\t\"\"\"Generates text using a specified Gemini model.\n\n\tArgs:\n\t\tprompt (str): The text prompt to send to the model.\n\t\tmodel_name (str, optional): The name of the Gemini model to use. Defaults to the\n\t\t\tone specified in settings or 'gemini-1.5-pro'.\n\t\tuploaded_files (list, optional): A list of files to include in the prompt.\n\t\t\tDefaults to None.\n\t\tgeneration_config (dict, optional): Configuration for the generation process.\n\t\t\tDefaults to None.\n\n\tReturns:\n\t\tstr: The generated\n[... source lines omitted ...]\nx_output_tokens\"] = 8192\n\n\ttry:\n\t\tmodel_instance = genai.GenerativeModel(model_name)\n\t\tif uploaded_files:\n\t\t\tresponse = model_instance.generate_content(\n\t\t\t\t[prompt, *uploaded_files], generation_config=generation_config\n\t\t\t)\n\t\telse:\n\t\t\tresponse = model_instance.generate_content([prompt], generation_config=generation_config)\n\t\treturn response.text\n\texcept Exception as e:\n\t\tfrappe.log_error(f\"Gemini API Error: {e!s}\", \"Gemini Integration\")\n\t\tfrappe.throw(\n\t\t\t\"An error occurred while communicating with the Gemini API. Please check the Error Log for details.\"\n\t\t)",
+      "truncated": true
+    },
+    {
+      "file": "gemini.py",
+      "function": "generate_embedding",
+      "start_line": 105,
+      "end_line": 123,
+      "score": 100.442326,
+      "text": "gemini.py::generate_embedding lines 105-123\ndef generate_embedding(text, model_name=\"embedding-001\"):\n\t\"\"\"Generates an embedding for a given text.\n\n\tArgs:\n\t\ttext (str): The text to embed.\n\t\tmodel_name (str, optional): The name of the embedding model to use.\n\t\t\tDefaults to 'embedding-001'.\n\n\tReturns:\n\t\tlist[float] or None: The generated embedding vector, or None if an error occurs.\n\t\"\"\"\n\tif not configure_gemini():\n\t\tfrappe.throw(\"Gemini integration is not configured.\")\n\ttry:\n\t\tresult = genai.embed_content(model=f\"models/{model_name}\", content=text)\n\t\treturn result[\"embedding\"]\n\texcept Exception as e:\n\t\tfrappe.log_error(f\"Gemini Embedding Error: {e!s}\", \"Gemini Integration\")\n\t\treturn None",
+      "truncated": false
+    },
+    {
+      "file": "gemini.py",
+      "function": "get_pdf_content",
+      "start_line": 289,
+      "end_line": 312,
+      "score": 100.442326,
+      "text": "gemini.py::get_pdf_content lines 289-312\ndef get_pdf_content(url):\n\t\"\"\"Fetches and extracts text content from a PDF URL.\n\n\tArgs:\n\t\turl (str): The URL of the PDF file.\n\n\tReturns:\n\t\tstr or None: The extracted text content, or None if an error occurs.\n\t\"\"\"\n\ttry:\n\t\tresponse = requests.get(url, timeout=20)\n\t\tresponse.raise_for_status()\n\t\twith io.BytesIO(response.content) as f:\n\t\t\treader = PdfReader(f)\n\t\t\ttext = \"\"\n\t\t\tfor page in reader.pages:\n\t\t\t\ttext += page.extract_text() or \"\"\n\t\treturn text\n\texcept requests.RequestException as e:\n\t\tfrappe.log_error(f\"Error fetching PDF from {url}: {e}\", \"Gemini URL Fetcher\")\n\t\treturn None\n\texcept Exception as e:\n\t\tfrappe.log_error(f\"Error parsing PDF from {url}: {e}\", \"Gemini URL Fetcher\")\n\t\treturn None",
+      "truncated": false
+    }
+  ]
+}

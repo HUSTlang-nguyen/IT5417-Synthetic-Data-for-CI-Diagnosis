@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9799",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/preserve_defaults.py",
+      "function": "update_defvalue"
+    }
+  ],
+  "explanation": "The old default renderer unparses the AST numeric value, which normalizes original literal spelling such as hexadecimal. The fix reads the source segment when position information permits.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_stylesheet"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.__init__"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__repr__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

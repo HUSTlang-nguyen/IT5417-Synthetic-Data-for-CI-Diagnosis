@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-12-29T19:21:44.4523347+07:00",
+  "execution_proof": {
+    "sha256": "c60f54702e37fa0b2d3a144ec8a717b67ba9066f6774547d392af11893000907",
+    "path": "docs/evidence/dataset-v2-real700-syntax-brackets2-execution-review.json"
+  },
+  "records": [
+    {
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "backend/prediction_engine/ensemble/stacking.py",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "A dataclass decorator and StackingEnsemble class declaration begin with four spaces at module scope without an enclosing block. Python rejects the decorator at10 as unexpected indent. The original repair moves the class/decorator to module indentation and adjusts its classmethod body; the unchanged source-compilation harness then passes.",
+        "evidence_reason": "Actual original base/head source and one-file diff inspected. Base compiler fails at module decorator10, fixed same one test passes. This is class declaration placement outside every function, so module scope is causal rather than a substitute for a failing method or detector. Saved verification binds original Git blobs, PR/source/license/repair/test hashes, exact isolated image/harness/cleanup and six actual log/XML hashes; full inventory/frozen-V5 audit still required.",
+        "limitations": "Local Python3.11 compilation only. No numpy/sklearn imports, fitting, prediction, numerical checks, app/model calls, upstream regression or historical CI claim. Class-method behavior and runtime passing generator seed not demonstrated. All proposed silver references and final family/dedup/selection/approvals pending; retrieval coverage is diagnostic, not a heldout exclusion rule.",
+        "label_source": "agent_original_source_diff_compiler_log_and_saved_hash_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "run_id": "reproduce-20261229T121525203230Z",
+      "role": "train",
+      "manifest_sha256": "f6c4c99da76bcc174bb9c7c0923b53d9e001029a818c09a9d3fc9b2c7c127a7d",
+      "source_case_id": "aidev-3838162284"
+    },
+    {
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/emx_onnx_cgen/lowering/elementwise.py",
+            "function": "lower_selu"
+          }
+        ],
+        "mechanism": "lower_selu opens return UnaryOp( at195 but never closes the call before the following lowering decorator/function. Python reports that opening parenthesis was never closed. The original patch inserts the closing parenthesis after params=(alpha, gamma), and the same module compilation test passes.",
+        "evidence_reason": "Actual original base/head source, single-file diff and compiler logs read. Qualified lower_selu header178 and complete preceding prefix unchanged, so the function root remains independently anchored even though base cannot parse. Saved verifier checks Git/license/PR/source/repair/test hashes, same isolated image/owned harness/cleanup, exactly1basefail/1fixedpass with no error/skip/timeout and six log/XML hashes. Cause is the unclosed call inside lower_selu, not the next decorator or test detector; full inventory/frozen V5 audit still required.",
+        "limitations": "Local Python3.11 compilation only; no ONNX/model loading, lowering execution, generated C/numerical correctness, inference/training/API calls or historical CI claim. No functional runtime generator seed or token-crop/model visibility inferred. Proposed silver reference, family/dedup/final selection and all approvals pending; retrieval miss alone does not invalidate a real source.",
+        "label_source": "agent_original_source_diff_compiler_log_and_saved_hash_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "src/emx_onnx_cgen/lowering/elementwise.py",
+            "function": "lower_selu"
+          }
+        ]
+      },
+      "run_id": "reproduce-20261229T121725178414Z",
+      "role": "validation",
+      "manifest_sha256": "e3a2442be789108f60529a990734770858616c46f2ee9583f807e92ed5e0a6aa",
+      "source_case_id": "aidev-4030043057"
+    }
+  ]
+}

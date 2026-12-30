@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T065259849363Z",
+  "evidence_hashes": {
+    "manifest.json": "8016bce692954be5aa4ce19f03e456a4acb00d70ab0cc8d2ea8e1daeeb75cd3b",
+    "license-evidence.json": "c73ca482d08d7b9e851883dea29ff7e9aeeb35ec5ab8f617f481c07eba3074e6",
+    "historical-base.stdout.txt": "fd2b163f80653646e7e8674c0c8a144efc591d81363de09599bcae619db97cd1",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "1f85a504b25d1df76d01376e8dc37501fec354566a8f8c90862dfc4d7e4cb84e",
+    "historical-fixed.stdout.txt": "3b50b71458be0f52e1f6fc605cae90e7057a329ba2c93f63526d268e94f0e127",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "72fb366bbc2f04e52eb3bd29a850c5394e78fc549972a32489f9cb51ac3e09ed"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pydicom/datadict.py",
+      "function": "dictionary_has_tag"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "dictionary_has_tag tests a supplied string directly against integer/Tag dictionary keys instead of normalizing it through Tag. A supported keyword such as PatientName therefore returns False.",
+  "evidence_reason": "Saved assertion expects dictionary_has_tag(PatientName) true but receives false; fixed passes after canonicalization. Existing union annotation/source issue support the string input contract.",
+  "limitations": "The observed failure is a false boolean, not a TypeError. API/type describes the argument representation contract; not every accepted tag form was independently tested.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair, issue, references and assessment excluded. Natural comments and traceback locations are not automatic leakage."
+}

@@ -1,0 +1,136 @@
+{
+  "recorded_at": "2026-12-25T22:14:00.5147617+07:00",
+  "goal_state": "paused_by_user",
+  "pool": {
+    "prototypes": 456,
+    "by_role": {
+      "train": 328,
+      "validation": 70,
+      "test": 58
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 37,
+        "dependency/configuration": 6,
+        "API/type": 66,
+        "logic/value": 219
+      },
+      "validation": {
+        "dependency/configuration": 8,
+        "syntax": 13,
+        "API/type": 4,
+        "logic/value": 45
+      },
+      "test": {
+        "dependency/configuration": 7,
+        "syntax": 5,
+        "logic/value": 31,
+        "API/type": 15
+      }
+    },
+    "repos_per_role": {
+      "train": 54,
+      "validation": 22,
+      "test": 16
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          31
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 328,
+      "validation": 70,
+      "test": 58
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 162,
+      "validation": 35,
+      "test": 47
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 24,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 2,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 3,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "profiles_terminal": 700,
+  "profiles_strict": 387,
+  "screened": 5202,
+  "checkpoint_at": "2026-12-25T22:13:36+07:00",
+  "publication_verification": {
+    "path": "docs/evidence/dataset-v2-real700-sklearn-output-bootstrap2-publication-verification.json",
+    "sha256": "e42727a83356eed08c8a234b0f487f6c7831286627e65cf3961566683fbecb39",
+    "qualification": "Existing immutable proof:8actualJSON hashes checked,oldpool unchanged; rawV5 root present25370,absent25601. No changed input or automatic approval."
+  },
+  "known_python_screen": {
+    "path": "data-manifests/dataset-v2-real700-known-python-first40-results.json",
+    "sha256": "8ce6b4974ed2db7d67ef1a08b569ee6953fb3bcaa5bfb9a12d3651e1497c282f",
+    "attempted": 34,
+    "decisions": {
+      "candidate_requires_causal_harness_and_pinned_license_review": 33,
+      "defer_large_patch": 1
+    },
+    "qualification": "Metadata candidates only, not source profiles or samples. Cached language/license were priority hints; original provenance and causal review remain required."
+  },
+  "pinjected_original_lock": {
+    "operation": "export-resolve-pinjected-original-poetry-lock-20261225",
+    "status": "failed",
+    "export_receipt": "D:/it5417-v2/audit-staging/export-resolve-pinjected-original-poetry-lock-20261225/export-receipt.json",
+    "export_receipt_sha256": "a0d9b6d609a2ca1bdd5de934d166311591cb52dbab4bcc1b7258bbcd9087ae39",
+    "result": "Original lock is fresh; complete core+dev exported offline by Poetry1.8.3/export1.8.0. Binary-only Linux resolution failed because original fire0.7.0 has no matching wheel in resolver output; do not substitute0.7.1 or relock. No project source/install/import/tests or samples. Ephemeral trusted Poetry tooling installed in isolated tmpfs only; original lock/input unchanged."
+  },
+  "campaign": {
+    "attempt": "96e9e1de25a245b79c7aac4e2b581611",
+    "manifest": "data-manifests/dataset-v2-real700-sklearn-sparse-counter3-campaign.json",
+    "sha256": "d6ec91a6127852ad673637e8598d4927ec9f8a447c90551a7cb1975e5442ca59",
+    "progress_path": "runs/dataset-v2-20261122T190232092876Z/collection/96e9e1de25a245b79c7aac4e2b581611-campaign-progress.json",
+    "progress_at_handoff": {
+      "status": "stopped",
+      "updated_at": "2026-12-25T22:13:36+07:00",
+      "completed_batches": [],
+      "pid": 13584,
+      "stage": "preparing_intake",
+      "intake": "real700-sklearn-sparse-counter3"
+    },
+    "stop_request": "runs/dataset-v2-20261122T190232092876Z/collection/96e9e1de25a245b79c7aac4e2b581611-campaign-stop.json",
+    "qualification": "Start command crossed pause boundary; stop requested22:12:55+07. Allow already-admitted metadata preparation to settle; no source worker or new stage should be allocated. On explicit resume read actual progress/ledger first, never duplicate preparation or terminal profiles."
+  },
+  "reserved_at_handoff": [],
+  "next_action": "Remain paused. After explicit user resume, inspect exact campaign/metadata PID+command+attempt and compact checkpoint. Adopt only saved prepared output after completion; no automatic source start while paused. All older queue observers are retired. Preserve pending gold/human/training, holds,72h/resource/frozenV5/roles/families/no-cleanup/no-model/no-Git gates."
+}

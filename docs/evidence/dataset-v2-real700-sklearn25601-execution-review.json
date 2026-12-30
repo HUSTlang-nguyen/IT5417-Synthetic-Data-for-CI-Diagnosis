@@ -1,0 +1,106 @@
+{
+  "recorded_at": "2026-12-25T21:22:27.3218618+07:00",
+  "source_case_id": "scikit-learn__scikit-learn-25601",
+  "run_id": "reproduce-20261225T141340983592Z",
+  "image": "sha256:64a1c7b444e0fb285595a47a43bc8111f3fa0db4e31e7371aad182178051898b",
+  "source_hashes": [
+    {
+      "role": "base",
+      "file": "sklearn/ensemble/_forest.py",
+      "sha256": "be5db1dad14dd81048bc3f99d0ffb1f7569379ff75b4844b37a645b3bf7de57a"
+    },
+    {
+      "role": "base",
+      "file": "sklearn/ensemble/tests/test_forest.py",
+      "sha256": "e166a7d8b0f5dca51816d5dfd6c2798fed6ef22d058eb7eb32ade06dba10097c"
+    },
+    {
+      "role": "head",
+      "file": "sklearn/ensemble/_forest.py",
+      "sha256": "30840622f7cfc35bc8539cf87947452ebf8cd5bcfc6389095253b4e31c1d20fc"
+    },
+    {
+      "role": "head",
+      "file": "sklearn/ensemble/tests/test_forest.py",
+      "sha256": "e166a7d8b0f5dca51816d5dfd6c2798fed6ef22d058eb7eb32ade06dba10097c"
+    }
+  ],
+  "raw_artifact_hashes": [
+    {
+      "path": "runs/reproduce-20261225T141340983592Z/historical-base.stdout.txt",
+      "sha256": "0dc27175856f257c7abc3fd0a9453556528e097196a6a654b9b77ad629cb10a3"
+    },
+    {
+      "path": "runs/reproduce-20261225T141340983592Z/historical-base.stderr.txt",
+      "sha256": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2"
+    },
+    {
+      "path": "runs/reproduce-20261225T141340983592Z/historical-base.junit.xml",
+      "sha256": "40f5ddc6bcf0a899bd835aab81d7c76aecaa51b912114badc0b426c0bff649e0"
+    },
+    {
+      "path": "runs/reproduce-20261225T141340983592Z/historical-fixed.stdout.txt",
+      "sha256": "3a80bf83fdadc4e5eab1474b2516347f2718f10bd63671d6bc62bfc3a9eae180"
+    },
+    {
+      "path": "runs/reproduce-20261225T141340983592Z/historical-fixed.stderr.txt",
+      "sha256": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2"
+    },
+    {
+      "path": "runs/reproduce-20261225T141340983592Z/historical-fixed.junit.xml",
+      "sha256": "31cb36fe15dfdbfd953b6a295359ff3f6d9b8f6360cebfaf6b0af63fba0cc6ef"
+    }
+  ],
+  "supplied_controls": [
+    {
+      "role": "base",
+      "set": "FAIL_TO_PASS",
+      "count": 1,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "FAIL_TO_PASS",
+      "count": 1,
+      "all_matched": true
+    },
+    {
+      "role": "base",
+      "set": "PASS_TO_PASS",
+      "count": 266,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "PASS_TO_PASS",
+      "count": 266,
+      "all_matched": true
+    }
+  ],
+  "whole_command_outcomes": [
+    {
+      "role": "base",
+      "exit_code": 1,
+      "tests": 273,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "execution_seconds": 22.797
+    },
+    {
+      "role": "head",
+      "exit_code": 0,
+      "tests": 273,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "execution_seconds": 22.375
+    }
+  ],
+  "reference_test_bytes_identical": true,
+  "request": {
+    "sha256": "510f84bba3f218961fcb093ac3932d30b87e8a68240259690561e7a1f739b3fc",
+    "path": "docs/evidence/dataset-v2-real700-sklearn25601-review-request.json"
+  },
+  "qualification": "Read-only code/log/XML/hash review; exactly1F2P, None already basepasses. Arithmetic helper root differs from downstream class_weight detection. No source/model replay or approvals."
+}

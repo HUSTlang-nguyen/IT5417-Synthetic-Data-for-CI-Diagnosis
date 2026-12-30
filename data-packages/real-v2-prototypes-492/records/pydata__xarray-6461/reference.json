@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-6461",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/computation.py",
+      "function": "where"
+    }
+  ],
+  "explanation": "When keep_attrs is True, where assumes the merged attribute list contains a second item. For scalar x and an attributed condition the list has only the condition entry, so attrs[1] raises IndexError. The repair takes x.attrs directly with an empty mapping as the fallback.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/computation.py",
+      "function": "apply_dataarray_vfunc"
+    },
+    {
+      "file": "xarray/core/computation.py",
+      "function": "where"
+    },
+    {
+      "file": "xarray/core/computation.py",
+      "function": "apply_variable_ufunc"
+    },
+    {
+      "file": "xarray/core/computation.py",
+      "function": "apply_ufunc"
+    },
+    {
+      "file": "xarray/core/merge.py",
+      "function": "merge_attrs"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

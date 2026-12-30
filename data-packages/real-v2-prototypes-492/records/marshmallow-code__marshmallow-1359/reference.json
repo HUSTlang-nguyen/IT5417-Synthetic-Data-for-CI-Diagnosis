@@ -1,0 +1,35 @@
+{
+  "sample_id": "marshmallow-code__marshmallow-1359",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "src/marshmallow/fields.py",
+      "function": "DateTime._bind_to_schema"
+    }
+  ],
+  "explanation": "DateTime binding reads schema.opts although the immediate schema argument is a List/Tuple container when nested. That container lacks opts; self.root is the actual root Schema. The repair reads self.root.opts.",
+  "retrieved_locations": [
+    {
+      "file": "src/marshmallow/fields.py",
+      "function": "DateTime._bind_to_schema"
+    },
+    {
+      "file": "src/marshmallow/fields.py",
+      "function": "List._bind_to_schema"
+    },
+    {
+      "file": "src/marshmallow/schema.py",
+      "function": "BaseSchema._bind_field"
+    },
+    {
+      "file": "src/marshmallow/schema.py",
+      "function": "BaseSchema.__init__"
+    },
+    {
+      "file": "src/marshmallow/schema.py",
+      "function": "BaseSchema._init_fields"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

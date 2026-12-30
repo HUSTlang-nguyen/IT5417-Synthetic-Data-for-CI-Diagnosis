@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3509799464",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "src/knowledge_base/git_ops.py",
+      "function": "GitOperations.push"
+    }
+  ],
+  "explanation": "An outer try statement in GitOperations.push has no matching except or finally before the following method definition. The parser reports the next def at line181. The repair removes that unmatched wrapper, dedents its body and retains the narrower exception handlers.",
+  "retrieved_locations": [
+    {
+      "file": "src/knowledge_base/git_ops.py",
+      "function": "<module>"
+    },
+    {
+      "file": "verify_structure.py",
+      "function": "check_file"
+    },
+    {
+      "file": "src/bot/bot_port.py",
+      "function": "BotPort.get_file"
+    },
+    {
+      "file": "src/knowledge_base/manager.py",
+      "function": "KnowledgeBaseManager.__init__"
+    },
+    {
+      "file": "src/bot/bot_port.py",
+      "function": "BotPort.download_file"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,144 @@
+{
+  "recorded_at": "2026-12-25T20:03:18.2552468+07:00",
+  "scope": "Technical ci-data-review of two terminal Pytest first trials, no source execution or admission in review",
+  "summary": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/47c5723194fd48b5abd58624495283d9-summary.json",
+    "sha256": "729bd02f0351ce5296c915debb2b1694724a083b38526d23fcbed401a80dadc6"
+  },
+  "source_profiles": 2,
+  "strict_profiles": 0,
+  "execution_seconds": 194,
+  "v5_exports": 0,
+  "records": [
+    {
+      "source_case_id": "pytest-dev__pytest-7168",
+      "run_id": "reproduce-20261225T125608587592Z",
+      "manifest_sha256": "27f53cb4b9581858a9a55a721b3b7dfc9f20b1e29541bc78b66dd10488bac000",
+      "strict": false,
+      "head_passed": true,
+      "f2p": 11,
+      "p2p": 0,
+      "verified_source_tests": [
+        {
+          "role": "base",
+          "test_file": "testing/io/test_saferepr.py",
+          "test_sha256": "15c33fbfe55c121caa7b9aa749c04fd0c772f91de9b8d6508e4bb9a290d0bf36",
+          "product_file": "src/_pytest/_io/saferepr.py",
+          "product_sha256": "b8e903a8682da25fc8dabbdd5d7fe177e3ce0f157c62919144533d73152b657a"
+        },
+        {
+          "role": "head",
+          "test_file": "testing/io/test_saferepr.py",
+          "test_sha256": "15c33fbfe55c121caa7b9aa749c04fd0c772f91de9b8d6508e4bb9a290d0bf36",
+          "product_file": "src/_pytest/_io/saferepr.py",
+          "product_sha256": "694df644ccef2a62f16e263a2cc2ba47a2ab4d384b338fe99be112902b1917be"
+        }
+      ],
+      "logs": [
+        {
+          "path": "runs/reproduce-20261225T125608587592Z/historical-base.stdout.txt",
+          "sha256": "365bfc1b88f466f3344ac8fd951de6678808e5f1126fa83d7efce6c39305f91f"
+        },
+        {
+          "path": "runs/reproduce-20261225T125608587592Z/historical-base.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/reproduce-20261225T125608587592Z/historical-base.junit.xml",
+          "sha256": "1ecd92bb98f93c6b11d5f1fda761060ced2d4762bfeefe05c5854fef6141b69c"
+        },
+        {
+          "path": "runs/reproduce-20261225T125608587592Z/historical-fixed.stdout.txt",
+          "sha256": "e343426d52f6efd44d0f16d8d46352e6a9e1e81a55580a931e40de4c08365ff0"
+        },
+        {
+          "path": "runs/reproduce-20261225T125608587592Z/historical-fixed.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/reproduce-20261225T125608587592Z/historical-fixed.junit.xml",
+          "sha256": "2c08425f79283921a39ce0c73953a72a4330a147b59cb60d85b9f02eb2134436"
+        }
+      ],
+      "review": {
+        "observation": "Base exits3 with internal report-formatting RuntimeError after10passed; fixed11passed/exit0. Original11F2P include10baselinepasses, and the broken-getattribute test is not reported as an ordinary failed test. No P2P supplied.",
+        "mechanism": "SafeRepr catches repr failures but its fallback _format_repr_exception accesses obj.__class__, invoking the same broken __getattribute__ again. The repair uses type(obj).__name__. The class docstring promises representation even on repr failure; observed stack reaches saferepr.py:23 and test_saferepr.py:166.",
+        "technical_location": {
+          "file": "src/_pytest/_io/saferepr.py",
+          "function": "_format_repr_exception"
+        },
+        "confidence": "high for the local fallback mechanism; strict reference transition is not satisfied",
+        "decision": "retain raw evidence, exclude from current strict V5 export; do not relabel10F2P asP2P, synthesize ordinary failure or replay for a different report",
+        "environment_correction": "not justified: failure is the subject defect plus original reference mismatch, not a demonstrated environment omission"
+      },
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending",
+      "v5_exports": 0
+    },
+    {
+      "source_case_id": "pytest-dev__pytest-7314",
+      "run_id": "reproduce-20261225T125751516216Z",
+      "manifest_sha256": "2604b284c2a6f8f0a95ee01786acd91738c7e19faa3940b3e346eea89b59bf44",
+      "strict": false,
+      "head_passed": false,
+      "f2p": 2,
+      "p2p": 110,
+      "verified_source_tests": [
+        {
+          "role": "base",
+          "test_file": "testing/test_terminal.py",
+          "test_sha256": "4d4346fea9f857b5ee711ffb6b856bfdb40769ca624870164f2ae396c45d5d03",
+          "product_file": "src/_pytest/terminal.py",
+          "product_sha256": "42ef2d87690e777d044c45ae59e7211de8f0c6c4d4b340f1505a0020d7608147"
+        },
+        {
+          "role": "head",
+          "test_file": "testing/test_terminal.py",
+          "test_sha256": "4d4346fea9f857b5ee711ffb6b856bfdb40769ca624870164f2ae396c45d5d03",
+          "product_file": "src/_pytest/terminal.py",
+          "product_sha256": "0515eddad492a6a6bdcfc752afc6cf07c7e6ec01f0febc35b10858ff432e546c"
+        }
+      ],
+      "logs": [
+        {
+          "path": "runs/reproduce-20261225T125751516216Z/historical-base.stdout.txt",
+          "sha256": "e387134f24277dac53565a6f0b51286f1bdf8b9e824441dfbbfcfa150e457f30"
+        },
+        {
+          "path": "runs/reproduce-20261225T125751516216Z/historical-base.stderr.txt",
+          "sha256": "8f27a65b7886d3d78da57c2cea834fe29120c08bc29f09cc025948d700c23876"
+        },
+        {
+          "path": "runs/reproduce-20261225T125751516216Z/historical-base.junit.xml",
+          "sha256": "5894317ca9826bdb4617c54ec9e23e0eb3e482df53b0cb8def131f4716380ff4"
+        },
+        {
+          "path": "runs/reproduce-20261225T125751516216Z/historical-fixed.stdout.txt",
+          "sha256": "5c3b6a6ba11bb041993a4d64fb387b191bd5bb8bc6948996a2db29589a731244"
+        },
+        {
+          "path": "runs/reproduce-20261225T125751516216Z/historical-fixed.stderr.txt",
+          "sha256": "e808c07009548b9d4cce3195e7c81b1639dddba03b4abd2c4a66589784502aa3"
+        },
+        {
+          "path": "runs/reproduce-20261225T125751516216Z/historical-fixed.junit.xml",
+          "sha256": "bb902c026586a19d9c24c895ee5eaf983a5211c988266eaccc70edfe92bd0b27"
+        }
+      ],
+      "review": {
+        "observation": "Both roles exit4/no tests collected because resolved command includes absent /source/ROLE/test_pass_extra_reporting.py and test_pass_output_reporting.py, alongside the actual unchanged testing/test_terminal.py. Original2F2P/110P2P are unverified, not passes.",
+        "mechanism": "Reference-derived inner/generated file names become top-level invocation targets. Original tests build child files via testdir; a child-generated name is not an existing top-level source file. Source changes concern alias normalization and status fallback, but these were not exercised by this run.",
+        "technical_location": null,
+        "confidence": "high for command/path blocker; no executed production causal label",
+        "decision": "retain failed attempt/cost; no V5, no dropping/renaming controls or replay without a separately proved policy",
+        "environment_correction": "none authorized here: removing missing reference paths would alter the tested oracle scope"
+      },
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending",
+      "v5_exports": 0
+    }
+  ],
+  "qualification": "Strict gate and original raw references unchanged. Local failures are not historical CI or automatic gold labels. Preserve current source worker and queued metadata; no replay or correction in this review."
+}

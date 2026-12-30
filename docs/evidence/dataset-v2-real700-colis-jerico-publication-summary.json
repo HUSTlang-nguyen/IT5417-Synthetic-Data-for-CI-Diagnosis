@@ -1,0 +1,140 @@
+{
+  "recorded_at": "2026-12-30T15:01:49+07:00",
+  "source_cases": 2,
+  "source_profiles": 2,
+  "strict_local_compilation": 2,
+  "V5_exports": 2,
+  "by_role": {
+    "train": 1,
+    "test": 1
+  },
+  "publication_proofs": [
+    {
+      "path": "docs/evidence/dataset-v2-real700-colis3128405657-publication-verification.json",
+      "sha256": "1a208a9dc941a51157b44a4972b9f541448d39e30325ef0603adac35c02885bc",
+      "recorded_at": "2026-12-30T14:58:02+07:00",
+      "pool": 490,
+      "prior_payloads": 1956
+    },
+    {
+      "path": "docs/evidence/dataset-v2-real700-jerico3920130094-publication-verification.json",
+      "sha256": "67026eb7cb8da3bcff339f013abf7e569ad9c2a66b8a86699a4d0d802faa0339",
+      "recorded_at": "2026-12-30T14:59:24+07:00",
+      "pool": 491,
+      "prior_payloads": 1960
+    }
+  ],
+  "pool": {
+    "prototypes": 491,
+    "by_role": {
+      "train": 346,
+      "validation": 80,
+      "test": 65
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 51,
+        "dependency/configuration": 7,
+        "API/type": 66,
+        "logic/value": 222
+      },
+      "validation": {
+        "dependency/configuration": 10,
+        "syntax": 19,
+        "logic/value": 47,
+        "API/type": 4
+      },
+      "test": {
+        "dependency/configuration": 7,
+        "syntax": 9,
+        "logic/value": 32,
+        "API/type": 17
+      }
+    },
+    "repos_per_role": {
+      "train": 68,
+      "validation": 29,
+      "test": 20
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          33
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 346,
+      "validation": 80,
+      "test": 65
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 144,
+      "validation": 25,
+      "test": 40
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 23,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 0,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 1,
+        "dependency/configuration": 3,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "experiment_scope": "Both original AIDev Python3.11 compilation-only smoke checks: exactly1failed base/1passed fixed each. No app import/runtime/upstream historical CI/generator seed/model/actor claims.",
+  "charged_machine_counter_window": {
+    "start_seconds": 140547.547407,
+    "start_observation": "docs/agent-log.md: milestone2026-12-30T14:32:32+07:00 and matching prior architecture checkpoint, recorded before cached-next3 campaign; prior pool489 independently verified",
+    "end_seconds": 141601.547407,
+    "end_observation": "Observed compact checkpoint after Jerico audit commit, before the next campaign preparation completes",
+    "charged_delta_seconds": 1054.0,
+    "V5_exports_per_charged_machine_hour": 6.83,
+    "strict_per_charged_machine_hour": 6.83,
+    "qualification": "This bounded counter window includes charged failed admissions, metadata projection/screening/comparison, owned compatibility tests, source preparation/checks and two assessed audits. Excludes chat/idle time and the next in-flight campaign. Two successful outputs are not a representative forecast or promised rate; budget is never reset."
+  },
+  "current_gaps": {
+    "prototype_count_not_final_selection": {
+      "train": 144,
+      "validation": 25,
+      "test": 40
+    },
+    "class_floor_before_semantic_curation": {
+      "train_dependency_configuration": 23,
+      "validation_API_type": 6,
+      "test_dependency_configuration": 3,
+      "test_syntax": 1
+    }
+  },
+  "qualification": "Actual four-file publication hashes checked separately after each serialized audit, including1956then1960prior payloads. Original raw/source/repair/tests and frozen V5 remain unchanged. Gold/human/training approval pending; raw causal pair visibility is diagnostic, never exclusion. Current prototypes are not final selected samples."
+}

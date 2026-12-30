@@ -1,0 +1,35 @@
+{
+  "sample_id": "pylint-dev__astroid-2307",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "astroid/brain/brain_typing.py",
+      "function": "infer_typing_typevar_or_newtype"
+    }
+  ],
+  "explanation": "The old inference creates a ClassDef from the supplied TypeVar name directly, bypassing the validity check that the equivalent class declaration would impose.",
+  "retrieved_locations": [
+    {
+      "file": "astroid/nodes/scoped_nodes/scoped_nodes.py",
+      "function": "ClassDef.instantiate_class"
+    },
+    {
+      "file": "astroid/builder.py",
+      "function": "extract_node._extract"
+    },
+    {
+      "file": "astroid/nodes/scoped_nodes/scoped_nodes.py",
+      "function": "ClassDef._inferred_bases"
+    },
+    {
+      "file": "astroid/nodes/scoped_nodes/scoped_nodes.py",
+      "function": "ClassDef.callable"
+    },
+    {
+      "file": "astroid/nodes/scoped_nodes/scoped_nodes.py",
+      "function": "ClassDef.frame"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

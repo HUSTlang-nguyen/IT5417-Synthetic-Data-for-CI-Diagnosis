@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-3151",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/combine.py",
+      "function": "combine_by_coords"
+    }
+  ],
+  "explanation": "The old loop enforces global monotonicity on all coordinates, even unchanged bystander dimensions, instead of just concatenation dimensions.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/combine.py",
+      "function": "combine_by_coords"
+    },
+    {
+      "file": "xarray/core/combine.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/alignment.py",
+      "function": "align"
+    },
+    {
+      "file": "xarray/core/npcompat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/plot/plot.py",
+      "function": "line"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

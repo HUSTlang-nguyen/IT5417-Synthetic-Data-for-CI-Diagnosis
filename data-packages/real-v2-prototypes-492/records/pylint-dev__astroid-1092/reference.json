@@ -1,0 +1,43 @@
+{
+  "sample_id": "pylint-dev__astroid-1092",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "astroid/protocols.py",
+      "function": "_infer_context_manager"
+    },
+    {
+      "file": "astroid/scoped_nodes.py",
+      "function": "FunctionDef.infer_call_result"
+    },
+    {
+      "file": "astroid/bases.py",
+      "function": "Generator.__init__"
+    }
+  ],
+  "explanation": "The inherited generator contextmanager is inferred without preserving the caller binding for self. FunctionDef.infer_call_result constructs Generator(self) without the current inference context; Generator retains only its parent. _infer_context_manager then infers the yield expression under the later context, so B().get() yields a value inferred as base class A. The original repair copies the initial generator context, carries it into Generator, and uses it when inferring yielded types, preserving the subclass B binding.",
+  "retrieved_locations": [
+    {
+      "file": "astroid/interpreter/_import/util.py",
+      "function": "<module>"
+    },
+    {
+      "file": "astroid/interpreter/_import/util.py",
+      "function": "is_namespace"
+    },
+    {
+      "file": "astroid/bases.py",
+      "function": "Proxy.infer"
+    },
+    {
+      "file": "astroid/node_classes.py",
+      "function": "Unknown.infer"
+    },
+    {
+      "file": "astroid/node_classes.py",
+      "function": "EvaluatedObject.infer"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3760272404",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The original [project.urls] table contains placeholder text instead of a URL, including Documentation=\"TODO: add documentation URL\" at line58. The owned Setuptools75.6 metadata validator rejects that field. The original repair removes the unfinished URLs and the same validator accepts the repaired metadata.",
+  "retrieved_locations": [
+    {
+      "file": "src/heart/peripheral/registry.py",
+      "function": "PeripheralConfigurationRegistry.get"
+    },
+    {
+      "file": "src/heart/programs/registry.py",
+      "function": "ConfigurationRegistry.get"
+    },
+    {
+      "file": "src/heart/display/shaders/shader.py",
+      "function": "Shader.get"
+    },
+    {
+      "file": "src/heart/renderers/__init__.py",
+      "function": "BaseRenderer.name"
+    },
+    {
+      "file": "src/heart/renderers/__init__.py",
+      "function": "AtomicBaseRenderer.name"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-12-30T15:16:59+07:00",
+  "request_sha256": "0b67e6ff3f8897f283d8c88827da88cabb2915741c09f30df08d93b88bd41670",
+  "records": [
+    {
+      "source_case_id": "aidev-3116918579",
+      "run_id": "reproduce-20261230T081301533551Z",
+      "role": "test",
+      "manifest_sha256": "3c34bb38ec9bc4295d15bd651080d7ee32dc24ec71781b79586c4610e55fff92",
+      "function": "<module>",
+      "module_scope": true,
+      "module_root_reason": "Top-level try36 is followed by unindented from-import37, outside every function/class; the import is not a try suite until the original single-line four-space repair.",
+      "observed_failure": "IndentationError: expected an indented block after 'try' statement on line 36",
+      "image_id": "sha256:da248b5598f1fe67708ca1e57bbdf26ffe2272c37677af57dc1fc6eac8c43ce0",
+      "roles": [
+        {
+          "role": "base",
+          "source_sha256": "1540d9b2742ed6623aa269c779305d18a1dfa7c0bce1f5396ea6700acdb7c591",
+          "original_git_blob": "3a1f7f147a9de4e1bcc7bf2b357636f64ce616b6",
+          "testcases": 1,
+          "failures": 1,
+          "raw_log_hashes": [
+            {
+              "path": "runs/reproduce-20261230T081301533551Z/historical-base.stdout.txt",
+              "sha256": "b8a4429bb19b184f4c752cc3316a6dee8aeead97539122be529a0def4ae427c4"
+            },
+            {
+              "path": "runs/reproduce-20261230T081301533551Z/historical-base.stderr.txt",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "runs/reproduce-20261230T081301533551Z/historical-base.junit.xml",
+              "sha256": "86ad1b4a42c2872d37e5c39f11a4340adb7608a19db4fe3e09bde875aafb7b05"
+            }
+          ]
+        },
+        {
+          "role": "head",
+          "source_sha256": "3d212d537814ae405365d590d1a667bec6c636cffb3bac8619480a3ccf530039",
+          "original_git_blob": "85d397ddee866fcbacc21d07c958579b66e7b9a7",
+          "testcases": 1,
+          "failures": 0,
+          "raw_log_hashes": [
+            {
+              "path": "runs/reproduce-20261230T081301533551Z/historical-fixed.stdout.txt",
+              "sha256": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0"
+            },
+            {
+              "path": "runs/reproduce-20261230T081301533551Z/historical-fixed.stderr.txt",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "runs/reproduce-20261230T081301533551Z/historical-fixed.junit.xml",
+              "sha256": "0d00f458bf37b6479f8c3b40fc35bbf998b101d40e2c58aab4b0e24c91788fe6"
+            }
+          ]
+        }
+      ],
+      "harness_sha256": "800f6805524a82e715681c295488f7146cb7eb435e85783f8d9a1a19cab4ce3f",
+      "unchanged_header_prefix_lines": null,
+      "qualification": "Target bytes treated only as data. Full frozen real_evidence/qualified-name verifier still runs in isolated audit; no source/model calls or approval."
+    }
+  ],
+  "source_executions": 0,
+  "model_calls": 0,
+  "label_assignment": "none_by_checker"
+}

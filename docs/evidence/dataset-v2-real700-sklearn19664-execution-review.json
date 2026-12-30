@@ -1,0 +1,127 @@
+{
+  "recorded_at": "2026-12-26T12:40:56.3113299+07:00",
+  "source_case_id": "scikit-learn__scikit-learn-19664",
+  "run_id": "reproduce-20261226T053047508462Z",
+  "image": "sha256:219d24ffc6af086f2fe87a95126d528fd6db6f8b7da335c87d19beb9085ffc54",
+  "source_hashes": [
+    {
+      "role": "base",
+      "file": "sklearn/semi_supervised/_label_propagation.py",
+      "sha256": "e816e00d41f56955a2624a8c23f093d4434cddb752e8eac94281274935b07d58"
+    },
+    {
+      "role": "base",
+      "file": "sklearn/semi_supervised/tests/test_label_propagation.py",
+      "sha256": "9c8a18c44e9cab06c0a727c666e94fab10291b5dc99466c11286b8f074b65441"
+    },
+    {
+      "role": "head",
+      "file": "sklearn/semi_supervised/_label_propagation.py",
+      "sha256": "2e4666c37f92c7de7dab79f1240d50b36fbf0f55289a9832abe335ab508e134b"
+    },
+    {
+      "role": "head",
+      "file": "sklearn/semi_supervised/tests/test_label_propagation.py",
+      "sha256": "9c8a18c44e9cab06c0a727c666e94fab10291b5dc99466c11286b8f074b65441"
+    }
+  ],
+  "raw_artifact_hashes": [
+    {
+      "path": "runs/reproduce-20261226T053047508462Z/historical-base.stdout.txt",
+      "sha256": "ee43397ac6a9b99707c5086357c65a0eaa45f63b6b769195c4acc8240f31902b"
+    },
+    {
+      "path": "runs/reproduce-20261226T053047508462Z/historical-base.stderr.txt",
+      "sha256": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2"
+    },
+    {
+      "path": "runs/reproduce-20261226T053047508462Z/historical-base.junit.xml",
+      "sha256": "7f8c8d849dfe3a4a419c5ddc829542f6f4e9f061ae48bca201e2a4490fc77bff"
+    },
+    {
+      "path": "runs/reproduce-20261226T053047508462Z/historical-fixed.stdout.txt",
+      "sha256": "69ce6f93098af2c2a5285aadd883a8f2b233016d0ffb986796e3465c4e6dd2f5"
+    },
+    {
+      "path": "runs/reproduce-20261226T053047508462Z/historical-fixed.stderr.txt",
+      "sha256": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2"
+    },
+    {
+      "path": "runs/reproduce-20261226T053047508462Z/historical-fixed.junit.xml",
+      "sha256": "0976b72f41c1afe7a3de55eae8503fbd6266f48f13797e79125994830215617c"
+    }
+  ],
+  "supplied_controls": [
+    {
+      "role": "base",
+      "set": "FAIL_TO_PASS",
+      "count": 50,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "FAIL_TO_PASS",
+      "count": 50,
+      "all_matched": true
+    },
+    {
+      "role": "base",
+      "set": "PASS_TO_PASS",
+      "count": 58,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "PASS_TO_PASS",
+      "count": 58,
+      "all_matched": true
+    }
+  ],
+  "whole_command_outcomes": [
+    {
+      "role": "base",
+      "tests": 166,
+      "failures": 50,
+      "errors": 0,
+      "skipped": 58,
+      "passed": 58,
+      "execution_seconds": 12.5,
+      "skip_reasons": [
+        {
+          "message": "Set SKLEARN_RUN_FLOAT32_TESTS=1 to run float32 dtype tests",
+          "count": 56
+        },
+        {
+          "message": "Unstable test for this configuration: changes in k-NN ordering break it.",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "tests": 166,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 58,
+      "passed": 108,
+      "execution_seconds": 4.875,
+      "skip_reasons": [
+        {
+          "message": "Set SKLEARN_RUN_FLOAT32_TESTS=1 to run float32 dtype tests",
+          "count": 56
+        },
+        {
+          "message": "Unstable test for this configuration: changes in k-NN ordering break it.",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "reference_test_bytes_identical": true,
+  "skipped_nodes_and_reasons_identical": true,
+  "request": {
+    "path": "docs/evidence/dataset-v2-real700-sklearn19664-review-request.json",
+    "sha256": "ab71cb51741dc63d2cdc1916a49169d1ea875ab00e59779f4e6c66dc66c41738"
+  },
+  "qualification": "Read-only code/log/XML/hash review. All provided references executed as expected;58additional original skips are not passed controls. Medium confidence concerns prior input-support intent, not the observed failure mechanism. No raw mutation, execution replay or approval."
+}

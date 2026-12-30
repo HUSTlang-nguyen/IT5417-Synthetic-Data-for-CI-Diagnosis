@@ -1,0 +1,40 @@
+{
+  "scope": "One original Astroid2.6 train source, first actual source trial",
+  "records": [
+    {
+      "source_case_id": "pylint-dev__astroid-1092",
+      "run_id": "reproduce-20261229T154934055304Z",
+      "manifest_sha256": "403d1616861c0ad1f72490093860803ac632bb39d88bd2bb645ac164549355ac",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "astroid/protocols.py",
+            "function": "_infer_context_manager"
+          },
+          {
+            "file": "astroid/scoped_nodes.py",
+            "function": "FunctionDef.infer_call_result"
+          },
+          {
+            "file": "astroid/bases.py",
+            "function": "Generator.__init__"
+          }
+        ],
+        "mechanism": "The inherited generator contextmanager is inferred without preserving the caller binding for self. FunctionDef.infer_call_result constructs Generator(self) without the current inference context; Generator retains only its parent. _infer_context_manager then infers the yield expression under the later context, so B().get() yields a value inferred as base class A. The original repair copies the initial generator context, carries it into Generator, and uses it when inferring yielded types, preserving the subclass B binding.",
+        "evidence_reason": "Original issue, all three production-file repair deltas, test patch and saved original source read. Base test_issue_1090_infer_yield_type_base_class fails at tests/unittest_inference.py:6175: actual .A versus expected .B; fixed same assertion passes. Saved base1failed324passed2skipped7xfailed, fixed325passed2skipped7xfailed. Complete original1F2P/313P2P required, unrelated whole-file skips/xfails not converted into passing controls. Causal base locations: protocols.py:470/506, scoped_nodes.py:1711/1722, bases.py:538/546; assertion is detection rather than production cause.",
+        "limitations": "Local immutable upstream regression reconstruction under explicitly declared Python3.9 environment, not historical CI. The original repair spans context capture, transport and consumption; proposed locations describe this causal chain, not three independent cases. The test alone does not isolate each changed helper. Original source/test provenance, inventories, logs and references independently checked by saved-evidence checker before audit. No generator/model output or actor attribution. Gold/human/training pending.",
+        "label_source": "manual_original_generator_context_binding_and_saved_subclass_inference_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver recommendation only; no gold/human/training approval. Saved audit must validate original causal scopes. No source replay."
+}

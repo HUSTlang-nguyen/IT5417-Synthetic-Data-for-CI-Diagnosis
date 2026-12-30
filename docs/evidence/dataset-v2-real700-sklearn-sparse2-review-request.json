@@ -1,0 +1,73 @@
+{
+  "recorded_at": "2026-12-26T12:47:45.6146159+07:00",
+  "scope": "Two original real test-role sparse interface source cases, not57independent samples.19664medium prior-intent confidence;24677high public API evidence. Proposed references and all original logs unchanged.",
+  "parent_requests": [
+    {
+      "path": "docs/evidence/dataset-v2-real700-sklearn19664-review-request.json",
+      "sha256": "ab71cb51741dc63d2cdc1916a49169d1ea875ab00e59779f4e6c66dc66c41738"
+    },
+    {
+      "path": "docs/evidence/dataset-v2-real700-sklearn24677-review-request.json",
+      "sha256": "e347ed6e81ab27751ffba8f5219f5830265ce48471fa4a671860456617804d40"
+    }
+  ],
+  "records": [
+    {
+      "source_case_id": "scikit-learn__scikit-learn-19664",
+      "run_id": "reproduce-20261226T053047508462Z",
+      "manifest_sha256": "a534faf1c844962b8c9e5542410c3419b56386b3719fd364dcdd46bed911ff7a",
+      "role": "test",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "medium",
+        "locations": [
+          {
+            "file": "sklearn/semi_supervised/_label_propagation.py",
+            "function": "BaseLabelPropagation.fit"
+          }
+        ],
+        "mechanism": "BaseLabelPropagation.fit calls self._validate_data(X,y) without accept_sparse. That propagates accept_sparse=False through check_X_y/check_array and rejects CSR/CSC at sklearn/utils/validation.py:522 before graph construction. The actual50source F2P cases fail at this validation boundary, including48sparse-format/index/dtype/estimator combinations and2sparse convergence parameters. The original repair explicitly accepts CSR/CSC and all50pass. The proposed root is the fit validator call at _label_propagation.py:259, not the test assertion, subclass fit wrapper at480 or generic validation detector. Original predict_proba already accepts sparse formats and kernel implementation handles sparse graph paths; this supports an input-interface inconsistency, not Python syntax or a missing dependency.",
+        "evidence_reason": "Read original complete production/test repair, BaseLabelPropagation fit/predict_proba/kernel implementations, original semi_supervised user-guide passage and actual first failure path with accept_sparse=False. Original all50F2P/58P2P match both roles. Whole original test file166nodes: base50failed/58passed/58skipped, fixed108passed/58skipped, no collection errors. All58skips have identical node identities and reasons across roles:56original opt-in float32 global-fixture tests and2known unstable k-NN configurations. None of the supplied108references is counted as a skip or omitted. Four original product/test role hashes, identical test bytes, six log/XML hashes, immutable common image, timeout/cleanup checked. Native build343.828seconds; base12.5/fixed4.875seconds.",
+        "limitations": "Technical cause and observed type-validation failure are directly supported. Prior intended sparse-input contract is less certain: original fit docstring says array-like and the repair explicitly adds sparse-matrix wording; original guide mentions sparse KNN graph representation, which alone does not prove sparse training-input support. The upstream problem/repair frames this as a regression, and existing sparse prediction/kernel paths support the hypothesis, but they are not independent gold intent. Keep this as a medium-confidence execution-backed silver prototype subject to final contract/semantic curation; no human/gold/training approval. This is one local original base/fixed reconstruction, not historical CI or3stablefails/restoration. No source/test/input changes, rerun, GPU, service or project3B/7B calls. Small bundled CPU sklearn unit fixtures only. Causal root visibility in frozen V5 must be reported after audit; never replace it with the generic detector to improve coverage.",
+        "label_source": "agent_original_sparse_validation_call_and_complete_reference_log_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "scikit-learn__scikit-learn-24677",
+      "run_id": "reproduce-20261226T053905556875Z",
+      "manifest_sha256": "e242e50535545451f1988231b84f1d702f1aef912b6e07489a9977f03a8799df",
+      "role": "test",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sklearn/metrics/cluster/_unsupervised.py",
+            "function": "silhouette_samples"
+          },
+          {
+            "file": "sklearn/metrics/cluster/_unsupervised.py",
+            "function": "_silhouette_reduce"
+          }
+        ],
+        "mechanism": "silhouette_samples explicitly accepts CSR/CSC in its original check_X_y call but treats precomputed sparse distance matrices as dense arrays: np.diagonal(X) at _unsupervised.py:222 raises ValueError in NumPy before a silhouette value is computed. The reducer also uses len(D_chunk) and dense row weights; the original direct non-CSR fixtures expose ambiguous sparse length at135. The original repair uses X.diagonal(), takes row count from shape[0], and accumulates CSR stored values/column-label indices into dense cluster-distance totals. These are sparse/dense interface incompatibilities, not invalid Python or missing packages. Proposed primary root is silhouette_samples; reducer is a second causal site in the same repaired source file, not a separate dataset case.",
+        "evidence_reason": "Read the complete original source/test repair, full original public silhouette input-validation/diagonal branch, reducer and downstream caller. Original public validation already accepts sparse CSR/CSC, supporting the pre-existing public sparse-input path. Actual7F2P/15P2P all match both roles, same immutable tests and image: whole base7failed/15passed, fixed22passed, no skips/errors/timeouts, both containers removed. Four public precomputed-sparse regressions fail on the NumPy diagonal call; the other3F2P are private non-CSR guard/message expectations, where an existing TypeError becomes the intended descriptive TypeError. Four Euclidean-sparse new parameters already pass baseline and are controls, not additional fault examples. Four product/test role hashes, identical test bytes and six raw log/XML hashes checked. Build340.422seconds; base2.234/fixed1.704seconds. error_msg is already a ValueError instance in original code; repaired raise error_msg does not raise a string.",
+        "limitations": "Local original source/reference reconstruction only, not historical CI, independent model diagnosis evaluation, three stable failures or restoration. Not all7F2P prove distinct faulty public inputs:3are private error-message contracts; the case is justified by4public precomputed sparse failures under the original accept_sparse path. No claim that the entire sparse-matrix API or every dtype/distance metric is covered. One case with two proposed causal functions, not7cases or22samples. Preserve both roots if raw V5 retrieval omits one; do not replace a missing root with NumPy/test detection or change frozen input. No source/tests/output modification or source/model rerun. CPU-only tiny upstream matrix fixtures, no external services/data download/project3B/7B calls. Human/gold/training remain pending and semantic-family curation is not completed.",
+        "label_source": "agent_original_public_sparse_acceptance_diagonal_and_csr_reducer_full_reference_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "All causal assessment values inherited exactly from individual read-only reviews. Human/gold/training pending. Audit only after existing source3/packet chain exits; no source/model replay or automatic review of new source3 outcomes."
+}

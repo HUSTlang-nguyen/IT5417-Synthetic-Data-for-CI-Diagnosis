@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /configuration-harness\ncollecting ... collected 1 item\n\n../configuration-harness/test_project_metadata.py::test_project_metadata_validates FAILED [100%]\n\n=================================== FAILURES ===================================\n_______________________ test_project_metadata_validates ________________________\n\n    def test_project_metadata_validates():\n        assert version(\"setuptools\") == \"75.6.0\"\n>       read_configuration(os.environ[\"CI_CONFIG_SOURCE\"], expand=False)\n\n/configuration-harness/test_project_metadata.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/opt/venv/lib/python3.11/site-packages/setuptools/config/pyprojecttoml.py:140: in read_configuration\n    validate(subset, filepath)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nconfig = {'project': {'authors': [{'name': 'obstreperous-ai'}], 'classifiers': ['Development Status :: 3 - Alpha', 'Intended Au... environments', ...}, 'tool': {'setuptools': {'include-package-data': True, 'packages': {'find': {'where': ['src']}}}}}\nfilepath = '/source/base/pyproject.toml'\n\n    def validate(config: dict, filepath: StrPath) -> bool:\n        from . import _validate_pyproject as validator\n    \n        trove_classifier = validator.FORMAT_FUNCTIONS.get(\"trove-classifier\")\n        if hasattr(trove_classifier, \"_disable_download\"):\n            # Improve reproducibility by default. See abravalheri/validate-pyproject#31\n            trove_classifier._disable_download()  # type: ignore[union-attr]\n    \n        try:\n            return validator.validate(config)\n        except validator.ValidationError as ex:\n            summary = f\"configuration error: {ex.summary}\"\n            if ex.name.strip(\"`\") != \"project\":\n                # Probably it is just a field missing/misnamed, not worthy the verbosity...\n                _logger.debug(summary)\n                _logger.debug(ex.details)\n    \n            error = f\"invalid pyproject.toml config: {ex.name}.\"\n>           raise ValueError(f\"{error}\\n{summary}\") from None\nE           ValueError: invalid pyproject.toml config: `project.license`.\nE           configuration error: `project.license` must be valid exactly by one definition (2 matches found):\nE           \nE               - keys:\nE                   'file': {type: string}\nE                 required: ['file']\nE               - keys:\nE                   'text': {type: string}\nE                 required: ['text']\n\n/opt/venv/lib/python3.11/site-packages/setuptools/config/pyprojecttoml.py:61: ValueError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../configuration-harness/test_project_metadata.py::test_project_metadata_validates\n============================== 1 failed in 0.17s ===============================\n",
+  "code": [
+    {
+      "file": "src/sql_loader/cli.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 114,
+      "score": 1.741727,
+      "text": "src/sql_loader/cli.py::<module> lines 1-114\n\"\"\"CLI interface for sql-loader using Click.\"\"\"\n\nimport sys\nfrom pathlib import Path\nfrom typing import List\n\nimport click\n\nfrom sql_loader import __version__\nfrom sql_loader.executor import SQLExecutor\n\n\n@click.group()\n@click.version_option(version=__version__)\ndef cli() -> None:\n    \"\"\"sql-loader: A lean CLI utility to run SQL scripts in minimal environments.\"\"\"\n    pass\n\n\n@cli.command()\n@click.argument(\"files\", nargs=-1, type=click.Path(exists=True, path_type=Path))\n@click.option(\n    \"-c\",\n    \"--connection\",\n    envvar=\"SQL_LOADER_CONNECTION\",\n    req\n[... source lines omitted ...]\n   sql-loader test-connection -c sqlite:///:memory:\n        sql-loader test-connection -c postgresql://user:pass@localhost/db\n    \"\"\"\n    try:\n        executor = SQLExecutor(connection)\n        # Try a simple query\n        executor.execute_sql(\"SELECT 1\")\n        executor.close()\n        click.echo(\"✓ Connection successful\", color=True)\n    except Exception as e:\n        click.echo(f\"✗ Connection failed: {e}\", err=True, color=True)\n        sys.exit(1)\n\n\ndef main() -> None:\n    \"\"\"Entry point for the CLI.\"\"\"\n    cli()\n\n\nif __name__ == \"__main__\":\n    main()",
+      "truncated": true
+    },
+    {
+      "file": "src/sql_loader/cli.py",
+      "function": "run",
+      "start_line": 30,
+      "end_line": 79,
+      "score": 1.455214,
+      "text": "src/sql_loader/cli.py::run lines 30-79\ndef run(files: tuple, connection: str, verbose: bool) -> None:\n    \"\"\"Execute SQL files against a database.\n\n    FILES: One or more SQL files to execute\n\n    Examples:\n        sql-loader run -c sqlite:///test.db schema.sql data.sql\n        SQL_LOADER_CONNECTION=postgresql://user:pass@localhost/db \\\\\n            sql-loader run migrations/*.sql\n    \"\"\"\n    if not files:\n        click.echo(\"Error: No SQL files specified\", err=True)\n        sys.exit(1)\n\n    file_list: List[Path] = list(files)\n\n    if verbose:\n        click.echo(f\"Connection: {connection}\")\n     \n[... source lines omitted ...]\ncutor.execute_file(filepath)\n            total_statements += statements\n\n            if verbose:\n                click.echo(f\"  Executed {statements} statement(s)\")\n\n        executor.close()\n\n        click.echo(\n            f\"\\n✓ Successfully executed {total_statements} statement(s) \"\n            f\"from {len(file_list)} file(s)\",\n            color=True,\n        )\n\n    except FileNotFoundError as e:\n        click.echo(f\"Error: {e}\", err=True)\n        sys.exit(1)\n    except Exception as e:\n        click.echo(f\"Database error: {e}\", err=True)\n        sys.exit(1)",
+      "truncated": true
+    },
+    {
+      "file": "src/sql_loader/executor.py",
+      "function": "SQLExecutor.execute_file",
+      "start_line": 21,
+      "end_line": 38,
+      "score": 1.392621,
+      "text": "src/sql_loader/executor.py::SQLExecutor.execute_file lines 21-38\n    def execute_file(self, filepath: Path) -> int:\n        \"\"\"Execute a SQL file.\n\n        Args:\n            filepath: Path to the SQL file to execute\n\n        Returns:\n            Number of statements executed\n\n        Raises:\n            FileNotFoundError: If the SQL file doesn't exist\n            Exception: For any database errors\n        \"\"\"\n        if not filepath.exists():\n            raise FileNotFoundError(f\"SQL file not found: {filepath}\")\n\n        sql_content = filepath.read_text()\n        return self.execute_sql(sql_content)",
+      "truncated": false
+    },
+    {
+      "file": "src/sql_loader/cli.py",
+      "function": "main",
+      "start_line": 108,
+      "end_line": 110,
+      "score": 1.0,
+      "text": "src/sql_loader/cli.py::main lines 108-110\ndef main() -> None:\n    \"\"\"Entry point for the CLI.\"\"\"\n    cli()",
+      "truncated": false
+    },
+    {
+      "file": "src/sql_loader/executor.py",
+      "function": "SQLExecutor.close",
+      "start_line": 92,
+      "end_line": 94,
+      "score": 0.948683,
+      "text": "src/sql_loader/executor.py::SQLExecutor.close lines 92-94\n    def close(self) -> None:\n        \"\"\"Close the database connection.\"\"\"\n        self.engine.dispose()",
+      "truncated": false
+    }
+  ]
+}

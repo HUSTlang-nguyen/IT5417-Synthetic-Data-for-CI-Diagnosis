@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-6.2.5, py-1.11.0, pluggy-1.6.0 -- /opt/venv/bin/python\nrequired packages: matplotlib-3.6.2, numpy-1.23.5, pillow-9.3.0, pooch-1.6.0, scooby-0.7.0, vtk-9.1.0\noptional 'io' package: imageio-2.22.4\noptional packages not found: cmocean, colorcet, meshio, ipywidgets, jupyter-server-proxy, nest_asyncio, trame, trame-client, trame-server, trame-vtk, trame-vuetify\nrootdir: /source/base, configfile: pyproject.toml\ncollecting ... collected 24 items\n\n../source/base/tests/core/test_parametric_geometry.py::test_direction FAILED [  4%]\n../source/base/tests/core/test_parametric_geometry.py::test_spline PASSED [  8%]\n../source/base/tests/core/test_parametric_geometry.py::test_kochanek_spline PASSED [ 12%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricBohemianDome PASSED [ 16%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricBour PASSED [ 20%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricBoy PASSED [ 25%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricCatalanMinimal PASSED [ 29%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricConicSpiral PASSED [ 33%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricCrossCap PASSED [ 37%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricDini PASSED [ 41%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricEllipsoid PASSED [ 45%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricEnneper PASSED [ 50%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricFigure8Klein PASSED [ 54%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricHenneberg PASSED [ 58%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricKlein PASSED [ 62%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricKuen PASSED [ 66%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricMobius PASSED [ 70%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricPluckerConoid PASSED [ 75%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricPseudosphere PASSED [ 79%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricRandomHills PASSED [ 83%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricRoman PASSED [ 87%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricSuperEllipsoid PASSED [ 91%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricSuperToroid PASSED [ 95%]\n../source/base/tests/core/test_parametric_geometry.py::test_ParametricTorus PASSED [100%]\n\n=================================== FAILURES ===================================\n________________________________ test_direction ________________________________\n\n    def test_direction():\n        geom1 = pv.ParametricEllipsoid(300, 100, 10, direction=[1, 0, 0])\n        geom2 = pv.ParametricEllipsoid(300, 100, 10, direction=[0, 1, 0])\n        assert geom1.n_points\n        assert geom2.n_points\n        points1 = geom1.points\n        points2 = geom2.points\n        assert np.allclose(points1[:, 0], points2[:, 1])\n>       assert np.allclose(points1[:, 1], -points2[:, 0])\nE       assert False\nE        +  where False = <function allclose at 0x74984a39caf0>(pyvista_ndarray([ 0.        ,  0.20123099,  0.        , ..., -0.6028827 ,\\n                 -0.40225935, -0.20123099], dtype=float32), -pyvista_ndarray([10.      ,  9.994966,  9.994966, ..., -9.95472 ,\\n                 -9.979867, -9.994966], dtype=float32))\nE        +    where <function allclose at 0x74984a39caf0> = np.allclose\n\n/source/base/tests/core/test_parametric_geometry.py:161: AssertionError\n=============================== warnings summary ===============================\n../opt/venv/lib/python3.9/site-packages/_pytest/config/__init__.py:1233\n  /opt/venv/lib/python3.9/site-packages/_pytest/config/__init__.py:1233: PytestConfigWarning: Unknown config option: image_cache_dir\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/core/test_parametric_geometry.py::test_direction\n=================== 1 failed, 23 passed, 1 warning in 0.18s ====================\n",
+  "code": [
+    {
+      "file": "pyvista/plotting/themes.py",
+      "function": "_DepthPeelingConfig.__init__",
+      "start_line": 461,
+      "end_line": 464,
+      "score": 31.511858,
+      "text": "pyvista/plotting/themes.py::_DepthPeelingConfig.__init__ lines 461-464\n    def __init__(self):\n        self._number_of_peels = 4\n        self._occlusion_ratio = 0.0\n        self._enabled = False",
+      "truncated": false
+    },
+    {
+      "file": "examples/03-widgets/checkbox-widget.py",
+      "function": "SetVisibilityCallback.__init__",
+      "start_line": 52,
+      "end_line": 53,
+      "score": 31.5,
+      "text": "examples/03-widgets/checkbox-widget.py::SetVisibilityCallback.__init__ lines 52-53\n    def __init__(self, actor):\n        self.actor = actor",
+      "truncated": false
+    },
+    {
+      "file": "pyvista/core/utilities/observers.py",
+      "function": "VtkErrorCatcher.__init__",
+      "start_line": 60,
+      "end_line": 63,
+      "score": 31.264911,
+      "text": "pyvista/core/utilities/observers.py::VtkErrorCatcher.__init__ lines 60-63\n    def __init__(self, raise_errors=False, send_to_logging=True):\n        \"\"\"Initialize context manager.\"\"\"\n        self.raise_errors = raise_errors\n        self.send_to_logging = send_to_logging",
+      "truncated": false
+    },
+    {
+      "file": "pyvista/core/dataset.py",
+      "function": "ActiveArrayInfo.__init__",
+      "start_line": 65,
+      "end_line": 68,
+      "score": 31.224745,
+      "text": "pyvista/core/dataset.py::ActiveArrayInfo.__init__ lines 65-68\n    def __init__(self, association, name):\n        \"\"\"Initialize.\"\"\"\n        self.association = association\n        self.name = name",
+      "truncated": false
+    },
+    {
+      "file": "pyvista/core/utilities/reader.py",
+      "function": "_GIFReader.__init__",
+      "start_line": 2358,
+      "end_line": 2361,
+      "score": 31.224745,
+      "text": "pyvista/core/utilities/reader.py::_GIFReader.__init__ lines 2358-2361\n    def __init__(self):\n        super().__init__()\n        self._n_frames = 0\n        self._current_frame = 0",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pypa__pip-4430",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "pip/utils/encoding.py",
+      "function": "auto_decode"
+    }
+  ],
+  "explanation": "When no BOM or encoding cookie is present, auto_decode forwards locale.getpreferredencoding(False) directly into bytes.decode. If the locale API returns None, decode requires a string and raises; repair uses sys.getdefaultencoding as fallback.",
+  "retrieved_locations": [
+    {
+      "file": "pip/utils/encoding.py",
+      "function": "auto_decode"
+    },
+    {
+      "file": "pip/_vendor/requests/sessions.py",
+      "function": "Session.patch"
+    },
+    {
+      "file": "pip/_vendor/requests/api.py",
+      "function": "patch"
+    },
+    {
+      "file": "pip/_vendor/requests/models.py",
+      "function": "Response.json"
+    },
+    {
+      "file": "pip/_vendor/requests/sessions.py",
+      "function": "Session.post"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

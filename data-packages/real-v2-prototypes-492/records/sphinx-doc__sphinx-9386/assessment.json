@@ -1,0 +1,41 @@
+{
+  "run_id": "reproduce-20261124T073857045648Z",
+  "evidence_hashes": {
+    "manifest.json": "247349ecc670e4cc97d0da510e8ab280c0967d30c193a61b5f12a916461057e3",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "22e6328de764679dc1214e04c3cf9db9934c17b37333823926459884ee892a3e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "da3e984c0921dbfbe3b296d67bdf0d8c3c3692e2799190edc923c63e9a269590",
+    "historical-fixed.stdout.txt": "bcb740d509578d39c8b0e00a3d69ad756897263b4f2a2c46bea98148c11f0912",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "39bd3b4a648c08c7c9fe383acc875a05c6b8fee636dcd487ad08f720fc7774d7"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "DataDocumenter.add_directive_header"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "AttributeDocumenter.add_directive_header"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "PropertyDocumenter.add_directive_header"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The data, attribute and property documenters independently emit annotation headers without consulting the type-hint suppression option.",
+  "evidence_reason": "test_autodoc_typehints_none detects a type field and extra content. The fixed documenters suppress type fields in none mode.",
+  "limitations": "Keep this family near Sphinx8282 for dedup review. It changes directive header emission rather than overload signature selection.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3676618714",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": ".github/scripts/context_chunker.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The base file starts with a module-scope self.config annotation followed by an indented configuration-loading suite without any enclosing class or function. The parser fails on cfg_file at line4. The original repair restores imports, ContextChunker and its initializer and restructures the remaining script so it compiles. The causal location is module structure, not the test harness or a function absent from base.",
+  "retrieved_locations": [
+    {
+      "file": ".github/scripts/context_chunker.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/data/real_data_fetcher.py",
+      "function": "_load_from_cache"
+    },
+    {
+      "file": "src/data/real_data_fetcher.py",
+      "function": "_save_to_cache"
+    },
+    {
+      "file": "src/logic/asset_graph.py",
+      "function": "AssetRelationshipGraph.__init__"
+    },
+    {
+      "file": "src/analysis/formulaic_analysis.py",
+      "function": "FormulaicdAnalyzer._calculate_portfolio_variance_examples"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

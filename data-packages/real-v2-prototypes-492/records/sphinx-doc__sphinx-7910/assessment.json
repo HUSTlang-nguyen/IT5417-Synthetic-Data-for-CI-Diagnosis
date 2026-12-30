@@ -1,0 +1,32 @@
+{
+  "run_id": "reproduce-20261122T200514161835Z",
+  "evidence_hashes": {
+    "manifest.json": "636f5d16c861cea29e5c4441663fa32ef9d1ff344e42a9be8a45ab6283906d10",
+    "license-evidence.json": "a1e4353a305afe24e3452d28f918af58e9b9f23a4397df8bf92be9071b74d244",
+    "historical-base.stdout.txt": "18d649877838dce8e0cae2eed4bf0e14cd493532e1905979f11dad6e170f9659",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f139662e85c1c790a52f81f1b4d910ebc6585941942a6cff63c339f899fc65c2",
+    "historical-fixed.stdout.txt": "0639edf3644e8b4f266b9e0a5f55fff6f18826519b39763cae3136ff37d07dc9",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "976d8905e7b9c08dcd40258d8adbb8d01b04cbfa26488cb4103693b1deec9876"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "medium",
+  "locations": [
+    {
+      "file": "sphinx/ext/napoleon/__init__.py",
+      "function": "_skip_member"
+    }
+  ],
+  "mechanism": "Decorated method ownership is resolved through the wrapper __globals__ instead of the wrapped function namespace. A failed lookup is swallowed and cls_is_owner becomes false, so the documented special method is not explicitly included. The repair unwraps the object before resolving its class.",
+  "evidence_reason": "test_class_decorated_doc observes None rather than False from _skip_member; repaired harness passes.",
+  "limitations": "Wrapper-namespace mechanism is inferred from the code/repair and assertion; the swallowed intermediate exception is not separately logged. Proposed logic/value describes ownership inference, not missing dependency.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "leakage_review": "Observed log and reference-free failing source are diagnosis inputs. Repair, assessment and proposed labels stay separate; upstream comments are not excluded by keyword."
+}

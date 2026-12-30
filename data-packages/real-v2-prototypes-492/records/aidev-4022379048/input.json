@@ -1,0 +1,18 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/chatgpt_to_claude.py\", line 293\nE           fname    = f\"{file_id or f'asset_{counts[\\\"total\\\"]}'}{ext}\"\nE                                                                       ^\nE       SyntaxError: f-string expression part cannot include a backslash\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "chatgpt_to_claude.py",
+      "function": "recover_assets",
+      "start_line": 266,
+      "end_line": 293,
+      "score": 1100.77791,
+      "text": "chatgpt_to_claude.py::recover_assets lines 266-293\ndef recover_assets(\n[... source lines omitted ...]\n        for bp in msg.get(\"binary_parts\", []):\n            counts[\"total\"] += 1\n            pointer  = bp.get(\"asset_pointer\", \"\")\n            size     = bp.get(\"size_bytes\")\n            file_id  = file_id_from_pointer(pointer)\n            kind     = bp.get(\"kind\", \"file\")\n            mime     = bp.get(\"mime_type\") or (\"image/webp\" if kind == \"image\" else \"application/octet-stream\")\n            ext      = ext_for_mime(mime)\n            fname    = f\"{file_id or f'asset_{counts[\\\"total\\\"]}'}{ext}\"\n",
+      "truncated": true,
+      "scope_header_lines": [
+        266
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    }
+  ]
+}

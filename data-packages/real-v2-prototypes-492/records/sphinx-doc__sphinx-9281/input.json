@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nlibraries: Sphinx-4.1.0, docutils-0.17.1\nbase tempdir: /tmp/pytest-of-nobody/pytest-0\nrootdir: /source/base\nconfigfile: setup.cfg\ncollecting ... collected 39 items\n\ntests/test_util_inspect.py::test_TypeAliasNamespace PASSED               [  2%]\ntests/test_util_inspect.py::test_signature PASSED                        [  5%]\ntests/test_util_inspect.py::test_signature_partial PASSED                [  7%]\ntests/test_util_inspect.py::test_signature_methods PASSED                [ 10%]\ntests/test_util_inspect.py::test_signature_partialmethod PASSED          [ 12%]\ntests/test_util_inspect.py::test_signature_annotations PASSED            [ 15%]\ntests/test_util_inspect.py::test_signature_annotations_py38 PASSED       [ 17%]\ntests/test_util_inspect.py::test_signature_from_str_basic PASSED         [ 20%]\ntests/test_util_inspect.py::test_signature_from_str_default_values PASSED [ 23%]\ntests/test_util_inspect.py::test_signature_from_str_annotations PASSED   [ 25%]\ntests/test_util_inspect.py::test_signature_from_str_complex_annotations PASSED [ 28%]\ntests/test_util_inspect.py::test_signature_from_str_kwonly_args PASSED   [ 30%]\ntests/test_util_inspect.py::test_signature_from_str_positionaly_only_args PASSED [ 33%]\ntests/test_util_inspect.py::test_signature_from_str_invalid PASSED       [ 35%]\ntests/test_util_inspect.py::test_signature_from_ast PASSED               [ 38%]\ntests/test_util_inspect.py::test_safe_getattr_with_default PASSED        [ 41%]\ntests/test_util_inspect.py::test_safe_getattr_with_exception PASSED      [ 43%]\ntests/test_util_inspect.py::test_safe_getattr_with_property_exception PASSED [ 46%]\ntests/test_util_inspect.py::test_safe_getattr_with___dict___override PASSED [ 48%]\ntests/test_util_inspect.py::test_dictionary_sorting PASSED               [ 51%]\ntests/test_util_inspect.py::test_set_sorting PASSED                      [ 53%]\ntests/test_util_inspect.py::test_set_sorting_fallback PASSED             [ 56%]\ntests/test_util_inspect.py::test_frozenset_sorting PASSED                [ 58%]\ntests/test_util_inspect.py::test_frozenset_sorting_fallback PASSED       [ 61%]\ntests/test_util_inspect.py::test_dict_customtype PASSED                  [ 64%]\ntests/test_util_inspect.py::test_object_description_enum FAILED          [ 66%]\ntests/test_util_inspect.py::test_getslots PASSED                         [ 69%]\ntests/test_util_inspect.py::test_isclassmethod PASSED                    [ 71%]\ntests/test_util_inspect.py::test_isstaticmethod PASSED                   [ 74%]\ntests/test_util_inspect.py::test_iscoroutinefunction PASSED              [ 76%]\ntests/test_util_inspect.py::test_isfunction PASSED                       [ 79%]\ntests/test_util_inspect.py::test_isbuiltin PASSED                        [ 82%]\ntests/test_util_inspect.py::test_isdescriptor PASSED                     [ 84%]\ntests/test_util_inspect.py::test_isattributedescriptor PASSED            [ 87%]\ntests/test_util_inspect.py::test_isproperty PASSED                       [ 89%]\ntests/test_util_inspect.py::test_isgenericalias PASSED                   [ 92%]\ntests/test_util_inspect.py::test_unpartial PASSED                        [ 94%]\ntests/test_util_inspect.py::test_getdoc_inherited_decorated_method PASSED [ 97%]\ntests/test_util_inspect.py::test_is_builtin_class_method PASSED          [100%]\n\n=================================== FAILURES ===================================\n_________________________ test_object_description_enum _________________________\n\n    def test_object_description_enum():\n        class MyEnum(enum.Enum):\n            FOO = 1\n            BAR = 2\n    \n>       assert inspect.object_description(MyEnum.FOO) == \"MyEnum.FOO\"\nE       AssertionError: assert '<MyEnum.FOO: 1>' == 'MyEnum.FOO'\nE         - MyEnum.FOO\nE         + <MyEnum.FOO: 1>\nE         ? +          ++++\n\ntests/test_util_inspect.py:525: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED tests/test_util_inspect.py::test_object_description_enum - AssertionEr...\n========================= 1 failed, 38 passed in 0.58s =========================\n",
+  "code": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "object_description",
+      "start_line": 433,
+      "end_line": 467,
+      "score": 30.272166,
+      "text": "sphinx/util/inspect.py::object_description lines 433-467\ndef object_description(object: Any) -> str:\n    \"\"\"A repr() implementation that returns text safe to use in reST context.\"\"\"\n    if isinstance(object, dict):\n        try:\n            sorted_keys = sorted(object)\n        except Exception:\n            pass  # Cannot sort dict keys, fall back to generic repr\n        else:\n            items = (\"%s: %s\" %\n                     (object_description(key), object_description(object[key]))\n                     for key in sorted_keys)\n            return \"{%s}\" % \", \".join(items)\n    if isinstance(object, set):\n\n[... source lines omitted ...]\n    sorted_values = sorted(object)\n        except TypeError:\n            pass  # Cannot sort frozenset values, fall back to generic repr\n        else:\n            return \"frozenset({%s})\" % \", \".join(object_description(x)\n                                                 for x in sorted_values)\n    try:\n        s = repr(object)\n    except Exception as exc:\n        raise ValueError from exc\n    # Strip non-deterministic memory addresses such as\n    # ``<__main__.A at 0x7f68cb685710>``\n    s = memory_address_re.sub('', s)\n    return s.replace('\\n', ' ')",
+      "truncated": true
+    },
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "isenumclass",
+      "start_line": 222,
+      "end_line": 224,
+      "score": 1.032796,
+      "text": "sphinx/util/inspect.py::isenumclass lines 222-224\ndef isenumclass(x: Any) -> bool:\n    \"\"\"Check if the object is subclass of enum.\"\"\"\n    return inspect.isclass(x) and issubclass(x, enum.Enum)",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "isenumattribute",
+      "start_line": 227,
+      "end_line": 229,
+      "score": 0.866025,
+      "text": "sphinx/util/inspect.py::isenumattribute lines 227-229\ndef isenumattribute(x: Any) -> bool:\n    \"\"\"Check if the object is attribute of enum.\"\"\"\n    return isinstance(x, enum.Enum)",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/testing/path.py",
+      "function": "path.unlink",
+      "start_line": 135,
+      "end_line": 139,
+      "score": 0.816497,
+      "text": "sphinx/testing/path.py::path.unlink lines 135-139\n    def unlink(self) -> None:\n        \"\"\"\n        Removes a file.\n        \"\"\"\n        os.unlink(self)",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/domains/c.py",
+      "function": "Symbol.__copy__",
+      "start_line": 1489,
+      "end_line": 1490,
+      "score": 0.755929,
+      "text": "sphinx/domains/c.py::Symbol.__copy__ lines 1489-1490\n    def __copy__(self):\n        assert False  # shouldn't happen",
+      "truncated": false
+    }
+  ]
+}

@@ -12,6 +12,28 @@ from tests import test_compilation
 
 
 class ConfigurationTests(unittest.TestCase):
+    def test_generic_metadata_retains_original_provenance_and_old_identity_guard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = self.fixture(root)
+            case['configuration_recipe'] = 'generic_setuptools_metadata'
+            path = root / case['configuration_provenance']
+            info = read_json(path)
+            info['policy'] = configuration.METADATA_POLICY
+            write_json(path, info)
+            case['configuration_provenance_sha256'] = sha256(path)
+            with patch.object(upstream_tests, 'ROOT', root), patch.object(upstream_tests, 'CACHE', root / '.cache'):
+                self.assertEqual(configuration.provenance(case)['policy'], configuration.METADATA_POLICY)
+                self.assertEqual(upstream_tests.references(case),
+                                 ([configuration.METADATA_TARGET], [], configuration.METADATA_POLICY))
+                for change in ({'local_configuration_check': False}, {'source_kind': 'swebench'},
+                               {'allowed_file': 'nested/pyproject.toml'}, {'head': 'c'*40},
+                               {'install_project': True}, {'dependencies': ['example==1']}):
+                    with self.subTest(change=change), self.assertRaises(ValueError):
+                        configuration.provenance({**case, **change})
+            with self.assertRaisesRegex(ValueError, 'pinned AIDev recipe'):
+                configuration.recipe({**case, 'configuration_recipe': 'setuptools_project_metadata'})
+
     def test_dependency_import_scopes_and_sdist_exception(self):
         entries = [
             ('role_isolated_filetype_import', 'aidev-4125407103', 'podonos/podonos-pysdk', 'test',

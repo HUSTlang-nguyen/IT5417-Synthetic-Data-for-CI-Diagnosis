@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T011900077600Z",
+  "evidence_hashes": {
+    "manifest.json": "32428546edb9d1d19a327303101c34df24d9668f2fac050723899e318e12dc89",
+    "license-evidence.json": "86059ed8e6034a4b0ea76d120d1a91f9d194456f393c87801062967103f26131",
+    "historical-base.stdout.txt": "f00a1c0f3ea7809ed465f1ed84440e25ec24f612b65d8e86b983614c250462d0",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "c3abf59331a529d68c653f2196d9891be6a4efaff3aa3d230f8ca0121c800108",
+    "historical-fixed.stdout.txt": "42876143f9ff9c28135be53a8b1ec9fea3da6f40bc1381864aca819c88fd6979",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "10fd83d56502ee97e5578c8f40d642de0f925db9b381ca7a85b4ec8797f3e87e"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The regex that distinguishes field types from free text fails to protect an inline link containing a URL colon, causing the parser to start the description after the URL separator.",
+  "evidence_reason": "test_class_data_member_inline_no_type sees a description starting after the https colon. The repair extends the module regex with explicit inline link and meta alternatives.",
+  "limitations": "Module scope identifies the changed pattern. The local test demonstrates malformed inline descriptions, not an independently observed upstream build warning.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

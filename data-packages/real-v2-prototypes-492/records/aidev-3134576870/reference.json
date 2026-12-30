@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3134576870",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "app/main.py",
+      "function": "main.show_main_ui"
+    }
+  ],
+  "explanation": "The nested show_main_ui function ends a nonlocal declaration with a trailing comma without parentheses or explicit continuation. Python rejects the declaration at line279. The original one-character repair removes that comma; the following nonlocal statement remains independent.",
+  "retrieved_locations": [
+    {
+      "file": "app/main.py",
+      "function": "main.show_main_ui"
+    },
+    {
+      "file": "launcher.py",
+      "function": "<module>"
+    },
+    {
+      "file": "launcher.py",
+      "function": "parse_args"
+    },
+    {
+      "file": "run.py",
+      "function": "<module>"
+    },
+    {
+      "file": "app/print_utils.py",
+      "function": "list_printers"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

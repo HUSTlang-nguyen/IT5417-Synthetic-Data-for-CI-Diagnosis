@@ -1,0 +1,38 @@
+{
+  "run_id": "reproduce-20261123T062908929045Z",
+  "evidence_hashes": {
+    "manifest.json": "d409130fcc0c6962db78d1c6fd7243e691fb5d8937daabbd4d206d71d47ce016",
+    "license-evidence.json": "6f323a30a49d63671a95f5375666ce6eb4bc60156a8fcdd4067837fff279625b",
+    "historical-base.stdout.txt": "2ef0de3f713c27f0233b967d0f1945aa6964aa0ce2d6e08abaeb38210f02c0dd",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "dc1c3782c5826f31e051ad68d3e48641360d508e63fe6732ac80d2285f7d7bc9",
+    "historical-fixed.stdout.txt": "5a2e6046ea343984122069a0e4d67338727658ac2c172e6b332ccae090f6313f",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "6e01c04b4f0f95d943b72db2616edf6434ceeffe6da219b65e403fabd8e1e03f"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "astroid/nodes/as_string.py",
+      "function": "AsStringVisitor.visit_unknown"
+    }
+  ],
+  "missing_definitions": [
+    {
+      "file": "astroid/nodes/as_string.py",
+      "function": "AsStringVisitor.visit_unknown"
+    }
+  ],
+  "mechanism": "Unknown.accept dispatches to visit_unknown, but AsStringVisitor does not implement that visitor method. The repair adds visit_unknown returning the node representation.",
+  "evidence_reason": "Saved JUnit reports missing AsStringVisitor.visit_unknown during nodes.Unknown().as_string(); fixed harness passes. Source issue reproduces the same missing visitor.",
+  "limitations": "The causal method is absent from the failing source. Record reviewed causal absence, not an invented base line; NodeNG.accept is where dispatch detects it.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

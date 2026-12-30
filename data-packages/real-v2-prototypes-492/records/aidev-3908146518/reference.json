@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3908146518",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The project dependencies omit prettytable, while the unchanged analyzer imports PrettyTable. Linux wheel resolution adds only prettytable and wcwidth after the repair. The isolated base environment cannot import PrettyTable and the fixed environment can.",
+  "retrieved_locations": [
+    {
+      "file": "DSA/pykoopman/analytics/_base_analyzer.py",
+      "function": "<module>"
+    },
+    {
+      "file": "DSA/pykoopman/regression/_base.py",
+      "function": "<module>"
+    },
+    {
+      "file": "DSA/pykoopman/regression/_dmdc.py",
+      "function": "<module>"
+    },
+    {
+      "file": "DSA/pykoopman/analytics/_ms_pd21.py",
+      "function": "<module>"
+    },
+    {
+      "file": "DSA/pykoopman/observables/_identity.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

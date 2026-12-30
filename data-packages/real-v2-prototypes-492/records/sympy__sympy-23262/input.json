@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /source/base\nconfigfile: pytest.ini\ncollecting ... collected 62 items\n\nsympy/utilities/tests/test_lambdify.py::test_issue_14941 FAILED          [  1%]\nsympy/utilities/tests/test_lambdify.py::test_no_args PASSED              [  3%]\nsympy/utilities/tests/test_lambdify.py::test_single_arg PASSED           [  4%]\nsympy/utilities/tests/test_lambdify.py::test_list_args PASSED            [  6%]\nsympy/utilities/tests/test_lambdify.py::test_nested_args PASSED          [  8%]\nsympy/utilities/tests/test_lambdify.py::test_str_args PASSED             [  9%]\nsympy/utilities/tests/test_lambdify.py::test_own_namespace_1 PASSED      [ 11%]\nsympy/utilities/tests/test_lambdify.py::test_own_namespace_2 PASSED      [ 12%]\nsympy/utilities/tests/test_lambdify.py::test_own_module PASSED           [ 14%]\nsympy/utilities/tests/test_lambdify.py::test_bad_args PASSED             [ 16%]\nsympy/utilities/tests/test_lambdify.py::test_atoms PASSED                [ 17%]\nsympy/utilities/tests/test_lambdify.py::test_sympy_lambda PASSED         [ 19%]\nsympy/utilities/tests/test_lambdify.py::test_math_lambda PASSED          [ 20%]\nsympy/utilities/tests/test_lambdify.py::test_mpmath_lambda PASSED        [ 22%]\nsympy/utilities/tests/test_lambdify.py::test_number_precision PASSED     [ 24%]\nsympy/utilities/tests/test_lambdify.py::test_mpmath_precision PASSED     [ 25%]\nsympy/utilities/tests/test_lambdify.py::test_math_transl PASSED          [ 27%]\nsympy/utilities/tests/test_lambdify.py::test_mpmath_transl PASSED        [ 29%]\nsympy/utilities/tests/test_lambdify.py::test_empty_modules PASSED        [ 30%]\nsympy/utilities/tests/test_lambdify.py::test_exponentiation PASSED       [ 32%]\nsympy/utilities/tests/test_lambdify.py::test_sqrt PASSED                 [ 33%]\nsympy/utilities/tests/test_lambdify.py::test_trig PASSED                 [ 35%]\nsympy/utilities/tests/test_lambdify.py::test_integral PASSED             [ 37%]\nsympy/utilities/tests/test_lambdify.py::test_double_integral PASSED      [ 38%]\nsympy/utilities/tests/test_lambdify.py::test_vector_simple PASSED        [ 40%]\nsympy/utilities/tests/test_lambdify.py::test_vector_discontinuous PASSED [ 41%]\nsympy/utilities/tests/test_lambdify.py::test_trig_symbolic PASSED        [ 43%]\nsympy/utilities/tests/test_lambdify.py::test_trig_float PASSED           [ 45%]\nsympy/utilities/tests/test_lambdify.py::test_docs PASSED                 [ 46%]\nsympy/utilities/tests/test_lambdify.py::test_math PASSED                 [ 48%]\nsympy/utilities/tests/test_lambdify.py::test_sin PASSED                  [ 50%]\nsympy/utilities/tests/test_lambdify.py::test_matrix PASSED               [ 51%]\nsympy/utilities/tests/test_lambdify.py::test_issue9474 PASSED            [ 53%]\nsympy/utilities/tests/test_lambdify.py::test_sym_single_arg PASSED       [ 54%]\nsympy/utilities/tests/test_lambdify.py::test_sym_list_args PASSED        [ 56%]\nsympy/utilities/tests/test_lambdify.py::test_sym_integral PASSED         [ 58%]\nsympy/utilities/tests/test_lambdify.py::test_namespace_order PASSED      [ 59%]\nsympy/utilities/tests/test_lambdify.py::test_imps PASSED                 [ 61%]\nsympy/utilities/tests/test_lambdify.py::test_imps_errors PASSED          [ 62%]\nsympy/utilities/tests/test_lambdify.py::test_imps_wrong_args PASSED      [ 64%]\nsympy/utilities/tests/test_lambdify.py::test_lambdify_imps PASSED        [ 66%]\nsympy/utilities/tests/test_lambdify.py::test_dummification PASSED        [ 67%]\nsympy/utilities/tests/test_lambdify.py::test_curly_matrix_symbol PASSED  [ 69%]\nsympy/utilities/tests/test_lambdify.py::test_python_keywords PASSED      [ 70%]\nsympy/utilities/tests/test_lambdify.py::test_lambdify_docstring PASSED   [ 72%]\nsympy/utilities/tests/test_lambdify.py::test_special_printers PASSED     [ 74%]\nsympy/utilities/tests/test_lambdify.py::test_true_false PASSED           [ 75%]\nsympy/utilities/tests/test_lambdify.py::test_issue_2790 PASSED           [ 77%]\nsympy/utilities/tests/test_lambdify.py::test_issue_12092 PASSED          [ 79%]\nsympy/utilities/tests/test_lambdify.py::test_issue_14911 PASSED          [ 80%]\nsympy/utilities/tests/test_lambdify.py::test_ITE PASSED                  [ 82%]\nsympy/utilities/tests/test_lambdify.py::test_Min_Max PASSED              [ 83%]\nsympy/utilities/tests/test_lambdify.py::test_issue_12173 PASSED          [ 85%]\nsympy/utilities/tests/test_lambdify.py::test_sinc_mpmath PASSED          [ 87%]\nsympy/utilities/tests/test_lambdify.py::test_lambdify_dummy_arg PASSED   [ 88%]\nsympy/utilities/tests/test_lambdify.py::test_lambdify_mixed_symbol_dummy_args PASSED [ 90%]\nsympy/utilities/tests/test_lambdify.py::test_lambdify_inspect PASSED     [ 91%]\nsympy/utilities/tests/test_lambdify.py::test_lambdify_Derivative_arg_issue_16468 PASSED [ 93%]\nsympy/utilities/tests/test_lambdify.py::test_imag_real PASSED            [ 95%]\nsympy/utilities/tests/test_lambdify.py::test_single_e PASSED             [ 96%]\nsympy/utilities/tests/test_lambdify.py::test_beta_math PASSED            [ 98%]\nsympy/utilities/tests/test_lambdify.py::test_lambdify_cse PASSED         [100%]\n\n=================================== FAILURES ===================================\n_______________________________ test_issue_14941 _______________________________\n\n    def test_issue_14941():\n        x, y = Dummy(), Dummy()\n    \n        # test dict\n        f1 = lambdify([x, y], {x: 3, y: 3}, 'sympy')\n        assert f1(2, 3) == {2: 3, 3: 3}\n    \n        # test tuple\n        f2 = lambdify([x, y], (y, x), 'sympy')\n        assert f2(2, 3) == (3, 2)\n        f2b = lambdify([], (1,))  # gh-23224\n>       assert f2b() == (1,)\nE       assert 1 == (1,)\nE        +  where 1 = <function _lambdifygenerated at 0x7f0e72b800d0>()\n\nsympy/utilities/tests/test_lambdify.py:1196: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/utilities/tests/test_lambdify.py::test_issue_14941 - assert 1 ==...\n========================= 1 failed, 61 passed in 0.64s =========================\n",
+  "code": [
+    {
+      "file": "sympy/utilities/lambdify.py",
+      "function": "lambdify",
+      "start_line": 182,
+      "end_line": 923,
+      "score": 50.450352,
+      "text": "sympy/utilities/lambdify.py::lambdify lines 182-923\ndef lambdify(args: tUnion[Iterable, 'sympy.core.expr.Expr'], expr: 'sympy.core.expr.Expr', modules=None, printer=None, use_imps=True,\n             dummify=False, cse=False):\n    \"\"\"Convert a SymPy expression into a function that allows for fast\n    numeric evaluation.\n\n    .. warning::\n       This function uses ``exec``, and thus should not be used on\n       unsanitized input.\n\n    .. deprecated:: 1.7\n       Passing a set for the *args* parameter is deprecated as sets are\n       unordered. Use an ordered iterable such as a list or tuple.\n\n    Explanati\n[... source lines omitted ...]\n= \"func({})\".format(\", \".join(str(i) for i in names))\n    sig = textwrap.fill(sig, subsequent_indent=' '*8)\n    expr_str = str(expr)\n    if len(expr_str) > 78:\n        expr_str = textwrap.wrap(expr_str, 75)[0] + '...'\n    func.__doc__ = (\n        \"Created with lambdify. Signature:\\n\\n\"\n        \"{sig}\\n\\n\"\n        \"Expression:\\n\\n\"\n        \"{expr}\\n\\n\"\n        \"Source code:\\n\\n\"\n        \"{src}\\n\\n\"\n        \"Imported modules:\\n\\n\"\n        \"{imp_mods}\"\n        ).format(sig=sig, expr=expr_str, src=funcstr, imp_mods='\\n'.join(imp_mod_lines))\n    return func",
+      "truncated": true
+    },
+    {
+      "file": "sympy/matrices/expressions/applyfunc.py",
+      "function": "ElementwiseApplyFunction.function",
+      "start_line": 84,
+      "end_line": 85,
+      "score": 30.894427,
+      "text": "sympy/matrices/expressions/applyfunc.py::ElementwiseApplyFunction.function lines 84-85\n    def function(self):\n        return self.args[0]",
+      "truncated": false
+    },
+    {
+      "file": "sympy/series/formal.py",
+      "function": "FormalPowerSeries.function",
+      "start_line": 1006,
+      "end_line": 1007,
+      "score": 30.894427,
+      "text": "sympy/series/formal.py::FormalPowerSeries.function lines 1006-1007\n    def function(self):\n        return self.args[0]",
+      "truncated": false
+    },
+    {
+      "file": "sympy/series/fourier.py",
+      "function": "FourierSeries.function",
+      "start_line": 146,
+      "end_line": 147,
+      "score": 30.894427,
+      "text": "sympy/series/fourier.py::FourierSeries.function lines 146-147\n    def function(self):\n        return self.args[0]",
+      "truncated": false
+    },
+    {
+      "file": "sympy/stats/frv_types.py",
+      "function": "FiniteDistributionHandmade.dict",
+      "start_line": 69,
+      "end_line": 70,
+      "score": 30.894427,
+      "text": "sympy/stats/frv_types.py::FiniteDistributionHandmade.dict lines 69-70\n    def dict(self):\n        return self.args[0]",
+      "truncated": false
+    }
+  ]
+}

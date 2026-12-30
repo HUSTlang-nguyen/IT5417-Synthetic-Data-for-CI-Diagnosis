@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/sqlfluff/cli/commands.py",
+      "function": "fix"
+    }
+  ],
+  "mechanism": "The Click boolean flag supplies False even when absent. The fix command passes this value through get_config as an explicit override of the config-file fix_even_unparsable=True, so files with parsing errors are not fixed despite the configured opt-in. The original repair sets the flag default to None, allowing configuration fallback while retaining explicit CLI activation.",
+  "evidence_reason": "Original option help already promises both CLI and config-file activation; this is an existing behavior contract, not a newly invented option. Read original fix/get_config and FluffConfig override merge, complete repair and test patches. Saved base fails only test_cli_fix_even_unparsable[config-file-True] with SystemExit1 and no fixable changes; base1fail108pass, fixed109pass. All1F2P/103P2P and whole fixed command pass. The repair also adjusts help wording; the failing oracle concerns exit status and written SQL, not wording.",
+  "limitations": "Proposed logic/value because the defect is runtime precedence of a provided valid configuration value, not an absent package/runtime setup. The location includes the decorator of fix; no separate function-ablation experiment. Related CLI-default case3170 remains deferred for semantic deduplication. Local reconstruction only, not recovered historical CI. Gold/human/training pending.",
+  "label_source": "agent_original_option_contract_configuration_merge_and_saved_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T000911564084Z",
+  "evidence_hashes": {
+    "manifest.json": "a1515ebd337a7aaa58504b9098bd1e788f67d625dc33047702cb6da2d948af09",
+    "license-evidence.json": "3140da9eeeba9d1340d7d849c835a13a0e521634608f0551f89ecfc88201edbb",
+    "historical-base.stdout.txt": "84b5b468bf6c5ccedc7b2a827a69899cdbe92247a261ae6f3d4c33170a2d022f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "e6f85764de49adde8af4195096c1d2bcaa3affddbad8447bc3655f406d49cdd6",
+    "historical-fixed.stdout.txt": "02b0fcdb40f4b3fe9e05d44fffa090df6248cb47f3e194e2c07f699922305d2f",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "8cda5a1d9c598a9aa3d95cca8bb34f62bc907b92fcd3e40d644f3eca29055543"
+  }
+}

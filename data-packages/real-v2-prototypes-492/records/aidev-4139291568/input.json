@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.5.0 -- /opt/venv/bin/python\nrootdir: /configuration-harness\ncollecting ... collected 1 item\n\n../configuration-harness/test_build_backend.py::test_build_backend_resolves FAILED [100%]\n\n=================================== FAILURES ===================================\n_________________________ test_build_backend_resolves __________________________\n\n    def test_build_backend_resolves():\n        path = Path(os.environ['CI_CONFIG_SOURCE'])\n>       config = tomllib.loads(path.read_text(encoding='utf-8'))['build-system']\n\n/configuration-harness/test_build_backend.py:9: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.11/tomllib/_parser.py:110: in loads\n    pos = key_value_rule(src, pos, out, header, parse_float)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nsrc = '[build-system]\\n# ---------------------------------------------------------------------------\\n# Sistema de build: Ha...DAS:\\n#   3.10, 3.11, 3.12, 3.13 (CPython)\\n#   No soportamos PyPy — subprocess y señales OS se comportan diferente.\\n'\npos = 8488\nout = Output(data=<tomllib._parser.NestedDict object at 0x7441d7b6e350>, flags=<tomllib._parser.Flags object at 0x7441d7b6e2d0>)\nheader = ('project', 'optional-dependencies'), parse_float = <class 'float'>\n\n    def key_value_rule(\n        src: str, pos: Pos, out: Output, header: Key, parse_float: ParseFloat\n    ) -> Pos:\n        pos, key, value = parse_key_value_pair(src, pos, parse_float)\n        key_parent, key_stem = key[:-1], key[-1]\n        abs_key_parent = header + key_parent\n    \n        relative_path_cont_keys = (header + key[:i] for i in range(1, len(key)))\n        for cont_key in relative_path_cont_keys:\n            # Check that dotted key syntax does not redefine an existing table\n            if out.flags.is_(cont_key, Flags.EXPLICIT_NEST):\n                raise suffixed_err(src, pos, f\"Cannot redefine namespace {cont_key}\")\n            # Containers in the relative path can't be opened with the table syntax or\n            # dotted key/value syntax in following table sections.\n            out.flags.add_pending(cont_key, Flags.EXPLICIT_NEST)\n    \n        if out.flags.is_(abs_key_parent, Flags.FROZEN):\n            raise suffixed_err(\n                src, pos, f\"Cannot mutate immutable namespace {abs_key_parent}\"\n            )\n    \n        try:\n            nest = out.data.get_or_create_nest(abs_key_parent)\n        except KeyError:\n            raise suffixed_err(src, pos, \"Cannot overwrite a value\") from None\n        if key_stem in nest:\n>           raise suffixed_err(src, pos, \"Cannot overwrite a value\")\nE           tomllib.TOMLDecodeError: Cannot overwrite a value (at line 213, column 2)\n\n/usr/local/lib/python3.11/tomllib/_parser.py:357: TOMLDecodeError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../configuration-harness/test_build_backend.py::test_build_backend_resolves\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "hiperforge/domain/value_objects/message.py",
+      "function": "Message.system",
+      "start_line": 83,
+      "end_line": 89,
+      "score": 30.67082,
+      "text": "hiperforge/domain/value_objects/message.py::Message.system lines 83-89\n    def system(cls, content: str, **metadata: Any) -> Message:\n        \"\"\"Crea un mensaje de sistema (instrucciones al LLM).\"\"\"\n        return cls(\n            role=Role.SYSTEM,\n            content=content,\n            _metadata=tuple(metadata.items()),\n        )",
+      "truncated": false
+    },
+    {
+      "file": "hiperforge/application/container.py",
+      "function": "Container.build",
+      "start_line": 130,
+      "end_line": 193,
+      "score": 30.456435,
+      "text": "hiperforge/application/container.py::Container.build lines 130-193\n    def build(cls, app_dir: Path | None = None) -> Container:\n        \"\"\"\n        Construye el container completo con todas las dependencias de infraestructura.\n\n        Este es el único método que debe llamarse para crear un Container.\n        Instanciar Container() directamente está prohibido porque el orden\n        de construcción importa.\n\n        Parámetros:\n            app_dir: Sobreescribe el directorio de datos (~/.hiperforge/).\n                     Útil en tests para aislarlos del entorno real del dev.\n                     Ejemplo: Container.build(app_dir=tmp_path)\n\n        Returns:\n            Container completamente inicializado y listo pa\n[... source lines omitted ...]\n5. Store — fachada unificada de acceso a datos\n        store = MemoryStore(storage=storage, locator=locator)\n\n        # 6. ToolRegistry — ya está poblado por el import de hiperforge.tools\n        tool_registry = get_tool_registry()\n\n        logger.info(\n            \"tools disponibles\",\n            tools=tool_registry.tool_names,\n            count=tool_registry.tool_count,\n        )\n\n        container = cls(\n            settings=settings,\n            locator=locator,\n            storage=storage,\n            store=store,\n            tool_registry=tool_registry,\n        )\n\n        logger.info(\"container construido exitosamente\")\n\n        return container",
+      "truncated": true
+    },
+    {
+      "file": "hiperforge/application/services/executor.py",
+      "function": "ExecutorService._arg_fingerprint.normalize",
+      "start_line": 1342,
+      "end_line": 1358,
+      "score": 1.632993,
+      "text": "hiperforge/application/services/executor.py::ExecutorService._arg_fingerprint.normalize lines 1342-1358\n        def normalize(value: Any, key: str | None = None) -> Any:\n            if isinstance(value, dict):\n                return {\n                    str(k): normalize(v, str(k))\n                    for k, v in sorted(value.items())\n                    if str(k) not in {\"content\", \"patch\"}\n                }\n            if isinstance(value, list):\n                return [normalize(v) for v in value[:6]]\n            if isinstance(value, str):\n                text = value.strip()\n                if key in {\"path\", \"working_dir\"}:\n                    return os.path.basename(text.rstrip(\"/\")) or text[-24:]\n                if key == \"command\":\n                    return text[:48]\n                return text[:32]\n            return value",
+      "truncated": false
+    },
+    {
+      "file": "hiperforge/tools/code_analysis.py",
+      "function": "CodeAnalysisTool._extract_imports",
+      "start_line": 1275,
+      "end_line": 1291,
+      "score": 1.392621,
+      "text": "hiperforge/tools/code_analysis.py::CodeAnalysisTool._extract_imports lines 1275-1291\n    def _extract_imports(self, filepath: Path, lang: str) -> list[ImportInfo]:\n        \"\"\"Extrae imports de un archivo según su lenguaje.\"\"\"\n        try:\n            content = filepath.read_text(encoding=\"utf-8\", errors=\"replace\")\n        except OSError:\n            return []\n\n        if lang == \"python\":\n            return self._extract_python_imports(content, str(filepath))\n        elif lang in {\"javascript\", \"typescript\"}:\n            return self._extract_js_imports(content, str(filepath))\n        elif lang == \"rust\":\n            return self._extract_rust_imports(content, str(filepath))\n        elif lang == \"go\":\n            return self._extract_go_imports(content, str(filepath))\n\n        return []",
+      "truncated": false
+    },
+    {
+      "file": "hiperforge/tools/code_analysis.py",
+      "function": "CodeAnalysisTool._extract_symbols",
+      "start_line": 966,
+      "end_line": 982,
+      "score": 1.371989,
+      "text": "hiperforge/tools/code_analysis.py::CodeAnalysisTool._extract_symbols lines 966-982\n    def _extract_symbols(self, filepath: Path, lang: str) -> list[Symbol]:\n        \"\"\"Extrae todos los símbolos definidos en un archivo.\"\"\"\n        try:\n            content = filepath.read_text(encoding=\"utf-8\", errors=\"replace\")\n        except OSError:\n            return []\n\n        if lang == \"python\":\n            return self._extract_python_symbols(content, str(filepath))\n        elif lang in {\"javascript\", \"typescript\"}:\n            return self._extract_js_symbols(content, str(filepath), lang)\n        elif lang == \"rust\":\n            return self._extract_rust_symbols(content, str(filepath))\n        elif lang == \"go\":\n            return self._extract_go_symbols(content, str(filepath))\n\n        return []",
+      "truncated": false
+    }
+  ]
+}

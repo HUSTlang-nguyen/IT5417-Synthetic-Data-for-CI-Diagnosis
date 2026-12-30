@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9654",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "ClassDocumenter.add_directive_header"
+    }
+  ],
+  "explanation": "The autodoc header reads __orig_bases__ by normal attribute lookup, which can obtain the parent class value instead of the documented subclass bases. The base test emits typing.List in the header where the direct Quux base is expected. Fixed inspects the subclass dictionary and checks the value.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__"
+    },
+    {
+      "file": "sphinx/transforms/__init__.py",
+      "function": "SphinxTransform.app"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.__init__"
+    },
+    {
+      "file": "sphinx/testing/comparer.py",
+      "function": "PathComparer.diff"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

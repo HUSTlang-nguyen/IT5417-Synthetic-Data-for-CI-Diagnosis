@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T222156434630Z",
+  "evidence_hashes": {
+    "manifest.json": "2105953c1d4cd05c303ff084fde1a5cc373268bcc789f835dab658141feb0c08",
+    "license-evidence.json": "9e6ed4abc38b67c9592c928b4d2d20c8bb412586f450280b25a5eae6d647dfff",
+    "historical-base.stdout.txt": "8e8975f735b37146c57a8d8001ff7ac09b54fb16bdb9383e67438e794700157f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "5113022de95699afdb071ba1bb8d7e666726ce7ee24f5069d0a4f1bea59f3e86",
+    "historical-fixed.stdout.txt": "082a4870dd5bd6434e23c2af58939ff437b69ffadd8be129a185cc637b772439",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e12716211e944a6bff979609ebf3f4427bc14b6d223d15609c653244045a3cf0"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement.to_json_dict"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Binary JSON serialization checks encoded size against the threshold and raises when no bulk-data callback is provided, instead of using InlineBinary. The conditional wrongly makes the optional callback mandatory for values above the threshold; repair uses BulkDataURI only when a handler exists and otherwise keeps inline data.",
+  "evidence_reason": "Saved JSON conversion/roundtrip/inline-binary tests all reach the explicit TypeError at dataelem.py:339 for missing optional handler. The same21fixed tests pass. Repair changes that conditional and default thresholds, preserving fallback behavior.",
+  "limitations": "The issue includes an older bytes.encode AttributeError, but saved local evidence demonstrates a different explicit TypeError in this pinned base. The proposal covers observed fallback/control-flow failure, not the historical traceback or every changed default/JSON branch. Valid function arguments reach an incorrect branch; exception name alone does not determine API/type.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozenv4 failing source/log only; issue/repair/test patch/reference/assessment excluded. Natural source comments and tracebacks are not automatically answer leakage."
+}

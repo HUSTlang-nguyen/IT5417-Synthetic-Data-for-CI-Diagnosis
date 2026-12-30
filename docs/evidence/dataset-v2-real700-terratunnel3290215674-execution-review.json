@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-12-30T14:26:22+07:00",
+  "request_sha256": "73e0f06a5b2ce18c5529b0c2274712d0955ebdfa28f33ed07ddd6aa457a516d4",
+  "records": [
+    {
+      "source_case_id": "aidev-3290215674",
+      "run_id": "reproduce-20261229T171559988780Z",
+      "role": "test",
+      "manifest_sha256": "f5aab765ac45586def944c19b5596efc5c7372abad3b35e8149a27a857e1cf22",
+      "function": "TunnelClient.listen",
+      "header_line": 519,
+      "header_text": "    async def listen(self):",
+      "observed_failure": "IndentationError: unexpected indent",
+      "image_id": "sha256:c2c68c7609e60d4c6a58edbf5775322b355f0aadf699b0526eb710dd40d36ddd",
+      "roles": [
+        {
+          "role": "base",
+          "source_sha256": "61e755438cee918ce1eae83a92eac1e456d218b83a9beeab09d9995be95f191d",
+          "original_git_blob": "6171a5a4220cc3ddc09c07d986dee3a6a2b00443",
+          "testcases": 1,
+          "failures": 1,
+          "raw_log_hashes": [
+            {
+              "path": "runs/reproduce-20261229T171559988780Z/historical-base.stdout.txt",
+              "sha256": "788c5fff00063b36bc3bcb4a1f2d3c1b0f5de341bf86ae98a314253e15c5cd11"
+            },
+            {
+              "path": "runs/reproduce-20261229T171559988780Z/historical-base.stderr.txt",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "runs/reproduce-20261229T171559988780Z/historical-base.junit.xml",
+              "sha256": "fa9d9710b36e97a2496787aeef536fc41e59e9525cb813b91a00ac585c75feab"
+            }
+          ]
+        },
+        {
+          "role": "head",
+          "source_sha256": "34350a254d46320215c234d466761c3d93410a8c8a598c7a47703d498eec9d1e",
+          "original_git_blob": "ff01fdca421854aede40bbe6ec9771cf8543dbf0",
+          "testcases": 1,
+          "failures": 0,
+          "raw_log_hashes": [
+            {
+              "path": "runs/reproduce-20261229T171559988780Z/historical-fixed.stdout.txt",
+              "sha256": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607"
+            },
+            {
+              "path": "runs/reproduce-20261229T171559988780Z/historical-fixed.stderr.txt",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "runs/reproduce-20261229T171559988780Z/historical-fixed.junit.xml",
+              "sha256": "f7c00b25a65a1f0c47283aaccc1fcfca6ca43fc7a0a1f35967b401e902117ef5"
+            }
+          ]
+        }
+      ],
+      "harness_sha256": "800f6805524a82e715681c295488f7146cb7eb435e85783f8d9a1a19cab4ce3f",
+      "unchanged_header_prefix_lines": 519,
+      "qualification": "Target bytes treated only as data. Full frozen real_evidence/qualified-name verifier still runs in isolated audit; no source/model calls or approval."
+    }
+  ],
+  "source_executions": 0,
+  "model_calls": 0,
+  "label_assignment": "none_by_checker"
+}

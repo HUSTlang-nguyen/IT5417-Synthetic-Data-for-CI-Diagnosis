@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/custom_components/thessla_green_modbus/config_flow.py\", line 166\nE           self._abort_if_unique_id_configured()````````````````````\nE                                                ^\nE       SyntaxError: invalid syntax\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "custom_components/thessla_green_modbus/config_flow.py",
+      "function": "ConfigFlow.async_step_confirm",
+      "start_line": 156,
+      "end_line": 166,
+      "score": 1100.372104,
+      "text": "custom_components/thessla_green_modbus/config_flow.py::ConfigFlow.async_step_confirm lines 156-166\n    async def async_step_confirm(self, user_input: dict[str, Any] | None = None) -> FlowResult:\n[... source lines omitted ...]\n        if user_input is not None:\n            # Ensure unique ID is set and not already configured\n            unique_host = self._data[CONF_HOST].replace(\":\", \"-\")\n            await self.async_set_unique_id(\n                f\"{unique_host}:{self._data[CONF_PORT]}:{self._data[CONF_SLAVE_ID]}\"\n            )\n            self._abort_if_unique_id_configured()\n\n            self._abort_if_unique_id_configured()````````````````````\n",
+      "truncated": true,
+      "scope_header_lines": [
+        88,
+        156
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "custom_components/thessla_green_modbus/device_scanner.py",
+      "function": "DeviceCapabilities.as_dict",
+      "start_line": 234,
+      "end_line": 235,
+      "score": 1.06066,
+      "text": "custom_components/thessla_green_modbus/device_scanner.py::DeviceCapabilities.as_dict lines 234-235\n    def as_dict(self) -> dict[str, Any]:\n        return asdict(self)",
+      "truncated": false
+    },
+    {
+      "file": "custom_components/thessla_green_modbus/entity.py",
+      "function": "ThesslaGreenEntity.__init__",
+      "start_line": 16,
+      "end_line": 20,
+      "score": 0.774597,
+      "text": "custom_components/thessla_green_modbus/entity.py::ThesslaGreenEntity.__init__ lines 16-20\n    def __init__(self, coordinator: ThesslaGreenModbusCoordinator, key: str) -> None:\n        \"\"\"Initialize the entity.\"\"\"\n        super().__init__(coordinator)\n        self._key = key\n        self._attr_device_info = coordinator.get_device_info()",
+      "truncated": false
+    },
+    {
+      "file": "custom_components/thessla_green_modbus/select.py",
+      "function": "ThesslaGreenSelect.current_option",
+      "start_line": 100,
+      "end_line": 106,
+      "score": 0.774597,
+      "text": "custom_components/thessla_green_modbus/select.py::ThesslaGreenSelect.current_option lines 100-106\n    def current_option(self) -> str | None:\n        \"\"\"Return current option.\"\"\"\n        value = self.coordinator.data.get(self._register_name)\n        if value is None:\n            return None\n\n        return self._reverse_states.get(value)",
+      "truncated": false
+    },
+    {
+      "file": "custom_components/thessla_green_modbus/sensor.py",
+      "function": "_load_translation_keys",
+      "start_line": 73,
+      "end_line": 77,
+      "score": 0.7698,
+      "text": "custom_components/thessla_green_modbus/sensor.py::_load_translation_keys lines 73-77\ndef _load_translation_keys() -> set[str]:\n    \"\"\"Load sensor translation keys from the English translation file.\"\"\"\n    path = resources.files(__package__).joinpath(\"translations/en.json\")\n    data = json.loads(path.read_text(encoding=\"utf-8\"))\n    return set(data.get(\"entity\", {}).get(\"sensor\", {}))",
+      "truncated": false
+    }
+  ]
+}

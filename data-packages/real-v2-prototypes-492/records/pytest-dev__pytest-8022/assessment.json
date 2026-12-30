@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T204948265861Z",
+  "evidence_hashes": {
+    "manifest.json": "156c818ce46960a1eca307d78a9eed236ede3a10e77a9e1659c20744cad7c099",
+    "license-evidence.json": "a7c8402b355e8467dae2d0417e20c2aae3e5049ee653fe7dc375c8709b987173",
+    "historical-base.stdout.txt": "3bfebc2b5b34d6365546f8e234c66d24920b36af29123618860516d289f07a4f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "c8900cfd853cc9fb29c3134c103407f3741489f08fac75209515a4be76c58650",
+    "historical-fixed.stdout.txt": "d01ce3c69c70fce19a1575b8c55b4969b007e08febad3617f541ca1e96dcf4d1",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "c82a50ee33413ce4b9db9b99e03904a64c7afdd531ffbe67f4a20d09753b107d"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/main.py",
+      "function": "Session.collect"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The __init__.py filename special case assumes the matching collector is a Package. A DoctestModule also reaches this branch, where only next(iter(collect())) is yielded, dropping later doctests.",
+  "evidence_reason": "Saved __init__ parametrization collects1item where2are expected; the repair restricts the special case to Package. Fixed tests pass while the ordinary filename control remains supported.",
+  "limitations": "Classification follows control flow and lost items, not API/type merely because isinstance appears in the repair. One unrelated skip is retained; no new doctest execution in this review.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log input only. Reference repair, source issue, assessment and causal label remain separate; natural comments and traceback are not automatically leakage."
+}

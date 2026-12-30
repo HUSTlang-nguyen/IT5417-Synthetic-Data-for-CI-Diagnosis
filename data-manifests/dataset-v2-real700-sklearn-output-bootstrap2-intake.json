@@ -1,0 +1,17 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-25T21:01:03.9996978+07:00",
+  "repositories": [
+    "scikit-learn/scikit-learn"
+  ],
+  "candidate_ids": [
+    "scikit-learn__scikit-learn-25370",
+    "scikit-learn__scikit-learn-25601"
+  ],
+  "fault_hypotheses": {
+    "scikit-learn__scikit-learn-25601": "A valid tiny positive floating max_samples rounds the bootstrap sample count to zero; balanced_subsample/None upstream fixtures expose invalid downstream behavior. Repair floors the computed count at one and preserves the public integer/fraction distinction. Keep complete original references and source documentation changes.",
+    "scikit-learn__scikit-learn-25370": "TSNE internal PCA inherits global pandas transformer output and then calls ndarray-only astype(copy=False), breaking the embedding path. Original repair keeps the internal PCA output default; original35x4 local array regression and all supplied controls must remain. Related pandas-output cases stay in the same test role and need final semantic-family deduplication, not assumed independent selected samples."
+  },
+  "selection_basis": "Original full production/test patches read. Same-source/version1.3 native build environment has actual strict controls in prior independent cases; no outcome transfer. Error-message-only26400/25774, warning-only25931 and deprecation-only25299 are held out from this fault trial selection; no inferred fault solely from new assertions.",
+  "qualification": "At most2fresh test-role first trials after complete-core campaign/free boundary. Tiny CPU upstream estimator fixtures only, no project diagnoser training, models, services, GPU or data download. Preserve original commits/patches/full F2P/P2P, roles, frozenV5 and all cumulative gates. No causal labels/export/approval from preparation or strict alone."
+}

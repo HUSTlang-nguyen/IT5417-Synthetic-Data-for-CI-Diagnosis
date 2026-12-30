@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T192008027050Z",
+  "evidence_hashes": {
+    "manifest.json": "4f0cc93d0640d5a839415cf04f4a0ba9592f38c68635f2e21eb10e02309b5cae",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "c7e094de4bb53360e54643d7299bc72d88d2f72200b572fa566df6719f90dac3",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "51d89cdc6f4cce49c7f2ff73d883180785a2971c48e0b457c917ecd261dc9ba3",
+    "historical-fixed.stdout.txt": "8003829caee9994fdb5b59f5d4da083b883c67f3457425b3d0eb69acb64f634a",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "33a0e587a65163550be1b5b70cc704faf9bbbe36f52c577c8dc61658d9548ce2"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "GroupBy.__init__"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The lookup branch accepts a zero-length grouping coordinate without an early validation error. Later operations can leak iteration behavior. The original repair rejects it with a descriptive ValueError immediately after lookup.",
+  "evidence_reason": "Saved F2P reports DID NOT RAISE ValueError; fixed passes with the length check. StopIteration is described by the source issue, not the exception observed in this saved test.",
+  "limitations": "Only the saved named-coordinate branch is proved; do not assert all possible empty-array group argument forms were checked.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 observed source/log only. Repair, source issue and assessment remain outside input. Stacktrace and natural source comments are not automatic leakage."
+}

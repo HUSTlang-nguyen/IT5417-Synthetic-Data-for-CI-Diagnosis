@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\ndjango: version: 4.2, settings: test_sqlite (from env)\nrootdir: /source/base\ncollecting ... collected 38 items\n\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_add PASSED [  2%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_add_after_prefetch PASSED [  5%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_add_remove_set_by_pk_raises PASSED [  7%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_add_then_remove_after_prefetch PASSED [ 10%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_assign PASSED [ 13%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_assign_fk_id_none PASSED [ 15%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_assign_fk_id_value PASSED [ 18%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_cached_foreign_key_with_to_field_not_cleared_by_save PASSED [ 21%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_cached_relation_invalidated_on_save PASSED [ 23%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_clear_after_prefetch PASSED [ 26%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_create PASSED [ 28%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_create_relation_with_gettext_lazy PASSED [ 31%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_deepcopy_and_circular_references PASSED [ 34%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_delete PASSED [ 36%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_explicit_fk PASSED [ 39%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_fk_assignment_and_related_object_cache PASSED [ 42%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_fk_instantiation_outside_model PASSED [ 44%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_fk_to_bigautofield PASSED [ 47%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_fk_to_smallautofield PASSED [ 50%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_get PASSED [ 52%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_hasattr_related_object PASSED [ 55%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_manager_class_caching PASSED [ 57%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_multiple_foreignkeys PASSED [ 60%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_related_object PASSED [ 63%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_relation_unsaved PASSED [ 65%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_remove_after_prefetch PASSED [ 68%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_reverse_assignment_deprecation PASSED [ 71%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_reverse_foreign_key_instance_to_field_caching PASSED [ 73%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_reverse_selects PASSED [ 76%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_save_fk_after_parent_with_non_numeric_pk_set_on_child PASSED [ 78%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_save_nullable_fk_after_parent PASSED [ 81%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_save_nullable_fk_after_parent_with_to_field PASSED [ 84%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_save_parent_after_assign FAILED [ 86%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_select_related PASSED [ 89%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_selects PASSED [ 92%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_set PASSED [ 94%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_set_after_prefetch PASSED [ 97%]\n../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_values_list_exception PASSED [100%]\n\n=================================== FAILURES ===================================\n_________________ ManyToOneTests.test_save_parent_after_assign _________________\n\nself = <many_to_one.tests.ManyToOneTests testMethod=test_save_parent_after_assign>\n\n    def test_save_parent_after_assign(self):\n        category = Category(name=\"cats\")\n        record = Record(category=category)\n        category.save()\n        record.save()\n        category.name = \"dogs\"\n        with self.assertNumQueries(0):\n            self.assertEqual(category.id, record.category_id)\n>           self.assertEqual(category.name, record.category.name)\nE           AssertionError: 'dogs' != 'cats'\nE           - dogs\nE           + cats\n\n/source/base/tests/many_to_one/tests.py:665: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/many_to_one/tests.py::ManyToOneTests::test_save_parent_after_assign\n========================= 1 failed, 37 passed in 0.80s =========================\n",
+  "code": [
+    {
+      "file": "django/contrib/gis/db/models/functions.py",
+      "function": "GeoFuncMixin.name",
+      "start_line": 58,
+      "end_line": 59,
+      "score": 31.224745,
+      "text": "django/contrib/gis/db/models/functions.py::GeoFuncMixin.name lines 58-59\n    def name(self):\n        return self.__class__.__name__",
+      "truncated": false
+    },
+    {
+      "file": "django/db/models/fields/reverse_related.py",
+      "function": "ForeignObjectRel.name",
+      "start_line": 69,
+      "end_line": 70,
+      "score": 31.224745,
+      "text": "django/db/models/fields/reverse_related.py::ForeignObjectRel.name lines 69-70\n    def name(self):\n        return self.field.related_query_name()",
+      "truncated": false
+    },
+    {
+      "file": "django/db/models/fields/reverse_related.py",
+      "function": "ForeignObjectRel.many_to_one",
+      "start_line": 103,
+      "end_line": 104,
+      "score": 31.224745,
+      "text": "django/db/models/fields/reverse_related.py::ForeignObjectRel.many_to_one lines 103-104\n    def many_to_one(self):\n        return self.field.one_to_many",
+      "truncated": false
+    },
+    {
+      "file": "django/contrib/gis/db/backends/base/models.py",
+      "function": "SpatialRefSysMixin.name",
+      "start_line": 49,
+      "end_line": 51,
+      "score": 31.06066,
+      "text": "django/contrib/gis/db/backends/base/models.py::SpatialRefSysMixin.name lines 49-51\n    def name(self):\n        \"Return the projection name.\"\n        return self.srs.name",
+      "truncated": false
+    },
+    {
+      "file": "django/contrib/gis/gdal/datasource.py",
+      "function": "DataSource.name",
+      "start_line": 123,
+      "end_line": 126,
+      "score": 31.032796,
+      "text": "django/contrib/gis/gdal/datasource.py::DataSource.name lines 123-126\n    def name(self):\n        \"Return the name of the data source.\"\n        name = capi.get_ds_name(self._ptr)\n        return force_str(name, self.encoding, strings_only=True)",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-25570",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "ColumnTransformer._hstack"
+    }
+  ],
+  "explanation": "The pandas-output branch derives transformer names from a fitted iterator that skips empty column selections, but derives feature-name arrays from all intermediate DataFrames including an empty one. Zipping these misaligned sequences associates the retained transformer with the empty feature-name array, producing no output names for a two-column result. Assigning those zero labels to the concatenated two-column DataFrame raises ValueError. The original repair removes zero-column DataFrames from feature_names_outs before pairing them with transformer names.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "ColumnTransformer._fit_transform"
+    },
+    {
+      "file": "sklearn/pipeline.py",
+      "function": "Pipeline.set_output"
+    },
+    {
+      "file": "sklearn/pipeline.py",
+      "function": "FeatureUnion.set_output"
+    },
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "ColumnTransformer._add_prefix_for_feature_names_out"
+    },
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "ColumnTransformer._hstack"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

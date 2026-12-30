@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/skipping.py",
+      "function": "pytest_runtest_makereport"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Skip reports use item.location, whose filename is relative to rootdir, in an output interpreted relative to invocation directory. The repair takes item.reportinfo and stringifies its path, preserving the tests/ prefix under --rootdir=tests.",
+  "evidence_reason": "Base test_relpath_rootdir fails at testing/test_skipping.py:1193: expected SKIPPED tests/test_1.py:2, actual test_1.py:2. Base1failure/75passes; fixed76passes. All1F2P/74P2P references match; one extra passing test outside supplied references.",
+  "limitations": "Saved local Python3.9 regression, not original historical CI. Same source/test/reference bytes on both roles; common5.4 recipe with explicit SCM build metadata5.4.0. Original repair/assessment excluded from diagnosis input; stack traces are valid evidence and comments assessed against actual input, not rejected by keyword. Path-reporting cases require semantic-family review; no independent-family claim. Retrieval visibility pending export, human/gold/training pending.",
+  "label_source": "agent_original_patch_code_and_saved_local_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T035759345795Z",
+  "evidence_hashes": {
+    "manifest.json": "1f5bc0a5b6ba6969dec4f87fbd432b3e8415fb462225c1d4c088b469eb4cb398",
+    "license-evidence.json": "a7c8402b355e8467dae2d0417e20c2aae3e5049ee653fe7dc375c8709b987173",
+    "historical-base.stdout.txt": "7122f999cc8edf3522c40ae37e2858877488b5dd269c9b3f421c6565dcdc1d49",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "bae1c85d1984927d96ae38e34df81c3c5a9cf29b0ffb70c66cc35038e7d84f74",
+    "historical-fixed.stdout.txt": "559062ab10287317f1a0ebae9d4dea7845c5e0e6af0590bfd33104a3e094fcef",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "13ddb993f736c79bb2d9261e79bf61c5bb486e0212771c6b0fd6144adf13833d"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-12-27T12:00:58.9535454+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-epub3077352480-execution-review.json",
+    "sha256": "8485504825d2bc1bb33943961d501eddc211f456b5611df134373803421ff25a"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3077352480",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "create_epub",
+            "file": "epub_converter.py"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "function": "create_epub",
+            "file": "epub_converter.py"
+          }
+        ],
+        "mechanism": "Inside create_epub, the original epub.writestr( at194 opens a call for OEBPS/content.opf but the following multiline XML string closes without closing the call. The parser rejects the complete file: SyntaxError: ( was never closed. The original repair assigns the XML text to opf, closes that parenthesized expression, and uses the existing subsequent epub.writestr call. Same owned compiler harness then passes. The production cause is the unmatched parenthesis in create_epub, not the owned test detector.",
+        "evidence_reason": "Read complete original patch, actual compiler log and original base/head header. Reusable read-only checker bound both original Git blobs and SHA source inventories, original license/PR/source/repair/test provenance, unchanged owned compile harness, common immutable image/runner flags, actual1test perrole/base1fail/fixed1pass/noerrorsskips/timeouts and removedcontainers. Six raw log/XML hashes recorded in execution proof. Prefix through127 including def create_epub is identical, explicitly supports unparseable_definitions without changing causal granularity.",
+        "limitations": "Compile-only owned local Python3.11 smoke; no imports, actual EPUB creation/conversion, chapter/ZIP/XML validity, upstream suite, historical CI or generator seed. The same original repair also forwards lang through convert_txt_file/batch_convert/main; those functional changes were not executed or attributed independent success. No partial-patch ablation; retain complete source/patch/scope. Original comments/metadata are treated as data; no generator self-label or paid model was used. Gold/human/training pending, rawretrieval presence and postcrop/model localization remain separate checks.",
+        "label_source": "agent_original_unclosed_parenthesis_and_full_saved_compile_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "role": "train",
+      "run_id": "reproduce-20261227T045848797185Z",
+      "manifest_sha256": "abac678d9cbd46fd9cab115106e75c2ddf168f7a1bef12264406b0cf0b7a31de"
+    }
+  ],
+  "qualification": "Read-only technical silver inclusion proposal, not user/gold/train approval; audit only at free serialized boundary."
+}

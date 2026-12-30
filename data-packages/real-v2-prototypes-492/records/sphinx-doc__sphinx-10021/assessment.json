@@ -1,0 +1,35 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "medium",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "record_typehints"
+    },
+    {
+      "file": "sphinx/domains/python.py",
+      "function": "PyXrefMixin.make_xref"
+    }
+  ],
+  "mechanism": "The description-typehint recorder calls typing.stringify without the configured autodoc_typehints_format mode; its actual default is fully-qualified-except-typing, while existing autodoc configuration defaults to fully-qualified and also supports short. The repair passes smart/fully-qualified explicitly and adjusts Python-field target/type/title handling through existing PyXrefMixin.make_xref and shared parse_reftarget. In the supplied original regressions the return Tuple field is plain Tuple[int,int] before repair and becomes a typed/formatted *Tuple*[int,int] node rendering afterward. This is a configuration/representation logic inconsistency in existing features, not invalid Python, a missing package or a new configuration option. The two proposed existing methods are joint causal sites; no partial-patch ablation was run to isolate each edit.",
+  "evidence_reason": "Reuse the already verified unchanged real_evidence packet (reportSHAe77f4ba3f48bee8cd8650f5d6f9b8090dac11d6c62611b3e5373d7513e2fc0ef, packetSHA7f0272fe3f6dd25098027823f16bb3278a5754c67a2ce774a1247b07344aabbc) rather than rerunning experiments. Read full original two-file production/test patch, actual config defaults and signature formatters, typing.stringify default/modes, annotation recorder and original issue. All3F2P/72P2P match both roles; whole75nodes: base3fail/72pass, fixed75pass, no skips/errors/timeouts, removed containers. Eight actual product/test role hashes, identical original tests, six raw log/XML hashes and common immutable image checked. Native build7.734seconds; base3.625/fixed4seconds.",
+  "limitations": "The supplied3F2P exercise description/both return-field rendering with the default format, not a new dedicated run of the exact original short/unqualified configuration from the user issue. They prove the observed rendering change after the joint original repair; they do not independently prove every formatting mode, target-resolution path or that either proposed location alone is necessary/sufficient. Retain medium localization confidence and final contract/semantic curation; related9997 remains a family reserve, not another selected sample. Text-builder assertions expose emphasis/node rendering, not browser screenshots or complete link-destination correctness. One local original reconstruction, not Mac/Python3.10.1 historical CI. No source/test/input rewrites, source/model reruns, SFT, external services or automatic human/gold/training approval. Keep roots and report actual frozen V5 visibility after audit; never replace missing roots with test detectors.",
+  "label_source": "agent_original_typehint_configuration_modes_joint_repair_and_full_local_reference_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261226T060335969633Z",
+  "evidence_hashes": {
+    "manifest.json": "8b3018793f87ecb66b4c53f2332dd8e2085bcae872bc7f1f44dc23ccdbbca253",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "be7893b490da7768acffdd8286406ccf46b9b3a16a33ba99834a52acbabd67a6",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f7a92faf62b940b67f62ebd3a19368f90f934cafe3d1790a433c31c3cf0687d1",
+    "historical-fixed.stdout.txt": "e962ad0e4a3e4f21b96b8aa3931a90c5b78aff0896e22b1c984ace3a94c343c8",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "48747c08f24e42d4c3c68cee8ecc336768b483f89736a7feae2f6af9abe08ea0"
+  }
+}

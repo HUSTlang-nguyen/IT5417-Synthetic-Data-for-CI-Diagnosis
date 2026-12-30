@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261123T205311625541Z",
+  "evidence_hashes": {
+    "manifest.json": "3510aaa13577d330b89143233d1206597216ab087e9f578a86776dba7062a437",
+    "license-evidence.json": "231e177bba7310658b6270bc15b47568c9c05dc9c6863541ec826950f4444e7f",
+    "historical-base.stdout.txt": "8852c7c36904ee5caabae1f90c98255e4d7577764f467cfb0ee4899af9bcc13a",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4eb1774693b9cd9fca489f5ac7f9de82ff8372e0089e6c1d09a5199dbef2adfb",
+    "historical-fixed.stdout.txt": "0b9fc2b56f081a514108c49a7ecfeee4a95436af3c6fe271517b7ffc14df8116",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0694ff3af46cda1686ecfce2e3f761e16618846ade66e13f9659ccf504bd9f62"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "medium",
+  "locations": [
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Range.as_relational"
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Range.size"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Range.as_relational constrains bounds and integrality but omits the step/start congruence, so a step2 symbolic range admits integers of the wrong parity. Range.size also rejects symbolic stop/step before simplifying their quotient to a concrete count.",
+  "evidence_reason": "Saved test_Range_symbolic exposes the missing Mod(x,2)=Mod(i,2) constraint; test_inf_Range_len raises ValueError for Range(0,4*i,i) where the repaired size is4. Two other saved failures compare expression forms. All71tests pass fixed.",
+  "limitations": "This repair touches two related methods. Step1 floor-versus-Mod assertions alone do not prove a semantic defect; the stride2 symbolic case and concrete simplified cardinality support the diagnosis. Silver medium due combined scope and symbolic-domain assumptions; no new solver execution.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only. Repair/test patch, issue and review labels remain outside input; natural comments and traceback locations are not automatic leakage."
+}

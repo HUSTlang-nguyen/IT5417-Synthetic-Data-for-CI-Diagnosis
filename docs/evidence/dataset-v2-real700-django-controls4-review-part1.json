@@ -1,0 +1,59 @@
+{
+  "scope": "Fresh four-source Django validation pilot, part 1; original references and every exact duplicate P2P member retained",
+  "created_at": "2026-12-21T18:27:47.3770366+07:00",
+  "records": [
+    {
+      "source_case_id": "django__django-15648",
+      "role": "validation",
+      "run_id": "reproduce-20261221T111537879854Z",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/contrib/syndication/views.py",
+            "function": "Feed._get_dynamic_attr"
+          }
+        ],
+        "mechanism": "Feed._get_dynamic_attr counts the decorated wrapper's co_argcount rather than the underlying callable. A wrapper with *args/**kwargs has zero positional parameters, so the feed dispatcher calls attr() and omits the required item/obj. The repair unwraps the callable for arity inspection while still invoking the decorated attr, and explicitly diagnoses decorators without wraps.",
+        "evidence_reason": "Saved original decorated-feed regressions both fail with missing required positional argument at views.py:92 (return attr()), propagated into test wrapper feeds.py:13/21. Base2fail/28pass; fixed30pass. Complete2F2P/27originalP2P identities match. The one duplicated P2P description resolves to both original guid permalink methods and both pass on both revisions.",
+        "limitations": "Local supplied regression under pinned Python3.11/SQLite, not historical CI. TypeError is detection evidence; the production feed arity dispatcher is the cause. The second regression checks an informative configuration error for an improperly wrapped callable; both tests count as one source fault, not two samples. Original repair and review stay outside diagnosis input; tracebacks remain valid. Exact V5 visibility awaits export; human/gold/training pending.",
+        "label_source": "agent_original_feed_dispatch_patch_and_saved_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "5d3c63bcd4f24f03d55f6bc3f992bb5721cc58f00f59d1047c0b373c1e9ee39b"
+    },
+    {
+      "source_case_id": "django__django-15747",
+      "role": "validation",
+      "run_id": "reproduce-20261221T111815604019Z",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/models/query.py",
+            "function": "QuerySet.update"
+          }
+        ],
+        "mechanism": "QuerySet.update clones the query and clears annotation definitions while leaving annotation aliases in order_by. Later SQL expression resolution treats those aliases as ordinary model fields and raises FieldError. The repair substitutes annotation expressions into ordering before clearing annotations and explicitly rejects unsupported aggregate ordering.",
+        "evidence_reason": "Two original regressions fail with Cannot resolve keyword 'abs_id' into field and the aggregate-ordering error contract. Base2fail/18pass; fixed20pass. Complete2F2P/16originalP2P identities match; the duplicated P2P description binds all3 original methods, each passing in both roles.",
+        "limitations": "Only local SQLite behavior is established; the repair's MySQL skip declarations do not prove MySQL behavior here. The sql/query.py field-resolution traceback detects an earlier QuerySet.update state mutation, not the root file/function. Classification reflects incorrect query state/order handling rather than exception-name matching. Repair/review excluded from diagnosis input, V5 visibility pending; human/gold/training pending.",
+        "label_source": "agent_original_update_annotation_code_patch_and_saved_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "32608c907f12d209e492fbb4b6f0fa41d7af9cb50814f40b8a20727f95c58aed"
+    }
+  ],
+  "qualification": "Read-only source/patch/log review; strict/hash/export audit remains separate. No gold, human or training approval inferred."
+}

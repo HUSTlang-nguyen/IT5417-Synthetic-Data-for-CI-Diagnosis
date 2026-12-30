@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-24723",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "MatrixNormalDistribution.pdf"
+    }
+  ],
+  "explanation": "Exponentiation binds before division, so the two divides by two happen outside the determinant powers in the PDF denominator. The repair divides the exponents by two instead.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "MatrixNormal"
+    },
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "MatrixGammaDistribution.set"
+    },
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "WishartDistribution.set"
+    },
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "MatrixNormalDistribution.set"
+    },
+    {
+      "file": "sympy/stats/matrix_distributions.py",
+      "function": "MatrixStudentTDistribution.set"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

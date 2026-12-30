@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261130T183432242982Z",
+  "evidence_hashes": {
+    "manifest.json": "1d4859df0a741619f3337cc37db44b73b47cf80759c2bf878f21c0e6803b7b8a",
+    "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+    "historical-base.stdout.txt": "53fffc48ffd70793d043b3b9cc35b2489de4a2c919ce4a4a4647d05eaeda40fe",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "23a9d41c328b66abc1bab1425f204c4d65461e86a233b7dbf8b1fb94db11ba4f",
+    "historical-fixed.stdout.txt": "0f1d8c9f1ef9028b3098f54e190c2cfb74fa9b45f405ba95819655abcde37951",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "bb58818592630ff560a5ab5c1a59b57b1991fa7c5db869c7fda5646024271b2d"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "seaborn/relational.py",
+      "function": "relplot"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The plotting code passes None for an unnamed input axis and keeps the placeholder axis label produced internally for unshared facets. The repair supplies an explicit empty label through set_axis_labels.",
+  "evidence_reason": "The original test_relplot_unshared_axis_labels fails on base, passes on fixed, and all 74 pinned PASS_TO_PASS references pass on both sides.",
+  "limitations": "The claim covers the original local regression and reference tests. Source commit authorship does not establish the actor responsible for the fault.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261206T045647236746Z",
+  "evidence_hashes": {
+    "manifest.json": "3713695111e8ab145c486030c8e67afd81d6f3996688c9517fad82783b8fe95b",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "642728774b62a12d581ed86a085e1ee24fe68ad9a7b674179d303b6fdb2076f6",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f229444a41862e6e74255e28d5c8aae7a22988890dfb91a9399a4755d50f778f",
+    "historical-fixed.stdout.txt": "0963dd1e6c452c0685679f005467803313b5c70ca4541664c6b786a00a1f1372",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0e5cdd96a89b05862c1b62f05488bd6dcd0c92b4fd136e35fc4eb5570b084392"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/importer.py",
+      "function": "get_class_members"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The annotation scan adds an ObjectMember with INSTANCEATTR and no docstring. The later analyzer-doc pass inserts only missing names, so the existing row cannot receive the documented superclass attribute's docstring.",
+  "evidence_reason": "The base test_uninitialized_attributes case omits the expected documented attribute and fails; fixed passes that test and all eight reference PASS_TO_PASS tests. The repair attaches the analyzer docstring when constructing the annotation-only row.",
+  "limitations": "The saved local run covers the pinned regression and eight nearby tests. Review and final selection remain pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

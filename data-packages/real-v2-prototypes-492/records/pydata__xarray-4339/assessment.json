@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261124T015041654980Z",
+  "evidence_hashes": {
+    "manifest.json": "49552c1d495f025fcafd8f53ff71c8df104db00d0ce8f7d7d216393de3e897e6",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "d520cfe3d1698c9ef95e841b0258e7f532dd021d0a66bb63dab14af536339b1e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "ddc08e1f6441447929f04910b96b4cb6897cbf77f8c491888a05db0c2412dbe0",
+    "historical-fixed.stdout.txt": "9f52c4455a06949654dcef3accc72f2a8e3024a3bf4b41ab24248d66a2f1e244",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "cfe56cb0f66377a472ab1d328c131ad743c7522c0a0ef8090d7e28eb9dc2cf52"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/accessor_str.py",
+      "function": "StringAccessor.get"
+    },
+    {
+      "file": "xarray/core/accessor_str.py",
+      "function": "StringAccessor.wrap"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "get omits its documented fallback argument; wrap accepts keyword options but fails to forward them to TextWrapper.",
+  "evidence_reason": "The base get call raises TypeError on an explicitly documented argument for str and bytes. The wrap assertion loses whitespace despite drop_whitespace=False. The fixed implementation forwards both options.",
+  "limitations": "Two related interface defects occur in this one source case; keep both supported locations and count it once.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

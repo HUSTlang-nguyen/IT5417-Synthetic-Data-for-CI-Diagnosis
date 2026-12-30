@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-23824",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/physics/hep/gamma_matrices.py",
+      "function": "kahane_simplify"
+    }
+  ],
+  "explanation": "Free indices preceding the first contraction are inserted repeatedly at position zero in ascending order. That reverses their order, producing GammaMatrix(sigma)*GammaMatrix(rho) instead of rho then sigma in the saved assertion. Prepending the prefix as a list preserves order.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/physics/hep/gamma_matrices.py",
+      "function": "kahane_simplify"
+    },
+    {
+      "file": "sympy/tensor/tensor.py",
+      "function": "TensAdd.equals"
+    },
+    {
+      "file": "sympy/geometry/entity.py",
+      "function": "GeometryEntity.equals"
+    },
+    {
+      "file": "sympy/geometry/plane.py",
+      "function": "Plane.equals"
+    },
+    {
+      "file": "sympy/tensor/tensor.py",
+      "function": "TensMul._set_new_index_structure"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

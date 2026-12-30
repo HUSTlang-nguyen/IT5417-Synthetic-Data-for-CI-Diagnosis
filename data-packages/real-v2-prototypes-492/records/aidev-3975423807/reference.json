@@ -1,0 +1,19 @@
+{
+  "sample_id": "aidev-3975423807",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The configuration requests setuptools.backends.legacy:build. The pinned bootstrap cannot import setuptools.backends. The repair points the build backend at setuptools.build_meta, whose build_wheel hook is detected in the same isolated runtime.",
+  "retrieved_locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

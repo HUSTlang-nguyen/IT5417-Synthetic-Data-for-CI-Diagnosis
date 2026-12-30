@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-29T20:55:13+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-glitchlings3605722985-execution-review.json",
+    "sha256": "23a3315167a443204fde3c4f311815fd3042c3240ac4b218620be12685eca1be"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3605722985",
+      "run_id": "reproduce-20261229T135045530112Z",
+      "role": "validation",
+      "manifest_sha256": "f19245b4d5dd0da27c271aaa6704ce35fcf39c3e7beda0c6d588ada43a549ce7",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "The declared runtime supports Python3.10, but the original runtime core omits importlib-resources. Production assets/__init__.py contains a fallback import from importlib_resources.abc for environments without the standard-library interface. Under actual3.10, the owned availability test fails because the backport is absent. The original repair declares importlib-resources>=5.0.0 with python_version<3.11; the same test passes in the fixed isolated environment.",
+        "evidence_reason": "Original pyproject, production fallback source, complete three-file patch and actual base/fixed logs manually read. Full original marked core resolved under actual3.10: tomli and PyYAML versions/wheels/metadata remain identical, head adds only importlib-resources. Exactly1basefail ModuleNotFoundError and1fixedpass, no skip/error/timeout, same immutable image/harness and separate interpreter environments. Saved proof binds primary/auxiliary Git blobs and inventories, original metadata/patch/license/core proof, harness/Dockerfile, isolation/cleanup and six log/XML hashes. The harness line detects the failure; the proposed causal reference is the missing dependency in production metadata, not the harness.",
+        "limitations": "Local third-party import availability only, not project or production consumer execution, Rust build, asset/hash operations, application/API/model calls, upstream regressions, historical CI logs or a functional generator seed. Original consumer code supports the relevance of the backport but its complete import path was not exercised. Two runtime environments install identical explicitly pinned core wheels/framework versions plus the one added wheel in fixed; no full application-install claim. The contemporary wheel snapshot is not historical package resolution. All original auxiliary changes preserved. Metadata source comments are ordinary compatibility context; diagnosis input/reference separation remains frozen V5. Final semantic dedup/selection, gold/human/training approvals pending.",
+        "label_source": "agent_original_declaration_consumer_source_import_log_and_full_core_metadata_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

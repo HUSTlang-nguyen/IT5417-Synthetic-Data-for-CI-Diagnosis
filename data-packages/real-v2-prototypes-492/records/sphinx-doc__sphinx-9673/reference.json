@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9673",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "augment_descriptions_with_types"
+    }
+  ],
+  "explanation": "With documented-only type hints, the code only records the singular return field, while Napoleon emits a Returns field. The gate then suppresses type information for an already documented return.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/builders/__init__.py",
+      "function": "Builder.build"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.emit"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.__init__"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_config_value"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

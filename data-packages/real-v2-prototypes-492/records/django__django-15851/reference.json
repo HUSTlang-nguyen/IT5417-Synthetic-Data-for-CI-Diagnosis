@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15851",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/backends/postgresql/client.py",
+      "function": "DatabaseClient.settings_to_cmd_args_env"
+    }
+  ],
+  "explanation": "The command builder appends the database name before caller options. The generated psql argument order leaves options after the positional database name. Moving the extension before the name restores the expected argument list.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/backends/sqlite3/client.py",
+      "function": "DatabaseClient.settings_to_cmd_args_env"
+    },
+    {
+      "file": "django/contrib/admin/templatetags/admin_list.py",
+      "function": "results"
+    },
+    {
+      "file": "django/db/backends/oracle/client.py",
+      "function": "DatabaseClient.settings_to_cmd_args_env"
+    },
+    {
+      "file": "django/db/backends/postgresql/client.py",
+      "function": "DatabaseClient.settings_to_cmd_args_env"
+    },
+    {
+      "file": "django/contrib/gis/gdal/srs.py",
+      "function": "SpatialReference.xml"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

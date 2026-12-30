@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nlibraries: Sphinx-4.4.0+, docutils-0.17.1\nbase tempdir: /tmp/pytest-of-nobody/pytest-0\nrootdir: /source/base\nconfigfile: setup.cfg\ncollecting ... collected 9 items\n\ntests/test_pycode.py::test_ModuleAnalyzer_get_module_source PASSED       [ 11%]\ntests/test_pycode.py::test_ModuleAnalyzer_for_string PASSED              [ 22%]\ntests/test_pycode.py::test_ModuleAnalyzer_for_file PASSED                [ 33%]\ntests/test_pycode.py::test_ModuleAnalyzer_for_module PASSED              [ 44%]\ntests/test_pycode.py::test_ModuleAnalyzer_for_file_in_egg PASSED         [ 55%]\ntests/test_pycode.py::test_ModuleAnalyzer_for_module_in_egg PASSED       [ 66%]\ntests/test_pycode.py::test_ModuleAnalyzer_find_tags PASSED               [ 77%]\ntests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs PASSED          [ 88%]\ntests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method FAILED [100%]\n\n=================================== FAILURES ===================================\n__________ test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method ___________\n\n    @pytest.mark.skipif(sys.version_info < (3, 8),\n                        reason='posonlyargs are available since python3.8.')\n    def test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method():\n        code = ('class Foo(object):\\n'\n                '    def __init__(self, /):\\n'\n                '       self.attr = None  #: attribute comment\\n')\n        analyzer = ModuleAnalyzer.for_string(code, 'module')\n        docs = analyzer.find_attr_docs()\n>       assert set(docs) == {('Foo', 'attr')}\nE       AssertionError: assert set() == {('Foo', 'attr')}\nE         Extra items in the right set:\nE         ('Foo', 'attr')\nE         Full diff:\nE         - {('Foo', 'attr')}\nE         + set()\n\ntests/test_pycode.py:204: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method\n========================= 1 failed, 8 passed in 0.08s ==========================\n",
+  "code": [
+    {
+      "file": "sphinx/pycode/ast.py",
+      "function": "_UnparseVisitor.__init__",
+      "start_line": 86,
+      "end_line": 87,
+      "score": 32.041241,
+      "text": "sphinx/pycode/ast.py::_UnparseVisitor.__init__ lines 86-87\n    def __init__(self, code: str = '') -> None:\n        self.code = code",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "idgen.__init__",
+      "start_line": 97,
+      "end_line": 98,
+      "score": 32.0,
+      "text": "sphinx/jinja2glue.py::idgen.__init__ lines 97-98\n    def __init__(self) -> None:\n        self.id = 0",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/pycode/__init__.py",
+      "function": "ModuleAnalyzer.__init__",
+      "start_line": 137,
+      "end_line": 144,
+      "score": 31.885618,
+      "text": "sphinx/pycode/__init__.py::ModuleAnalyzer.__init__ lines 137-144\n    def __init__(self, source: IO, modname: str, srcname: str) -> None:\n        self.modname = modname  # name of the module\n        self.srcname = srcname  # name of the source file\n\n        # cache the source code as well\n        self.code = source.read()\n\n        self._analyzed = False",
+      "truncated": false
+    },
+    {
+      "file": "doc/usage/extensions/example_google.py",
+      "function": "ExampleError.__init__",
+      "start_line": 175,
+      "end_line": 177,
+      "score": 31.788854,
+      "text": "doc/usage/extensions/example_google.py::ExampleError.__init__ lines 175-177\n    def __init__(self, msg, code):\n        self.msg = msg\n        self.code = code",
+      "truncated": false
+    },
+    {
+      "file": "doc/usage/extensions/example_numpy.py",
+      "function": "ExampleError.__init__",
+      "start_line": 220,
+      "end_line": 222,
+      "score": 31.788854,
+      "text": "doc/usage/extensions/example_numpy.py::ExampleError.__init__ lines 220-222\n    def __init__(self, msg, code):\n        self.msg = msg\n        self.code = code",
+      "truncated": false
+    }
+  ]
+}

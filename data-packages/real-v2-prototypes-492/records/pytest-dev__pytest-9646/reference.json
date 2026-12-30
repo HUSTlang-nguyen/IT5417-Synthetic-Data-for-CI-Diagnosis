@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-9646",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Item.__init_subclass__"
+    }
+  ],
+  "explanation": "The diamond-inheritance warning is emitted when a plugin subclass is defined, before the intended node-instantiation/configuration lifecycle. It cannot reliably respect later warning handling; moving it to instance initialization and guarding once per class fixes timing.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Item.__init_subclass__"
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Collector.collect"
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Node.warn"
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Item.__init__"
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Item.runtest"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

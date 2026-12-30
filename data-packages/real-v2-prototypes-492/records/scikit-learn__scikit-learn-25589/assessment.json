@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sklearn/preprocessing/_encoders.py",
+      "function": "OneHotEncoder._compute_drop_idx"
+    }
+  ],
+  "mechanism": "Drop indices are computed in grouped-category coordinates and exposed directly as drop_idx_, which is documented relative to original categories_. With infrequent a grouped separately and frequent b dropped, public categories_[drop_idx_] incorrectly returns a rather than b. Original repair separates grouped internal indices from public original-category indices and maps back to original coordinates. Saved original tests show four a-vs-b assertion failures on base and all222 pass after repair.",
+  "evidence_reason": "Original production/test patch, base method control flow and actual assertions manually reviewed. Saved evidence proof5f39511b832b2a4da21317d1999fa395332c1b9c3259354d1273cb188dcd432d verifies original locked source/patch/test/license, full inventories, identical test bytes, all4F2P/218P2P, no skips/errors/timeouts, same immutable image/isolation and six log/XML hashes. Test assertions detect incorrect public index; original _compute_drop_idx computes the causal index, not renamed fixed method or test frame.",
+  "limitations": "Local supplied regression only, not historical CI, actor attribution or model/generator result. Repair updates multiple consumers and renames the calculation method; no single-line ablation or claim every encoder behavior tested. No source/model replay, input/label rewrite, gold/human/train approval. Preserve exact causal root and frozen retrieval limitations; isolated exporter must validate original function.",
+  "label_source": "agent_original_encoder_index_mapping_and_saved_reference_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261227T104247963763Z",
+  "evidence_hashes": {
+    "manifest.json": "de22c3a402f9c9152accba7748a5fb0b9259089eacb68c7eb483f73163cecb1d",
+    "license-evidence.json": "919cd3e6011f109fa4eda7f6a69992b0e0dbeb961ad4dda1e8f6873e2ce4a11a",
+    "historical-base.stdout.txt": "9233aafdb920ca13606fbf4a2cf9eec8b2af695f2845245be99aa0c9b206b900",
+    "historical-base.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-base.junit.xml": "835c90ebcbe7d9ac5e4715e9171ae6164fdeeeda98b1cc2e032fa8bf4488f17d",
+    "historical-fixed.stdout.txt": "1730e6c4fdb6b4710810c06b4f82a5e3b88f244945c37b9b0ce0d591b3b80561",
+    "historical-fixed.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-fixed.junit.xml": "d5d8faae9a8c5f2b49e6fc20799bf39ed8a9f6d2bb5a4efea59328a9fc209df0"
+  }
+}

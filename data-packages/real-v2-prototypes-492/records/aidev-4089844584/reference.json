@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-4089844584",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The original project.dependencies array contains the malformed TOML text \"groq = \"*\"\" rather than a quoted requirement. Its prematurely closed string leaves an unexpected asterisk where the array parser requires a delimiter. The original one-file repair replaces that element with the valid string \"groq\".",
+  "retrieved_locations": [
+    {
+      "file": "server.py",
+      "function": "get_agent_config"
+    },
+    {
+      "file": "telephony_agent.py",
+      "function": "groq_llm_chat"
+    },
+    {
+      "file": "telephony_agent.py",
+      "function": "sarvam_tts"
+    },
+    {
+      "file": "outbound/tools.py",
+      "function": "create_tools.add_note"
+    },
+    {
+      "file": "telephony_agent.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "One fresh scikit-learn train-independent test-role regression; original source and immutable upstream tests, local execution only",
+  "records": [
+    {
+      "run_id": "reproduce-20261222T081506690955Z",
+      "source_case_id": "scikit-learn__scikit-learn-25747",
+      "role": "test",
+      "manifest_sha256": "0a63681ebffd26f8d087191e45ba701eb0f76a8215847997fe22f0aec79a83e1",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "medium",
+        "locations": [{"file": "sklearn/utils/_set_output.py", "function": "_wrap_in_pandas_container"}],
+        "mechanism": "When a transformer already returns a pandas DataFrame with its own result index, the container wrapper overwrites that index with the original input index. The existing pandas-output adapter thus changes output row labels chosen by the transformer. The original repair removes index reassignment only for already-DataFrame output, while retaining index assignment when constructing a DataFrame from a raw array.",
+        "evidence_reason": "Read complete original product/test patch, original helper implementation and issue aggregation example. Saved upstream regression produces an output DataFrame indexed s0/s1, but base returns0/1; the assertion at sklearn/utils/tests/test_set_output.py:294 detects this result, not a production exception. Base1failed14passed, fixed15passed; all original1F2P/14P2P meet expected state. Both source revisions compiled from their original bytes in Docker; build473.828seconds, no replacement by a released sklearn wheel.",
+        "limitations": "Mechanism/location confidence high; suitability/contract confidence medium. The old internal helper docstring explicitly described replacing an existing DataFrame index, so do not claim this branch violated that helper's own old contract. The issue and repaired regression establish preserving the higher-level transformer's result index; retain that behavioral-policy qualification during final curation. The local regression verifies index preservation with equal row counts; it does not directly run the complete issue FeatureUnion aggregation/unequal-length example. Newly changed helper documentation and test are reference-side evidence, not input instructions or independent gold. No old prototype approval, historical CI or general sklearn correctness claim. Gold/human/training remain pending.",
+        "label_source": "agent_original_dataframe_wrapper_and_saved_output_index_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver proposal with explicit contract qualification; export only through the existing Docker hash/provenance/control verifier after current guarded jobs are terminal. No final selection or approval."
+}

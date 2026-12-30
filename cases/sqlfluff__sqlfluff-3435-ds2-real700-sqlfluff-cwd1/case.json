@@ -1,0 +1,110 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "src",
+    "."
+  ],
+  "dependencies": [
+    "sqlfluff==0.13.0",
+    "click==8.1.7",
+    "pytest-mock==3.11.1",
+    "setuptools-scm==7.1.0",
+    "tomli==2.0.1"
+  ],
+  "pytest_plugins": [
+    "pytest_mock"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "source",
+  "scm_build_version": "0.13.0",
+  "case_id": "sqlfluff__sqlfluff-3435-ds2-real700-sqlfluff-cwd1",
+  "source_case_id": "sqlfluff__sqlfluff-3435",
+  "record_id": "sqlfluff__sqlfluff-3435",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "dev",
+  "repo_url": "https://github.com/sqlfluff/sqlfluff",
+  "base": "8e724ef8906eecce7179f4b7c52d4fc0672e4bd9",
+  "head": "base+repair:e85e6127a140c8d0ee8a003f6cfad9415d60d49a6a60ef1459b44e40fb8eb669",
+  "allowed_file": "src/sqlfluff/rules/L027.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "0.13",
+  "fail_to_pass": [
+    "test/rules/std_test.py::test__rules__std_file[L027-column_references.sql-violations16]"
+  ],
+  "pass_to_pass": [
+    "test/rules/std_test.py::test__rules__std_file[L001-indentation_errors.sql-violations0]",
+    "test/rules/std_test.py::test__rules__std_file[L002-indentation_errors.sql-violations1]",
+    "test/rules/std_test.py::test__rules__std_file[L003-indentation_errors.sql-violations2]",
+    "test/rules/std_test.py::test__rules__std_file[L004-indentation_errors.sql-violations3]",
+    "test/rules/std_test.py::test__rules__std_file[L005-whitespace_errors.sql-violations4]",
+    "test/rules/std_test.py::test__rules__std_file[L019-whitespace_errors.sql-violations5]",
+    "test/rules/std_test.py::test__rules__std_file[L008-whitespace_errors.sql-violations6]",
+    "test/rules/std_test.py::test__rules__std_file[L006-operator_errors.sql-violations7]",
+    "test/rules/std_test.py::test__rules__std_file[L039-operator_errors.sql-violations8]",
+    "test/rules/std_test.py::test__rules__std_file[L007-operator_errors.sql-violations9]",
+    "test/rules/std_test.py::test__rules__std_file[L006-operator_errors_negative.sql-violations10]",
+    "test/rules/std_test.py::test__rules__std_file[L039-operator_errors_negative.sql-violations11]",
+    "test/rules/std_test.py::test__rules__std_file[L003-indentation_error_hard.sql-violations12]",
+    "test/rules/std_test.py::test__rules__std_file[L003-indentation_error_contained.sql-violations13]",
+    "test/rules/std_test.py::test__rules__std_file[L016-block_comment_errors.sql-violations14]",
+    "test/rules/std_test.py::test__rules__std_file[L016-block_comment_errors_2.sql-violations15]",
+    "test/rules/std_test.py::test__rules__std_file[L027-column_references_bare_function.sql-violations17]",
+    "test/rules/std_test.py::test__rules__std_file[L026-column_references.sql-violations18]",
+    "test/rules/std_test.py::test__rules__std_file[L025-column_references.sql-violations19]",
+    "test/rules/std_test.py::test__rules__std_file[L021-select_distinct_group_by.sql-violations20]",
+    "test/rules/std_test.py::test__rules__std_file[L006-operator_errors_ignore.sql-violations21]",
+    "test/rules/std_test.py::test__rules__std_file[L031-aliases_in_join_error.sql-violations22]",
+    "test/rules/std_test.py::test__rules__std_file[L046-heavy_templating.sql-violations23]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict0]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict1]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict2]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict3]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict4]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict5]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict6]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict7]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict8]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict9]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict10]",
+    "test/rules/std_test.py::test_improper_configs_are_rejected[rule_config_dict11]"
+  ],
+  "test_targets": [
+    "test/rules/std_test.py"
+  ],
+  "frozen_test_files": [
+    "test/rules/std_test.py"
+  ],
+  "source_id_matching": "exact",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "New declared environment pilot, not previously proven passing. Full fresh base/fixed/reference/image/evidence gates required; no verdict or label transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/sqlfluff__sqlfluff-3435-ds2-real700-sqlfluff-pilot2/repair.patch",
+  "repair_patch_sha256": "e85e6127a140c8d0ee8a003f6cfad9415d60d49a6a60ef1459b44e40fb8eb669",
+  "test_patch": ".cache/dataset-v2-source/cases/sqlfluff__sqlfluff-3435-ds2-real700-sqlfluff-pilot2/test.patch",
+  "test_patch_sha256": "b4b941d2f74d9d60ecfc750f693639b95443a2ad328677b62ea9e3d6b81c04c9",
+  "source_record_sha256": "8e3ada60ebd8c39ab6e42881f876bf2c15b9af628caf9b2cb224e8373121740b",
+  "recipe_template": {
+    "environment_basis": "new_declared_trial",
+    "evidence": {
+      "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+      "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+    },
+    "qualification": "New declared local pilot, not a proven environment. Pinned original SWE harness declares Python3.9, requirements-based dependency installation and editable project installation. Released SQLFluff pin supplies runtime dependency resolution only; both immutable original base/fixed sources are installed editable without deps afterward with explicit local SCM version, and role PYTHONPATH selects source under test. Do not use installed release source as oracle or claim historical CI. All supplied exact F2P/P2P and whole fixed command required."
+  },
+  "profile_parent_case_id": "sqlfluff__sqlfluff-3435-ds2-real700-sqlfluff-pilot2",
+  "environment_correction": "Run the exact original relative-fixture tests from role-specific source root; proof docs/evidence/dataset-v2-real700-sqlfluff3435-cwd-environment-review.json"
+}

@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-12-21T08:32:16.7496677+07:00",
+  "scope": "One strict original Django behavioral fault only",
+  "records": [
+    {
+      "role": "validation",
+      "manifest_sha256": "f2b4eafc9cc33ade74582796bfcea57e37e18a745e9c31ac26f154fe542b2b84",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "function": "UserCreationForm.save",
+            "file": "django/contrib/auth/forms.py"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "UserCreationForm.save calls the ModelForm parent with commit=False, which defers many-to-many persistence to save_m2m. Its commit=True branch saves the user instance but never calls that deferred method, so selected organizations are silently absent. The repair invokes the available save_m2m after user.save.",
+        "evidence_reason": "Original regression creates an organization, submits its primary key through a custom UserCreationForm and checks user.orgs.all(). Base produces an empty queryset and the assertion fails at tests/auth_tests/test_forms.py:273; fixed passes the same test. All supplied controls pass on both revisions.",
+        "limitations": "Local SQLite upstream unittest nodes under isolated Pytest-Django; no historical CI or complete authentication/security evaluation. Only the missing related-form data is diagnosed. Input retrieval visibility is measured after unchanged V5 export; no model inference performed.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "source_case_id": "django__django-16333",
+      "run_id": "reproduce-20261221T012255571774Z"
+    }
+  ],
+  "confirmation": "Technical recommendation only. Gold, human confirmation and training eligibility pending. Original data preserved."
+}

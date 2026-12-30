@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "LogXML.pytest_sessionfinish"
+    }
+  ],
+  "mechanism": "The session-finish serializer writes Junit.testsuite directly as the XML document root, omitting the enclosing testsuites container. The original repair builds the suite node and serializes Junit.testsuites([suite_node]); existing cases and suite statistics remain children of the suite. The original DOM regression distinguishes the singular base root from the required aggregate container.",
+  "evidence_reason": "Read full original product/test patch and saved session-finish method. The test creates an inner passing test, writes its actual junit.xml and parses it with minidom; at test_junitxml.py:1116 base root.tag is testsuite rather than testsuites. Fixed test also checks its unique child is testsuite. Base1failed67passed1skipped1xfailed, fixed68passed1skipped1xfailed, full fixed exit0, no timeout. Every supplied1F2P/67P2P meets the required state; the optional xdist skip and expected xfail are outside those references and are never counted as passing controls. Production SHA cdddc11036d228997e72c7fdbee2ea8202f43af099d5483e569901e56e1f91d5 matches base inventory; test SHA2517fe7c544f0e0635699978c4f2648180d213b0514e556a682d96f11fb9952d matches base/fixed/manifest.",
+  "limitations": "This is an output-structure fault, not invalid Python syntax or a missing XML dependency. The issue mentions xunit2, but the new root assertion calls runandparse without forcing a family; do not claim an independent XSD validator, xunit2-only coverage or all downstream consumers. Upstream test helper additions and spelling cleanup are part of the same unchanged test patch on both roles. No new feature/external service/model or historical CI claim is inferred from the title. Raw V5 visibility/leakage remains to inspect after publication; human/gold/training pending.",
+  "label_source": "agent_original_session_xml_serialization_and_saved_dom_root_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T100209205545Z",
+  "evidence_hashes": {
+    "manifest.json": "8e06fe0280be5e37a7d944df1986743fa0937445b82e5e0a0056d7f91b80c9e0",
+    "license-evidence.json": "fb366f3b49a0f17cb6ace411aadaf8a7ba6d727202e04892ea0d4b5d9c6978af",
+    "historical-base.stdout.txt": "9a94f4e55dfc6485884d6961a7e49e47df925c33bff5df988bc5fc237fde8b9b",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "63d771a3384ee4a73f4b918b97495f1e1a23beb4a58799a3557696a18e25ffb2",
+    "historical-fixed.stdout.txt": "050128b2c3a4eb20f53baf4c96e9aa24243fdd78c774b824366756c959ce6439",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "adecc5156433c4311c7e25db3db7a6c2a445c90bed9a9ed0037f7b3f47f6ebee"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-4030043057",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "src/emx_onnx_cgen/lowering/elementwise.py",
+      "function": "lower_selu"
+    }
+  ],
+  "explanation": "lower_selu opens return UnaryOp( at195 but never closes the call before the following lowering decorator/function. Python reports that opening parenthesis was never closed. The original patch inserts the closing parenthesis after params=(alpha, gamma), and the same module compilation test passes.",
+  "retrieved_locations": [
+    {
+      "file": "src/emx_onnx_cgen/lowering/elementwise.py",
+      "function": "lower_selu"
+    },
+    {
+      "file": "src/emx_onnx_cgen/ir/ops/elementwise.py",
+      "function": "UnaryOp._elementwise_output"
+    },
+    {
+      "file": "src/emx_onnx_cgen/ir/ops/elementwise.py",
+      "function": "UnaryOp._elementwise_inputs"
+    },
+    {
+      "file": "src/emx_onnx_cgen/compiler.py",
+      "function": "Compiler.compile"
+    },
+    {
+      "file": "src/emx_onnx_cgen/ir/ops/elementwise.py",
+      "function": "UnaryOp.validate"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

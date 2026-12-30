@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261129T064127690943Z",
+  "evidence_hashes": {
+    "manifest.json": "20327ea2cc8a861a6cdedecf864ef974a67aa76e1b9f826f81bbc1597173b665",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "811290da09095457926893ccbcbdbc99f7063a5b95a197706b40bd03eb056cb0",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "aca885d10b0738408943f6b7aa9ddf6a99f5c1ad00d58496c6e8030670218d76",
+    "historical-fixed.stdout.txt": "5dee9954d0cccbc184edf4cdc7c60a287b423e2bd72663beb668d511e48e2335",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "b83b85d900aa3201d41dfd1b53fdb886b9aa3d4084596c31e1187273bb9c0da8"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "medium",
+  "locations": [
+    {
+      "file": "sphinx/util/docfields.py",
+      "function": "Field.make_xref"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "Field.make_xref builds a generic pending cross-reference without calling the configured domain role; C and C++ tests show repeated warnings for valid builtin int. The repair supplies inline context to run domain roles and assigns expression roles to the affected declarations. The local success is for the combined role and field routing changes.",
+  "evidence_reason": "Saved base assertions fail and fixed passes under the same pinned tests.",
+  "limitations": "Local reproduction only. Full source and duplicate gates still apply.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending"
+}

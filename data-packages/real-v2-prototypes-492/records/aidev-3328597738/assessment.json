@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261129T062002597806Z",
+  "evidence_hashes": {
+    "manifest.json": "0317b1dbc5c1cd0282d693b76178ec2fd2682f101e1c46dc20b89cbc5d7f06e4",
+    "license-evidence.json": "8ecfa7c9759ef7afe06ec5166d1ce88dcd246bd73e9377a080e77b082bfe37bd",
+    "historical-base.stdout.txt": "147e97a3fce8bf6ef3f8c7b33422fe790cdee2bbc7707865dece0d0bbd98e1b8",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "eac37503626accf3c861bdd4f3b6bf352cd9112e0affeefc35f6a6b8904cab96",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fd6ac30bb5c9c907a76c6a6e31e1230588fe75ba2b09f4c152705a3e6d482a88",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "bot/handlers/user/main.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "A trailing comma and explicit continuation in the unparenthesized import consumes the next from token, which Python rejects at line 27. The parenthesized import ends the broken line continuation. A separate incomplete call elsewhere also changes, so compilation proves the first reported failure was repaired and the entire fixed file parses; it does not isolate all effects.",
+  "evidence_reason": "Saved base compilation fails and the fixed file compiles with the same owned harness.",
+  "limitations": "Local Python grammar check only. Application behavior, original CI and fault authorship are unconfirmed.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending"
+}

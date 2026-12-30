@@ -1,0 +1,106 @@
+{
+  "recorded_at": "2026-12-26T12:57:51.4037388+07:00",
+  "source_case_id": "django__django-15352",
+  "run_id": "reproduce-20261226T055154437332Z",
+  "image": "sha256:3cde38743a06da2a8866a7d1fe3c55a601f45eb5399a9048e94e277800ebbf96",
+  "source_hashes": [
+    {
+      "role": "base",
+      "file": "django/views/debug.py",
+      "sha256": "0fe069439fdfbe3ec2e2d81a4d6618959c8b8f397d80a047fd1045ca4fd95425"
+    },
+    {
+      "role": "base",
+      "file": "tests/view_tests/tests/test_debug.py",
+      "sha256": "10a9e4aea5bf43850356458dd7fe394b682bda2f4abb3fb6b9cb49b6c57cbb41"
+    },
+    {
+      "role": "head",
+      "file": "django/views/debug.py",
+      "sha256": "e3c59c7ef483901b1867e0469364ed1d3c98e96ff9c7a61ecd45798bda692884"
+    },
+    {
+      "role": "head",
+      "file": "tests/view_tests/tests/test_debug.py",
+      "sha256": "10a9e4aea5bf43850356458dd7fe394b682bda2f4abb3fb6b9cb49b6c57cbb41"
+    }
+  ],
+  "raw_artifact_hashes": [
+    {
+      "path": "runs/reproduce-20261226T055154437332Z/historical-base.stdout.txt",
+      "sha256": "26191b3d454ae1e5edfd1eca4ca5f772d86703ecbf18f018d8fa72e127bd5a8b"
+    },
+    {
+      "path": "runs/reproduce-20261226T055154437332Z/historical-base.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/reproduce-20261226T055154437332Z/historical-base.junit.xml",
+      "sha256": "0bdfa1af159b68b362cb3300adc91cda54510bbfd23079471b09d06cf61170b2"
+    },
+    {
+      "path": "runs/reproduce-20261226T055154437332Z/historical-fixed.stdout.txt",
+      "sha256": "16a21ffdea5224a75ab95e144e8ad5cc3fbd66299602f87ecf5e56354de8bceb"
+    },
+    {
+      "path": "runs/reproduce-20261226T055154437332Z/historical-fixed.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/reproduce-20261226T055154437332Z/historical-fixed.junit.xml",
+      "sha256": "3cbd73df931670f9fe365b3dabcb9c827dd5187d69387ba095aa3d8c732027d1"
+    }
+  ],
+  "supplied_controls": [
+    {
+      "role": "base",
+      "set": "FAIL_TO_PASS",
+      "count": 1,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "FAIL_TO_PASS",
+      "count": 1,
+      "all_matched": true
+    },
+    {
+      "role": "base",
+      "set": "PASS_TO_PASS",
+      "count": 87,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "PASS_TO_PASS",
+      "count": 87,
+      "all_matched": true
+    }
+  ],
+  "whole_command_outcomes": [
+    {
+      "role": "base",
+      "exit_code": 1,
+      "tests": 97,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "execution_seconds": 3.297
+    },
+    {
+      "role": "head",
+      "exit_code": 0,
+      "tests": 97,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "execution_seconds": 2.921
+    }
+  ],
+  "reference_test_bytes_identical": true,
+  "request": {
+    "sha256": "48e076480514c3f4bd5e2dc95c7c992e9c45c64a761437ac12bd0f610d10f4b6",
+    "path": "docs/evidence/dataset-v2-real700-django15352-review-request.json"
+  },
+  "qualification": "Read-only code/log/XML/hash review;1F2P/87source controls,97actual nodes after full exact control-group expansion. Existing report/filter roots differ from downstream assertNotContains detection. No source/model replay or approvals."
+}

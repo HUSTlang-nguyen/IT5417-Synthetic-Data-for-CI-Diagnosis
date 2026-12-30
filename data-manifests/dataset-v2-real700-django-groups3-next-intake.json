@@ -1,0 +1,17 @@
+{
+  "schema": "django42-reference-intake-v1",
+  "created_at": "2026-12-21T18:32:24.2928410+07:00",
+  "candidate_ids": [
+    "django__django-15732",
+    "django__django-16281",
+    "django__django-16315"
+  ],
+  "control_description_policy": "all_exact_members_v2",
+  "audit_image": "sha256:86adf8dbadc3d6e82ee5dd2c74bec2e1c2467cdad47886280501df722372d2e1",
+  "fault_hypotheses": {
+    "django__django-16281": "An M2M target alteration to self uses the wrong through-table join columns in migration state; original regression checks preserved relation.",
+    "django__django-15732": "Dropping unique_together on one already individually unique field confuses matching constraints; original regression checks removal.",
+    "django__django-16315": "Bulk upsert uses case-sensitive target field name lookup instead of preserving declared db_column; original mixed-case regression checks update."
+  },
+  "selection_basis": "Three previously metadata-held but never source-tried Django4.2 validation identities, each supplied F2P uses explicit original method/class. Preserve all refs and all exact duplicate P2P members; full source/proof/license/hash/base/fixed gates. Title is hypothesis, not label. No source replay or known hold override."
+}

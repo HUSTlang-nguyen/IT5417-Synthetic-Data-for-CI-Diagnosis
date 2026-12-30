@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3135401083",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "src/server.py",
+      "function": "create_mcp_server.handle_call_tool"
+    }
+  ],
+  "explanation": "One elif has eleven leading spaces while the peer clauses use twelve. Python rejects that unindent at line 320. The single space restored by the immutable repair makes the same file compile, and the enclosing function header is unchanged.",
+  "retrieved_locations": [
+    {
+      "file": "src/server.py",
+      "function": "create_mcp_server.handle_call_tool"
+    },
+    {
+      "file": "src/android.py",
+      "function": "get_adb_path"
+    },
+    {
+      "file": "src/iphone_simulator.py",
+      "function": "Simctl.parse_ios_app_data"
+    },
+    {
+      "file": "src/android.py",
+      "function": "AndroidRobot.__init__"
+    },
+    {
+      "file": "src/ios.py",
+      "function": "IosRobot.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-16002",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "DecimalField.to_python"
+    }
+  ],
+  "explanation": "DecimalField.to_python only checked for float NaN and otherwise returned the converted value without a finite-value check. Infinity and non-finite Decimal values from strings could reach database preparation instead of raising the field-level ValidationError. The repair checks is_finite after both conversion paths.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "format_number"
+    },
+    {
+      "file": "django/db/backends/base/base.py",
+      "function": "BaseDatabaseWrapper.validate_no_broken_transaction"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper.execute"
+    },
+    {
+      "file": "django/db/backends/base/operations.py",
+      "function": "BaseDatabaseOperations.adapt_decimalfield_value"
+    },
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "DecimalField.get_db_prep_save"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

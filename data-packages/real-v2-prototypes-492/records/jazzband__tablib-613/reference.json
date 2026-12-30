@@ -1,0 +1,35 @@
+{
+  "sample_id": "jazzband__tablib-613",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "src/tablib/formats/_ods.py",
+      "function": "ODSFormat.read_cell"
+    }
+  ],
+  "explanation": "The ODS reader reaches a child node with no data and assumes its getAttribute interface accepts the value attribute. odfpy rejects that attribute for the node. The fixed reader handles the resulting ValueError and allows absent content to resolve to an empty value.",
+  "retrieved_locations": [
+    {
+      "file": "src/tablib/formats/_ods.py",
+      "function": "ODSFormat.import_sheet"
+    },
+    {
+      "file": "src/tablib/formats/__init__.py",
+      "function": "ImportExportSetDescriptor.__set__"
+    },
+    {
+      "file": "src/tablib/formats/_ods.py",
+      "function": "ODSFormat.read_cell"
+    },
+    {
+      "file": "src/tablib/formats/_ods.py",
+      "function": "ODSFormat.import_set"
+    },
+    {
+      "file": "src/tablib/formats/__init__.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

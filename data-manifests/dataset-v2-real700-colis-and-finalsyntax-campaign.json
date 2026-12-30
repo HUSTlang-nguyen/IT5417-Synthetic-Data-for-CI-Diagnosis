@@ -1,0 +1,23 @@
+{
+  "schema": "collection-campaign-v1",
+  "study_run_id": "dataset-v2-20261122T190232092876Z",
+  "batch_size": 1,
+  "plans": [
+    {
+      "path": "data-manifests/dataset-v2-real700-colis-original-pr1-plan.json",
+      "sha256": "2a3954f9e5cb98e26864816242904df900be2bc374d4a7f6ba43c88c5dd25bd6"
+    }
+  ],
+  "intakes": [
+    {
+      "recipe": "compilation",
+      "path": "data-manifests/dataset-v2-real700-syntax-unhinted3238-fresh40-results.json",
+      "sha256": "8de78b582865167addc879ab4bcfa1806b94fb84f23b89f713e15c67ea916b79",
+      "name": "real700-final-syntax1",
+      "limit": 1
+    }
+  ],
+  "defer_intakes": true,
+  "audit_image": "sha256:86adf8dbadc3d6e82ee5dd2c74bec2e1c2467cdad47886280501df722372d2e1",
+  "qualification": "One Docker worker, at most2first source profiles: original single-commit AppTracking PR anchor then one separately reviewed original syntax hypothesis after source/packet boundary. Preserve holds for other sources and all roles/budgets/source-once/raw/approval gates. Review packets only, no automatic labels/V5/model calls."
+}

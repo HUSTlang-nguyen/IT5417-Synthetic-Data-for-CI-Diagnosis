@@ -1,0 +1,17 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-22T04:39:36.3456737+07:00",
+  "repositories": [
+    "pytest-dev/pytest"
+  ],
+  "candidate_ids": [
+    "pytest-dev__pytest-6202",
+    "pytest-dev__pytest-7236"
+  ],
+  "fault_hypotheses": {
+    "pytest-dev__pytest-7236": "PDB teardown deferral fails to respect original unittest.skip marker and executes tearDown on a skipped test; original upstream regression uses in-process testdir and tracked setup/teardown.",
+    "pytest-dev__pytest-6202": "getmodpath applies a blanket .[ replacement to parameter identifiers, corrupting legitimate test identity and report/discovery paths."
+  },
+  "selection_basis": "Read full original problem, repair and test patch before source execution. Same original supplied F2P/P2P, whole fixed command required; reuse only proven same-repo/source-version environment metadata. Skip duplicate7283 without claiming independent family. Do not use existing held6283/6926 without separately reviewed reference recipe; no replacement/drop of source references.",
+  "qualification": "Fresh sources, not labels or pre-certified samples. No new environment, source modification, model call or historical CI claim. Existing attempts/holds/unknown, role locks, budgets and storage gates remain authoritative."
+}

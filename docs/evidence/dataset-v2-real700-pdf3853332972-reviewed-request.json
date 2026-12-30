@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-28T06:15:46.6794269+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-pdf3853332972-execution-review.json",
+    "sha256": "fb4871f85c782306849db8dabf39e0d18c90f6e891bf9675c61195f4c7a92c3d"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3853332972",
+      "run_id": "reproduce-20261227T231253971186Z",
+      "manifest_sha256": "83a35af266f099b542bf13210e9ccac1f38856d51cb8258ff446e737decad843",
+      "role": "validation",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "19build_updated_v6.py",
+            "function": "main"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "19build_updated_v6.py",
+            "function": "main"
+          }
+        ],
+        "mechanism": "In main, else at3546 has no indented suite because root = tk.Tk() at3547 remains at the same four-space indentation as else. Python3.11 reports an expected indented block. The original one-line repair indents that assignment into the else suite; the same owned source-compilation check passes.",
+        "evidence_reason": "Original complete source/one-line diff and actual compiler logs manually reviewed. Independent saved proof verifies original Git source blobs, source/provenance/PR/license/repair/test hashes, immutable owned compile harness and image/isolation, one failed base test versus one passing fixed test without errors/skips/timeouts, removed containers and six log/XML hashes. Complete unchanged prefix through main header3540 supports the causal function rather than test detector or module substitution. Full source/test inventory validation remains in isolated V5 audit.",
+        "limitations": "Compilation-only local reconstruction, no GUI/Tkinter/PDF processing, file-creation/runtime application test, functional generator seed, historical CI or actor claim. Existing same-repo validation prototype aidev-3857454812 concerns load_icon at308/309; this distinct original PR concerns main at3546/3547. Preserve same repo/split/family and final semantic deduplication; no claim of a new repository or independently selected record. No source replay/raw/input rewrite or human/gold/train approval. Report actual frozen retrieval causal-pair presence separately.",
+        "label_source": "agent_original_source_diff_compiler_log_and_saved_hash_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

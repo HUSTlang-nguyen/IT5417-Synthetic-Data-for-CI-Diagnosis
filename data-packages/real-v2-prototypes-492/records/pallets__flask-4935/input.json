@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base\nconfigfile: setup.cfg\ncollecting ... collected 16 items\n\n../source/base/tests/test_blueprints.py::test_nesting_subdomains FAILED  [  6%]\n../source/base/tests/test_blueprints.py::test_child_and_parent_subdomain FAILED [ 12%]\n../source/base/tests/test_blueprints.py::test_templates_list PASSED      [ 18%]\n../source/base/tests/test_blueprints.py::test_dotted_name_not_allowed PASSED [ 25%]\n../source/base/tests/test_blueprints.py::test_route_decorator_custom_endpoint_with_dots PASSED [ 31%]\n../source/base/tests/test_blueprints.py::test_template_filter PASSED     [ 37%]\n../source/base/tests/test_blueprints.py::test_add_template_filter PASSED [ 43%]\n../source/base/tests/test_blueprints.py::test_template_filter_with_name PASSED [ 50%]\n../source/base/tests/test_blueprints.py::test_add_template_filter_with_name PASSED [ 56%]\n../source/base/tests/test_blueprints.py::test_template_test PASSED       [ 62%]\n../source/base/tests/test_blueprints.py::test_add_template_test PASSED   [ 68%]\n../source/base/tests/test_blueprints.py::test_template_test_with_name PASSED [ 75%]\n../source/base/tests/test_blueprints.py::test_add_template_test_with_name PASSED [ 81%]\n../source/base/tests/test_blueprints.py::test_template_global PASSED     [ 87%]\n../source/base/tests/test_blueprints.py::test_unique_blueprint_names PASSED [ 93%]\n../source/base/tests/test_blueprints.py::test_self_registration PASSED   [100%]\n\n=================================== FAILURES ===================================\n___________________________ test_nesting_subdomains ____________________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_nesting_subdomains(app, client) -> None:\n        subdomain = \"api\"\n        parent = flask.Blueprint(\"parent\", __name__)\n        child = flask.Blueprint(\"child\", __name__)\n    \n        @child.route(\"/child/\")\n        def index():\n            return \"child\"\n    \n        parent.register_blueprint(child)\n        app.register_blueprint(parent, subdomain=subdomain)\n    \n        client.allow_subdomain_redirects = True\n    \n        domain_name = \"domain.tld\"\n        app.config[\"SERVER_NAME\"] = domain_name\n        response = client.get(\"/child/\", base_url=\"http://api.\" + domain_name)\n    \n>       assert response.status_code == 200\nE       assert 404 == 200\nE        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code\n\n/source/base/tests/test_blueprints.py:971: AssertionError\n_______________________ test_child_and_parent_subdomain ________________________\n\napp = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>\n\n    def test_child_and_parent_subdomain(app, client) -> None:\n        child_subdomain = \"api\"\n        parent_subdomain = \"parent\"\n        parent = flask.Blueprint(\"parent\", __name__)\n        child = flask.Blueprint(\"child\", __name__, subdomain=child_subdomain)\n    \n        @child.route(\"/\")\n        def index():\n            return \"child\"\n    \n        parent.register_blueprint(child)\n        app.register_blueprint(parent, subdomain=parent_subdomain)\n    \n        client.allow_subdomain_redirects = True\n    \n        domain_name = \"domain.tld\"\n        app.config[\"SERVER_NAME\"] = domain_name\n        response = client.get(\n            \"/\", base_url=f\"http://{child_subdomain}.{parent_subdomain}.{domain_name}\"\n        )\n    \n>       assert response.status_code == 200\nE       assert 404 == 200\nE        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code\n\n/source/base/tests/test_blueprints.py:995: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/test_blueprints.py::test_nesting_subdomains - ass...\nFAILED ../source/base/tests/test_blueprints.py::test_child_and_parent_subdomain\n========================= 2 failed, 14 passed in 0.13s =========================\n",
+  "code": [
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_app_template_test.register_template",
+      "start_line": 567,
+      "end_line": 568,
+      "score": 51.581139,
+      "text": "src/flask/blueprints.py::Blueprint.add_app_template_test.register_template lines 567-568\n        def register_template(state: BlueprintSetupState) -> None:\n            state.app.jinja_env.tests[name or f.__name__] = f",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_app_template_filter.register_template",
+      "start_line": 529,
+      "end_line": 530,
+      "score": 51.264911,
+      "text": "src/flask/blueprints.py::Blueprint.add_app_template_filter.register_template lines 529-530\n        def register_template(state: BlueprintSetupState) -> None:\n            state.app.jinja_env.filters[name or f.__name__] = f",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.add_app_template_global.register_template",
+      "start_line": 605,
+      "end_line": 606,
+      "score": 51.264911,
+      "text": "src/flask/blueprints.py::Blueprint.add_app_template_global.register_template lines 605-606\n        def register_template(state: BlueprintSetupState) -> None:\n            state.app.jinja_env.globals[name or f.__name__] = f",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.json_encoder",
+      "start_line": 180,
+      "end_line": 199,
+      "score": 51.014185,
+      "text": "src/flask/blueprints.py::Blueprint.json_encoder lines 180-199\n    def json_encoder(\n        self,\n    ) -> t.Union[t.Type[json.JSONEncoder], None]:\n        \"\"\"Blueprint-local JSON encoder class to use. Set to ``None`` to use the app's.\n\n        .. deprecated:: 2.2\n             Will be removed in Flask 2.3. Customize\n             :attr:`json_provider_class` instead.\n\n        .. versionadded:: 0.10\n        \"\"\"\n        import warnings\n\n        warnings.warn(\n            \"'bp.json_encoder' is deprecated and will be removed in Flask 2.3.\"\n            \" Customize 'app.json_provider_class' or 'app.json' instead.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return self._json_encoder",
+      "truncated": false
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.json_decoder",
+      "start_line": 214,
+      "end_line": 233,
+      "score": 51.014185,
+      "text": "src/flask/blueprints.py::Blueprint.json_decoder lines 214-233\n    def json_decoder(\n        self,\n    ) -> t.Union[t.Type[json.JSONDecoder], None]:\n        \"\"\"Blueprint-local JSON decoder class to use. Set to ``None`` to use the app's.\n\n        .. deprecated:: 2.2\n             Will be removed in Flask 2.3. Customize\n             :attr:`json_provider_class` instead.\n\n        .. versionadded:: 0.10\n        \"\"\"\n        import warnings\n\n        warnings.warn(\n            \"'bp.json_decoder' is deprecated and will be removed in Flask 2.3.\"\n            \" Customize 'app.json_provider_class' or 'app.json' instead.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return self._json_decoder",
+      "truncated": false
+    }
+  ]
+}

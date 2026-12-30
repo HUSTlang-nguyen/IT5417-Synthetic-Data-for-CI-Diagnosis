@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3194109543",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "UI_tabs/gallery_tab.py",
+      "function": "Gallery_tab.add_tag_changes"
+    }
+  ],
+  "explanation": "The if statement at716 has no indented suite: last_tag at718 is aligned with if, and a comment does not count as a statement. The original repair indents the multiline assignment into the body.",
+  "retrieved_locations": [
+    {
+      "file": "UI_tabs/gallery_tab.py",
+      "function": "Gallery_tab.add_tag_changes"
+    },
+    {
+      "file": "utils/features/tag_suggestions/tag_suggest.py",
+      "function": "Tag_Suggest.format_count"
+    },
+    {
+      "file": "UI_tabs/custom_dataset_tab.py",
+      "function": "Custom_dataset_tab.set_image_editor_manager"
+    },
+    {
+      "file": "UI_tabs/download_tab.py",
+      "function": "Download_tab.set_tag_ideas"
+    },
+    {
+      "file": "UI_tabs/download_tab.py",
+      "function": "Download_tab.set_advanced_settings_tab_manager"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

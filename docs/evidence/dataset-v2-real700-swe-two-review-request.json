@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-12-21T07:29:40.0260873+07:00",
+  "scope": "Two corrected SWE source cases only; technical review with original code, patches, saved logs and exact source test references.",
+  "records": [
+    {
+      "source_case_id": "sphinx-doc__sphinx-8621",
+      "run_id": "reproduce-20261221T002450839123Z",
+      "role": "train",
+      "manifest_sha256": "1aa36d5d7d337f63f8c12170c094b199272aa6c8b630460a719414d7b487cfb8",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/builders/html/transforms.py",
+            "function": "<module>"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "KeyboardTransform.pattern is a class-body regular-expression value that matches separators at string edges. KeyboardTransform.run splits the keyboard text with it and creates literal nodes for empty parts, producing empty nested kbd elements for a lone hyphen or a trailing caret. The repair requires characters on both sides of a separator; edge characters remain part of their key.",
+        "evidence_reason": "Saved base assertions show extra empty kbd nodes instead of expected literal keyboard markup. Both original F2P references fail on base and pass on fixed; all31original P2P references pass in both, with every source-parser group member checked.",
+        "limitations": "Local Sphinx3.5 reference tests only, no historical CI claim. The changed value is KeyboardTransform.pattern in the class body, so the function schema uses <module>; KeyboardTransform.run is the consumer, and tests/test_markup.py:102 is detection. The first exact-matcher parent stays unconfirmed; the single corrected profile is distinct and fully linked.",
+        "label_source": "agent_review_of_original_code_patch_and_saved_local_execution",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "pydata__xarray-6721",
+      "run_id": "reproduce-20261221T002607509330Z",
+      "role": "test",
+      "manifest_sha256": "2f143f643cdbd1f6f7f5302ef4c2705265fdf38c498acd01471a6c54217cf117",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "xarray/core/common.py",
+            "function": "get_chunksizes"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "Checking hasattr(v.data, chunks) first evaluates the data property, which materializes a lazy variable merely to inspect chunk metadata. The supplied test uses an array that rejects unintended data access, raising UnexpectedDataAccess. Reading v._data inspects the internal lazy storage without triggering the data property.",
+        "evidence_reason": "The original test_chunks_does_not_load_data fails on base with UnexpectedDataAccess and passes on fixed. The corrected profile preserves every reference:1F2P and1405P2P match in both roles. Previously skipped rolling_exp controls now pass after adding the missing optional test dependency to both environments.",
+        "limitations": "Local Xarray2022.06 reference protocol only, not historical CI. One environment correction adds numbagg0.2.1; the old unconfirmed parent remains immutable. Other optional tests may still skip but every supplied P2P reference is required to pass. Label/location are proposed silver; heldout visibility is not used to alter retrieval.",
+        "label_source": "agent_review_of_original_code_patch_and_saved_local_execution",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Recommendations only; no gold, human confirmation or training eligibility approval."
+}

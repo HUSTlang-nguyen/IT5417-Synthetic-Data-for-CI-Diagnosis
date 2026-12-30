@@ -1,0 +1,35 @@
+{
+  "sample_id": "kubernetes-client__python-2187",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "kubernetes/base/config/kube_config.py",
+      "function": "KubeConfigMerger.load_config"
+    }
+  ],
+  "explanation": "When loading a kubeconfig after the first file, load_config merges the lists of clusters, contexts and users, but drops the later current-context scalar. Looking up the default context then raises ConfigException. The repair preserves the scalar when the incoming file supplies it.",
+  "retrieved_locations": [
+    {
+      "file": "kubernetes/base/config/kube_config.py",
+      "function": "ConfigNode.__getitem__"
+    },
+    {
+      "file": "kubernetes/base/config/kube_config.py",
+      "function": "_get_kube_config_loader"
+    },
+    {
+      "file": "kubernetes/base/config/kube_config.py",
+      "function": "KubeConfigLoader.__init__"
+    },
+    {
+      "file": "kubernetes/base/config/kube_config.py",
+      "function": "KubeConfigLoader.set_active_context"
+    },
+    {
+      "file": "kubernetes/base/config/kube_config.py",
+      "function": "load_kube_config"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

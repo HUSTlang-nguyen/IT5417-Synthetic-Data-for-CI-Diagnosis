@@ -1,0 +1,70 @@
+{
+  "recorded_at": "2026-12-26T13:18:14.1222047+07:00",
+  "records": [
+    {
+      "source_case_id": "sphinx-doc__sphinx-10021",
+      "role": "train",
+      "publication": {
+        "recorded_at": "2026-12-26T13:18:13+07:00",
+        "operation": "review-d6742ad700f0470696a9b47c6b75a071",
+        "published": [
+          "sphinx-doc__sphinx-10021"
+        ],
+        "report": "D:\\it5417-v2\\audit-staging\\review-d6742ad700f0470696a9b47c6b75a071\\audit-results.json",
+        "sha256": "1d2e4792bd6c4c7e1f9c81f7f483d4778e30102ea998a80b2aef818f1ae3538a"
+      },
+      "actual_json_hashes": [
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/sphinx-doc__sphinx-10021/manifest.json",
+          "sha256": "f4f503b9bbc29b26a81abed1a9e4e71be0c3ebd3aa30c67eea0f3b8dd388bd4a"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/sphinx-doc__sphinx-10021/input.json",
+          "sha256": "8dcc2a2e80e9410ed5e7d8774ac841e3edfaa12970ca39ce02b2ddb506ad2484"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/sphinx-doc__sphinx-10021/reference.json",
+          "sha256": "9570d3c2c3c08205eedbbb31b33ecbd838405d0feff77f5746ba43840184d685"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/sphinx-doc__sphinx-10021/assessment.json",
+          "sha256": "3bc084a7d558693a45b32e0bcb0c039cdb9542e17ba798483f45d0cc27ea080d"
+        }
+      ],
+      "old_pool_unchanged": true,
+      "retrieved_pairs": [
+        {
+          "file": "sphinx/testing/fixtures.py",
+          "function": "app"
+        },
+        {
+          "file": "sphinx/builders/__init__.py",
+          "function": "Builder.build"
+        },
+        {
+          "file": "sphinx/application.py",
+          "function": "Sphinx.add_object_type"
+        },
+        {
+          "file": "sphinx/application.py",
+          "function": "Sphinx.__init__"
+        },
+        {
+          "file": "sphinx/application.py",
+          "function": "Sphinx.add_config_value"
+        }
+      ],
+      "proposed_root": [
+        {
+          "file": "sphinx/ext/autodoc/typehints.py",
+          "function": "record_typehints"
+        },
+        {
+          "file": "sphinx/domains/python.py",
+          "function": "PyXrefMixin.make_xref"
+        }
+      ]
+    }
+  ],
+  "qualification": "One actual Sphinx prototype publication/fourJSONhashes and pre-audit pool invariance verified. Medium joint-repair confidence, actual default-mode text-builder scope and family reserve retained. Raw retrieval presence is not postcrop/full-cause/model coverage. Reference roots, frozeninput and gold/human/trainingpending preserved; no source/model execution/retry."
+}

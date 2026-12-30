@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-12-22T06:07:02.7099868+07:00",
+  "source_case_id": "aidev-3078564523",
+  "role": "validation",
+  "inspection": ".cache/dataset-v2-source-inspections/aidev-3078564523/inspection.json",
+  "inspection_sha256": "82273cb8786dd459192ce8143d74620c4d22ea3264bd57fad987083fa074705f",
+  "observation": "Original base tour_coach.py call at55 passes cfg=cfg; existing reasoner tests use positional cfg. Full original repair adds optional mission_cfg keyword alias and a new explicit missing-config TypeError.",
+  "disposition": "defer_missing_original_regression_contract",
+  "reason": "No pinned original caller or test requiring the new alias was found. Calling the newly added keyword alone would assume the contract being tested, so no owned failure is manufactured from the PR title.",
+  "source_executions": 0,
+  "model_calls": 0,
+  "label": "unconfirmed",
+  "gold": "pending",
+  "training_eligibility": "pending"
+}

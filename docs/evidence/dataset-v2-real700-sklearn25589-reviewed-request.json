@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-28T05:09:14.3772849+07:00",
+  "execution_proof": {
+    "sha256": "5f39511b832b2a4da21317d1999fa395332c1b9c3259354d1273cb188dcd432d",
+    "path": "docs/evidence/dataset-v2-real700-sklearn25589-execution-review.json"
+  },
+  "records": [
+    {
+      "role": "test",
+      "manifest_sha256": "de22c3a402f9c9152accba7748a5fb0b9259089eacb68c7eb483f73163cecb1d",
+      "run_id": "reproduce-20261227T104247963763Z",
+      "source_case_id": "scikit-learn__scikit-learn-25589",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sklearn/preprocessing/_encoders.py",
+            "function": "OneHotEncoder._compute_drop_idx"
+          }
+        ],
+        "mechanism": "Drop indices are computed in grouped-category coordinates and exposed directly as drop_idx_, which is documented relative to original categories_. With infrequent a grouped separately and frequent b dropped, public categories_[drop_idx_] incorrectly returns a rather than b. Original repair separates grouped internal indices from public original-category indices and maps back to original coordinates. Saved original tests show four a-vs-b assertion failures on base and all222 pass after repair.",
+        "evidence_reason": "Original production/test patch, base method control flow and actual assertions manually reviewed. Saved evidence proof5f39511b832b2a4da21317d1999fa395332c1b9c3259354d1273cb188dcd432d verifies original locked source/patch/test/license, full inventories, identical test bytes, all4F2P/218P2P, no skips/errors/timeouts, same immutable image/isolation and six log/XML hashes. Test assertions detect incorrect public index; original _compute_drop_idx computes the causal index, not renamed fixed method or test frame.",
+        "limitations": "Local supplied regression only, not historical CI, actor attribution or model/generator result. Repair updates multiple consumers and renames the calculation method; no single-line ablation or claim every encoder behavior tested. No source/model replay, input/label rewrite, gold/human/train approval. Preserve exact causal root and frozen retrieval limitations; isolated exporter must validate original function.",
+        "label_source": "agent_original_encoder_index_mapping_and_saved_reference_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

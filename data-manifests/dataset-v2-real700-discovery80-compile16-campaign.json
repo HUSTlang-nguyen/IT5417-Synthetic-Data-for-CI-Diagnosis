@@ -1,0 +1,25 @@
+{
+  "schema": "collection-campaign-v1",
+  "study_run_id": "dataset-v2-20261122T190232092876Z",
+  "created_at": "2026-12-25T21:28:59.1637760+07:00",
+  "batch_size": 8,
+  "plans": [],
+  "intakes": [
+    {
+      "limit": 8,
+      "recipe": "compilation",
+      "path": "data-manifests/dataset-v2-real700-dependency-unseen-next40-results.json",
+      "sha256": "528fb0ba9e7ef920f35e85090dfa4490f4cbd8e2d2aa258b8957f18a93f803ea",
+      "name": "real700-dependency40-compile8"
+    },
+    {
+      "limit": 8,
+      "recipe": "compilation",
+      "path": "data-manifests/dataset-v2-real700-syntax-unseen-next40-results.json",
+      "sha256": "5090e0fd1aa48ee62b86750eeac5a97dfde0d4f16d704eb8d0a4f3e468164904",
+      "name": "real700-syntax40-compile8"
+    }
+  ],
+  "audit_image": "sha256:86adf8dbadc3d6e82ee5dd2c74bec2e1c2467cdad47886280501df722372d2e1",
+  "qualification": "Two bounded intakes of at most8previously unscreened original AIDev one-production-Python-file candidates, chosen by the existing small-repository ordering. Original saved metadata/Git/license/provenance, exact roles, no supplied test delta, terminal/hold exclusions and unchanged compiler harness mandatory. No app/source execution outside constrained Docker; owned compilation is not application replay or historical CI. Preserve all72h/resource/isolation/hash/source-once gates. First-trial outcomes can be not-confirmed; packets are unreviewed and no automatic labels/export/gold/training approval. No model/SFT/testeval, retries, cleanup or Git."
+}

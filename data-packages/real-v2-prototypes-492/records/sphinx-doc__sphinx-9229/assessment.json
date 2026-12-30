@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261124T061054018080Z",
+  "evidence_hashes": {
+    "manifest.json": "444f0f0387734937b40155b07ec1212a58ef9be237787722f140afb50c1b0aef",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "b132339f84d3f834dbf06609e23ba24c96dac2a2c3cc9fe71aef565837beeb63",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "a8594fb5c8a7de0a8c40b1cd7e8edee3f0344a97512a30cba43bff8b962896e3",
+    "historical-fixed.stdout.txt": "9cb33e0fd325126c97ad7d2bea3879eb10e2fa319910a81b1f6781855fe4afc2",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "8cbaa5896b5a0effa5247eb233ff672d720daf6b85d6bceda78b4cbbb80be14e"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "ClassDocumenter.get_doc"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "ClassDocumenter.add_content"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Class aliases go through the generic alias rendering branch even when explicit variable documentation exists. The branch supplies alias boilerplate alongside the intended comment.",
+  "evidence_reason": "test_class_alias_having_doccomment finds an extra alias-of line. The repair checks analyzed variable comments before producing generic alias content.",
+  "limitations": "The saved test demonstrates duplicate boilerplate alongside a source comment. It does not establish complete omission of every docstring reported in the issue.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

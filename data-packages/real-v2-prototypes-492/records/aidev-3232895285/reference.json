@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3232895285",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "analyse_gui.py",
+      "function": "AstroImageAnalyzerGUI.finalize_analysis"
+    }
+  ],
+  "explanation": "The processed_count branch first indents statements by seventeen spaces, then returns to sixteen spaces at the next if. Sixteen is not an outer indentation level of that block, so Python rejects the module. The repair consistently uses sixteen spaces in that body.",
+  "retrieved_locations": [
+    {
+      "file": "analyse_gui.py",
+      "function": "AstroImageAnalyzerGUI.finalize_analysis"
+    },
+    {
+      "file": "stack_plan.py",
+      "function": "_extract_session_date"
+    },
+    {
+      "file": "bortle_utils.py",
+      "function": "load_bortle_raster"
+    },
+    {
+      "file": "analyse_logic.py",
+      "function": "debug_counts"
+    },
+    {
+      "file": "sat_trail.py",
+      "function": "AstroImageAnalyzerGUI.open_log_file"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

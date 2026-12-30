@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3120908793",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "requirements.txt",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The baseline requirements omit libraries used by unchanged top-level imports in main.py. With the declared baseline dependency set present, importing tqdm fails immediately. The repaired requirements add tqdm and the other two imported dependencies, and all three imports then succeed.",
+  "retrieved_locations": [
+    {
+      "file": "main.py",
+      "function": "load_prompt"
+    },
+    {
+      "file": "test.py",
+      "function": "<module>"
+    },
+    {
+      "file": "main.py",
+      "function": "main"
+    },
+    {
+      "file": "main.py",
+      "function": "<module>"
+    },
+    {
+      "file": "main.py",
+      "function": "get_short_hash"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

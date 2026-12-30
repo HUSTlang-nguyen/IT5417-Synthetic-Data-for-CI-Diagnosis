@@ -1,0 +1,18 @@
+{
+  "scope": "Original Django cached-field fault, saved artifacts only; no rerun",
+  "records": [{
+    "source_case_id": "django__django-16306", "role": "validation",
+    "run_id": "reproduce-20261221T025208270741Z",
+    "manifest_sha256": "66ba656953291ac8f409e6ed9dde9d07762a62f3eb640f31c8d4ea19791e7c17",
+    "assessment": {
+      "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "high",
+      "locations": [{"file": "django/forms/forms.py", "function": "BaseForm.__getitem__"}],
+      "missing_definitions": [],
+      "mechanism": "BaseForm.__getitem__ returns a cached BoundField before checking the current self.fields mapping. After a field is removed, its stale cached value remains accessible instead of raising KeyError. The original repair checks self.fields first, then creates or reuses a cached BoundField only for a still-present field.",
+      "evidence_reason": "Original test_remove_cached_field populates the cache by iterating the form, deletes name from fields, and expects KeyError when accessing it again. Both normal and Jinja2 variants fail at tests/forms_tests/tests/test_forms.py:4595 with KeyError not raised. Base2failures/223passes; the same225tests pass on fixed and all2F2P/223P2P references match both roles.",
+      "limitations": "Local form cache-invalidation regression only, not a performance claim despite the original task title. Both supplied template-engine variants and every control retained. No new source modification or environment correction. Reference patch/test/assessment are separate from diagnostic input; natural comments and stack trace are evidence. Retrieval visibility not measured yet; human/gold/training pending.",
+      "label_source": "agent_original_source_patch_and_saved_local_test_review", "actor": "unknown",
+      "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+    }
+  }]
+}

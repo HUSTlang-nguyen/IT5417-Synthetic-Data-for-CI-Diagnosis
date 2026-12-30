@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3830712722",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "programs/meow_record_calc.py",
+      "function": "run_record_calculator"
+    }
+  ],
+  "explanation": "After run_record_calculator has started, prints at100-105 are dedented to module scope and are followed by an indented calculator call at108 without a corresponding open suite. Python reports unexpected indent. Original repair removes the misplaced prints and keeps the subsequent calculation inside the unchanged function; fixed compilation passes.",
+  "retrieved_locations": [
+    {
+      "file": "programs/meow_record_calc.py",
+      "function": "<module>"
+    },
+    {
+      "file": "meow_app.py",
+      "function": "<module>"
+    },
+    {
+      "file": "programs/fuckitup_video.py",
+      "function": "<module>"
+    },
+    {
+      "file": "meow_app.py",
+      "function": "main"
+    },
+    {
+      "file": "programs/ffmpeg_local.py",
+      "function": "compile_video"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

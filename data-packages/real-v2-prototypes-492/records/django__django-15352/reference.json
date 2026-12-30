@@ -1,0 +1,39 @@
+{
+  "sample_id": "django__django-15352",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/views/debug.py",
+      "function": "ExceptionReporter.get_traceback_data"
+    },
+    {
+      "file": "django/views/debug.py",
+      "function": "SafeExceptionReporterFilter.cleanse_setting"
+    }
+  ],
+  "explanation": "ExceptionReporter.get_traceback_data sends raw request.COOKIES.items() into report context instead of filtered cookies. SafeExceptionReporterFilter.cleanse_setting also has no explicit settings.SESSION_COOKIE_NAME recognition and its original sensitive-key regex omits HTTP_COOKIE. A local upstream test sets the custom cookie name djangosession to a literal sentinel; that sentinel appears twice in the base500response. The repair filters cookie values before constructing context, recognizes the configured session-cookie key, and masks HTTP_COOKIE metadata. This is omitted redaction logic in existing production methods; the assertNotContains/testcase equality check is a detector, not the root. No authentication, cryptographic scheme or session attack is executed or analyzed.",
+  "retrieved_locations": [
+    {
+      "file": "django/views/generic/base.py",
+      "function": "TemplateView.get"
+    },
+    {
+      "file": "django/views/generic/edit.py",
+      "function": "BaseCreateView.get"
+    },
+    {
+      "file": "django/views/generic/edit.py",
+      "function": "BaseUpdateView.get"
+    },
+    {
+      "file": "django/core/management/commands/makemigrations.py",
+      "function": "Command.log"
+    },
+    {
+      "file": "django/template/context_processors.py",
+      "function": "request"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

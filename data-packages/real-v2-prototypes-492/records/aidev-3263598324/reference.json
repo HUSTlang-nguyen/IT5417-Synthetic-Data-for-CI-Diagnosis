@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3263598324",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "AutoML.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "SelectBaseEventDialog at8932 is at module indentation instead of being nested in FaultTreeApp. Its methods use eight spaces; the later class at8958 dedents to four, which is not an enclosing indentation level. The one-line original repair nests the earlier class at four spaces.",
+  "retrieved_locations": [
+    {
+      "file": "sysml_repository.py",
+      "function": "SysMLRepository.delete_element"
+    },
+    {
+      "file": "sysml_repository.py",
+      "function": "SysMLRepository.save"
+    },
+    {
+      "file": "architecture.py",
+      "function": "SysMLObjectDialog.add_list_item"
+    },
+    {
+      "file": "architecture.py",
+      "function": "ConnectionDialog.add_point"
+    },
+    {
+      "file": "risk_assessment.py",
+      "function": "boolify"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

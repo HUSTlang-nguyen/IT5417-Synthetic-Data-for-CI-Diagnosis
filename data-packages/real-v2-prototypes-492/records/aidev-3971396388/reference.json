@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3971396388",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "PEP 621 dependencies omit the Excel engines referenced by unchanged agp/data.py. Resolved metadata lacks xlrd/odfpy before repair and adds xlrd/odfpy/defusedxml afterwards with unchanged common versions. Missing odfpy is metadata evidence; a separate base odf import was not executed.",
+  "retrieved_locations": [
+    {
+      "file": "agp/export.py",
+      "function": "<module>"
+    },
+    {
+      "file": "agp/report.py",
+      "function": "<module>"
+    },
+    {
+      "file": "agp/__main__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "agp/cli.py",
+      "function": "parse_args"
+    },
+    {
+      "file": "agp/data.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

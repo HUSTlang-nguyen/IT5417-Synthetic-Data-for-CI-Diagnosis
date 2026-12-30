@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nlibraries: Sphinx-4.3.0+, docutils-0.17.1\nbase tempdir: /tmp/pytest-of-nobody/pytest-0\nrootdir: /source/base\nconfigfile: setup.cfg\ncollecting ... collected 1 item\n\ntests/test_ext_autodoc_preserve_defaults.py::test_preserve_defaults FAILED [100%]\n\n=================================== FAILURES ===================================\n____________________________ test_preserve_defaults ____________________________\n\napp = <SphinxTestApp buildername='html'>\n\n    @pytest.mark.sphinx('html', testroot='ext-autodoc',\n                        confoverrides={'autodoc_preserve_defaults': True})\n    def test_preserve_defaults(app):\n        if sys.version_info < (3, 8):\n            color = \"16777215\"\n        else:\n            color = \"0xFFFFFF\"\n    \n        options = {\"members\": None}\n        actual = do_autodoc(app, 'module', 'target.preserve_defaults', options)\n>       assert list(actual) == [\n            '',\n            '.. py:module:: target.preserve_defaults',\n            '',\n            '',\n            '.. py:class:: Class()',\n            '   :module: target.preserve_defaults',\n            '',\n            '   docstring',\n            '',\n            '',\n            '   .. py:method:: Class.meth(name: str = CONSTANT, sentinel: Any = SENTINEL, '\n            'now: datetime.datetime = datetime.now(), color: int = %s) -> None' % color,\n            '      :module: target.preserve_defaults',\n            '',\n            '      docstring',\n            '',\n            '',\n            '.. py:function:: foo(name: str = CONSTANT, sentinel: Any = SENTINEL, now: '\n            'datetime.datetime = datetime.now(), color: int = %s) -> None' % color,\n            '   :module: target.preserve_defaults',\n            '',\n            '   docstring',\n            '',\n        ]\nE       AssertionError: assert ['', '.. py:m...efaults', ...] == ['', '.. py:m...efaults', ...]\nE         At index 10 diff: '   .. py:method:: Class.meth(name: str = CONSTANT, sentinel: Any = SENTINEL, now: datetime.datetime = datetime.now(), color: int = 16777215) -> None' != '   .. py:method:: Class.meth(name: str = CONSTANT, sentinel: Any = SENTINEL, now: datetime.datetime = datetime.now(), color: int = 0xFFFFFF) -> None'\nE         Full diff:\nE           [\nE            '',\nE            '.. py:module:: target.preserve_defaults',\nE            '',\nE            '',...\nE         \nE         ...Full output truncated (26 lines hidden), use '-vv' to show\n\ntests/test_ext_autodoc_preserve_defaults.py:28: AssertionError\n--------------------------- Captured stdout teardown ---------------------------\n# testroot: root\n# builder: html\n# srcdir: /tmp/pytest-of-nobody/pytest-0/ext-autodoc\n# outdir: /tmp/pytest-of-nobody/pytest-0/ext-autodoc/_build/html\n# status: \n\u001b[01mRunning Sphinx v4.3.0+\u001b[39;49;00m\n\n# warning: \n\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED tests/test_ext_autodoc_preserve_defaults.py::test_preserve_defaults - ...\n============================== 1 failed in 0.47s ===============================\n",
+  "code": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app",
+      "start_line": 141,
+      "end_line": 158,
+      "score": 32.301586,
+      "text": "sphinx/testing/fixtures.py::app lines 141-158\ndef app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,\n        shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:\n    \"\"\"\n    Provides the 'sphinx.application.Sphinx' object\n    \"\"\"\n    args, kwargs = app_params\n    app_ = make_app(*args, **kwargs)\n    yield app_\n\n    print('# testroot:', kwargs.get('testroot', 'root'))\n    print('# builder:', app_.builder.name)\n    print('# srcdir:', app_.srcdir)\n    print('# outdir:', app_.outdir)\n    print('# status:', '\\n' + app_._status.getvalue())\n    print('# warning:', '\\n' + app_._warning.getvalue())\n\n    if test_params['shared_result']:\n        shared_result.store(test_params['shared_result'], app_)",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__",
+      "start_line": 105,
+      "end_line": 138,
+      "score": 31.807392,
+      "text": "sphinx/testing/util.py::SphinxTestApp.__init__ lines 105-138\n    def __init__(self, buildername: str = 'html', srcdir: path = None, builddir: path = None,\n                 freshenv: bool = False, confoverrides: Dict = None, status: IO = None,\n                 warning: IO = None, tags: List[str] = None, docutilsconf: str = None,\n                 parallel: int = 0) -> None:\n\n        if docutilsconf is not None:\n            (srcdir / 'docutils.conf').write_text(docutilsconf)\n\n        if builddir is None:\n            builddir = srcdir / '_build'\n\n        confdir = srcdir\n        outdir = builddir.joinpath(buildername)\n        outdir.makedirs(exist_ok=True)\n        doc\n[... source lines omitted ...]\nsaved_path = sys.path[:]\n        self._saved_directives = directives._directives.copy()  # type: ignore\n        self._saved_roles = roles._roles.copy()  # type: ignore\n\n        self._saved_nodeclasses = {v for v in dir(nodes.GenericNodeVisitor)\n                                   if v.startswith('visit_')}\n\n        try:\n            super().__init__(srcdir, confdir, outdir, doctreedir,\n                             buildername, confoverrides, status, warning,\n                             freshenv, warningiserror, tags, parallel=parallel)\n        except Exception:\n            self.cleanup()\n            raise",
+      "truncated": true
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_stylesheet",
+      "start_line": 1049,
+      "end_line": 1067,
+      "score": 31.70084,
+      "text": "sphinx/application.py::Sphinx.add_stylesheet lines 1049-1067\n    def add_stylesheet(self, filename: str, alternate: bool = False, title: str = None\n                       ) -> None:\n        \"\"\"An alias of :meth:`add_css_file`.\n\n        .. deprecated:: 1.8\n        \"\"\"\n        logger.warning('The app.add_stylesheet() is deprecated. '\n                       'Please use app.add_css_file() instead.')\n\n        attributes = {}  # type: Dict[str, Any]\n        if alternate:\n            attributes['rel'] = 'alternate stylesheet'\n        else:\n            attributes['rel'] = 'stylesheet'\n\n        if title:\n            attributes['title'] = title\n\n        self.add_css_file(filename, **attributes)",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.__init__",
+      "start_line": 138,
+      "end_line": 270,
+      "score": 31.594763,
+      "text": "sphinx/application.py::Sphinx.__init__ lines 138-270\n    def __init__(self, srcdir: str, confdir: Optional[str], outdir: str, doctreedir: str,\n                 buildername: str, confoverrides: Dict = None,\n                 status: IO = sys.stdout, warning: IO = sys.stderr,\n                 freshenv: bool = False, warningiserror: bool = False, tags: List[str] = None,\n                 verbosity: int = 0, parallel: int = 0, keep_going: bool = False) -> None:\n        self.phase = BuildPhase.INITIALIZATION\n        self.verbosity = verbosity\n        self.extensions: Dict[str, Extension] = {}\n        self.builder: Optional[Builder] = None\n        self.env: Optional[BuildEnvironment] = None\n        self.project: Optional[Project] = None\n        self.registry = SphinxComponentRegistry()\n\n        # validate provided direct\n[... source lines omitted ...]\n                    __(\"'setup' as currently defined in conf.py isn't a Python callable. \"\n                           \"Please modify its definition to make it a callable function. \"\n                           \"This is needed for conf.py to behave as a Sphinx extension.\")\n                    )\n\n        # now that we know all config values, collect them from conf.py\n        self.config.init_values()\n        self.events.emit('config-inited', self.config)\n\n        # create the project\n        self.project = Project(self.srcdir, self.config.source_suffix)\n        # create the builder\n        self.builder = self.create_builder(buildername)\n        # set up the build environment\n        self._init_env(freshenv)\n        # set up the builder\n        self._init_builder()",
+      "truncated": true
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__repr__",
+      "start_line": 153,
+      "end_line": 154,
+      "score": 31.581139,
+      "text": "sphinx/testing/util.py::SphinxTestApp.__repr__ lines 153-154\n    def __repr__(self) -> str:\n        return '<%s buildername=%r>' % (self.__class__.__name__, self.builder.name)",
+      "truncated": false
+    }
+  ]
+}

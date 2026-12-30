@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-7151",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/unittest.py",
+      "function": "TestCaseFunction.runtest.wrapped_testMethod"
+    }
+  ],
+  "explanation": "The wrapped_testMethod inside TestCaseFunction.runtest converts an ordinary test failure into a private KeyboardInterrupt subclass to escape unittest. That exits the unittest lifecycle before registered cleanup callbacks run. The regression harness intentionally fails one child test, then finds only test_func_1 cleanup instead of test_func_1 plus test_func_2. Original repair lets unittest handle normal failures and limits postponed tearDown handling to the explicit debugger path; all supplied references then pass.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitem"
+    },
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureRequest.session"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.getitems"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.inline_genitems"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.runpytest_subprocess"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

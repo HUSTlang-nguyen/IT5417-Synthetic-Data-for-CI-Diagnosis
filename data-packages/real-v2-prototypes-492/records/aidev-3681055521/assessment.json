@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "lemonsqueezy/lemonsqueezy/api.py",
+      "function": "lemonsqueezy_checkout"
+    }
+  ],
+  "mechanism": "lemonsqueezy_checkout mixes space-indented try statements with tab-indented conditional logic at412, so Python reports TabError: inconsistent use of tabs and spaces. Original repair normalizes this function to spaces; same owned compiler harness passes. A whitespace-insensitive full-file diff leaves only an added blank line after the unchanged function header, supporting that the observed repair is indentation-focused.",
+  "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+  "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No payment request, ERP/database access, checkout URL generation, financial transaction, API or external service was executed. Compile-only success does not establish checkout or permission correctness. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+  "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "unparseable_definitions": [
+    {
+      "file": "lemonsqueezy/lemonsqueezy/api.py",
+      "function": "lemonsqueezy_checkout"
+    }
+  ],
+  "run_id": "reproduce-20261227T055828548269Z",
+  "evidence_hashes": {
+    "manifest.json": "33c1427aede2ccfe70c1d20e4cc815a55c1159a5f33f9f07c562a6d3e2d93557",
+    "license-evidence.json": "c7575753bc77ca0dd7f076d07eb54218cb1e64ebb2b4b4563a69de26e449864d",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "0960990df87ef1fa8cdc8b4a36249ad98b0128bbf2bbb736ace51f2d81999b6f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "6640d9698e9a030c91cedae57c2354e894513290878f398dab41a6dd4636b93c",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "f80fe4986779e7459bef7924ac742bd2661f7013b8d7da1a6a18baab28a6d9f9"
+  }
+}

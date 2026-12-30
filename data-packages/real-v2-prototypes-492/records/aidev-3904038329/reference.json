@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3904038329",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The unchanged CLI imports rich.console.Console, but the original PEP 621 dependencies omit rich. Linux closure adds rich/markdown-it-py/mdurl/pygments without changing common versions.",
+  "retrieved_locations": [
+    {
+      "file": "src/video_sweep/cli.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/video_sweep/classifier.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/video_sweep/renamer.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/video_sweep/omdb.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/video_sweep/cli.py",
+      "function": "extract_title_year"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-29T22:47:26+07:00",
+  "repositories": [
+    "pylint-dev/astroid"
+  ],
+  "candidate_ids": [
+    "pylint-dev__astroid-1092"
+  ],
+  "new_environment_recipes": [
+    {
+      "repository": "pylint-dev/astroid",
+      "source_version": "2.6",
+      "license": "LGPL-2.1-or-later",
+      "dataset": "princeton-nlp/SWE-bench",
+      "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "environment": {
+        "runner_kind": "python-source-v2",
+        "python_image": "python:3.9-slim-bookworm",
+        "python_paths": [
+          ".",
+          "src"
+        ],
+        "dependencies": [
+          "lazy-object-proxy==1.9.0",
+          "wrapt==1.13.3",
+          "typing_extensions==4.12.2",
+          "six==1.16.0",
+          "nose==1.3.7",
+          "attrs==22.2.0"
+        ],
+        "pytest_plugins": [],
+        "install_project": false,
+        "pytest_version": "7.4.4",
+        "resources": {
+          "memory_mb": 2048,
+          "cpus": 1
+        },
+        "build_timeout": 1200,
+        "test_timeout": 300,
+        "test_workdir": "source"
+      },
+      "evidence": {
+        "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+        "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+      },
+      "qualification": "Cached upstream harness declares Python3.9 for Astroid2.6. Dependency pins borrowed as declared metadata from earlier local Astroid environments, not a passing verdict for this version. Fresh original Git/license, base/fixed/image and every original1F2P/313P2P must pass; no reference dropping or source mutation."
+    }
+  ],
+  "qualification": "Original issue reports subclass instance yield incorrectly inferred as base class. Patch propagates original generator caller context; supplied regression expects .B. First source hypothesis only, no label/approval inferred from patch/title. All gold/human/training pending; no model calls.",
+  "preparation_correction": {
+    "parent": "data-manifests/dataset-v2-real700-astroid26-original1-intake.json",
+    "parent_sha256": "bfa9c093837092fedeff95418d9593e670eba8cd191a53bd27f1102579aff717",
+    "reason": "Preparation rejected invalid test_workdir dot before case creation, source reservation, build or tests. Only replace dot with existing runner source enum. Original failure/artifacts/cost retained, no profile retry."
+  }
+}

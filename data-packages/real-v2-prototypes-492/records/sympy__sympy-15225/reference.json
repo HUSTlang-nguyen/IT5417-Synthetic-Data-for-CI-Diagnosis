@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-15225",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/logic/boolalg.py",
+      "function": "_finger"
+    }
+  ],
+  "explanation": "Boolean-variable fingerprints add argument-count weight for negated occurrences as well as positive ones. Distinct positive/negative structures can receive the same fingerprint, allowing bool_map to return a false symbol mapping for XOR and XNOR.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "power_representation"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "<module>"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "diophantine"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "find_DN"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "diop_general_pythagorean"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

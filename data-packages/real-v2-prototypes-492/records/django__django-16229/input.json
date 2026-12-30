@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\ndjango: version: 4.2, settings: test_sqlite (from env)\nrootdir: /source/base\ncollecting ... collected 23 items\n\n../source/base/tests/forms_tests/tests/tests.py::EmptyLabelTestCase::test_empty_field_char PASSED [  4%]\n../source/base/tests/forms_tests/tests/tests.py::EmptyLabelTestCase::test_empty_field_char_none PASSED [  8%]\n../source/base/tests/forms_tests/tests/tests.py::EmptyLabelTestCase::test_empty_field_integer PASSED [ 13%]\n../source/base/tests/forms_tests/tests/tests.py::EmptyLabelTestCase::test_get_display_value_on_none PASSED [ 17%]\n../source/base/tests/forms_tests/tests/tests.py::EmptyLabelTestCase::test_html_rendering_of_prepopulated_models PASSED [ 21%]\n../source/base/tests/forms_tests/tests/tests.py::EmptyLabelTestCase::test_save_empty_label_forms PASSED [ 26%]\n../source/base/tests/forms_tests/tests/tests.py::FormsModelTestCase::test_boundary_conditions PASSED [ 30%]\n../source/base/tests/forms_tests/tests/tests.py::FormsModelTestCase::test_formfield_initial PASSED [ 34%]\n../source/base/tests/forms_tests/tests/tests.py::FormsModelTestCase::test_unicode_filename PASSED [ 39%]\n../source/base/tests/forms_tests/tests/tests.py::Jinja2EmptyLabelTestCase::test_empty_field_char PASSED [ 43%]\n../source/base/tests/forms_tests/tests/tests.py::Jinja2EmptyLabelTestCase::test_empty_field_char_none PASSED [ 47%]\n../source/base/tests/forms_tests/tests/tests.py::Jinja2EmptyLabelTestCase::test_empty_field_integer PASSED [ 52%]\n../source/base/tests/forms_tests/tests/tests.py::Jinja2EmptyLabelTestCase::test_get_display_value_on_none PASSED [ 56%]\n../source/base/tests/forms_tests/tests/tests.py::Jinja2EmptyLabelTestCase::test_html_rendering_of_prepopulated_models PASSED [ 60%]\n../source/base/tests/forms_tests/tests/tests.py::Jinja2EmptyLabelTestCase::test_save_empty_label_forms PASSED [ 65%]\n../source/base/tests/forms_tests/tests/tests.py::ManyToManyExclusionTestCase::test_m2m_field_exclusion PASSED [ 69%]\n../source/base/tests/forms_tests/tests/tests.py::ModelFormCallableModelDefault::test_callable_default_hidden_widget_value_not_overridden FAILED [ 73%]\n../source/base/tests/forms_tests/tests/tests.py::ModelFormCallableModelDefault::test_callable_initial_value PASSED [ 78%]\n../source/base/tests/forms_tests/tests/tests.py::ModelFormCallableModelDefault::test_initial_instance_value PASSED [ 82%]\n../source/base/tests/forms_tests/tests/tests.py::ModelFormCallableModelDefault::test_no_empty_option PASSED [ 86%]\n../source/base/tests/forms_tests/tests/tests.py::TestTicket14567::test_empty_queryset_return PASSED [ 91%]\n../source/base/tests/forms_tests/tests/tests.py::RelatedModelFormTests::test_invalid_loading_order PASSED [ 95%]\n../source/base/tests/forms_tests/tests/tests.py::RelatedModelFormTests::test_valid_loading_order PASSED [100%]\n\n=================================== FAILURES ===================================\n_ ModelFormCallableModelDefault.test_callable_default_hidden_widget_value_not_overridden _\n\nself = <forms_tests.tests.tests.ModelFormCallableModelDefault testMethod=test_callable_default_hidden_widget_value_not_overridden>\n\n    def test_callable_default_hidden_widget_value_not_overridden(self):\n        class FieldWithCallableDefaultsModel(models.Model):\n            int_field = models.IntegerField(default=lambda: 1)\n            json_field = models.JSONField(default=dict)\n    \n        class FieldWithCallableDefaultsModelForm(ModelForm):\n            class Meta:\n                model = FieldWithCallableDefaultsModel\n                fields = \"__all__\"\n    \n        form = FieldWithCallableDefaultsModelForm(\n            data={\n                \"initial-int_field\": \"1\",\n                \"int_field\": \"1000\",\n                \"initial-json_field\": \"{}\",\n                \"json_field\": '{\"key\": \"val\"}',\n            }\n        )\n        form_html = form.as_p()\n>       self.assertHTMLEqual(\n            form_html,\n            \"\"\"\n            <p>\n            <label for=\"id_int_field\">Int field:</label>\n            <input type=\"number\" name=\"int_field\" value=\"1000\"\n                required id=\"id_int_field\">\n            <input type=\"hidden\" name=\"initial-int_field\" value=\"1\"\n                id=\"initial-id_int_field\">\n            </p>\n            <p>\n            <label for=\"id_json_field\">Json field:</label>\n            <textarea cols=\"40\" id=\"id_json_field\" name=\"json_field\" required rows=\"10\">\n            {&quot;key&quot;: &quot;val&quot;}\n            </textarea>\n            <input id=\"initial-id_json_field\" name=\"initial-json_field\" type=\"hidden\"\n                value=\"{}\">\n            </p>\n            \"\"\",\n        )\n\n/source/base/tests/forms_tests/tests/tests.py:225: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/source/base/django/test/testcases.py:1045: in assertHTMLEqual\n    self.fail(self._formatMessage(msg, standardMsg))\nE   AssertionError: <p>\nE   <label for=\"id_int_field\">\nE   Int field:\nE   </label><input id=\"id_int_field\" name= [truncated]... != <p>\nE   <label for=\"id_int_field\">\nE   Int field:\nE   </label><input id=\"id_int_field\" name= [truncated]...\nE   Diff is 1070 characters long. Set self.maxDiff to None to see it.\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/forms_tests/tests/tests.py::ModelFormCallableModelDefault::test_callable_default_hidden_widget_value_not_overridden\n========================= 1 failed, 22 passed in 0.22s =========================\n",
+  "code": [
+    {
+      "file": "django/forms/boundfield.py",
+      "function": "BoundField.initial",
+      "start_line": 254,
+      "end_line": 255,
+      "score": 32.12132,
+      "text": "django/forms/boundfield.py::BoundField.initial lines 254-255\n    def initial(self):\n        return self.form.get_initial_for_field(self.field, self.name)",
+      "truncated": false
+    },
+    {
+      "file": "django/contrib/admin/helpers.py",
+      "function": "AdminForm.fields",
+      "start_line": 87,
+      "end_line": 88,
+      "score": 31.788854,
+      "text": "django/contrib/admin/helpers.py::AdminForm.fields lines 87-88\n    def fields(self):\n        return self.form.fields",
+      "truncated": false
+    },
+    {
+      "file": "django/forms/boundfield.py",
+      "function": "BoundField.value",
+      "start_line": 129,
+      "end_line": 137,
+      "score": 31.788854,
+      "text": "django/forms/boundfield.py::BoundField.value lines 129-137\n    def value(self):\n        \"\"\"\n        Return the value for this BoundField, using the initial value if\n        the form is not bound or the data otherwise.\n        \"\"\"\n        data = self.initial\n        if self.form.is_bound:\n            data = self.field.bound_data(self.data, data)\n        return self.field.prepare_value(data)",
+      "truncated": false
+    },
+    {
+      "file": "django/forms/boundfield.py",
+      "function": "BoundField.data",
+      "start_line": 123,
+      "end_line": 127,
+      "score": 31.697749,
+      "text": "django/forms/boundfield.py::BoundField.data lines 123-127\n    def data(self):\n        \"\"\"\n        Return the data for this BoundField, or None if it wasn't given.\n        \"\"\"\n        return self.form._widget_data_value(self.field.widget, self.html_name)",
+      "truncated": false
+    },
+    {
+      "file": "django/db/models/fields/reverse_related.py",
+      "function": "ForeignObjectRel.name",
+      "start_line": 69,
+      "end_line": 70,
+      "score": 31.632993,
+      "text": "django/db/models/fields/reverse_related.py::ForeignObjectRel.name lines 69-70\n    def name(self):\n        return self.field.related_query_name()",
+      "truncated": false
+    }
+  ]
+}

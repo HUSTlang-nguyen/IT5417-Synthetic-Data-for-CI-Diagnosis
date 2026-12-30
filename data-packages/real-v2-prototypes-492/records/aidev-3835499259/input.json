@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /configuration-harness\ncollecting ... collected 1 item\n\n../configuration-harness/test_project_metadata.py::test_project_metadata_validates FAILED [100%]\n\n=================================== FAILURES ===================================\n_______________________ test_project_metadata_validates ________________________\n\n    def test_project_metadata_validates():\n        assert version(\"setuptools\") == \"75.6.0\"\n>       read_configuration(os.environ[\"CI_CONFIG_SOURCE\"], expand=False)\n\n/configuration-harness/test_project_metadata.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/opt/venv/lib/python3.11/site-packages/setuptools/config/pyprojecttoml.py:140: in read_configuration\n    validate(subset, filepath)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nconfig = {'project': {'authors': [{'email': 'todd.branch@gmail.com', 'name': 'Todd Branch'}], 'classifiers': ['Development Stat...: True, 'package-data': {'*': ['*.md', '*.txt', '*.cfg', '*.ini', '*.toml']}, 'packages': {'find': {'where': ['.']}}}}}\nfilepath = '/source/base/pyproject.toml'\n\n    def validate(config: dict, filepath: StrPath) -> bool:\n        from . import _validate_pyproject as validator\n    \n        trove_classifier = validator.FORMAT_FUNCTIONS.get(\"trove-classifier\")\n        if hasattr(trove_classifier, \"_disable_download\"):\n            # Improve reproducibility by default. See abravalheri/validate-pyproject#31\n            trove_classifier._disable_download()  # type: ignore[union-attr]\n    \n        try:\n            return validator.validate(config)\n        except validator.ValidationError as ex:\n            summary = f\"configuration error: {ex.summary}\"\n            if ex.name.strip(\"`\") != \"project\":\n                # Probably it is just a field missing/misnamed, not worthy the verbosity...\n                _logger.debug(summary)\n                _logger.debug(ex.details)\n    \n            error = f\"invalid pyproject.toml config: {ex.name}.\"\n>           raise ValueError(f\"{error}\\n{summary}\") from None\nE           ValueError: invalid pyproject.toml config: `project`.\nE           configuration error: `project` must contain ['version'] properties\n\n/opt/venv/lib/python3.11/site-packages/setuptools/config/pyprojecttoml.py:61: ValueError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../configuration-harness/test_project_metadata.py::test_project_metadata_validates\n============================== 1 failed in 0.22s ===============================\n",
+  "code": [
+    {
+      "file": "gui_qt/themes/__init__.py",
+      "function": "_ColorsProxy.get",
+      "start_line": 84,
+      "end_line": 85,
+      "score": 31.666667,
+      "text": "gui_qt/themes/__init__.py::_ColorsProxy.get lines 84-85\n    def get(self, key, default=None):\n        return get_theme_manager().colors.get(key, default)",
+      "truncated": false
+    },
+    {
+      "file": "gui_qt/widgets/unified_verdict_panel.py",
+      "function": "CollapsibleSection.expand",
+      "start_line": 164,
+      "end_line": 167,
+      "score": 31.581139,
+      "text": "gui_qt/widgets/unified_verdict_panel.py::CollapsibleSection.expand lines 164-167\n    def expand(self) -> None:\n        \"\"\"Expand the section.\"\"\"\n        if not self._is_expanded:\n            self._toggle()",
+      "truncated": false
+    },
+    {
+      "file": "core/history.py",
+      "function": "HistoryEntry.get",
+      "start_line": 93,
+      "end_line": 111,
+      "score": 31.521278,
+      "text": "core/history.py::HistoryEntry.get lines 93-111\n    def get(self, key: str, default: Any = None) -> Any:\n        \"\"\"Dict-like access for backward compatibility.\n\n        Args:\n            key: The attribute name to access.\n            default: Default value if key not found.\n\n        Returns:\n            The attribute value or default.\n        \"\"\"\n        # Map dict keys to dataclass attributes\n        key_map = {\n            \"_parsed\": \"parsed_item\",\n        }\n        attr_name = key_map.get(key, key)\n\n        if hasattr(self, attr_name):\n            return getattr(self, attr_name)\n        return default",
+      "truncated": false
+    },
+    {
+      "file": "core/result.py",
+      "function": "Ok.error",
+      "start_line": 155,
+      "end_line": 161,
+      "score": 31.507557,
+      "text": "core/result.py::Ok.error lines 155-161\n    def error(self) -> None:\n        \"\"\"Get the error value (None for Ok).\n\n        Returns:\n            None (Ok has no error).\n        \"\"\"\n        return None",
+      "truncated": false
+    },
+    {
+      "file": "gui_qt/windows/sales_dashboard_window.py",
+      "function": "DailyStatsModel.data",
+      "start_line": 56,
+      "end_line": 76,
+      "score": 31.459993,
+      "text": "gui_qt/windows/sales_dashboard_window.py::DailyStatsModel.data lines 56-76\n    def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> Any:\n        if not index.isValid() or not (0 <= index.row() < len(self._data)):\n            return None\n\n        row_data = self._data[index.row()]\n        col_key = self.COLUMNS[index.column()][0]\n        value = row_data.get(col_key, \"\")\n\n        if role == Qt.ItemDataRole.DisplayRole:\n            if col_key in (\"total_chaos\", \"avg_chaos\"):\n                try:\n                    return f\"{float(value):.1f}\" if value else \"0.0\"\n                except (ValueError, TypeError):\n                    return \"0.0\"\n            return str(value) if value else \"\"\n\n        elif role == Qt.ItemDataRole.TextAlignmentRole:\n            if col_key in (\"count\", \"total_chaos\", \"avg_chaos\"):\n                return Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter\n\n        return None",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T023107965425Z",
+  "evidence_hashes": {
+    "manifest.json": "10c298caa1d0b7959d95b58569f467de4758a26ce03fecb248c82bad015db44d",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "c33cae0176c763d5d9ea83b093b1452e28cb78e38e817ed696bb61a6bfece0ed",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "13c3b5da11318594c0fbb964557fa23f813026e210cd50284dfe662c4729a7e3",
+    "historical-fixed.stdout.txt": "887865c95800a92f5eb90a30eeab72210a0e4ca3b90130b05b768fc97c24b345",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "1abc7077e661ca71444e8134b06f5c7eb6cc3494b2ca942898165e96c5461895"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/domains/python.py",
+      "function": "PyMethod.get_index_text"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The property option routes to a format string that still appends call parentheses.",
+  "evidence_reason": "test_pymethod_options expects meth5 (Class property) and gets meth5() (Class property). The changed property branch drops the parentheses.",
+  "limitations": "The index-node assertion detects formatting; the production cause is the property branch.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

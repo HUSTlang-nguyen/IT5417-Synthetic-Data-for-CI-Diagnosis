@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-24638",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/tensor/array/expressions/arrayexpr_derivatives.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The module-level singledispatch registry has no OneMatrix derivative handler. The fallback revisits matrix-to-array conversion and derivative dispatch until recursion overflows. The repair registers the constant derivative as a zero array.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/tensor/array/array_derivatives.py",
+      "function": "ArrayDerivative.__new__"
+    },
+    {
+      "file": "sympy/core/function.py",
+      "function": "_derivative_dispatch"
+    },
+    {
+      "file": "sympy/matrices/expressions/matexpr.py",
+      "function": "_matrix_derivative"
+    },
+    {
+      "file": "sympy/core/expr.py",
+      "function": "Expr.diff"
+    },
+    {
+      "file": "sympy/tensor/array/array_derivatives.py",
+      "function": "ArrayDerivative._call_derive_default"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

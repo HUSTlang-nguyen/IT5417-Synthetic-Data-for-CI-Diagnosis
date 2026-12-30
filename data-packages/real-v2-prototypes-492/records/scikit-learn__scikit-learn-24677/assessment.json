@@ -1,0 +1,35 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sklearn/metrics/cluster/_unsupervised.py",
+      "function": "silhouette_samples"
+    },
+    {
+      "file": "sklearn/metrics/cluster/_unsupervised.py",
+      "function": "_silhouette_reduce"
+    }
+  ],
+  "mechanism": "silhouette_samples explicitly accepts CSR/CSC in its original check_X_y call but treats precomputed sparse distance matrices as dense arrays: np.diagonal(X) at _unsupervised.py:222 raises ValueError in NumPy before a silhouette value is computed. The reducer also uses len(D_chunk) and dense row weights; the original direct non-CSR fixtures expose ambiguous sparse length at135. The original repair uses X.diagonal(), takes row count from shape[0], and accumulates CSR stored values/column-label indices into dense cluster-distance totals. These are sparse/dense interface incompatibilities, not invalid Python or missing packages. Proposed primary root is silhouette_samples; reducer is a second causal site in the same repaired source file, not a separate dataset case.",
+  "evidence_reason": "Read the complete original source/test repair, full original public silhouette input-validation/diagonal branch, reducer and downstream caller. Original public validation already accepts sparse CSR/CSC, supporting the pre-existing public sparse-input path. Actual7F2P/15P2P all match both roles, same immutable tests and image: whole base7failed/15passed, fixed22passed, no skips/errors/timeouts, both containers removed. Four public precomputed-sparse regressions fail on the NumPy diagonal call; the other3F2P are private non-CSR guard/message expectations, where an existing TypeError becomes the intended descriptive TypeError. Four Euclidean-sparse new parameters already pass baseline and are controls, not additional fault examples. Four product/test role hashes, identical test bytes and six raw log/XML hashes checked. Build340.422seconds; base2.234/fixed1.704seconds. error_msg is already a ValueError instance in original code; repaired raise error_msg does not raise a string.",
+  "limitations": "Local original source/reference reconstruction only, not historical CI, independent model diagnosis evaluation, three stable failures or restoration. Not all7F2P prove distinct faulty public inputs:3are private error-message contracts; the case is justified by4public precomputed sparse failures under the original accept_sparse path. No claim that the entire sparse-matrix API or every dtype/distance metric is covered. One case with two proposed causal functions, not7cases or22samples. Preserve both roots if raw V5 retrieval omits one; do not replace a missing root with NumPy/test detection or change frozen input. No source/tests/output modification or source/model rerun. CPU-only tiny upstream matrix fixtures, no external services/data download/project3B/7B calls. Human/gold/training remain pending and semantic-family curation is not completed.",
+  "label_source": "agent_original_public_sparse_acceptance_diagonal_and_csr_reducer_full_reference_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261226T053905556875Z",
+  "evidence_hashes": {
+    "manifest.json": "e242e50535545451f1988231b84f1d702f1aef912b6e07489a9977f03a8799df",
+    "license-evidence.json": "919cd3e6011f109fa4eda7f6a69992b0e0dbeb961ad4dda1e8f6873e2ce4a11a",
+    "historical-base.stdout.txt": "7287e81d2c77d5edda1edd3a03d4f6c165095287f2501baaef749f214ed0d1f2",
+    "historical-base.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-base.junit.xml": "0b9329390b7278028be2f75cb163e003942c847c7dfed5e9dff9d6caab07ee67",
+    "historical-fixed.stdout.txt": "9f8403b98e7036bca48320c746cf497a28291aef4c289a00805edacff90efbdb",
+    "historical-fixed.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-fixed.junit.xml": "15f7a67ad46c637750d4c3cd7dee271deda74537458d32f23104daede3c47641"
+  }
+}

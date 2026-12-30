@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/db/backends/base/schema.py",
+      "function": "BaseDatabaseSchemaEditor._delete_composed_index"
+    }
+  ],
+  "mechanism": "Removing unique_together on a column that also has unique=True yields two matching unique constraints. _delete_composed_index assumes exactly one match instead of choosing the default-named unique_together constraint. The repair identifies that default constraint name and selects it when the backend permits multiple constraints on the same columns.",
+  "evidence_reason": "The original supplied unique-field regression fails with ValueError: Found wrong number (2) of constraints for test_rutouf_pony(name) at base/schema.py:572. Base1fail/130pass; fixed131pass, all1F2P/125originalP2P identities and all9members across4duplicated control groups pass on both roles. Repair/test hashes match.",
+  "limitations": "Only the supplied unique-field scenario on local SQLite is proven. The same repair also adds primary-key filtering and an additional primary-key regression, which is not the supplied selected F2P; do not claim that separate branch was reproduced here. Production constraint selection is causal; tests/migrations and raised ValueError are detection. Local pinned Python3.11/bootstrap, not historical CI or other backends. Original repair/review stay outside diagnosis input, traces are legitimate; V5 visibility pending. Human/gold/training pending.",
+  "label_source": "agent_original_schema_constraint_selection_patch_and_saved_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T120930959854Z",
+  "evidence_hashes": {
+    "manifest.json": "4482841d7ef146d9f97b635d2d13c0c3390ec8b328e9eaaafc4da6d2f96c6072",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "b866ea7ea1704968ab1490c6c6da16d08a890fb28406a1e35dd34b11b0e56389",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "bc3a9e229b253f6b752fa0bc3f57d7d68bc5e5d8d7bb20cf8df109a9369b0114",
+    "historical-fixed.stdout.txt": "5d748c9837b22e85437bd24b19dc5727211e662f4ef0d28df8f6df7c7922fdfc",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "a43ac8b67ce1e19b23e200cf3853cc5535db402337a855c2465b5f2968d48a14"
+  }
+}

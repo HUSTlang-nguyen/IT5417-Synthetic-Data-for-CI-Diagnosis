@@ -1,0 +1,35 @@
+{
+  "sample_id": "mwaskom__seaborn-3216",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plotter._finalize_figure"
+    }
+  ],
+  "explanation": "An unspecified layout engine for a caller-owned figure is replaced with None and passed to set_layout_engine, removing the existing layout choice. The repair distinguishes omitted engine from explicit None and leaves supplied figures untouched by default.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.on"
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.plot"
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.theme"
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.save"
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.add"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /source/base\ncollecting ... collected 4 items\n\nsympy/algebras/tests/test_quaternion.py::test_quaternion_conversions FAILED [ 25%]\nsympy/algebras/tests/test_quaternion.py::test_quaternion_construction PASSED [ 50%]\nsympy/algebras/tests/test_quaternion.py::test_quaternion_complex_real_addition PASSED [ 75%]\nsympy/algebras/tests/test_quaternion.py::test_quaternion_functions PASSED [100%]\n\n=================================== FAILURES ===================================\n_________________________ test_quaternion_conversions __________________________\n\n    def test_quaternion_conversions():\n        q1 = Quaternion(1, 2, 3, 4)\n    \n        assert q1.to_axis_angle() == ((2 * sqrt(29)/29,\n                                       3 * sqrt(29)/29,\n                                       4 * sqrt(29)/29),\n                                       2 * acos(sqrt(30)/30))\n    \n>       assert q1.to_rotation_matrix() == Matrix([[-S(2)/3, S(2)/15, S(11)/15],\n                                         [S(2)/3, -S(1)/3, S(2)/3],\n                                         [S(1)/3, S(14)/15, S(2)/15]])\nE       assert Matrix([\\n[-2/...4/15,  2/15]]) == Matrix([\\n[-2/...4/15,  2/15]])\nE         Full diff:\nE           Matrix([\nE           [-2/3,  2/15, 11/15],\nE         - [ 2/3,  -1/3,   2/3],\nE         ?               ^^^ ^\nE         + [ 2/3,  -1/3, 14/15],\nE         ?               ^^ ^^\nE           [ 1/3, 14/15,  2/15]],\nE           )\n\nsympy/algebras/tests/test_quaternion.py:98: AssertionError\n=============================== warnings summary ===============================\nsympy/solvers/diophantine.py:3188\n  /source/base/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n    if feasible is 1:  # it's prime and k == 2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n------------------- generated xml file: /results/results.xml -------------------\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/algebras/tests/test_quaternion.py::test_quaternion_conversions\n==================== 1 failed, 3 passed, 1 warning in 0.20s ====================\n",
+  "code": [
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "power_representation",
+      "start_line": 3098,
+      "end_line": 3206,
+      "score": 1101.06341,
+      "text": "sympy/solvers/diophantine.py::power_representation lines 3098-3206\n\n[... source lines omitted ...]\n                    yield (b**d,)\n        return\n\n    if p == 1:\n        for t in partition(n, k, zeros=zeros):\n            yield t\n        return\n\n    if p == 2:\n        feasible = _can_do_sum_of_squares(n, k)\n        if not feasible:\n            return\n        if not zeros and n > 33 and k >= 5 and k <= n and n - k in (\n                13, 10, 7, 5, 4, 2, 1):\n            '''Todd G. Will, \"When Is n^2 a Sum of k Squares?\", [online].\n                Available: https://www.maa.org/sites/default/files/Will-MMz-201037918.pdf'''\n            return\n        if feasible is 1:  # it's prime and k == 2\n            yield prime_as_sum_of_two_squares(n)\n            return\n\n    if k == 2 and p > 2:\n        be = perfect_power(n)\n        if be and be[1] % p == 0:\n            return  # Fermat: a**n + b**n = c**n has no solution for n > 2\n\n    if n >= k:\n        a = integer_nthroot(n - (k - 1), p)[0]\n        for t in pow_rep_recursive(a, k, n, [], p):\n            yield tuple(reversed(t))\n\n    if zeros:\n        a = integer_nthroot(n, p)[0]\n        for i in range(1, k):\n            for t in pow_rep_recu",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 3209,
+      "score": 1100.62167,
+      "text": "sympy/solvers/diophantine.py::<module> lines 1-3209\n\n[... source lines omitted ...]\n not r:\n                    yield (b**d,)\n        return\n\n    if p == 1:\n        for t in partition(n, k, zeros=zeros):\n            yield t\n        return\n\n    if p == 2:\n        feasible = _can_do_sum_of_squares(n, k)\n        if not feasible:\n            return\n        if not zeros and n > 33 and k >= 5 and k <= n and n - k in (\n                13, 10, 7, 5, 4, 2, 1):\n            '''Todd G. Will, \"When Is n^2 a Sum of k Squares?\", [online].\n                Available: https://www.maa.org/sites/default/files/Will-MMz-201037918.pdf'''\n            return\n        if feasible is 1:  # it's prime and k == 2\n            yield prime_as_sum_of_two_squares(n)\n            return\n\n    if k == 2 and p > 2:\n        be = perfect_power(n)\n        if be and be[1] % p == 0:\n            return  # Fermat: a**n + b**n = c**n has no solution for n > 2\n\n    if n >= k:\n        a = integer_nthroot(n - (k - 1), p)[0]\n        for t in pow_rep_recursive(a, k, n, [], p):\n            yield tuple(reversed(t))\n\n    if zeros:\n        a = integer_nthroot(n, p)[0]\n        for i in range(1, k):\n            for t in pow_rep_recursive(a",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "diophantine",
+      "start_line": 96,
+      "end_line": 343,
+      "score": 130.655122,
+      "text": "sympy/solvers/diophantine.py::diophantine lines 96-343\ndef diophantine(eq, param=symbols(\"t\", integer=True), syms=None,\n                permute=False):\n    \"\"\"\n    Simplify the solution procedure of diophantine equation ``eq`` by\n    converting it into a product of terms which should equal zero.\n\n    For example, when solving, `x^2 - y^2 = 0` this is treated as\n    `(x + y)(x - y) = 0` and `x + y = 0` and `x - y = 0` are solved\n    independently and combined. Each term is solved by calling\n    ``diop_solve()``.\n\n    Output of ``diophantine()`` is a set of tuples. The elements of the\n    tuple are the sol\n[... source lines omitted ...]\n.update(permuted_sign)\n            elif permute_few_signs:\n                lst = list(permute_signs(sol))\n                lst = list(filter(lambda x: x[0]*x[1] == sol[1]*sol[0], lst))\n                permuted_sign = set(lst)\n                final_soln.update(permuted_sign)\n            elif do_permute_signs_var:\n                permuted_sign_var = set(signed_permutations(sol))\n                final_soln.update(permuted_sign_var)\n            else:\n                final_soln.add(sol)\n        else:\n                final_soln.add(sol)\n    return final_soln",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "length",
+      "start_line": 1651,
+      "end_line": 1693,
+      "score": 100.989949,
+      "text": "sympy/solvers/diophantine.py::length lines 1651-1693\ndef length(P, Q, D):\n    r\"\"\"\n    Returns the (length of aperiodic part + length of periodic part) of\n    continued fraction representation of `\\\\frac{P + \\sqrt{D}}{Q}`.\n\n    It is important to remember that this does NOT return the length of the\n    periodic part but the sum of the lengths of the two parts as mentioned\n    above.\n\n    Usage\n    =====\n\n    ``length(P, Q, D)``: ``P``, ``Q`` and ``D`` are integers corresponding to\n    the continued fraction `\\\\frac{P + \\sqrt{D}}{Q}`.\n\n    Details\n    =======\n\n    ``P``, ``D`` and ``Q`` corresponds to P,\n[... source lines omitted ...]\n   Examples\n    ========\n\n    >>> from sympy.solvers.diophantine import length\n    >>> length(-2 , 4, 5) # (-2 + sqrt(5))/4\n    3\n    >>> length(-5, 4, 17) # (-5 + sqrt(17))/4\n    5\n\n    See Also\n    ========\n    sympy.ntheory.continued_fraction.continued_fraction_periodic\n    \"\"\"\n    from sympy.ntheory.continued_fraction import continued_fraction_periodic\n    v = continued_fraction_periodic(P, Q, D)\n    if type(v[-1]) is list:\n        rpt = len(v[-1])\n        nonrpt = len(v) - 1\n    else:\n        rpt = 0\n        nonrpt = len(v)\n    return rpt + nonrpt",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "base_solution_linear",
+      "start_line": 806,
+      "end_line": 857,
+      "score": 100.960769,
+      "text": "sympy/solvers/diophantine.py::base_solution_linear lines 806-857\ndef base_solution_linear(c, a, b, t=None):\n    \"\"\"\n    Return the base solution for the linear equation, `ax + by = c`.\n\n    Used by ``diop_linear()`` to find the base solution of a linear\n    Diophantine equation. If ``t`` is given then the parametrized solution is\n    returned.\n\n    Usage\n    =====\n\n    ``base_solution_linear(c, a, b, t)``: ``a``, ``b``, ``c`` are coefficients\n    in `ax + by = c` and ``t`` is the parameter to be used in the solution.\n\n    Examples\n    ========\n\n    >>> from sympy.solvers.diophantine import base_solution_linea\n[... source lines omitted ...]\n\n    a, b, c = _remove_gcd(a, b, c)\n\n    if c == 0:\n        if t is not None:\n            if b < 0:\n                t = -t\n            return (b*t , -a*t)\n        else:\n            return (0, 0)\n    else:\n        x0, y0, d = igcdex(abs(a), abs(b))\n\n        x0 *= sign(a)\n        y0 *= sign(b)\n\n        if divisible(c, d):\n            if t is not None:\n                if b < 0:\n                    t = -t\n                return (c*x0 + b*t, c*y0 - a*t)\n            else:\n                return (c*x0, c*y0)\n        else:\n            return (None, None)",
+      "truncated": true
+    }
+  ]
+}

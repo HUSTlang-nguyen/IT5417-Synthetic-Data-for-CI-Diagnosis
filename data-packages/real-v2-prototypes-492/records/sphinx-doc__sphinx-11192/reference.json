@@ -1,0 +1,39 @@
+{
+  "sample_id": "sphinx-doc__sphinx-11192",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/builders/html/__init__.py",
+      "function": "StandaloneHTMLBuilder.write_doc"
+    },
+    {
+      "file": "sphinx/builders/html/__init__.py",
+      "function": "StandaloneHTMLBuilder.write_doc_serialized"
+    }
+  ],
+  "explanation": "Search-index mutation occurs in write_doc, a parallel-writing phase, so worker-local index additions are not retained in the parent index. The repair moves title/index_page processing to write_doc_serialized, the serialized phase.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/builders/__init__.py",
+      "function": "Builder.build"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.__init__"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_config_value"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_object_type"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

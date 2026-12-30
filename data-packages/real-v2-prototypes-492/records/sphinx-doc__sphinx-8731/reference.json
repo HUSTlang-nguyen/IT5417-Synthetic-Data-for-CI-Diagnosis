@@ -1,0 +1,39 @@
+{
+  "sample_id": "sphinx-doc__sphinx-8731",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "GoogleDocstring._parse_yields_section"
+    },
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "GoogleDocstring._consume_returns_section"
+    }
+  ],
+  "explanation": "The Google Yields parser consumes return fields without the configured type preprocessing, leaving a type as raw text formatted with emphasis rather than a reST class reference. The repair enables preprocessing on that path and converts the type specification before field formatting.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.init"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "accesskey"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render_string"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

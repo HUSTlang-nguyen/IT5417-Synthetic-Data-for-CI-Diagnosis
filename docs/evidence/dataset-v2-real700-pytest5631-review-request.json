@@ -1,0 +1,27 @@
+{
+  "scope": "Original Pytest mock-sentinel regression after its sole evidenced environment correction; local execution only",
+  "records": [
+    {
+      "run_id": "reproduce-20261222T002702802767Z",
+      "source_case_id": "pytest-dev__pytest-5631",
+      "role": "train",
+      "manifest_sha256": "03f976a3e6fbc50ec8795a0067b4b7dc05e7d07f87b8a24fdef2e0f49c42a85c",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "medium",
+        "locations": [{"file": "src/_pytest/compat.py", "function": "num_mock_patch_args"}],
+        "mechanism": "To identify unittest.mock or mock DEFAULT sentinels, the function uses p.new in sentinels, invoking equality on arbitrary user replacement objects. The upstream NumpyLike fixture raises ValueError from __eq__ rather than providing a scalar truth comparison, so fixture-argument introspection aborts test collection. The original repair compares object identity with each sentinel and avoids invoking replacement equality.",
+        "evidence_reason": "Complete original repair and test patches read. Saved base traceback connects getfixtureinfo -> getfuncargnames -> num_mock_patch_args at compat.py:71 -> dummy.__eq__, ending ValueError. The outer assertion at testing/python/integration.py:207 detects the missing inner pass, not the production cause. Base1failed19passed with one nested collection error; fixed20passed. All original1F2P/15P2P and whole fixed command pass. The custom object is the immutable upstream regression fixture, not a newly manufactured test or a claim of running NumPy itself.",
+        "limitations": "Mechanism/location confidence high; taxonomy confidence medium: API/type describes the incompatible equality/truth interface assumption, while logic/value is an alternative identity-vs-equality interpretation requiring taxonomy consistency review. The initial source profile failed before collection due to our omitted importlib-metadata dependency; its raw logs and cost remain, not labeled as a project dependency fault. Exactly one environment correction used, no third attempt. No historical CI/actor claim. Full V5 provenance/hash checks and final dedup/selection remain separate from this technical recommendation.",
+        "label_source": "agent_original_object_protocol_patch_and_saved_nested_collection_trace_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver recommendation only, not human/gold/training approval. Audit only after the current metadata/source queue releases Docker."
+}

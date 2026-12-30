@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T063308647757Z",
+  "evidence_hashes": {
+    "manifest.json": "a146620fa9a282fcf98b0887b9c5b61e0fb58c37a16e62a1f93094c522e7faa8",
+    "license-evidence.json": "c87103413b969840f5547e82dd122431624d1ea988ac6e2dc09b8b05f71b4c20",
+    "historical-base.stdout.txt": "e20db2a0776097f15e445f40848239f4fb0db80e7708211306d0f57f4e307d54",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "34c3fd658c7cf9f4bec272f043fbe73d4d51d06a8ab3eaf68daf467c5c43f2bc",
+    "historical-fixed.stdout.txt": "325ec442846e86c96224a1f1115779f2b9a5b2a820ba7e132e3313749c95ce8a",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9df24959dfd9516013b39fcb0de958277927a98e035d63770e8ee71b871f24f4"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/recwarn.py",
+      "function": "WarningsRecorder.pop"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "WarningsRecorder.pop returns the first subclass match, so an earlier child warning wins over a later exact requested category or a less-derived match. The repair prioritizes exact category and otherwise tracks the best inexact match.",
+  "evidence_reason": "Saved tests request ParentWarning or its closest descendant but receive ChildWarning/ChildOfChildWarning. Fixed harness passes; source issue documents improper warning matching.",
+  "limitations": "This is selection-order logic; warning classes are valid types, not invalid Python or a missing warning dependency.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T073402827628Z",
+  "evidence_hashes": {
+    "manifest.json": "326a1c88e24049f4eadef7b86202108f8b1c02e23fcb29b11310e47ea229747a",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "63cd0435c8874ca17e18990ea3e8b5e0a43f4925361a73282ee8b08c943f2fee",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "768cd8befca790b2a7be99fc132b2504d076e8bbc97eded2466d003b0df67dde",
+    "historical-fixed.stdout.txt": "58f60d94104a57c7d3ed0ea6e7803269618d9f80aa8a9406a105adc8a95f86f4",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "7a06b0c6bb801d09783d2bca68a98f2479c54e5967e20b6983dc99c88c74a660"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/dataset.py",
+      "function": "Dataset.merge"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Dataset.merge passes a DataArray directly to dataset_merge_method without converting it to a Dataset. Internal merge code assumes an object with items(), but DataArray does not provide that interface. The repair converts the argument with to_dataset().",
+  "evidence_reason": "Saved test_merge_dataarray fails with missing DataArray.items and fixed suite passes. Source issue contrasts working top-level merge with the failing dataset method.",
+  "limitations": "Dataset.merge is the causal missing conversion; common.py.__getattr__ is where the incompatible access is detected. The frozen input/retriever is not changed using this heldout sample.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

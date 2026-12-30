@@ -1,0 +1,54 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/src/emx_onnx_cgen/lowering/elementwise.py\", line 195\nE           return UnaryOp(\nE                         ^\nE       SyntaxError: '(' was never closed\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "src/emx_onnx_cgen/lowering/elementwise.py",
+      "function": "lower_selu",
+      "start_line": 178,
+      "end_line": 195,
+      "score": 1100.35007,
+      "text": "src/emx_onnx_cgen/lowering/elementwise.py::lower_selu lines 178-195\ndef lower_selu(graph: Graph, node: Node) -> UnaryOp:\n[... source lines omitted ...]\n    try:\n        alpha = float(node.attrs.get(\"alpha\", 1.6732632423543772))\n    except (TypeError, ValueError) as exc:\n        raise UnsupportedOpError(\"Selu alpha must be numeric\") from exc\n    try:\n        gamma = float(node.attrs.get(\"gamma\", 1.0507009873554805))\n    except (TypeError, ValueError) as exc:\n        raise UnsupportedOpError(\"Selu gamma must be numeric\") from exc\n    return UnaryOp(\n",
+      "truncated": true,
+      "scope_header_lines": [
+        178
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "src/emx_onnx_cgen/ir/ops/elementwise.py",
+      "function": "UnaryOp._elementwise_output",
+      "start_line": 578,
+      "end_line": 579,
+      "score": 31.224745,
+      "text": "src/emx_onnx_cgen/ir/ops/elementwise.py::UnaryOp._elementwise_output lines 578-579\n    def _elementwise_output(self) -> str:\n        return self.output",
+      "truncated": false
+    },
+    {
+      "file": "src/emx_onnx_cgen/ir/ops/elementwise.py",
+      "function": "UnaryOp._elementwise_inputs",
+      "start_line": 575,
+      "end_line": 576,
+      "score": 31.133893,
+      "text": "src/emx_onnx_cgen/ir/ops/elementwise.py::UnaryOp._elementwise_inputs lines 575-576\n    def _elementwise_inputs(self) -> tuple[str, ...]:\n        return (self.input0,)",
+      "truncated": false
+    },
+    {
+      "file": "src/emx_onnx_cgen/compiler.py",
+      "function": "Compiler.compile",
+      "start_line": 123,
+      "end_line": 135,
+      "score": 30.872872,
+      "text": "src/emx_onnx_cgen/compiler.py::Compiler.compile lines 123-135\n    def compile(self, model: onnx.ModelProto) -> str:\n        ctx = self._build_compile_context(model)\n        return self._time_step(\n            \"emit_model\",\n            lambda: self._emitter.emit_model(\n                ctx.lowered,\n                emit_testbench=self._options.emit_testbench,\n                testbench_optional_inputs=self._options.testbench_optional_inputs,\n                testbench_output_format=self._options.testbench_output_format,\n                variable_dim_inputs=ctx.variable_dim_inputs,\n                variable_dim_outputs=ctx.variable_dim_outputs,\n            ),\n        )",
+      "truncated": false
+    },
+    {
+      "file": "src/emx_onnx_cgen/ir/ops/elementwise.py",
+      "function": "UnaryOp.validate",
+      "start_line": 581,
+      "end_line": 583,
+      "score": 30.707107,
+      "text": "src/emx_onnx_cgen/ir/ops/elementwise.py::UnaryOp.validate lines 581-583\n    def validate(self, ctx: OpContext) -> None:\n        super().validate(ctx)\n        return None",
+      "truncated": false
+    }
+  ]
+}

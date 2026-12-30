@@ -1,0 +1,35 @@
+{
+  "sample_id": "pvlib__pvlib-python-1089",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pvlib/tools.py",
+      "function": "_golden_sect_DataFrame"
+    }
+  ],
+  "explanation": "Golden-section search stops once its interval error is below0.01, too coarse for the requested numerical result. This produces inaccurate scalar/vector maxima and solar current calculations; repair tightens convergence with a declared tolerance and a scale-derived iteration limit.",
+  "retrieved_locations": [
+    {
+      "file": "pvlib/pvsystem.py",
+      "function": "PVSystem.singlediode"
+    },
+    {
+      "file": "pvlib/pvsystem.py",
+      "function": "PVSystem.calcparams_desoto"
+    },
+    {
+      "file": "pvlib/pvsystem.py",
+      "function": "singlediode"
+    },
+    {
+      "file": "pvlib/pvsystem.py",
+      "function": "calcparams_desoto"
+    },
+    {
+      "file": "pvlib/tools.py",
+      "function": "_golden_sect_DataFrame"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\ndjango: version: 4.2, settings: test_sqlite (from env)\nrootdir: /source/base\ncollecting ... collected 20 items\n\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_attribute_name_not_python_keyword PASSED [  5%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_char_field_db_collation PASSED [ 10%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_custom_fields PASSED [ 15%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_digits_column_name_introspection PASSED [ 20%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_field_types PASSED [ 25%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_foreign_key_to_field PASSED [ 30%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_introspection_errors PASSED [ 35%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_json_field PASSED [ 40%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_managed_models PASSED [ 45%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_number_field_types PASSED [ 50%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_same_relations FAILED [ 55%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_special_column_name_introspection PASSED [ 60%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_stealth_table_name_filter_option PASSED [ 65%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_table_name_introspection PASSED [ 70%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_table_option PASSED [ 75%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_table_with_func_unique_constraint PASSED [ 80%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_text_field_db_collation PASSED [ 85%]\n../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_unique_together_meta PASSED [ 90%]\n../source/base/tests/inspectdb/tests.py::InspectDBTransactionalTests::test_composite_primary_key PASSED [ 95%]\n../source/base/tests/inspectdb/tests.py::InspectDBTransactionalTests::test_include_views PASSED [100%]\n\n=================================== FAILURES ===================================\n____________________ InspectDBTestCase.test_same_relations _____________________\n\nself = <inspectdb.tests.InspectDBTestCase testMethod=test_same_relations>\n\n    def test_same_relations(self):\n        out = StringIO()\n        call_command(\"inspectdb\", \"inspectdb_message\", stdout=out)\n>       self.assertIn(\n            \"author = models.ForeignKey('InspectdbPeople', models.DO_NOTHING, \"\n            \"related_name='inspectdbmessage_author_set')\",\n            out.getvalue(),\n        )\nE       AssertionError: \"author = models.ForeignKey('InspectdbPeople', models.DO_NOTHING, related_name='inspectdbmessage_author_set')\" not found in \"# This is an auto-generated Django model module.\\n# You'll have to do the following manually to clean this up:\\n#   * Rearrange models' order\\n#   * Make sure each model has one field with primary_key=True\\n#   * Make sure each ForeignKey and OneToOneField has `on_delete` set to the desired behavior\\n#   * Remove `managed = False` lines if you wish to allow Django to create, modify, and delete the table\\n# Feel free to rename the models, but don't rename db_table values or field names.\\nfrom django.db import models\\n\\n\\nclass InspectdbMessage(models.Model):\\n    from_field = models.ForeignKey('InspectdbPeople', models.DO_NOTHING, db_column='from_id')  # Field renamed because it was a Python reserved word.\\n    author = models.ForeignKey('InspectdbPeople', models.DO_NOTHING)\\n\\n    class Meta:\\n        managed = False\\n        db_table = 'inspectdb_message'\\n\"\n\n/source/base/tests/inspectdb/tests.py:439: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/inspectdb/tests.py::InspectDBTestCase::test_same_relations\n========================= 1 failed, 19 passed in 0.38s =========================\n",
+  "code": [
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "Field.deconstruct",
+      "start_line": 494,
+      "end_line": 583,
+      "score": 32.064187,
+      "text": "django/db/models/fields/__init__.py::Field.deconstruct lines 494-583\n    def deconstruct(self):\n        \"\"\"\n        Return enough information to recreate the field as a 4-tuple:\n\n         * The name of the field on the model, if contribute_to_class() has\n           been run.\n         * The import path of the field, including the class, e.g.\n           django.db.models.IntegerField. This should be the most portable\n           version, so less specific may be better.\n         * A list of positional arguments.\n         * A dict of keyword arguments.\n\n        Note that the positional or keyword arguments must conta\n[... source lines omitted ...]\nmodels\")\n        elif path.startswith(\"django.db.models.fields.json\"):\n            path = path.replace(\"django.db.models.fields.json\", \"django.db.models\")\n        elif path.startswith(\"django.db.models.fields.proxy\"):\n            path = path.replace(\"django.db.models.fields.proxy\", \"django.db.models\")\n        elif path.startswith(\"django.db.models.fields\"):\n            path = path.replace(\"django.db.models.fields\", \"django.db.models\")\n        # Return basic info - other fields should override this.\n        return (self.name, path, [], keywords)",
+      "truncated": true
+    },
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "Field.cached_col",
+      "start_line": 481,
+      "end_line": 484,
+      "score": 31.941451,
+      "text": "django/db/models/fields/__init__.py::Field.cached_col lines 481-484\n    def cached_col(self):\n        from django.db.models.expressions import Col\n\n        return Col(self.model._meta.db_table, self)",
+      "truncated": false
+    },
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "Field.contribute_to_class",
+      "start_line": 861,
+      "end_line": 883,
+      "score": 31.905002,
+      "text": "django/db/models/fields/__init__.py::Field.contribute_to_class lines 861-883\n    def contribute_to_class(self, cls, name, private_only=False):\n        \"\"\"\n        Register the field with the model class it belongs to.\n\n        If private_only is True, create a separate instance of this field\n        for every subclass of cls, even if cls is not an abstract model.\n        \"\"\"\n        self.set_attributes_from_name(name)\n        self.model = cls\n        cls._meta.add_field(self, private=private_only)\n        if self.column:\n            setattr(cls, self.attname, self.descriptor_class(self))\n        if self.choices is not None:\n            # Don't override a get_FOO_display() method defined explicitly on\n            # this class, but don't check methods derived from inheritance, to\n            # allow overriding inherited choices. For more complex inheritance\n            # structures users should override contribute_to_class().\n            if \"get_%s_display\" % self.name not in cls.__dict__:\n                setattr(\n                    cls,\n                    \"get_%s_display\" % self.name,\n                    partialmethod(cls._get_FIELD_display, field=self),\n                )",
+      "truncated": false
+    },
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "Field.__repr__",
+      "start_line": 250,
+      "end_line": 256,
+      "score": 31.885618,
+      "text": "django/db/models/fields/__init__.py::Field.__repr__ lines 250-256\n    def __repr__(self):\n        \"\"\"Display the module, class, and name of the field.\"\"\"\n        path = \"%s.%s\" % (self.__class__.__module__, self.__class__.__qualname__)\n        name = getattr(self, \"name\", None)\n        if name is not None:\n            return \"<%s: %s>\" % (path, name)\n        return \"<%s>\" % path",
+      "truncated": false
+    },
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "Field.get_col",
+      "start_line": 471,
+      "end_line": 478,
+      "score": 31.885618,
+      "text": "django/db/models/fields/__init__.py::Field.get_col lines 471-478\n    def get_col(self, alias, output_field=None):\n        if alias == self.model._meta.db_table and (\n            output_field is None or output_field == self\n        ):\n            return self.cached_col\n        from django.db.models.expressions import Col\n\n        return Col(alias, self, output_field)",
+      "truncated": false
+    }
+  ]
+}

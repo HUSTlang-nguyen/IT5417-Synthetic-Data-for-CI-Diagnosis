@@ -13,6 +13,50 @@ from ci_demo.dataset_experiment import plan_lock_path
 
 
 class CollectionTests(unittest.TestCase):
+    def test_audit_requests_are_not_reviews_and_assessed_records_wait_for_export(self):
+        from ci_demo.collection_worker import review_index
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            evidence = root / 'docs/evidence'
+            cache = root / '.cache'
+            write_json(evidence / 'dataset-v2-machine-review-request.json', {'records': [
+                {'source_case_id': 'source', 'run_id': 'reproduce-request', 'role': 'train', 'manifest_sha256': 'a'*64}]})
+            write_json(evidence / 'dataset-v2-technical-review.json', {'records': [
+                {'run_id': 'reproduce-assessed', 'assessment': {'quality': 'silver', 'disposition': 'include'}},
+                {'run_id': 'reproduce-legacy', 'assessment': '.cache/legacy-assessment.json'},
+                {'run_id': 'reproduce-excluded', 'disposition': 'exclude_feature_request'}]})
+            with patch.multiple('ci_demo.collection_worker', ROOT=root, CACHE=cache):
+                reviewed, waiting = review_index()
+                self.assertNotIn('reproduce-request', reviewed)
+                self.assertIn('reproduce-excluded', reviewed)
+                self.assertIn('reproduce-legacy', reviewed)
+                self.assertEqual(waiting, ['reproduce-assessed'])
+                write_json(cache / 'dataset-v2/records-retrieval-v5/source/manifest.json', {'run_id': 'reproduce-assessed'})
+                self.assertFalse(review_index()[1])
+
+    def test_amended_batches_are_capped_and_legacy_parallel_resume_is_refused(self):
+        with TemporaryDirectory() as temp:
+            root, study, collector = self.fixture(temp)
+            state = read_json(study.manifest)
+            state['collection_amendment'] = {'fixture': True}
+            write_json(study.manifest, state)
+            manifest = root / 'data-manifests/bounded.json'
+            plan = {'selected': [{'case_id': 'case-' + str(i), 'role': 'train'} for i in range(45)]}
+            write_json(manifest, plan)
+            write_json(plan_lock_path(study, manifest), {'cases': {}})
+            with patch('ci_demo.collection_worker.ROOT', root), patch.object(collector, 'preflight'), \
+                    patch('ci_demo.collection_worker.freeze_plan', return_value=plan), \
+                    patch('ci_demo.collection_worker.subprocess.Popen', return_value=Mock(pid=1)) as spawn:
+                collector.launch(str(manifest))
+                attempt = read_json(collector.active)
+                self.assertEqual(len(attempt['job']['profiles']), 40)
+                attempt['job']['workers'] = 2
+                write_json(collector.active, attempt)
+                write_json(collector.progress_path(attempt), {'status': 'stopped'})
+                with self.assertRaisesRegex(ValueError, 'Legacy job'):
+                    collector.launch()
+                self.assertEqual(spawn.call_count, 1)
+
     @unittest.skipUnless(os.name == "nt", "Windows console behavior")
     def test_child_runs_without_console_and_captures_output(self):
         with TemporaryDirectory() as temp:

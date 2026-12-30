@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-4098",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "GroupBy.__init__"
+    }
+  ],
+  "explanation": "GroupBy rejects a grouping DataArray whose name is None before constructing groups. The repair assigns the default group name so the saved unnamed-array use can proceed.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "GroupBy.__init__"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords.groupby"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "_unique_and_monotonic"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "Variable.quantile"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

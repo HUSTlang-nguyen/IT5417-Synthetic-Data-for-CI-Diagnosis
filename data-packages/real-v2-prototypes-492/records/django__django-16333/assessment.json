@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "UserCreationForm.save",
+      "file": "django/contrib/auth/forms.py"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "UserCreationForm.save calls the ModelForm parent with commit=False, which defers many-to-many persistence to save_m2m. Its commit=True branch saves the user instance but never calls that deferred method, so selected organizations are silently absent. The repair invokes the available save_m2m after user.save.",
+  "evidence_reason": "Original regression creates an organization, submits its primary key through a custom UserCreationForm and checks user.orgs.all(). Base produces an empty queryset and the assertion fails at tests/auth_tests/test_forms.py:273; fixed passes the same test. All supplied controls pass on both revisions.",
+  "limitations": "Local SQLite upstream unittest nodes under isolated Pytest-Django; no historical CI or complete authentication/security evaluation. Only the missing related-form data is diagnosed. Input retrieval visibility is measured after unchanged V5 export; no model inference performed.",
+  "label_source": "agent_original_source_patch_and_saved_local_test_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T012255571774Z",
+  "evidence_hashes": {
+    "manifest.json": "f2b4eafc9cc33ade74582796bfcea57e37e18a745e9c31ac26f154fe542b2b84",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "b555bf6346d50cfe332f7056b4007295f33d91a1bbe0fc92c659c2a200302997",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "1dada68475a4dcbe2cb6236ecd81a4069d482c131cd79764fc899027c3024c3d",
+    "historical-fixed.stdout.txt": "fd067c7f9a0d5451ac5715d4d4aaa365b5a3d6047f8914ef8a9fd0513294334d",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "a846f4e71ef5764b86218925f705d4a445ef5ae53f7f614ac18255ded043d9d2"
+  }
+}

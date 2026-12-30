@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydicom__pydicom-1255",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "pydicom/jsonrep.py",
+      "function": "JsonDataElementConverter.get_sequence_item"
+    }
+  ],
+  "explanation": "The nested sequence conversion omits the current bulk-data handler argument from its call into element conversion. The nested BulkDataURI value cannot use the supplied loader.",
+  "retrieved_locations": [
+    {
+      "file": "pydicom/jsonrep.py",
+      "function": "JsonDataElementConverter.get_element_values"
+    },
+    {
+      "file": "pydicom/data/data_manager.py",
+      "function": "<module>"
+    },
+    {
+      "file": "pydicom/jsonrep.py",
+      "function": "JsonDataElementConverter.get_regular_element_value"
+    },
+    {
+      "file": "pydicom/jsonrep.py",
+      "function": "JsonDataElementConverter.get_sequence_item"
+    },
+    {
+      "file": "pydicom/jsonrep.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

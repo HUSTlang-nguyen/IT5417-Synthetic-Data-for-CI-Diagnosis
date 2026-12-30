@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T220738065140Z",
+  "evidence_hashes": {
+    "manifest.json": "932c51b3ca7f2fc8976216a7ed8071d104201427766f2a9e0d1e49441cd96b01",
+    "license-evidence.json": "a7c8402b355e8467dae2d0417e20c2aae3e5049ee653fe7dc375c8709b987173",
+    "historical-base.stdout.txt": "56bac60066ecb63652df0f846b896b52c3ff14733d173fdb998145ac128e9761",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "b2343629a86f127f874d1c68c9dd269488f8ca4e43171bc6616f7805f6080c94",
+    "historical-fixed.stdout.txt": "8bdbca65870f5d3311afb52756372a0bc7f36d915d30822c5553f9ed9067eb53",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "cd742c4bc0f5506c4d39cb55723fd1962825fd1cbf7fc2cec340f45e98da8273"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/unittest.py",
+      "function": "_make_xunit_fixture.fixture"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The generated unittest fixture calls class setup/teardown but never invokes registered class cleanups. Setup exceptions also escape before a cleanup path. Repair supplies the cleanup callback and runs it on setup failure or in a teardown finally block.",
+  "evidence_reason": "Saved tests for success, setupclass failure and teardownclass failure observe incorrect subprocess outcomes because class cleanup callbacks were not run. The repaired same tests pass, preserving unittest cleanup/error reporting behavior.",
+  "limitations": "The nested production fixture is the causal base location; new helper parameters or test callback functions are not base causes. This is missing lifecycle behavior in existing unittest integration, not an invented method-absence label or a measured resource leak outside the tests.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 failing source/log only; repair, issue, test patch and causal assessment stay separate. Natural comments/tracebacks are not automatically leakage."
+}

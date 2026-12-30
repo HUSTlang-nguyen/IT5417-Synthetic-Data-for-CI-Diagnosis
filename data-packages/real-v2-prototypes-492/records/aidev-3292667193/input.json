@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/gui.py\", line 137\nE           output_path, _ = QFileDialog.getSaveFileName(\nE                                                        ^\nE       IndentationError: unindent does not match any outer indentation level\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "gui.py",
+      "function": "MainWindow.create_document",
+      "start_line": 131,
+      "end_line": 137,
+      "score": 1100.711512,
+      "text": "gui.py::MainWindow.create_document lines 131-137\n    def create_document(self, key):\n        template_bytes = self.templates.get(key)\n        source_path = self.source_edit.text()\n        if not (template_bytes and source_path):\n            QMessageBox.warning(self, \"Warning\", \"Please select source and templates\")\n            return\n         output_path, _ = QFileDialog.getSaveFileName(\n",
+      "truncated": true,
+      "scope_header_lines": [
+        13,
+        131
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "parsers.py",
+      "function": "read_data_from_pdf",
+      "start_line": 231,
+      "end_line": 233,
+      "score": 1.06066,
+      "text": "parsers.py::read_data_from_pdf lines 231-233\ndef read_data_from_pdf(path: str):\n    text = extract_text_from_pdf(path)\n    return parse_data_from_text(text)",
+      "truncated": false
+    },
+    {
+      "file": "parsers.py",
+      "function": "read_data_from_file",
+      "start_line": 236,
+      "end_line": 241,
+      "score": 1.0,
+      "text": "parsers.py::read_data_from_file lines 236-241\ndef read_data_from_file(path: str):\n    if path.lower().endswith(\".docx\"):\n        return read_data_from_docx(path)\n    if path.lower().endswith(\".pdf\"):\n        return read_data_from_pdf(path)\n    raise ValueError(\"Unsupported file format\")",
+      "truncated": false
+    },
+    {
+      "file": "parsers.py",
+      "function": "parse_data_from_text.split_cols",
+      "start_line": 89,
+      "end_line": 91,
+      "score": 0.83205,
+      "text": "parsers.py::parse_data_from_text.split_cols lines 89-91\n    def split_cols(line: str):\n        \"\"\"Split a line into columns by tabs or 2+ spaces.\"\"\"\n        return [p.strip() for p in re.split(r\"\\t+|\\s{2,}\", line) if p.strip()]",
+      "truncated": false
+    },
+    {
+      "file": "parsers.py",
+      "function": "parse_data_from_text.find",
+      "start_line": 93,
+      "end_line": 95,
+      "score": 0.603023,
+      "text": "parsers.py::parse_data_from_text.find lines 93-95\n    def find(pattern, flags=0):\n        match = re.search(pattern, text, flags)\n        return match.group(1).strip() if match else \"\"",
+      "truncated": false
+    }
+  ]
+}

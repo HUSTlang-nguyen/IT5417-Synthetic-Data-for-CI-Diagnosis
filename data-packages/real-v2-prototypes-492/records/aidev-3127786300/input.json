@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /configuration-harness\ncollecting ... collected 1 item\n\n../configuration-harness/test_nltk_import.py::test_nltk_import FAILED    [100%]\n\n=================================== FAILURES ===================================\n_______________________________ test_nltk_import _______________________________\n\n    def test_nltk_import():\n>       import nltk\nE       ModuleNotFoundError: No module named 'nltk'\n\n/configuration-harness/test_nltk_import.py:2: ModuleNotFoundError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../configuration-harness/test_nltk_import.py::test_nltk_import - Modul...\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "src/compact_memory/package_utils.py",
+      "function": "import_module_from_path",
+      "start_line": 43,
+      "end_line": 49,
+      "score": 0.639602,
+      "text": "src/compact_memory/package_utils.py::import_module_from_path lines 43-49\ndef import_module_from_path(name: str, path: Path) -> ModuleType:\n    spec = importlib.util.spec_from_file_location(name, path)\n    if spec is None or spec.loader is None:\n        raise ImportError(f\"Cannot import module {name} from {path}\")\n    module = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(module)\n    return module",
+      "truncated": false
+    },
+    {
+      "file": "src/compact_memory/model_utils.py",
+      "function": "download_embedding_model",
+      "start_line": 6,
+      "end_line": 10,
+      "score": 0.57735,
+      "text": "src/compact_memory/model_utils.py::download_embedding_model lines 6-10\ndef download_embedding_model(model_name: str) -> None:\n    \"\"\"Download a SentenceTransformer embedding model.\"\"\"\n    from sentence_transformers import SentenceTransformer\n\n    SentenceTransformer(model_name)",
+      "truncated": false
+    },
+    {
+      "file": "src/compact_memory/chunker.py",
+      "function": "AgenticChunker.chunk",
+      "start_line": 132,
+      "end_line": 137,
+      "score": 0.5547,
+      "text": "src/compact_memory/chunker.py::AgenticChunker.chunk lines 132-137\n    def chunk(self, text: str) -> List[str]:\n        from .segmentation import agentic_split\n\n        return agentic_split(\n            text, max_tokens=self.max_tokens, sim_threshold=self.sim_threshold\n        )",
+      "truncated": false
+    },
+    {
+      "file": "src/compact_memory/memory_creation.py",
+      "function": "AgenticMemoryCreator.create_all",
+      "start_line": 86,
+      "end_line": 91,
+      "score": 0.5547,
+      "text": "src/compact_memory/memory_creation.py::AgenticMemoryCreator.create_all lines 86-91\n    def create_all(self, text: str) -> list[str]:\n        from .segmentation import agentic_split\n\n        return agentic_split(\n            text, max_tokens=self.max_tokens, sim_threshold=self.sim_threshold\n        )",
+      "truncated": false
+    },
+    {
+      "file": "src/compact_memory/package_utils.py",
+      "function": "load_manifest",
+      "start_line": 28,
+      "end_line": 32,
+      "score": 0.534522,
+      "text": "src/compact_memory/package_utils.py::load_manifest lines 28-32\ndef load_manifest(path: Path) -> Dict[str, Any]:\n    import yaml\n\n    data = yaml.safe_load(path.read_text())\n    return dict(data or {})",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261129T212348506489Z",
+  "evidence_hashes": {
+    "manifest.json": "0ce608069d8d7ddab05504989810252432755c7a95d18632082aeeb6765f9102",
+    "license-evidence.json": "a4183a1d9e71387efb80e3601572da0f4115cc43ee7aa5e3300d45d28c365b9b",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "fc86d500b8b39607ff9a317579467155c076b6c4359893f4f26e501dd6ede816",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "54f76ac18ae86f2fd5f28b23d7b893efa2a292d868c621bcc68a538dc1e3526c",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "3b4977876239b0b4feb4b0271379c54c8ddac31cf8afd155cbff89d653f19875"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/bot/handlers.py",
+      "function": "BotHandlers.__init__"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "src/bot/handlers.py",
+      "function": "BotHandlers.__init__"
+    }
+  ],
+  "mechanism": "The dangling attribute operator at self. is followed by no attribute name, which is invalid Python grammar. The repaired line is a complete self.logger assignment.",
+  "evidence_reason": "The pinned base fails the owned compile-only test at the verified source line. The same harness passes on the pinned repaired revision.",
+  "limitations": "Local Python 3.11 grammar only. No application runtime or original CI inference.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending"
+}

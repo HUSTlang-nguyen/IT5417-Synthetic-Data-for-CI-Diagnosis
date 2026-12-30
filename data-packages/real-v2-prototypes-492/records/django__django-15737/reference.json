@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15737",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/models/base.py",
+      "function": "Model._prepare_related_fields_for_save"
+    }
+  ],
+  "explanation": "The save preparation writes only the related primary key using field.attname. ForeignKeyDeferredAttribute invalidates the cached object when the key changes; later access retrieves a separate copy, so an in-memory update is lost through the relation. The repair assigns the related object through field.name, whose descriptor updates the key and restores the object in the relation cache.",
+  "retrieved_locations": [
+    {
+      "file": "django/contrib/gis/db/models/functions.py",
+      "function": "GeoFuncMixin.name"
+    },
+    {
+      "file": "django/db/models/fields/reverse_related.py",
+      "function": "ForeignObjectRel.name"
+    },
+    {
+      "file": "django/db/models/fields/reverse_related.py",
+      "function": "ForeignObjectRel.many_to_one"
+    },
+    {
+      "file": "django/contrib/gis/db/backends/base/models.py",
+      "function": "SpatialRefSysMixin.name"
+    },
+    {
+      "file": "django/contrib/gis/gdal/datasource.py",
+      "function": "DataSource.name"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

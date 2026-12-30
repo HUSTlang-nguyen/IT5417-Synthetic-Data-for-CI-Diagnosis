@@ -1,0 +1,68 @@
+{
+  "scope": "Two fresh original SWE faults, same-repo/version passing environments and complete supplied references",
+  "records": [
+    {
+      "source_case_id": "pytest-dev__pytest-6202",
+      "role": "train",
+      "run_id": "reproduce-20261221T220233177578Z",
+      "manifest_sha256": "f6ea05878bd4eac17512dd308330b4a0bc9fedff16a26b9aa8b45173ddb5a5f1",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/_pytest/python.py",
+            "function": "PyobjMixin.getmodpath"
+          }
+        ],
+        "mechanism": "getmodpath joins collected item names and then globally replaces .[ with [. That also removes a real dot inside the parameter value .[, corrupting the returned module/test identifier. The original two-line repair returns the joined names unchanged.",
+        "evidence_reason": "Read original issue, complete repair/test patch and saved source atPyobjMixin.getmodpath271-289. Original regression uses the already-existing method: expected TestY.testmethod_two[.[] but base returns TestY.testmethod_two[[]. Base1failed/72passed/1xfailed, fixed73passed/1xfailed; all original1F2P/72P2P resolve to required outcomes on both sides.",
+        "limitations": "Local upstream regression under declared Python3.9/Pytest5.2 environment, not historical CI. Covers getmodpath parameter identity; does not execute VSCode integration or prove all report/discovery paths. Dataset supplies repair/tests/transitions, not this taxonomy/location/explanation. Original test failure is detection; production getmodpath is cause. Test patch/reference assessment stay outside input. Human/gold/training pending.",
+        "label_source": "agent_original_swe_issue_repair_source_and_saved_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "pytest-dev__pytest-7236",
+      "role": "train",
+      "run_id": "reproduce-20261221T220405395391Z",
+      "manifest_sha256": "989d7bb8dc9e5973a350c0432242693677aa861fc87b92e865cdd8960ac5d744",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/_pytest/unittest.py",
+            "function": "TestCaseFunction.runtest"
+          }
+        ],
+        "mechanism": "With usepdb enabled, runtest unconditionally saves the unittest tearDown method for explicit later execution, even when the bound test has an original unittest.skip marker. This bypasses unittest normal skip lifecycle and calls teardown for a test whose setup/body never ran. The original repair guards deferral with not _is_skipped(self.obj).",
+        "evidence_reason": "Read original issue, complete repair/regression and production runtest208-233. The original regression runs in-process with tracked setup/teardown: base observes tearDown:test_pdb_teardown_skipped.MyTestCase.test_1 instead of an empty list. Base1failed/51passed/9skipped, fixed52passed/9skipped; all original1F2P/51P2P meet required transitions on both sides.",
+        "limitations": "Local original upstream regression under Python3.9/Pytest5.4, not historical CI or an interactive debugger session. Nine extra Twisted/asynctest-related tests are skipped outside all supplied reference IDs; no claim those integrations were tested. Repair also replaces two equivalent skip-marker lookups with a helper; observed causal fault is the missing runtest deferral gate. Diagnosis input excludes original test/repair patches and this assessment. Human/gold/training pending.",
+        "label_source": "agent_original_swe_issue_repair_source_and_saved_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "path": "docs/evidence/dataset-v2-real700-pytest6202-review.json",
+      "sha256": "95e3900a3b53cffaea1ba223e09844bb0ca6f551a71bfe2fc058efe4c08f3136"
+    },
+    {
+      "path": "docs/evidence/dataset-v2-real700-pytest7236-review.json",
+      "sha256": "2651fdf0c8f7e9e88a0403a3f2ba655690b87e1d37b0b80cfa172f88630a7845"
+    }
+  ],
+  "confirmation": "No human/gold/training approval implied"
+}

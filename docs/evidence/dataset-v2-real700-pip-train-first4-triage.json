@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-30T15:56:40+07:00",
+  "verified_bindings": [
+    {
+      "operation": "pip-upstream-metadata4-real700-v1",
+      "path": "data-manifests/dataset-v2-real700-pip-upstream4-metadata.json",
+      "sha256": "b08ae0fa2ddf5edc528fea1bb4e966b7782aaaf0acb49c2724b91a3a2736b9b9",
+      "attempted": 4
+    },
+    {
+      "operation": "pip-real700-upstream-pinned-proofs2",
+      "path": "docs/evidence/dataset-v2-real700-pip-proofs2.json",
+      "sha256": "5b88f44af7415860a07877e82ef5107edb1e2f077decb713fe69d99379a800c2",
+      "proofs_passed": 2
+    }
+  ],
+  "outcomes": [
+    {
+      "source_case_id": "pypa__pip-10459",
+      "status": "environment_preparation_pending_no_trial",
+      "reason": "Original functional script fixture requires virtualenv_template, setuptools_install and coverage_install; these require exactly one local wheel each in tests/data/common_wheels. Existing utility-only environment does not declare these fixture assets. Preserve original tests and prepare complete offline assets before any profile."
+    },
+    {
+      "source_case_id": "pypa__pip-10585",
+      "status": "defer_original_regression_macos_only",
+      "reason": "TestSiteConfigDirs.test_site_config_dirs_osx is explicitly skipped unless sys.platform is darwin. Linux cannot demonstrate this original regression without changing test/platform behavior; no platform fake or source trial."
+    },
+    {
+      "source_case_id": "pypa__pip-10507",
+      "status": "defer_no_original_upstream_test_delta"
+    },
+    {
+      "source_case_id": "pypa__pip-10525",
+      "status": "defer_no_original_upstream_test_delta"
+    }
+  ],
+  "source_profiles": 0,
+  "V5_exports": 0,
+  "qualification": "Saved original API, pinned Git/source/license/test artifacts independently hash-verified. Metadata proofs are not execution success, labels or approval. No raw artifacts or old proof receipts changed."
+}

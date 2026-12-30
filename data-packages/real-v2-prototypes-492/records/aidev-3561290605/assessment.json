@@ -1,0 +1,40 @@
+{
+  "run_id": "reproduce-20261124T051129086527Z",
+  "evidence_hashes": {
+    "manifest.json": "7b8b1c3ac8c7bf3bfdada11cbc19791ba01545e4adae1eee5d4c3c72480475ac",
+    "license-evidence.json": "49324629b1a75d48b11a80f2458b78b6b0ead76f5e95a203123a4e5f9fdf4d8c",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "de59cbe951de7d136d9eb879b720089add77b7fd2780a95aba033eae3ef2aee4",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4dcfb5af98e57fd6e02cbb0ec63ae42510cf40d94163adbbdd1db5cc8ee13d9b",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "3bfc41c15796f0d76236a319c4f791a6ccf7961ec0e2bbc3975ac61665d5d675"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "multi_day_ui.py",
+      "function": "get_unique_ips"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "multi_day_ui.py",
+      "function": "get_unique_ips"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The assignment places two variable names next to each other without an operator: ip_list1  ip_list2. Python rejects the module before the IP merging/UI behavior can run. Repair inserts + between the operands.",
+  "evidence_reason": "The saved compiler reports SyntaxError: invalid syntax at multi_day_ui.py:67 on base and passes fixed. The same original function header is present in both revisions.",
+  "limitations": "The patch also fixes other missing operators, f-string expressions and a progress counter. Compilation stops at the first syntax error; only the observed first failure and containing existing function are proposed. No API network, UI, progress or later branch behavior was executed.",
+  "label_source": "code_patch_and_saved_local_compilation_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozenv4 failing source/log only; repair/issue/PR title/reference/assessment stay separate. Natural source comments and error locations are valid evidence, not automatic answer leakage. No input retuning from heldout examples."
+}

@@ -1,0 +1,105 @@
+{
+  "recorded_at": "2026-12-22T16:12:22.7360278+07:00",
+  "classification": "progress",
+  "goal_complete": false,
+  "pool": {
+    "human": "pending",
+    "training": "pending",
+    "final_selected": 0,
+    "validation": 70,
+    "prototypes": 436,
+    "train": 319,
+    "gold": "pending",
+    "test": 47
+  },
+  "discovery": {
+    "qualification": "Original bounded metadata discovery only; neither counts as detailed screens, faults, labels or source executions.",
+    "syntax": {
+      "seconds": 65.109,
+      "unique_title_hypotheses": 86,
+      "receipt": "data-manifests/dataset-v2-real700-syntax-groups16-23-projection.json",
+      "index_sha256": "5ab68e0670aeba80e228a7d050a2eedc1272af484fb7dabf2573a23bbba806f6"
+    },
+    "dependency": {
+      "seconds": 63.953,
+      "unique_title_hypotheses": 897,
+      "receipt": "data-manifests/dataset-v2-real700-dependency-groups8-15-projection.json",
+      "index_sha256": "f86855d3635c3203e9e6d6f26a3156d59739358954a9c22dbe6810873e2d29e6"
+    }
+  },
+  "screen40": {
+    "result": "data-manifests/dataset-v2-real700-dependency-groups815-fresh40-results.json",
+    "new_source_trials": 0,
+    "sha256": "1738cb24f56f5ee659530d6402b9b90b72db0ed52b321c47a587d55d44b579f1",
+    "original_patch_candidates_triaged": 10,
+    "new_v5": 0,
+    "screened_cumulative": 4994,
+    "followup": "docs/evidence/dataset-v2-real700-dependency815-40-contract-followup.json",
+    "decisions": {
+      "identity_family": 2,
+      "candidate": 10,
+      "http_error": 6,
+      "unresolved_license": 22
+    },
+    "attempted": 40
+  },
+  "source_batch": {
+    "roles": {
+      "test": 3,
+      "train": 2
+    },
+    "sphinx": {
+      "sources": 2,
+      "attempt": "7ef33b43de5944ce881efef2e3b68423",
+      "profiles": 2,
+      "strict_per_execution_hour": 22.36,
+      "strict": 2,
+      "execution_seconds": 322,
+      "v5": 0
+    },
+    "metadata_rejections": 1,
+    "attempt": "82f1d982a4cd4ecd9363778024f64b07",
+    "controller_pid": 6588,
+    "maximum_planned": 6,
+    "rejection": "Separately reviewed test-reference/network recipe required; no source profile or failure denominator for the rejected metadata case.",
+    "actual_prepared": 5,
+    "active_sklearn": {
+      "plan_sha256": "f1e17ce078ec516020450b20d5ca682de2d765f2f507b29e931983160328ce4f",
+      "plan": "data-manifests/dataset-v2-real700-sklearn13-next4-plan.json",
+      "attempt": "6902604229bf41599c02f9267b78cd57",
+      "worker_pid": 1648,
+      "qualification": "Three admitted test-role cases, not already strict/exported."
+    }
+  },
+  "review_ready": [
+    {
+      "sha256": "e33417e68d42d0f63b18d7aa2cbe34ad5c1a3736a8b3c4c99dc5cfffc3c8d8d2",
+      "records": 2,
+      "request": "docs/evidence/dataset-v2-real700-native-pytest-two-pending-review-request.json"
+    },
+    {
+      "sha256": "da2f0277164171f663c83d0018705d4a54b674f7db7ae4b7a1d2747a095063ea",
+      "records": 2,
+      "request": "docs/evidence/dataset-v2-real700-sphinx44-two-review-request.json"
+    }
+  ],
+  "postbatch_queue": {
+    "script": ".cache/real700-postbatch-reviewed4-r1-20261222.ps1",
+    "sha256": "b418439c7e8f56efcc0d7ca684bbb1f94fdab4bc853aa47db156804270b82146",
+    "checkpoint": ".cache/real700-postbatch-reviewed4-r1-20261222-checkpoint.json",
+    "qualification": "Replaced original waiter22216 only while it was in waiting state; stopflag acknowledged and PID gone before r1start. No child/stage/source was interrupted or replayed. Old script/state/logs retained. No source/model calls or labels in Git inspection, no approval in V5 exports.",
+    "pid": 15860,
+    "stages": [
+      "Wait for exact controller6588",
+      "Audit pre-reviewed26323/5356 and verify8actualJSONhashes",
+      "Audit pre-reviewedSphinx9987/9902 and verify8actualJSONhashes",
+      "Metadata-only original Git inspection3127786300nltk",
+      "Metadata-only original Git inspection3127581233pygeoapi"
+    ]
+  },
+  "next": "Read exact controller/current worker and postbatch checkpoint first. Do not launch the queued audits/inspections separately or edit ci_demo while active. Review new sklearn raw outcomes and original Git inspection contracts after stages complete.",
+  "models": 0,
+  "cleanup": 0,
+  "git_push": false,
+  "usage_savings": "Not quantified"
+}

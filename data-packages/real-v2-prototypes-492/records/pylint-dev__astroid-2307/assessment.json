@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T023556816868Z",
+  "evidence_hashes": {
+    "manifest.json": "7a3a59294200309c308ab6a0373a239a1894c049d0e89830b16ef93c57a98cdd",
+    "license-evidence.json": "33c381e6fd544e86ee047b9063265bcdd4bacf287b0282bb2e0001e7a8afd21a",
+    "historical-base.stdout.txt": "b5c33c459d442c70dca11346106bf636a318d75afa16bde21ea7f315ca3ee777",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "a4d4e6060a392dba9a5f7c8d9ccf669172bcc12276a56eb5afbefcb8fce8f77e",
+    "historical-fixed.stdout.txt": "8971e101ee0c80e1a8f3d88d6bd217b3a6b23925bf3c5ec7bfc38a7ea21ca951",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "faf6e4466db282a72a15569a21a6404143cc622faee94f49775fc09819a177a5"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "astroid/brain/brain_typing.py",
+      "function": "infer_typing_typevar_or_newtype"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The old inference creates a ClassDef from the supplied TypeVar name directly, bypassing the validity check that the equivalent class declaration would impose.",
+  "evidence_reason": "test_infer_typevar observes no InferenceError for TypeVar with the dotted name My.Type. The fix parses the template and translates AstroidSyntaxError into InferenceError.",
+  "limitations": "This is validation of inputs to an inference API. The base product source itself is valid Python, and broader subscript inference is not measured by this single retained test.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

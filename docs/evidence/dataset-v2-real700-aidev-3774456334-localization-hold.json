@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-27T16:36:39.7724818+07:00",
+  "source_case_id": "aidev-3774456334",
+  "run_id": "reproduce-20261227T055703221049Z",
+  "manifest_sha256": "bec078f9c5b4ed5313a5deffcecc7050a23858c7d2aeb59ff84020daa721edc8",
+  "strict_local_compilation": true,
+  "proposed_cause_type": "syntax",
+  "proposed_location": {
+    "file": "core/security.py",
+    "function": "BruteForceProtector.check_ip"
+  },
+  "reason": "Original check_ip has a try at125 for expired-ban cleanup without except/finally before the next method at133, causing SyntaxError. Repair supplies the missing handler while adding threading imports and concurrency changes earlier in the file. That earlier changed prefix prevents the frozen unparseable-definition proof for the same fine root. No lock correctness, authentication protection, cryptanalysis, live request or security attack was assessed; retain syntax-only evidence and original root.",
+  "v5_export": "held_pending_localization_protocol",
+  "source_retry": false,
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "qualification": "Retain exact raw/compiler/patch/test and frozen input/reference protocol; no source or model replay, detector substitution or approval."
+}

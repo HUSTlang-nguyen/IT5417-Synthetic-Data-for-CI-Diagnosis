@@ -1,0 +1,40 @@
+{
+  "run_id": "reproduce-20261124T051303082210Z",
+  "evidence_hashes": {
+    "manifest.json": "993970443da20d1046cee9f21e0cb590f0f9264c15a769d0be79e0f5b6e9f312",
+    "license-evidence.json": "fe5981b34b79cf058502bab924ce72849372e1d805c91f1e7336c9d3e4d6011c",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "3a3d3bc8fb87bf7de5692787549812cadf4c179dff852aed6575e2c498119da6",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "7c14a5f3569286f429ecd56ffb61db4bf34931ddac7408c9faf94a7249d37a3e",
+    "historical-fixed.stdout.txt": "02660f8e5e82f4eb20239ca60f20f30f7fff51cb8c99a8dbe1c0c4ae0170baae",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "1ec3b51cc173316bd37a96a8438657f4a0a969206a3c30d6bdcb9938a818e400"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/amon/core.py",
+      "function": "AmonCore.call_mcp_tool"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "src/amon/core.py",
+      "function": "AmonCore.call_mcp_tool"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "A leftover log_event( call opens parentheses without closing them before the subsequent result-processing statements. Removing the unfinished duplicated logging block restores Python grammar.",
+  "evidence_reason": "Saved compiler reports SyntaxError: opening parenthesis was never closed at src/amon/core.py:2410 and fixed compile passes. The existing call_mcp_tool header is unchanged.",
+  "limitations": "No MCP server/network, tool error handling or application imports were executed. The patch also removes duplicated result variables; their runtime effect is not independently established. Scope is an existing unparseable function, not a missing method.",
+  "label_source": "code_patch_and_saved_local_compilation_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozenv4 failing source/log only; repair/issue/PR title/reference/assessment stay separate. Natural source comments and error locations are valid evidence, not automatic answer leakage. No input retuning from heldout examples."
+}

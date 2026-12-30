@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T224129515957Z",
+  "evidence_hashes": {
+    "manifest.json": "11ee7d9b9efa3cf6c162edc1fd6bfe3e3b5cbfee28d13dccb2055b773388087f",
+    "license-evidence.json": "554c0046bd66de66ddcde0a1bf5c9beb4224a884957d7395530c12444c4b264c",
+    "historical-base.stdout.txt": "7bcf8b8ed47efb22f26e6960efd898c81e91d429b28f73c4a3f006df41850986",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "d5510402edc7f7e25741bde741c412e5c9e01af7222dcf29224bfe84052ce608",
+    "historical-fixed.stdout.txt": "8c74a594c36156e4debfe870bbfe1ee6f5ad4b827956c4291a98198d2caee0b2",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e264d5c05c68943b7400ddc40779276c83a166babb97f09d6e932d46db39886d"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sympy/core/mul.py",
+      "function": "Mul._eval_is_integer"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The old shortcut infers integrality from an exact fraction split and parity, rather than retaining uncertainty for an unevaluated product with an inexact float factor.",
+  "evidence_reason": "test_Mul_is_integer obtains False where the expected three-valued result for 2.0*(1/2) is None. The repair builds numerator/denominator factors selectively and can return unknown.",
+  "limitations": "The bound evidence is the local integrality assertion, separate from the broader simplify/ceiling narrative in the issue.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

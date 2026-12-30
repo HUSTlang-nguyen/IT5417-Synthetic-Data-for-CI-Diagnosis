@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9711",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/extension.py",
+      "function": "verify_needs_extensions"
+    }
+  ],
+  "explanation": "Minimum extension versions are compared lexicographically as strings. Required3.9 sorts above installed3.10, so a sufficient installed version is rejected.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/extension.py",
+      "function": "verify_needs_extensions"
+    },
+    {
+      "file": "sphinx/extension.py",
+      "function": "Extension.__init__"
+    },
+    {
+      "file": "sphinx/extension.py",
+      "function": "<module>"
+    },
+    {
+      "file": "sphinx/extension.py",
+      "function": "setup"
+    },
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

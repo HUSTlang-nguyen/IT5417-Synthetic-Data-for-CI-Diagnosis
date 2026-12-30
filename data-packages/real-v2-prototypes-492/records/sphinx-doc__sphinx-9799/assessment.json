@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T074051630445Z",
+  "evidence_hashes": {
+    "manifest.json": "8764d0dbdbd5ee51e70bb316366e604fb1f595c7a5e4fa6409924b487c4bc5e4",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "a2701e6e14e490b5d6d3c7967ffdfa226875d6b6c0d18a9b0da98eb113cc3238",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "e449fb7eeee59ac9442011b783220c547d0e4efd0e8b3cb823e3c4f5cc993cee",
+    "historical-fixed.stdout.txt": "9306ce1d739c8c619007a6bd7127c17561432d1414894ffe03a5653a283e680e",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0f330b9160b9d61bb776508debad86d56df6e7ffcc0a27e26afc1f3ff223c3ce"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/preserve_defaults.py",
+      "function": "update_defvalue"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The old default renderer unparses the AST numeric value, which normalizes original literal spelling such as hexadecimal. The fix reads the source segment when position information permits.",
+  "evidence_reason": "test_preserve_defaults finds a mismatch in the rendered method signature. The repaired run passes the same expectation for literal spelling.",
+  "limitations": "Saved result supports the eligible single-line case; the patch retains fallback for unavailable source and older AST metadata.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

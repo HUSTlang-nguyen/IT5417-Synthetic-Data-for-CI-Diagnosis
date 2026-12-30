@@ -1,0 +1,13 @@
+{
+  "source_case_id": "pytest-dev__pytest-7186",
+  "run_id": "reproduce-20261221T040215801015Z",
+  "manifest_sha256": "ee25f5cba479a3d2590a55d0bf5c0f5dc89172ee98e4ea6fadb7d463538a9111",
+  "execution": "strict5F2P121P2P; fixed126pass/2skip, both original controls preserved",
+  "disposition": "hold_not_export",
+  "reason": "Every new test calls _is_setup_py(path), but the base helper signature is _is_setup_py(config,path,parent). All five saved base failures are missing-argument TypeError before the original path.read() body, not a reproduced decoding fault. The repair includes both signature refactor and binary read; strict execution alone does not establish the source issue mechanism.",
+  "causal_label": "unconfirmed_for_original_encoding_fault",
+  "limitations": "No test/source modification or replay to force encoding failure; no new correction. Preserve strict raw result separately from fault inclusion. Not silver API/type merely because the new tests call the refactored interface.",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261130T125221239085Z",
+  "evidence_hashes": {
+    "manifest.json": "fae2cee9a3d43f629c56422825aa299d3e59da4287a64c92bda47abeb0aa707e",
+    "license-evidence.json": "17fd2a9e0843acdec23f442ab4a3499a9a27d30c64b160bee2bfd4c23d0cb590",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "4d93b7a17cfcf6337b32c48c37934d4905b61bc46d903133223bb7190d8404b0",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "ad056360207801c1dc3cb7da8e5e7d9b33a225b95b07a2dfd62ee438b919bcea",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "cc92374abbea3940767ae3610c08632a06c33a021cdc513f29014d3992fb4404"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "GaiaOptics/cli.py",
+      "function": "run_data_center"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "GaiaOptics/cli.py",
+      "function": "run_data_center"
+    }
+  ],
+  "mechanism": "A second if fragment follows the comma terminating the room_temp_c entry. The result is not a valid dictionary item. The fix expresses the presence and nonempty checks as one conditional expression.",
+  "evidence_reason": "Base compiler points to the second if on line 343; fixed passes the same compile smoke.",
+  "limitations": "Local compilation does not establish the simulator result or historical CI.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

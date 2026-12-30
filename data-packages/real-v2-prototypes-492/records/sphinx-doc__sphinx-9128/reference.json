@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9128",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/domains/python.py",
+      "function": "PythonDomain.note_object"
+    }
+  ],
+  "explanation": "The domain registration path warns for any repeated name without considering whether one registration is an alias and the other is the real definition.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/ext/extlinks.py",
+      "function": "make_link_role"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.init"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "accesskey"
+    },
+    {
+      "file": "sphinx/ext/extlinks.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

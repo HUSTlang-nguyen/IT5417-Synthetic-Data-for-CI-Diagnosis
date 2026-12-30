@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/sqlfluff/core/templaters/slicers/tracer.py",
+      "function": "JinjaAnalyzer.update_inside_set_or_macro"
+    }
+  ],
+  "mechanism": "The analyzer assumes a standalone set assignment has an equals token at a fixed index. With the valid multi-target Jinja assignment set a, b = 1, 2, it instead enters opaque set/macro block state and suppresses slice breadcrumbs for subsequent template content. This leaves the final rendered slice boundary inconsistent with the rendered string. The repair uses the Jinja parser to distinguish a complete standalone tag from an unfinished block opener.",
+  "evidence_reason": "Read complete original repair/test patch and the analyzer state transition plus make_raw_slice_info. The original regression combines an echo macro and a multi-target set assignment. Saved base fails the rendered-slice stop equals rendered-length assertion at templaters/base.py:136; that is detection, while the changed analyzer method is the causal location. Base1fail62pass, fixed63pass; all1F2P/52P2P and whole fixed command pass.",
+  "limitations": "The supplied template is valid Jinja; no invalid Python grammar or observed uncaught TemplateSyntaxError is asserted. The repair catches a parser exception as an internal discriminator, not the original failure category. Only this local immutable test command is established. Gold/human/training pending.",
+  "label_source": "agent_original_analyzer_state_and_saved_slice_assertion_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T001124381828Z",
+  "evidence_hashes": {
+    "manifest.json": "3c0970861cce7e58a13af9fdc750248b891f129effb395d314128078c8c2373b",
+    "license-evidence.json": "3140da9eeeba9d1340d7d849c835a13a0e521634608f0551f89ecfc88201edbb",
+    "historical-base.stdout.txt": "c8bacd7b773ebde56be669788b6b9cbe794999a33ceef259ebe7e541bc17d86a",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "9a84ab7ec32f71b2d82cba948d1bf1999b92b35c5377a2c848be1091b1f999c2",
+    "historical-fixed.stdout.txt": "b524e404e662459e7842f5da71bbb027f33211480c389ae0efe7488f82b53de2",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "ebf10302148110d208b6ae965790099394e88d2c4474da971a08674a14b46534"
+  }
+}

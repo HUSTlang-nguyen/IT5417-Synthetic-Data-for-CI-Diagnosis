@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-8729",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/apidoc.py",
+      "function": "recurse_tree"
+    }
+  ],
+  "explanation": "The namespace traversal decides whether to emit an RST page using the immediate directory and its file list. The condition does not ask whether any descendant contains a Python module that survives the exclusion rules. The repair walks the filtered descendants through has_child_module and emits the namespace page when eligible descendants exist.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "idgen.__init__"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render_string"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

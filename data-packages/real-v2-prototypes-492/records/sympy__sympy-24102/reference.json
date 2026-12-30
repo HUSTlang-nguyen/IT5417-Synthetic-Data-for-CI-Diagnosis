@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-24102",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/parsing/mathematica.py",
+      "function": "MathematicaParser._from_mathematica_to_tokens"
+    }
+  ],
+  "explanation": "An ASCII-oriented regular expression tokenizes every input string, dropping a valid non-ASCII Mathematica symbol such as lambda. The repair preserves non-ASCII operands instead of applying that regex; missing operands later prevent construction of a single AST.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/parsing/mathematica.py",
+      "function": "MathematicaParser._parse_after_braces"
+    },
+    {
+      "file": "sympy/parsing/mathematica.py",
+      "function": "MathematicaParser._from_tokens_to_fullformlist"
+    },
+    {
+      "file": "sympy/parsing/mathematica.py",
+      "function": "parse_mathematica"
+    },
+    {
+      "file": "sympy/parsing/mathematica.py",
+      "function": "MathematicaParser.parse"
+    },
+    {
+      "file": "sympy/parsing/mathematica.py",
+      "function": "MathematicaParser._util_remove_newlines"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/genesis_engine/core/orchestrator.py\", line 1348\nE           self.logger.info(\"🛑 Orchestrator detenido\")\nE       IndentationError: unexpected indent\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "genesis_engine/core/orchestrator.py",
+      "function": "GenesisOrchestrator.shutdown",
+      "start_line": 1327,
+      "end_line": 1348,
+      "score": 1100.564933,
+      "text": "genesis_engine/core/orchestrator.py::GenesisOrchestrator.shutdown lines 1327-1348\n    async def shutdown(self):\n[... source lines omitted ...]\n                self.logger.warning(f\"Error deteniendo agente {agent.agent_id}: {e}\")\n        \n        # Detener protocolo MCP\n        if self.mcp and self.mcp.running:\n            await self.mcp.stop()\n        \n        # Limpiar persistence\n        await self._cleanup_persistence()\n                self.logger.info(\"🛑 Orchestrator detenido\")\n",
+      "truncated": true,
+      "scope_header_lines": [
+        202,
+        1327
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "genesis_engine/mcp/agent_base.py",
+      "function": "GenesisAgent.stop",
+      "start_line": 268,
+      "end_line": 271,
+      "score": 1.38675,
+      "text": "genesis_engine/mcp/agent_base.py::GenesisAgent.stop lines 268-271\n    async def stop(self):\n        \"\"\"Detener el agente\"\"\"\n        self.status = \"stopped\"\n        self.logger.info(f\"Agente {self.name} detenido\")",
+      "truncated": false
+    },
+    {
+      "file": "genesis_engine/agents/deploy.py",
+      "function": "DeployAgent._setup_backup",
+      "start_line": 901,
+      "end_line": 906,
+      "score": 1.376494,
+      "text": "genesis_engine/agents/deploy.py::DeployAgent._setup_backup lines 901-906\n    async def _setup_backup(self, project_path: Path, config: DeploymentConfig):\n        \"\"\"Configurar backup\"\"\"\n        self.logger.info(\"💾 Configurando backup\")\n        backup_script = project_path / \"backup\" / \"backup.sh\"\n        if backup_script.exists():\n            await self._run_command([\"bash\", str(backup_script)])",
+      "truncated": false
+    },
+    {
+      "file": "genesis_engine/agents/backend.py",
+      "function": "BackendAgent._generate_sqlalchemy_config",
+      "start_line": 1360,
+      "end_line": 1365,
+      "score": 1.341641,
+      "text": "genesis_engine/agents/backend.py::BackendAgent._generate_sqlalchemy_config lines 1360-1365\n    def _generate_sqlalchemy_config(self, path: Path, cfg: BackendConfig) -> str:\n        \"\"\"Create a basic SQLAlchemy configuration file.\"\"\"\n        path.mkdir(parents=True, exist_ok=True)\n        file = path / \"database.py\"\n        file.write_text(\"db\")\n        return str(file)",
+      "truncated": false
+    },
+    {
+      "file": "genesis_engine/agents/backend.py",
+      "function": "BackendAgent._setup_alembic_migrations",
+      "start_line": 1367,
+      "end_line": 1373,
+      "score": 1.309307,
+      "text": "genesis_engine/agents/backend.py::BackendAgent._setup_alembic_migrations lines 1367-1373\n    def _setup_alembic_migrations(\n        self, path: Path, cfg: BackendConfig, schema: Dict[str, Any]\n    ) -> List[str]:\n        \"\"\"Create a minimal Alembic configuration.\"\"\"\n        file = path / \"alembic.ini\"\n        file.write_text(\"alembic\")\n        return [str(file)]",
+      "truncated": false
+    }
+  ]
+}

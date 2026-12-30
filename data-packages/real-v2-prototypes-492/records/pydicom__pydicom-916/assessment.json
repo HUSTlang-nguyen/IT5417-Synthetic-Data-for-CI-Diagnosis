@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T070933470000Z",
+  "evidence_hashes": {
+    "manifest.json": "3ca6a3988d91878bd042ba9b7dfd06f472f7550c728d8475b5add472ae35233f",
+    "license-evidence.json": "9e6ed4abc38b67c9592c928b4d2d20c8bb412586f450280b25a5eae6d647dfff",
+    "historical-base.stdout.txt": "e6b0492aca36121ac18f2df86499de826cb747eb1beaa2886a77a7d61090df98",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f31376482ec877251f22872510521994b2580ab13d12bd3f1c020e3992050478",
+    "historical-fixed.stdout.txt": "89182265db09f69b8406708da24e80b21cfc1258b9e0c5011ac9c1999be6e44d",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "16df0481265dd466dc141cb5630fa8d4b5ebfabdb583261a82f443d77966734f"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement.to_json"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "PN serialization uses mutually exclusive branches to output just one component group for a value with multiple DICOM name representations.",
+  "evidence_reason": "test_PN_components_to_json cannot find Ideographic. The fixed serializer builds a single object with Alphabetic and each available additional component.",
+  "limitations": "The retained target is the saved missing-component error, not every from_json change or the AttributeError reported in the source issue.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

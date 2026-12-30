@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/backend/app/api/v1/bank.py\", line 44\nE           current_user: CurrentUser,\nE           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       SyntaxError: non-default argument follows default argument\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "backend/app/api/v1/bank.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 328,
+      "score": 1100.541736,
+      "text": "backend/app/api/v1/bank.py::<module> lines 1-328\n\n[... source lines omitted ...]\nctionsListResponse,\n    ReconciliationActionResponse,\n)\nfrom app.services.bank_reconciliation import BankReconciliationService\nfrom app.api.v1.deps import CurrentUser, require_assigned_accountant_client\n\nrouter = APIRouter()\n\n\n@router.post(\"/bank/import\", response_model=BankImportResponse)\nasync def import_bank_file(\n    file: Annotated[UploadFile, File(..., description=\"CSV-bestand\")],\n    administration_id: UUID = Query(..., description=\"Administration ID\"),\n    bank_account_iban: Optional[str] = Form(None),\n    bank_name: Optional[str] = Form(None),\n    current_user: CurrentUser,\n    db: Annotated[AsyncSession, Depends(get_db)],\n):\n    \"\"\"\n    Import a bank statement CSV file.\n    \n    The file is expected to be base64 encoded and contain columns for:\n    - date (booking date)\n    - amount (positive = credit, negative = debit)\n    - description\n    - optionally: counterparty name, IBAN, reference\n    \n    Transactions are imported idempotently using a hash of key fields.\n    Duplicates are silently skipped.\n    \"\"\"\n    await require_assigned_accountant_client(administration_id, current_user, db)\n\n  ",
+      "truncated": true
+    },
+    {
+      "file": "backend/app/services/evidence_pack.py",
+      "function": "DecimalEncoder.default",
+      "start_line": 54,
+      "end_line": 57,
+      "score": 30.666667,
+      "text": "backend/app/services/evidence_pack.py::DecimalEncoder.default lines 54-57\n    def default(self, obj):\n        if isinstance(obj, Decimal):\n            return float(obj)\n        return super().default(obj)",
+      "truncated": false
+    },
+    {
+      "file": "backend/app/api/v1/auth.py",
+      "function": "get_me",
+      "start_line": 468,
+      "end_line": 470,
+      "score": 0.948683,
+      "text": "backend/app/api/v1/auth.py::get_me lines 468-470\nasync def get_me(current_user: CurrentUser):\n    \"\"\"Get current user info\"\"\"\n    return current_user",
+      "truncated": false
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "function": "get_password_hash",
+      "start_line": 18,
+      "end_line": 19,
+      "score": 0.755929,
+      "text": "backend/app/core/security.py::get_password_hash lines 18-19\ndef get_password_hash(password: str) -> str:\n    return pwd_context.hash(password)",
+      "truncated": false
+    },
+    {
+      "file": "spark-worker/processor.py",
+      "function": "DatabaseManager.__init__",
+      "start_line": 344,
+      "end_line": 346,
+      "score": 0.755929,
+      "text": "spark-worker/processor.py::DatabaseManager.__init__ lines 344-346\n    def __init__(self, db_url: str):\n        self.db_url = db_url\n        self.conn = None",
+      "truncated": false
+    }
+  ]
+}

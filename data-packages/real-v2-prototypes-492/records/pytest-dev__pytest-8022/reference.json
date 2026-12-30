@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-8022",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/main.py",
+      "function": "Session.collect"
+    }
+  ],
+  "explanation": "The __init__.py filename special case assumes the matching collector is a Package. A DoctestModule also reaches this branch, where only next(iter(collect())) is yielded, dropping later doctests.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/doctest.py",
+      "function": "ReprFailDoctest.__init__"
+    },
+    {
+      "file": "src/_pytest/doctest.py",
+      "function": "MultipleDoctestFailures.__init__"
+    },
+    {
+      "file": "src/_pytest/doctest.py",
+      "function": "DoctestItem.__init__"
+    },
+    {
+      "file": "src/_pytest/doctest.py",
+      "function": "DoctestItem.reportinfo"
+    },
+    {
+      "file": "src/_pytest/doctest.py",
+      "function": "DoctestItem.repr_failure"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

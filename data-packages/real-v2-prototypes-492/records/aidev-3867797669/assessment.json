@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "The dependencies array follows [project.urls], so TOML assigns it to project.urls.dependencies instead of project.dependencies. URL metadata values must be strings. Saved base test reports project.urls.dependencies must be string; the original one-file repair moves the same dependency list above [project.urls], under [project], and the identical local metadata validator passes.",
+  "evidence_reason": "Original complete one-file repair and base/head pyproject bytes reviewed with actual ValueError and one fixed passing test. Saved-evidence proof verifies original provenance/license/PR/patch hashes, full source/test inventories, both original Git blobs, immutable common harness/image, rootless no-network read-only executions, one test per role, no error/skip/timeout, removed containers and all six log/XML hashes. The metadata table placement is the module-level causal configuration; the test/Setuptools validation frame is its detector.",
+  "limitations": "Independent local PEP621 schema validation only: Setuptools75.6/Python3.11, while the source declares Hatch/Python>=3.13. This is an invalid standard URL value, not rejection of a valid modern SPDX/version field. No original Hatch build, project/dependency installation, app/SDK/service/model/GPU execution, full regression, historical CI, actor attribution, generator seed or model accuracy claim. No source rerun, output/input rewrite, partial-patch ablation or gold/training approval. Preserve actual frozen retrieval and report its visibility separately.",
+  "label_source": "agent_original_toml_patch_and_saved_metadata_validation_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261227T094833454583Z",
+  "evidence_hashes": {
+    "manifest.json": "3256d05409619659a910233781233719d0570a13e0320e1170bc8b0ff6e12f9e",
+    "license-evidence.json": "5f9a5d7b0d691540f4270e49c6db607328d7f6c98b3db7f97908045ee9264484",
+    "configuration-harness.json": "ac223bf282cc80589476539460481035c43959fdf94a994f212fef596a2cfde8",
+    "historical-base.stdout.txt": "4b88bcfaa6077a9cafb2d7b5b1c975fcd2d77e9e82205cb1e548f03e04bb51e4",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "ad2949386878fc0f087f595a797cd71c1f1ecf4e1b7c24c4593e60cabf9adad2",
+    "historical-fixed.stdout.txt": "eddb9d9c9c39c52381f777eec386d3df053f800791c90fb8511c795995540c27",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "4e0b101bbe1f90495fc4e9ca4a76dbdd58bdc1fe56c20e87a931c40c482958c4"
+  }
+}

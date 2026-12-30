@@ -1,0 +1,39 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/knowledge_base/git_ops.py",
+      "function": "GitOperations.push"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "src/knowledge_base/git_ops.py",
+      "function": "GitOperations.push"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "An outer try statement in GitOperations.push has no matching except or finally before the following method definition. The parser reports the next def at line181. The repair removes that unmatched wrapper, dedents its body and retains the narrower exception handlers.",
+  "evidence_reason": "Saved base compilation raises SyntaxError: expected except or finally block at the following add_commit_push header, git_ops.py:181; the fixed file passes the same compilation harness.",
+  "limitations": "Owned Python3.11 compilation only; no module import, repository mutation, Git push, network or behavioral test. The detection line is the next method header, while the causal incomplete try is in GitOperations.push. Additional exception-handling edits are not independently behaviorally verified.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261220T205054341420Z",
+  "evidence_hashes": {
+    "manifest.json": "10170e9fcc82f5683ecf283ef7eb0c074e2953ad1a1f331d05c88e46c5becf03",
+    "license-evidence.json": "a4183a1d9e71387efb80e3601572da0f4115cc43ee7aa5e3300d45d28c365b9b",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "2de5c83eb655eed8b9f2123222f534c2f8a895f886f527d3878dfe613c2a3f98",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "039970a8c7b1b78f6501161b59ec826e1d69b1b3d9e7a22d3893d5b5fd3447f1",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "330649cb0a77c24237448fd113800a431c9f382344ad194dba4dc36654d8d3df"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-7205",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/setuponly.py",
+      "function": "_show_fixture_action"
+    }
+  ],
+  "explanation": "Fixture-action reporting formats cached_param with implicit string conversion. With a bytes parameter and Python -bb, conversion raises BytesWarning and the reporting hook interrupts setup/teardown. The original repair uses bounded saferepr instead, producing a safe literal representation including quotes for string parameters.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/setuponly.py",
+      "function": "_show_fixture_action"
+    },
+    {
+      "file": "src/_pytest/setuponly.py",
+      "function": "pytest_fixture_setup"
+    },
+    {
+      "file": "src/_pytest/setuponly.py",
+      "function": "pytest_fixture_post_finalizer"
+    },
+    {
+      "file": "src/_pytest/runner.py",
+      "function": "CallInfo.from_call"
+    },
+    {
+      "file": "src/_pytest/runner.py",
+      "function": "call_runtest_hook"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

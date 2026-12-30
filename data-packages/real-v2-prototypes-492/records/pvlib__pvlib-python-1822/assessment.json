@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T030254877015Z",
+  "evidence_hashes": {
+    "manifest.json": "d7b5c55605446e6437096c2fb04dc709ba3b08c129e07394028f20a712b5a324",
+    "license-evidence.json": "4fac0e005063637d7af7145b6234016b121bff6f364f0b3ce3ecafcfd021120d",
+    "historical-base.stdout.txt": "ac21183e0cb6d197218b8389bace73ca36f606b9fd66f0c6a2f67a371c148ca0",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4ff629562199404c8b93594a2c8729fa5f805404fa02b3b50b67225349681488",
+    "historical-fixed.stdout.txt": "050822e65d0981d489cd9b9bf647254a8200986c3fc65a040f0eec41f9ffc467",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fc11097feea8d0b08a3e7eef556e94a56424e4700dd1d77af525b50506035351"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pvlib/singlediode.py",
+      "function": "_prepare_newton_inputs"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The Newton input adapter uses size greater than one as a proxy for non-scalar input. A pandas Series of length one bypasses ndarray coercion and reaches SciPy as a Series instead of the expected numerical input.",
+  "evidence_reason": "test_bishop88_pdSeries_len_one[newton] hits pandas ambiguous truth value. The fixed adapter checks scalar type and normalizes the argument sequence and initial guess.",
+  "limitations": "The pandas exception is detection. The retained cause excludes broader reshaping edits and other solvers not demonstrated by this failure.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

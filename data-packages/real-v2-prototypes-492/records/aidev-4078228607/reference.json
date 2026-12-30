@@ -1,0 +1,19 @@
+{
+  "sample_id": "aidev-4078228607",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "app.py",
+      "function": "start_camera"
+    }
+  ],
+  "explanation": "In start_camera the if runtime_state[\"camera_started_at\"] is None statement at original line602 has no indented suite. The next add_log at604 returns to the function indentation. Python3.11 therefore rejects the module with IndentationError before any import or endpoint execution. The original repair adds an indented timestamp assignment at603; the same owned compiler harness then passes. The causal site is the empty conditional in start_camera, not the add_log detector or pipeline test_source_compiles.",
+  "retrieved_locations": [
+    {
+      "file": "app.py",
+      "function": "start_camera"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

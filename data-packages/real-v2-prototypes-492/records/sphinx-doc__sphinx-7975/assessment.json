@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T070223642489Z",
+  "evidence_hashes": {
+    "manifest.json": "f353902b9f8c50c927af9cb1f425bd66661cd1e724f0be008515e448adfa0ec0",
+    "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+    "historical-base.stdout.txt": "948bbd37703ccf2d2fc6fd8ba7e5fdaf44613cc09d4549bde430ee626f7ef1de",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "129791fe668bee0aad7e695a7c8fded3488f8ef43c2327190bff1da7cea5a11b",
+    "historical-fixed.stdout.txt": "87e332556f9fbfc5729862a37b552c6388b6483a4ae5fcee89e55f0957f04ba6",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "5a93bfe23b480906b8e9e40371c1d482affde2cd4ea21c413be3421b380dd979"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/environment/adapters/indexentries.py",
+      "function": "IndexEntries.create_index.keyfunc"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "An ASCII DEL prefix attempts to sort all non-letter symbols together, but higher Unicode symbols can fall after the letter group. The later grouping can therefore emit Symbols twice.",
+  "evidence_reason": "test_create_single_index obtains seven headings rather than six. The fixed key groups symbols numerically before ordering within each group.",
+  "limitations": "Expected headings and saved count support order/grouping for this fixture, rather than all locale behavior.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "mwaskom__seaborn-3276",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/matrix.py",
+      "function": "_HeatMapper.plot"
+    }
+  ],
+  "explanation": "The condition checks whether norm is a dictionary key rather than whether its value is non-None. Passing norm=None therefore suppresses vmin/vmax defaults, changing the color normalization relative to omitting norm. The repair checks kws.get(norm) is None.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/matrix.py",
+      "function": "_DendrogramPlotter.__init__"
+    },
+    {
+      "file": "seaborn/matrix.py",
+      "function": "heatmap"
+    },
+    {
+      "file": "seaborn/matrix.py",
+      "function": "_DendrogramPlotter.calculated_linkage"
+    },
+    {
+      "file": "seaborn/matrix.py",
+      "function": "_DendrogramPlotter._calculate_linkage_scipy"
+    },
+    {
+      "file": "seaborn/matrix.py",
+      "function": "dendrogram"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

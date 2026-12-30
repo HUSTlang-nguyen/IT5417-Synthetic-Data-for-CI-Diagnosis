@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-25601",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sklearn/ensemble/_forest.py",
+      "function": "_get_n_samples_bootstrap"
+    }
+  ],
+  "explanation": "For a valid small positive floating max_samples, _get_n_samples_bootstrap returns round(n_samples*max_samples), which can be zero despite a nonempty dataset. The original regression uses max_samples=1e-4 on bundled wine data. A zero-sized bootstrap creates empty sampled indices; the balanced_subsample path passes them into compute_sample_weight/compute_class_weight, where empty-label indexing raises IndexError. The repair floors this computed sample count at one with max(round(...),1). The numeric bootstrap-size calculation is the proposed logic/value root; sklearn/utils/class_weight.py:55 is a downstream detection site, not evidence that class-weight indexing itself is the primary defect.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/utils/class_weight.py",
+      "function": "compute_class_weight"
+    },
+    {
+      "file": "sklearn/utils/class_weight.py",
+      "function": "compute_sample_weight"
+    },
+    {
+      "file": "sklearn/calibration.py",
+      "function": "CalibratedClassifierCV.fit"
+    },
+    {
+      "file": "sklearn/preprocessing/_label.py",
+      "function": "MultiLabelBinarizer.fit_transform"
+    },
+    {
+      "file": "sklearn/linear_model/_ridge.py",
+      "function": "Ridge.fit"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

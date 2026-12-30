@@ -1,0 +1,32 @@
+{
+  "run_id": "reproduce-20261129T054259549749Z",
+  "evidence_hashes": {
+    "manifest.json": "11ecd5d1aaceab76e879ae9f2ad04687484ea336f375e8de80b8d917338c10f2",
+    "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+    "historical-base.stdout.txt": "4f8275fff0d4d5949dd042defa6e67a2d00652fb962c66939e7db5a566b66655",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "90cc0c7ba0e2f1a437789f86fcc55089582ee370a64b885a8b2095841140374a",
+    "historical-fixed.stdout.txt": "5c4bd4862a390c47049504d27cabb1806bdbb4556f923c0953c6f7a30b2a93a6",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e1e0f77871d05b1e4924ff89f734f455acdd9337a12d01dc6ab0190965821f2b"
+  },
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending",
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "signature"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Autodoc derives a bare Baz() signature when the decorated class should show name and age. Wrapper traversal is disabled by default in the common signature helper. The repair changes the default and aligns the autodoc callers.",
+  "evidence_reason": "Observed saved JUnit failure and passing repaired run; matched immutable references.",
+  "limitations": "Local Sphinx test evidence only. V5 audit and semantic duplicate review pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown"
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9987",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/pycode/parser.py",
+      "function": "VariableCommentPicker.get_self"
+    }
+  ],
+  "explanation": "The parser discovers self only through current_function.args.args. In the valid constructor __init__(self, /), self lives in posonlyargs and the ordinary args list is empty, so get_self returns None. Assignment/comment handling calls get_lvar_names with that missing receiver and does not record Foo.attr. The original repair adds a fallback to the positional-only argument list.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/pycode/ast.py",
+      "function": "_UnparseVisitor.__init__"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "idgen.__init__"
+    },
+    {
+      "file": "sphinx/pycode/__init__.py",
+      "function": "ModuleAnalyzer.__init__"
+    },
+    {
+      "file": "doc/usage/extensions/example_google.py",
+      "function": "ExampleError.__init__"
+    },
+    {
+      "file": "doc/usage/extensions/example_numpy.py",
+      "function": "ExampleError.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

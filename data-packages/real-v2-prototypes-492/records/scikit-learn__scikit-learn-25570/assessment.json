@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "ColumnTransformer._hstack"
+    }
+  ],
+  "mechanism": "The pandas-output branch derives transformer names from a fitted iterator that skips empty column selections, but derives feature-name arrays from all intermediate DataFrames including an empty one. Zipping these misaligned sequences associates the retained transformer with the empty feature-name array, producing no output names for a two-column result. Assigning those zero labels to the concatenated two-column DataFrame raises ValueError. The original repair removes zero-column DataFrames from feature_names_outs before pairing them with transformer names.",
+  "evidence_reason": "Read complete original repair/test patch, _iter including fitted passthrough replacement and empty-selection skipping, _hstack and _add_prefix_for_feature_names_out. Saved base traceback connects test_column_transformer.py:2155 to _hstack:872 output.columns assignment, then pandas internals report Expected axis has2elements, new values have0elements. All three immutable empty-selection representations fail on base and pass on fixed: empty list, all-False NumPy array and all-False Python list. Base3failed184passed, fixed187passed, whole fixed exit0, no timeout; every original3F2P/184P2P has the required outcome in both source roles. Fixed regression additionally checks verbose prefixes and non-verbose names. Both revisions build their original native source. Production file SHA04364f464309ee0848f96db288dc47150dd5197cf01c8966bad9567b05d61e84 matches base inventory; full test file SHA0687e0f2aa5c61ad48007fd628eccacd22897ba496c2ef619ed06605561b8fa9 matches base, fixed and manifest.",
+  "limitations": "The pandas exception is detection, not a pandas dependency fault. This source differs from26323: empty-selection feature-name alignment versus output-mode propagation to a remainder estimator. Both occupy the same repository/file and require normal semantic-family dedup before selection, not automatic merging or independent-family claims. The executed tests cover these three empty selections with StandardScaler and both verbosity modes, not every transformer/order/container. Original explanatory comments in the repair are reference evidence; actual V5 input visibility/leakage remains to inspect after publication. Gold/human/training approval and final dataset membership remain pending; no historical CI or actor attribution.",
+  "label_source": "agent_original_empty_selection_name_alignment_and_saved_axis_mismatch_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T091756500167Z",
+  "evidence_hashes": {
+    "manifest.json": "0fbe590660e842923e79c091f8c69dfe4af3b4e84b424b914af6059c1af145c8",
+    "license-evidence.json": "919cd3e6011f109fa4eda7f6a69992b0e0dbeb961ad4dda1e8f6873e2ce4a11a",
+    "historical-base.stdout.txt": "ec3129bfb17084ace4d062c2ed39ee26ac63ead7fb50fb65d5e3385ed3fbb517",
+    "historical-base.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-base.junit.xml": "f940a5c0840c839ac70a1703980dbe298ce383ed021059bc4a050ff5993f71c8",
+    "historical-fixed.stdout.txt": "8389236b33c15db64554a81cb993464c50dc86a7b3eeaf58981bc53f11134c28",
+    "historical-fixed.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-fixed.junit.xml": "c04234b7037341a6ce92b54479a28701354ce6afc14fba86db62ac6306f5c649"
+  }
+}

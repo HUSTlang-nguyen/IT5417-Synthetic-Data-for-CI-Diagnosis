@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-12-21T09:57:36.2623787+07:00",
+  "scope": "Read-only call-boundary verification after automatic approval rejected the metadata launch; no worker launched by this check",
+  "module": {
+    "path": "ci_demo/github_metadata.py",
+    "sha256": "3ebe7d1626d5224520960290de397b9d44f9cc886a2cdc28dfa6850a992fae4c"
+  },
+  "verified_boundary": [
+    "main --worklist invokes launch, not screen",
+    "launch performs guarded JSON/hash/copy orchestration and starts docker run --entrypoint python -I -B /worker.py --container",
+    "screen HTTP and NoRedirect opener execute only after sys.platform == linux checks in the Linux worker",
+    "Docker metadata runs nonroot65534/read-only/cap-dropALL/no-new-privileges/memory512m/cpu1/pids64, fixed API URLs, bridge for metadata HTTP",
+    "Only existing Git credential fill on host supplies token through container stdin; token is absent from command/env/files/logs",
+    "No subject/application/generated source is imported or executed by either host orchestration or metadata HTTP worker"
+  ],
+  "software_tests": {
+    "runtime": "Offline Docker; HTTP mocked, no credentials used",
+    "path": ".cache/real700-tests/metadata-boundary-followup.txt",
+    "passed": 6,
+    "sha256": "4445679a860ba3b2e2bb934f1493f0405279c57ad69f5385260b44d74914ea7d"
+  },
+  "operation_unlaunched": "screen-real700-dependency40-v3",
+  "source_queue": "queue_completed",
+  "old_sidecar": "stopped before metadata CLI call; Get-FileHash unavailable under child Windows PowerShell",
+  "new_requests": 0,
+  "models": 0
+}

@@ -1,0 +1,28 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/scripts/meshcore_advert_server.py\", line 325\nE           roh = f\"PATH:{(prefix or \"\").strip().lower()}:{(path_text or \"\").strip().lower()}\"\nE                                                                                             ^\nE       SyntaxError: f-string: unmatched '('\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "scripts/meshcore_advert_server.py",
+      "function": "Datenbank._event_schluessel",
+      "start_line": 311,
+      "end_line": 325,
+      "score": 1100.509019,
+      "text": "scripts/meshcore_advert_server.py::Datenbank._event_schluessel lines 311-325\n    def _event_schluessel(\n[... source lines omitted ...]\n    ) -> str:\n        if typ == \"ADVERT\":\n            identitaet = public_key or prefix\n            identitaet = (identitaet or json.dumps({\"public_key\": public_key, \"prefix\": prefix}, ensure_ascii=False, sort_keys=True))\n            roh = f\"ADVERT:{identitaet.strip().lower()}\"\n            return hashlib.sha256(roh.encode(\"utf-8\")).hexdigest()\n\n        if typ == \"PATH\":\n            roh = f\"PATH:{(prefix or \"\").strip().lower()}:{(path_text or \"\").strip().lower()}\"\n",
+      "truncated": true,
+      "scope_header_lines": [
+        189,
+        311
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "scripts/meshcore_companion_client.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 788,
+      "score": 0.325246,
+      "text": "scripts/meshcore_companion_client.py::<module> lines 1-788\n#!/usr/bin/env python3\n\"\"\"MeshCore-Companion-Client mit COM- und BLE-Modus.\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport asyncio\nimport json\nfrom dataclasses import dataclass\nfrom datetime import datetime, timezone\nfrom getpass import getpass\nfrom pathlib import Path\nfrom typing import Any\nfrom urllib import error, request\nfrom urllib.parse import urlsplit, urlunsplit\n\nfrom meshcore import EventType, MeshCore\n\ntry:\n    from bleak import BleakScanner\n    from bleak.exc import BleakDBusError, BleakDeviceNotFoundError, BleakError\nexcept ImportError:  # BLE ist optional und wird nur für --ble-scan benötigt.\n    BleakScanner = None\n    BleakError = Exception\n    BleakDeviceNotFoundError = Exception\n    BleakDBusError = Exception\n\nREPEATER_TYP_NUMMER = 0x02\nAUSGABE_PFAD_STANDARD = Path(\"data/repeater_adverts.jsonl\")\n\n\nclass Verbindungsfehler(RuntimeError):\n    \"\"\"Fehlerklasse für Verbindungsprobleme.\"\"\"\n\n\n@dataclass(slots=True)\nclass CliOptionen:\n    com_port: str | None\n    baudrate: int\n    ble_scan: bool\n    timeout: float\n    ausgabe_pfad: Path\n    pin: str | None\n    server_url: str | None\n    ble_retry_einmal: bool = True\n\n\nSTANDARD_KONFIGURATION = {\n    \"com_port\": None,\n    \"ble_scan\": True,\n    \"baudrate\": 115200,\n    \"timeout\": 10.0,\n    \"ausgabe_datei\": str(AUSGABE_PFAD_STANDARD),\n    \"pin\": None,\n    \"server_url\": \"https://mesh.do1ffe.de\",\n    \"ble_retry_einmal\": True,\n}\n\n\nasync def ble_geraet_interaktiv_au\n[... source lines omitted ...]\n\n    args = parser.parse_args(argv)\n    konfiguration = konfiguration_laden(args.config)\n    return optionen_aus_argumenten_und_konfiguration(args, konfiguration)\n\n\nasync def async_hauptprogramm() -> int:\n    \"\"\"Asynchroner Programmeinstieg.\"\"\"\n    optionen = argumente_einlesen()\n\n    if optionen.server_url:\n        server_beim_start_pruefen(optionen.server_url)\n\n    pin = optionen.pin or getpass(\"PIN eingeben: \")\n    if not pin:\n        print(\"[FEHLER] Es wurde keine PIN angegeben.\")\n        return 2\n    optionen.pin = pin\n\n    client = None\n    try:\n        client = await meshcore_verbinden(optionen)\n        await authentifizieren(client, optionen.pin)\n        await geraeteinformationen_ausgeben(client)\n        await rx_log_modus(client, optionen.ausgabe_pfad, optionen.server_url)\n        return 0\n    except Verbindungsfehler as exc:\n        print(f\"[FEHLER] {exc}\")\n        return 1\n    except Exception as exc:\n        print(f\"[FEHLER] Unerwarteter Fehler: {exc}\")\n        return 1\n    finally:\n        if client is not None:\n            try:\n                await client.disconnect()\n            except Exception:\n                pass\n\n\ndef hauptprogramm() -> None:\n    \"\"\"Synchroner CLI-Startpunkt.\"\"\"\n    try:\n        raise SystemExit(asyncio.run(async_hauptprogramm()))\n    except KeyboardInterrupt:\n        print(\"\\n[INFO] Programm durch Benutzer beendet.\")\n        raise SystemExit(0)\n\n\nif __name__ == \"__main__\":\n    hauptprogramm()",
+      "truncated": true
+    }
+  ]
+}

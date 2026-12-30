@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T215040436537Z",
+  "evidence_hashes": {
+    "manifest.json": "c0170f29be4d1f49009e7c581ea8771d6cb64fb216f3590428906966030c4b85",
+    "license-evidence.json": "9e6ed4abc38b67c9592c928b4d2d20c8bb412586f450280b25a5eae6d647dfff",
+    "historical-base.stdout.txt": "2333a96cffcb8cca032039df1fea2367c78d33feef17d1383f9fe3fb7c0050e4",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f71df3d9935a6178f7e6e959d0e73b627ecbf1341089fdcf7dbf9a5dd96b8eac",
+    "historical-fixed.stdout.txt": "662081e7c8fb87cc9ba386ec3a31b9c535d8df3c9b9c59dee193d952fecd5746",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "3b8aed386b9494435b574449072a383919336d097829c3529466ee275d071ced"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "empty_value_for_VR"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Decoded empty SQ values fall through the generic empty-VR logic and become None instead of an empty sequence. The repair handles SQ first and returns a fresh empty list independently of text-empty configuration.",
+  "evidence_reason": "Saved test_empty_sequence_is_handled_as_array creates an empty sequence correctly, writes/reads it and then observes None rather than[]. Fixed same test passes;40tests total with1unrelated skip.",
+  "limitations": "API/type refers to the wrong sequence representation/type contract. Local evidence is an assertion on None versus[], not the historical issue len(None) TypeError; no extra print/read experiment or invalid user configuration claimed.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only, repair/test patch/issue/assessment separate. Natural comments and stack traces are not automatically leakage."
+}

@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-12-28T05:59:56.8168516+07:00",
+  "source_case_id": "aidev-3088786121",
+  "role": "test",
+  "run_id": "reproduce-20261227T225341219179Z",
+  "execution": "local upstream regression base1fail/fixed1pass, source/test hashes verified",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-openwebui3088786121-execution-review.json",
+    "sha256": "d1578cf32ec9a01c5230cb2f9965bba44a26f17fe2c4ca74d5a018c11885eacc"
+  },
+  "technical_assessment": {
+    "path": "docs/evidence/dataset-v2-real700-openwebui3088786121-reviewed-request.json",
+    "sha256": "101ea8ce925857107b07822b986fdbe9d2a1ee78c3aa4200df2d7a1631a84baf"
+  },
+  "audit_failure": {
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/review-31e9c487588c45cdbcf414bc96cc5ad8/container.log",
+    "sha256": "ccbf89e0550a1524366bb0e010cbfc13a45cc72ffbffa6877d20af7d66c4e092",
+    "error": "FAIL_TO_PASS reference IDs not supported"
+  },
+  "cause": "New original-AIDev pytest intake retained local expectations in sidecar, but collector did not bind a supported local-test reference origin/resolution in the immutable execution manifest. Frozen V5 verifier rejects empty dataset references. Its gate must not be weakened to force export.",
+  "disposition": "hold_export_incompatible_reference_protocol",
+  "prototypes_published": 0,
+  "source_retry": "forbidden; initial profile plus one environment correction already consumed",
+  "next_code_task": "Before another original-AIDev pytest source, add supported provenance/reference policy at preparation and recording time, plus end-to-end owned fixture against unchanged frozen V5 verifier. Preserve current raw/source/test/manifests; no relabeling local expectations as dataset references.",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

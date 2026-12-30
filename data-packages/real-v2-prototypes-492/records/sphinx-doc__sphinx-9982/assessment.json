@@ -1,0 +1,37 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "medium",
+  "locations": [
+    {
+      "file": "sphinx/util/logging.py",
+      "function": "SphinxWarningLogRecord.prefix"
+    }
+  ],
+  "missing_definitions": [
+    {
+      "file": "sphinx/util/logging.py",
+      "function": "SphinxWarningLogRecord.prefix"
+    }
+  ],
+  "mechanism": "The warning-output record class has a constant prefix='WARNING: ' even when record.levelno denotes ERROR or CRITICAL. The inherited getMessage method prepends that prefix to every such message, making different real severities all appear as warnings despite their existing distinct colors. The original repair replaces the constant with a property that selects CRITICAL, ERROR or WARNING from levelno.",
+  "evidence_reason": "Read original logging record classes, inherited getMessage and complete repair/tests. Saved base strings contain WARNING: message4/5/6 for actual logger.critical/logger.error calls; immutable tests at test_util_logging.py:45/:308 detect the incorrect severity prefixes. Base2failed15passed, fixed17passed; all original2F2P/15P2P meet required outcomes, full fixed exit0 and no timeout. Base product hash01836c6868a3b32034643e52b0a9868ad074ca86289d74ee5e1bb44c4c9c7794 matches inventory; full test hashdff9786d22c7e1adc63bb7773b8bd2da513c85e6c81af6ea7e5311418c4278a2 matches base/fixed/manifest. The fixed file explicitly defines the qualified @property prefix getter while base has only the constant class attribute.",
+  "limitations": "Location uses the existing reviewed missing-definition convention: SphinxWarningLogRecord.prefix names the level-aware getter introduced by the repair; it is not claimed to be a function present in base. Base causal assignment is the class constant near logging.py:114. A module/class-attribute-level reference is an alternative granularity to resolve before gold; inherited getMessage is the consumer, not the faulty constant policy. Mechanism is clear but location granularity/diagnostic-output contract makes confidence medium. Tests prove corrected severity text and preservation of existing colors, not that all warnings now share one color or that terminal rendering was visually inspected. The original issue reports differing warning colors, whereas this patch distinguishes actual ERROR/CRITICAL prefixes; keep that narrower executed interpretation. No broad observability/CI, actor or model claim. V5 input visibility remains to inspect; gold/human/training pending.",
+  "label_source": "agent_original_log_record_constant_and_reviewed_new_prefix_property_absence",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T095805293266Z",
+  "evidence_hashes": {
+    "manifest.json": "8e13e124d2bf722f67a4a8dcb375966847cbbab85622209b923c1544a59f4389",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "4277779527fba6bae343d4f04729b3279e0eecf48cfd70203d22ea3f5c60bfd1",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "c3f4f7b4e43ccf25ad3b65e14b08f92628c44717e4efa7308091a1983dde6e31",
+    "historical-fixed.stdout.txt": "a6b55acb9a09073b843b8999169c3783c6a093d291e285858b4917ae9886944c",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "79ce321b4ab2ce98ebbe88d2c3fbbff700aeabdedd2f6bd0f78f3cd4b3319bbd"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "backend/app/api/v1/zzp_time.py",
+      "function": "invoice_week"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "backend/app/api/v1/zzp_time.py",
+      "function": "invoice_week"
+    }
+  ],
+  "mechanism": "The invoice_week SQL-query expression closes execute/where before order_by and then includes another closing parenthesis at282 with no matching open delimiter. The original repair removes the extra delimiter while restructuring the surrounding invoice block.",
+  "evidence_reason": "Read full original source diff and unchanged invoice_week header at250, plus the original query at269-282. Saved Python3.11 compiler reports SyntaxError:unmatched closing parenthesis at282; the identical harness passes fixed. The cause is the production expression, not the owned test.",
+  "limitations": "Compilation-only evidence, no database/API/invoice behavior or historical CI claim. Repair also changes field names, row locking, rate fallback and invoice construction; none of those behavior changes are validated by this harness. No source-supplied F2P/P2P. Keep repair/assessment outside diagnosis input. No automatic leakage inference from comments. Human/gold/training pending.",
+  "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T215230523523Z",
+  "evidence_hashes": {
+    "manifest.json": "a2806b523e5c1f2cd0048d8d9414015f4dba836ce335461f69226364b04a7c56",
+    "license-evidence.json": "84f7576842c1c521d7374b195607687e9c9b212aa9d9b39a005de95e73b8347f",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "4c87baa60403247ddfe1dcd6bead6c4f9d5ce379f285b182f29ffc492b7c03ca",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "719e8e86bb2b116f4e5c86e37256fa235e9734c9350c1b0a20c258c25f1bc495",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fced4302d9aba21b4bf7d0448a06ac5b3e028339cfb783936750887b6002158d"
+  }
+}

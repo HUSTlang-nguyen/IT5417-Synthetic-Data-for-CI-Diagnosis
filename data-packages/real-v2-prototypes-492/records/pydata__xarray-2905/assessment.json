@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T194000447039Z",
+  "evidence_hashes": {
+    "manifest.json": "1e9d6803b25f99b265873d4f13934682ace7fedac88179f7445737903722e2cb",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "d45d1405f20e1a4946a259df562b206679aceadfc16b7b0958fcbdbb24869830",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "a4b2565553ef636e786a76f09e30b7c63cfaec2f5025c460a9a975ca77689ad9",
+    "historical-fixed.stdout.txt": "f9aec1db6820e5e7ea19afc0aad2823ca27537526ba2dbc1f90fb26faa892db0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "52fabb161d761e1c9c6a3d3981aaa3ce0feaffbc5ab5e3b0d4fbdd9eac462c3d"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/variable.py",
+      "function": "as_compatible_data"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The generic getattr(data, values, data) unwraps arbitrary objects exposing values as if they were pandas data. Their representation/dimensionality changes before Variable construction. The repair unwraps only Series/Index/DataFrame.",
+  "evidence_reason": "Saved unsupported-type regression raises a dimensions/ndim ValueError on base and passes fixed. The original issue describes unwanted object coercion; do not claim its separate lmfit example was executed.",
+  "limitations": "The parent already satisfied F2P but failed P2P due missing optional bottleneck/sparse. This one corrected environment satisfies all source references; old verdict/source/tests remain unchanged.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 observed source/log only. Repair, source issue and assessment remain outside input. Stacktrace and natural source comments are not automatic leakage."
+}

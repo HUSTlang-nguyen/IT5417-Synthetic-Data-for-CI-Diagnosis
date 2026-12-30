@@ -1,0 +1,67 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-21T19:01:26.3138858+07:00",
+  "repositories": [
+    "pylint-dev/pylint"
+  ],
+  "candidate_ids": [
+    "pylint-dev__pylint-7080",
+    "pylint-dev__pylint-7114"
+  ],
+  "new_environment_recipes": [
+    {
+      "repository": "pylint-dev/pylint",
+      "source_version": "2.15",
+      "license": "GPL-2.0-or-later",
+      "dataset": "princeton-nlp/SWE-bench",
+      "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "evidence": {
+        "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b",
+        "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py"
+      },
+      "environment": {
+        "runner_kind": "python-source-v2",
+        "python_image": "python:3.9-slim-bookworm",
+        "python_paths": [
+          "."
+        ],
+        "pytest_plugins": [],
+        "install_project": true,
+        "dependencies": [
+          "astroid==2.12.13",
+          "platformdirs==2.6.2",
+          "dill==0.3.6",
+          "isort==5.12.0",
+          "mccabe==0.7.0",
+          "tomlkit==0.11.7",
+          "tomli==2.0.1",
+          "typing-extensions==4.5.0",
+          "lazy-object-proxy==1.9.0",
+          "wrapt==1.15.0"
+        ],
+        "resources": {
+          "memory_mb": 2048,
+          "cpus": 2
+        },
+        "build_timeout": 1200,
+        "test_timeout": 300,
+        "test_workdir": "source"
+      },
+      "qualification": "Unproven local first environment pilot, never a passing recipe. Pinned original harness lines640-679 supplies Python3.9/editable install/Pytest and two CPU quota for2.15, but requirements.txt dependency versions are not pinned there. Explicit dependency pins are local environment choices to be checked by the original source resolver; no claim of upstream exact-version provenance or compatibility. Original pinned source/license/full test/reference identities still required. No source modifications, external service, model calls or verdict transfer."
+    }
+  ],
+  "fault_hypotheses": {
+    "pylint-dev__pylint-7114": "Directory discovery mistakes a namespace directory containing a same-named module for an explicit package and tries to load a nonexistent __init__.py.",
+    "pylint-dev__pylint-7080": "Existing recursive ignore-path filtering does not normalize a relative current-directory path before applying configured patterns."
+  },
+  "selection_basis": "Two fresh train sources with one production file and explicit supplied regression nodes. Same repository/version is a bounded environment pilot; at two shared infrastructure failures group stops. No replay terminal/unknown; complete F2P/P2P and causal review before V5.",
+  "prior_metadata_failure": {
+    "reason": "Missing mandatory test_workdir in declared environment; rejected before Pylint source trial",
+    "prior_request": {
+      "sha256": "06ef63df7c52c036994787f016410b0ceb17b0fe6ca4675109bc84f449ecbc0e",
+      "path": "data-manifests/dataset-v2-real700-pylint215-pilot2-intake.json"
+    },
+    "operation": "prepare-real700-pylint215-pilot2",
+    "source_trials": 0
+  }
+}

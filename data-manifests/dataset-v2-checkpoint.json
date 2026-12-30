@@ -1,0 +1,186 @@
+{
+  "updated_at": "2026-12-30T20:09:02+07:00",
+  "study_run_id": "dataset-v2-20261122T190232092876Z",
+  "policy": {
+    "amendment": {
+      "path": "data-manifests/dataset-v2-real700-amendment.json",
+      "sha256": "08b296501ebfac37fabd9eb957e8d15b8d147e60f1e51838b2e7df5cf2878e38"
+    },
+    "targets": {
+      "train": 490,
+      "validation": 105,
+      "test": 105
+    },
+    "maximum_per_repository": {
+      "real_train": 147,
+      "synthetic_train": 140,
+      "validation": 42,
+      "test": 42
+    },
+    "execution_seconds": 259200,
+    "screened_source_limit": 10000,
+    "profile_limit": 2000
+  },
+  "pool": {
+    "prototypes": 492,
+    "by_role": {
+      "train": 346,
+      "validation": 80,
+      "test": 66
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 51,
+        "dependency/configuration": 7,
+        "API/type": 66,
+        "logic/value": 222
+      },
+      "validation": {
+        "dependency/configuration": 10,
+        "syntax": 19,
+        "logic/value": 47,
+        "API/type": 4
+      },
+      "test": {
+        "syntax": 10,
+        "dependency/configuration": 7,
+        "logic/value": 32,
+        "API/type": 17
+      }
+    },
+    "repos_per_role": {
+      "train": 68,
+      "validation": 29,
+      "test": 21
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          33
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 346,
+      "validation": 80,
+      "test": 66
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 144,
+      "validation": 25,
+      "test": 39
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 23,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 0,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 0,
+        "dependency/configuration": 3,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "screened": {
+    "swebench": 2602,
+    "aidev": 2619,
+    "total": 6540,
+    "limit": 10000,
+    "swebench_live": 1319
+  },
+  "execution": {
+    "study_terminal_profiles": 761,
+    "study_strict_profiles": 431,
+    "study_profiles_by_status": {
+      "finished": 760,
+      "unknown": 1
+    },
+    "charged_seconds": 142624.547407,
+    "execution_limit_seconds": 259200,
+    "unsettled_reservations": [],
+    "volumes": {
+      "C:\\": {
+        "free_bytes": 106034790400,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      },
+      "D:\\": {
+        "free_bytes": 25518264320,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      }
+    },
+    "blockers": []
+  },
+  "worker": {
+    "live": false,
+    "status": "completed",
+    "stage": "case_finished",
+    "plan": "data-manifests/dataset-v2-real700-piphawk-original-pr1-plan.json",
+    "case_id": "aidev-3116918579-ds2-real700-piphawk-original-pr1",
+    "run_id": "reproduce-20261230T081301533551Z"
+  },
+  "controller": {
+    "live": false,
+    "status": "queue_completed",
+    "stage": "awaiting_review_or_more_prepared_sources",
+    "attempt": "65b98bdb41ba4aa199ad6341472a227e"
+  },
+  "metadata_job": {
+    "operation": "pip10459-functional-fixture-scope",
+    "kind": "pinned_functional_environment_scope",
+    "recorded_at": "2026-12-30T16:03:15+07:00",
+    "status": "finished",
+    "live_observed": false,
+    "process": null,
+    "source_profiles": 0,
+    "implementation_sha256": "a9f81c84c5b04462b9f056aa6140f99fe8ce82c9b767a9bc4b6812f7221e250d",
+    "stdout": ".cache/real700-tests/pip-functional-fixture-scope-v1.stdout.txt",
+    "stderr": ".cache/real700-tests/pip-functional-fixture-scope-v1.stderr.txt",
+    "result": {
+      "path": "docs/evidence/dataset-v2-real700-pip10459-functional-fixture-scope.json",
+      "sha256": "a388b207f08f4ee68eca01afbd62c65c13955a78bbbec0c67c854133e02700cc",
+      "source_profiles": 0
+    }
+  },
+  "latest_batch": {
+    "summary": "C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\runs\\dataset-v2-20261122T190232092876Z\\collection\\c373d03c70994605bc72f64b9e568a26-summary.json",
+    "summary_sha256": "85613b9bd775204e66112c15709c39fa6d3dd7c39c58fa1d84112d464c4382d1",
+    "attempted": 1,
+    "strict": 1,
+    "execution_seconds": 122.0,
+    "strict_per_execution_hour": 29.51,
+    "v5_at_execution_checkpoint": 0,
+    "qualification": "Execution denominator excludes source preparation, review and chat idle time"
+  },
+  "codex_usage_reduction": "Not quantitatively measured; no token-saving claim",
+  "next_action": "Follow the existing live job; if queue is complete review packets and prepare missing split/class sources. Never replay terminal or unknown profiles."
+}

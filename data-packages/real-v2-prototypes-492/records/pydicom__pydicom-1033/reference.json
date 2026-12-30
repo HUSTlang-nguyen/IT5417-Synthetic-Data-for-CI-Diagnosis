@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydicom__pydicom-1033",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement.to_json_dict"
+    }
+  ],
+  "explanation": "Binary JSON serialization checks encoded size against the threshold and raises when no bulk-data callback is provided, instead of using InlineBinary. The conditional wrongly makes the optional callback mandatory for values above the threshold; repair uses BulkDataURI only when a handler exists and otherwise keeps inline data.",
+  "retrieved_locations": [
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement.to_json_dict"
+    },
+    {
+      "file": "pydicom/dataset.py",
+      "function": "Dataset.to_json_dict"
+    },
+    {
+      "file": "pydicom/dataset.py",
+      "function": "Dataset.to_json"
+    },
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "<module>"
+    },
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement.to_json"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

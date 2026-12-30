@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-12-21T19:08:58.1641976+07:00",
+  "scope": "Two fresh original root TOML defects, one validation and one test; local metadata checks only",
+  "records": [
+    {
+      "source_case_id": "aidev-4089844584",
+      "role": "validation",
+      "run_id": "reproduce-20261221T120320388018Z",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "The original project.dependencies array contains the malformed TOML text \"groq = \"*\"\" rather than a quoted requirement. Its prematurely closed string leaves an unexpected asterisk where the array parser requires a delimiter. The original one-file repair replaces that element with the valid string \"groq\".",
+        "evidence_reason": "Pinned original source line19 contains the malformed element; saved base log reports tomllib.TOMLDecodeError: Unclosed array (line19,column14), detected in standard-library _parser.py:440. The same Setuptools75.6.0 read_configuration(expand=False) owned check passes on the original repaired revision,1failure→1pass. Repair/test hashes match; root MIT LICENSE bytes retained with SHA4e2bf309991cab770d6d815c0c9ff364855f67ca3d2567dbf8c79b6703b48140.",
+        "limitations": "Local configuration syntax/metadata validity check only, not original CI, package installation, application import, wheel build, livekit/Groq availability or voice-model behavior. No service/model called. Invalid TOML is classified as dependency/configuration; syntax is reserved for invalid Python grammar. Parser/harness traceback lines detect the original root pyproject fault. Original repair and review remain reference-only; ordinary parser errors are legitimate input evidence. Raw V5 visibility awaits export; human/gold/training pending.",
+        "label_source": "agent_original_TOML_patch_and_saved_local_metadata_parser_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "424f46da726c8c02f4b0e362ff9bbf3c16135b51c6041640289ee6b2e601d1ff"
+    },
+    {
+      "source_case_id": "aidev-4047926236",
+      "role": "test",
+      "run_id": "reproduce-20261221T120532518886Z",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "The original pyproject declares project.optional-dependencies twice. The second explicit table header before docs is invalid TOML even though the dependency-group lists themselves are valid. The repair removes only that redundant header, keeping docs inside the existing optional-dependencies table.",
+        "evidence_reason": "Saved base TOMLDecodeError says Cannot declare ('project','optional-dependencies') twice at line60,column31, detected in stdlib _parser.py:298. Fixed original source passes the identical Setuptools75.6.0 local metadata check,1failure→1pass. Original repair/test hashes match; root Apache2 LICENSE SHA c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4 retained.",
+        "limitations": "This proves original malformed packaging configuration under the pinned local validator, not installation/build/test success of PolyGraph, Sphinx documentation or upstream CI. No application or external service/model executed. The root TOML module is causal; the stdlib parser and owned test are detection sites. dependency/configuration is proposed because Python grammar itself is unaffected. Original repair/review reference-only, parser traceback legitimate; raw V5 visibility pending. Human/gold/training pending.",
+        "label_source": "agent_original_duplicate_TOML_table_patch_and_saved_metadata_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "342991c843d24fe287779b59304ed66e73ac0291798e3472188d5ec0bc14577c"
+    }
+  ],
+  "qualification": "Technical assessments only; no upstream CI/application claims, no source rerun, gold/human/train pending. Audit after current campaign Docker work is terminal."
+}

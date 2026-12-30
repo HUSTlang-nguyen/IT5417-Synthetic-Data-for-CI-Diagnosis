@@ -1,0 +1,54 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/backend/app/scripts/manage_colis.py\", line 250\nE           colis_service = ColisService(db)\nE                                           ^\nE       IndentationError: unindent does not match any outer indentation level\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "backend/app/scripts/manage_colis.py",
+      "function": "main",
+      "start_line": 171,
+      "end_line": 250,
+      "score": 1100.655122,
+      "text": "backend/app/scripts/manage_colis.py::main lines 171-250\ndef main():\n[... source lines omitted ...]\n             print(f\"Colis {colis_id} not found.\")\n        db.close()\n    elif command == \"delete\":\n         if len(args) < 2:\n             print(\"Usage: python -m app.scripts.manage_colis delete [id]\")\n             return\n         colis_id = args[1]\n         db = get_db_session()\n        colis_service = ColisService(db)\n",
+      "truncated": true,
+      "scope_header_lines": [
+        171
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "backend/app/services/colis_service.py",
+      "function": "ColisService.generate_codebar_image",
+      "start_line": 40,
+      "end_line": 45,
+      "score": 30.639602,
+      "text": "backend/app/services/colis_service.py::ColisService.generate_codebar_image lines 40-45\n    def generate_codebar_image(self, value: str) -> str:\n        \"\"\"Génère et sauvegarde l'image du code-barre\"\"\"\n        code128 = barcode.get(\"code128\", value, writer=ImageWriter())\n        filename = os.path.join(self.barcode_folder, f\"{value}.png\")\n        code128.save(filename.replace(\".png\", \"\"))\n        return filename",
+      "truncated": false
+    },
+    {
+      "file": "backend/app/services/colis_service.py",
+      "function": "ColisService.generate_id",
+      "start_line": 22,
+      "end_line": 24,
+      "score": 30.632456,
+      "text": "backend/app/services/colis_service.py::ColisService.generate_id lines 22-24\n    def generate_id(self) -> str:\n        \"\"\"Génère un ID unique pour le colis\"\"\"\n        return str(uuid.uuid4())",
+      "truncated": false
+    },
+    {
+      "file": "backend/app/services/colis_service.py",
+      "function": "ColisService.generate_code_barre",
+      "start_line": 36,
+      "end_line": 38,
+      "score": 30.632456,
+      "text": "backend/app/services/colis_service.py::ColisService.generate_code_barre lines 36-38\n    def generate_code_barre(self) -> str:\n        \"\"\"Génère un code-barre unique\"\"\"\n        return f\"CB{random.randint(1000000000, 9999999999)}\"",
+      "truncated": false
+    },
+    {
+      "file": "backend/app/services/colis_service.py",
+      "function": "ColisService.delete_colis",
+      "start_line": 181,
+      "end_line": 201,
+      "score": 30.624695,
+      "text": "backend/app/services/colis_service.py::ColisService.delete_colis lines 181-201\n    def delete_colis(self, colis_id: str) -> bool:\n        \"\"\"Delete a colis record and its barcode image\"\"\"\n        try:\n            db_colis = self.get_colis_by_id(colis_id)\n            if not db_colis:\n                return False\n\n            image_path = os.path.join(self.barcode_folder, f\"{db_colis.code_barre}.png\")\n            if os.path.exists(image_path):\n                try:\n                    os.remove(image_path)\n                except Exception:\n                    logger.warning(f\"Unable to remove barcode image {image_path}\")\n\n            self.db.delete(db_colis)\n            self.db.commit()\n            return True\n        except Exception as e:\n            self.db.rollback()\n            logger.error(f\"Erreur lors de la suppression du colis {colis_id}: {str(e)}\")\n            raise",
+      "truncated": false
+    }
+  ]
+}

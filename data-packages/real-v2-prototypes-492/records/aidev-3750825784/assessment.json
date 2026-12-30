@@ -1,0 +1,40 @@
+{
+  "run_id": "reproduce-20261124T050901226255Z",
+  "evidence_hashes": {
+    "manifest.json": "d9d8dd393e6454823e12e2a92d3c707ea190b7671999e5e4036ede250e399793",
+    "license-evidence.json": "0e0d048f229f69c01dbfe96ca2f16663f2347dc11ef32d0fbaee5412a289a832",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "ecea443a7fa0b9d951b288c39f63c7c42cf8cd9779a110d1999a2c37359532e2",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "bb763952fdbbee6600b773bc979b49fab4d9be977bc4b0b7c2623cc2303f5638",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "f53916b6c4f4b8a73cb94d028cdb6406fd85fe86783b3ac8af27cdc2d07fb107"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/app/services/index_service.py",
+      "function": "IndexService.rebuild_for_files"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "file": "src/app/services/index_service.py",
+      "function": "IndexService.rebuild_for_files"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The f-string uses escaped quote characters outside an enclosing string, leaving a backslash before the quote after f. Python treats it as an invalid line continuation. Repair replaces the escaped delimiters with ordinary f-string quotes.",
+  "evidence_reason": "Saved compiler reports SyntaxError: unexpected character after line continuation character at index_service.py:449, exactly the single changed line; fixed compile passes.",
+  "limitations": "Only grammar compilation, not slide rendering, vector generation or application import was tested. The containing long function is identified from an unchanged header; retrieval body coverage remains measured independently.",
+  "label_source": "code_patch_and_saved_local_compilation_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozenv4 failing source/log only; repair/issue/PR title/reference/assessment stay separate. Natural source comments and error locations are valid evidence, not automatic answer leakage. No input retuning from heldout examples."
+}

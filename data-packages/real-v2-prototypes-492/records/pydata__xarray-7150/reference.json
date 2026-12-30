@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-7150",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/backends/api.py",
+      "function": "_protect_dataset_variables_inplace"
+    }
+  ],
+  "explanation": "The helper decides whether to wrap a variable for copy-on-write by checking its dimension names. A MultiIndex level coordinate may be registered as an index without sharing its own name with a dimension, so the base code attempts to write protected IndexVariable data. The repair checks the dataset index mapping before wrapping.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/variable.py",
+      "function": "IndexVariable.data"
+    },
+    {
+      "file": "xarray/backends/api.py",
+      "function": "_protect_dataset_variables_inplace"
+    },
+    {
+      "file": "xarray/backends/api.py",
+      "function": "_dataset_from_backend_dataset"
+    },
+    {
+      "file": "xarray/backends/api.py",
+      "function": "open_dataset"
+    },
+    {
+      "file": "xarray/backends/api.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

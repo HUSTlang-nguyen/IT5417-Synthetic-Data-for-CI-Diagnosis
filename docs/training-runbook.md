@@ -1,5 +1,10 @@
 # Tự chạy M0, M1, M2 và M5
 
+## Sau cleanup môi trường trên C — 20/12/2026
+
+Môi trường thư viện `.cache/ml-v1` đã được xóa theo yêu cầu giải phóng ổ C. Model, checkpoint, dataset và kết quả nghiên cứu vẫn giữ nguyên. `scripts/train.ps1` sẽ báo thiếu môi trường cho tới khi cài lại Python venv và các package trong `requirements-ml.txt`; danh sách distribution trước xóa được lưu trong [biên nhận cleanup](evidence/dataset-v2-c-cleanup-20261220.json). Việc thu thập real bằng Python điều phối hiện có không cần môi trường ML này.
+
+
 ## Trạng thái sau final test — 13/11/2026
 
 M0/M1, hai SFT và cảhai continuation đã hoàn tất. [Validation](evaluation-validation.md), [test và chi phí](evaluation-results.md), [phân tích lỗi](evaluation-error-analysis.md). M1-P2 dùng prompt mới được duyệt riêng; M2/M5 dùng checkpointparent104, không phải adapterepoch10. Nhãn silver. Các lệnh train bên dưới là hướng dẫn tái lập/resume lịch sử, không phải việc cần chạy tiếp.

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pylint-dev__astroid-1268",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "astroid/nodes/as_string.py",
+      "function": "AsStringVisitor.visit_unknown"
+    }
+  ],
+  "explanation": "Unknown.accept dispatches to visit_unknown, but AsStringVisitor does not implement that visitor method. The repair adds visit_unknown returning the node representation.",
+  "retrieved_locations": [
+    {
+      "file": "astroid/nodes/node_ng.py",
+      "function": "NodeNG.accept"
+    },
+    {
+      "file": "astroid/nodes/as_string.py",
+      "function": "AsStringVisitor.__call__"
+    },
+    {
+      "file": "astroid/nodes/node_ng.py",
+      "function": "NodeNG.as_string"
+    },
+    {
+      "file": "astroid/nodes/as_string.py",
+      "function": "<module>"
+    },
+    {
+      "file": "astroid/interpreter/_import/util.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

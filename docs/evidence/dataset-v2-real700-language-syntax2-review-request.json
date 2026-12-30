@@ -1,0 +1,75 @@
+{
+  "recorded_at": "2026-12-26T13:48:21.5173000+07:00",
+  "scope": "Two fresh validation original syntax cases, local owned compilation only",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-language-syntax2-execution-review.json",
+    "sha256": "939bcaa57c904c4d2a0ccb60340a588514fdc56dea46c7e5c898dd81af4731cf"
+  },
+  "mechanical_report": {
+    "path": "D:/it5417-v2/audit-staging/review-ab02b3a228f5400d8836cd509b6f52a1/audit-results.json",
+    "sha256": "819fe9b157c5efdb2aa6e8c016177f7eb5054b46cf816d9fee8b55cd5f9ca249"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-4078228607",
+      "run_id": "reproduce-20261226T064331537859Z",
+      "manifest_sha256": "9ef0e361d13998f3f631a789394f46115806a9c803a4157d6d52d6bd28b02743",
+      "role": "validation",
+      "mechanical_packet": {
+        "path": "D:\\it5417-v2\\audit-staging\\review-ab02b3a228f5400d8836cd509b6f52a1/packets/aidev-4078228607.json",
+        "sha256": "ca52d8ac3f5983f158a288c2e35d71815c13b17b1e33cb4af954c63ce68393a2"
+      },
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "app.py",
+            "function": "start_camera"
+          }
+        ],
+        "mechanism": "In start_camera the if runtime_state[\"camera_started_at\"] is None statement at original line602 has no indented suite. The next add_log at604 returns to the function indentation. Python3.11 therefore rejects the module with IndentationError before any import or endpoint execution. The original repair adds an indented timestamp assignment at603; the same owned compiler harness then passes. The causal site is the empty conditional in start_camera, not the add_log detector or pipeline test_source_compiles.",
+        "evidence_reason": "Read original full one-file repair patch and actual base source around the causal block, local compiler error and fixed pass. Read-only execution proof docs/evidence/dataset-v2-real700-language-syntax2-execution-review.json SHA939bcaa57c904c4d2a0ccb60340a588514fdc56dea46c7e5c898dd81af4731cf checks actual base/head SHA256 against inventories and original Git blobs, unchanged owned compile harness, same immutable image, one actual test per role, base1failure/fixed1pass/no skips/errors/timeouts and removed containers. Existing verified real_evidence packet reportSHA819fe9b157c5efdb2aa6e8c016177f7eb5054b46cf816d9fee8b55cd5f9ca249 and packetSHAca52d8ac3f5983f158a288c2e35d71815c13b17b1e33cb4af954c63ce68393a2 bind original license/provenance/evidence; no experiment rerun.",
+        "limitations": "Owned Python3.11 compilation smoke only: no imports, full upstream application regression, original CI log, source F2P/P2P suite, repeated candidate failures or generator passing seed. Neither camera/GPU/model/endpoint execution nor chart/financial calculations were run. Syntax incompatibility is an empty suite/unexpected indent, not a title-derived or Python3.12-only assumption. Keep source actor unknown; PR repair metadata does not prove who caused the fault. Preserve raw source/tests/logs/inputV5 and causal roots; report actual retrieval presence after audit without inferring postcrop/model coverage or training eligibility. Human/gold/training decisions remain pending.",
+        "label_source": "agent_original_code_patch_and_local_compile_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "aidev-3858283340",
+      "run_id": "reproduce-20261226T064515298479Z",
+      "manifest_sha256": "502c652a69a62bbcc77a1c9ba74cdc4c45fc86fb0698ed82fb680faa5b37b673",
+      "role": "validation",
+      "mechanical_packet": {
+        "path": "D:\\it5417-v2\\audit-staging\\review-ab02b3a228f5400d8836cd509b6f52a1/packets/aidev-3858283340.json",
+        "sha256": "9db5c5b277cf84c4cfed81a5ca82d71b78c7f534be5fb9b1d174b0997311e965"
+      },
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/visualizations/formulaic_visuals.py",
+            "function": "FormulaicVisualizer.create_correlation_network"
+          }
+        ],
+        "mechanism": "FormulaicVisualizer.create_correlation_network returns a helper call at original lines333-336, followed by orphaned plotting fragments beginning with an unjustified extra-indented color assignment at337. No preceding block introduces that indentation. Python3.11 rejects the module with IndentationError: unexpected indent. The original repair removes the orphaned block (and unrelated formatting/unused import edits); the same owned compiler harness passes. The syntax fault is in this production method; no plotting/calculation behavior or correctness of every removed line was tested.",
+        "evidence_reason": "Read original full one-file repair patch and actual base source around the causal block, local compiler error and fixed pass. Read-only execution proof docs/evidence/dataset-v2-real700-language-syntax2-execution-review.json SHA939bcaa57c904c4d2a0ccb60340a588514fdc56dea46c7e5c898dd81af4731cf checks actual base/head SHA256 against inventories and original Git blobs, unchanged owned compile harness, same immutable image, one actual test per role, base1failure/fixed1pass/no skips/errors/timeouts and removed containers. Existing verified real_evidence packet reportSHA819fe9b157c5efdb2aa6e8c016177f7eb5054b46cf816d9fee8b55cd5f9ca249 and packetSHA9db5c5b277cf84c4cfed81a5ca82d71b78c7f534be5fb9b1d174b0997311e965 bind original license/provenance/evidence; no experiment rerun.",
+        "limitations": "Owned Python3.11 compilation smoke only: no imports, full upstream application regression, original CI log, source F2P/P2P suite, repeated candidate failures or generator passing seed. Neither camera/GPU/model/endpoint execution nor chart/financial calculations were run. Syntax incompatibility is an empty suite/unexpected indent, not a title-derived or Python3.12-only assumption. Keep source actor unknown; PR repair metadata does not prove who caused the fault. Preserve raw source/tests/logs/inputV5 and causal roots; report actual retrieval presence after audit without inferring postcrop/model coverage or training eligibility. Human/gold/training decisions remain pending.",
+        "label_source": "agent_original_code_patch_and_local_compile_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Silver inclusion proposals for prototype pool only; source actor/gold/human/training pending. Run sequential audit only after queued metadata and actual owner exit/no reservations. No source/model retries."
+}

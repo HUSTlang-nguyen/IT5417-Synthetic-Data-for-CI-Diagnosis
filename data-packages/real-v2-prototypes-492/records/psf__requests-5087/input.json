@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-6.2.5, py-1.11.0, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base, configfile: pytest.ini\ncollecting ... collected 8 items\n\n../source/base/tests/test_lowlevel.py::test_response_content_retains_error FAILED [ 12%]\n../source/base/tests/test_lowlevel.py::test_chunked_upload PASSED        [ 25%]\n../source/base/tests/test_lowlevel.py::test_digestauth_401_count_reset_on_redirect PASSED [ 37%]\n../source/base/tests/test_lowlevel.py::test_digestauth_401_only_sent_once PASSED [ 50%]\n../source/base/tests/test_lowlevel.py::test_digestauth_only_on_4xx PASSED [ 62%]\n../source/base/tests/test_lowlevel.py::test_redirect_rfc1808_to_non_ascii_location PASSED [ 75%]\n../source/base/tests/test_lowlevel.py::test_fragment_not_sent_with_request PASSED [ 87%]\n../source/base/tests/test_lowlevel.py::test_fragment_update_on_redirect PASSED [100%]\n\n=================================== FAILURES ===================================\n_____________________ test_response_content_retains_error ______________________\n\n    def test_response_content_retains_error():\n        \"\"\"Verify that accessing response.content retains an error.\n    \n        See https://github.com/kennethreitz/requests/issues/4965\n        \"\"\"\n    \n        data = \"Some random stuff to read from remove server.\\n\"\n    \n        def response_handler(sock):\n            req = consume_socket_content(sock, timeout=0.5)\n    \n            # Send invalid chunked data (length mismatch)\n            sock.send(\n                b'HTTP/1.1 200 OK\\r\\n'\n                b'Transfer-Encoding: chunked\\r\\n'\n                b'\\r\\n2\\r\\n42\\r\\n8\\r\\n123\\r\\n'  # 5 bytes missing\n            )\n    \n        close_server = threading.Event()\n        server = Server(response_handler, wait_to_close_event=close_server)\n    \n        with server as (host, port):\n            url = 'http://{}:{}/path'.format(host, port)\n            r = requests.post(url, stream=True)\n            with pytest.raises(ChunkedEncodingError):\n                r.content\n    \n        # Access the bad response data again, I would expect the same\n        # error again.\n    \n        try:\n            content = r.content\n        except ChunkedEncodingError:\n            pass  # fine, same exception\n        else:\n>           assert False, \"error response has content: {0!r}\".format(content)\nE           AssertionError: error response has content: b''\nE           assert False\n\n/source/base/tests/test_lowlevel.py:348: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/test_lowlevel.py::test_response_content_retains_error\n========================= 1 failed, 7 passed in 12.58s =========================\n",
+  "code": [
+    {
+      "file": "requests/adapters.py",
+      "function": "HTTPAdapter.send",
+      "start_line": 394,
+      "end_line": 533,
+      "score": 32.132122,
+      "text": "requests/adapters.py::HTTPAdapter.send lines 394-533\n    def send(self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None):\n        \"\"\"Sends PreparedRequest object. Returns Response object.\n\n        :param request: The :class:`PreparedRequest <PreparedRequest>` being sent.\n        :param stream: (optional) Whether to stream the request content.\n        :param timeout: (optional) How long to wait for the server to send\n            data before giving up, as a float, or a :ref:`(connect timeout,\n            read timeout) <timeouts>` tuple.\n        :type timeout: float or tuple or ur\n[... source lines omitted ...]\n    except ClosedPoolError as e:\n            raise ConnectionError(e, request=request)\n\n        except _ProxyError as e:\n            raise ProxyError(e)\n\n        except (_SSLError, _HTTPError) as e:\n            if isinstance(e, _SSLError):\n                # This branch is for urllib3 versions earlier than v1.22\n                raise SSLError(e, request=request)\n            elif isinstance(e, ReadTimeoutError):\n                raise ReadTimeout(e, request=request)\n            else:\n                raise\n\n        return self.build_response(request, resp)",
+      "truncated": true
+    },
+    {
+      "file": "requests/api.py",
+      "function": "post",
+      "start_line": 106,
+      "end_line": 118,
+      "score": 31.690309,
+      "text": "requests/api.py::post lines 106-118\ndef post(url, data=None, json=None, **kwargs):\n    r\"\"\"Sends a POST request.\n\n    :param url: URL for the new :class:`Request` object.\n    :param data: (optional) Dictionary, list of tuples, bytes, or file-like\n        object to send in the body of the :class:`Request`.\n    :param json: (optional) json data to send in the body of the :class:`Request`.\n    :param \\*\\*kwargs: Optional arguments that ``request`` takes.\n    :return: :class:`Response <Response>` object\n    :rtype: requests.Response\n    \"\"\"\n\n    return request('post', url, data=data, json=json, **kwargs)",
+      "truncated": false
+    },
+    {
+      "file": "requests/sessions.py",
+      "function": "Session.post",
+      "start_line": 570,
+      "end_line": 581,
+      "score": 31.64399,
+      "text": "requests/sessions.py::Session.post lines 570-581\n    def post(self, url, data=None, json=None, **kwargs):\n        r\"\"\"Sends a POST request. Returns :class:`Response` object.\n\n        :param url: URL for the new :class:`Request` object.\n        :param data: (optional) Dictionary, list of tuples, bytes, or file-like\n            object to send in the body of the :class:`Request`.\n        :param json: (optional) json to send in the body of the :class:`Request`.\n        :param \\*\\*kwargs: Optional arguments that ``request`` takes.\n        :rtype: requests.Response\n        \"\"\"\n\n        return self.request('POST', url, data=data, json=json, **kwargs)",
+      "truncated": false
+    },
+    {
+      "file": "requests/models.py",
+      "function": "Response.content",
+      "start_line": 816,
+      "end_line": 833,
+      "score": 31.581139,
+      "text": "requests/models.py::Response.content lines 816-833\n    def content(self):\n        \"\"\"Content of the response, in bytes.\"\"\"\n\n        if self._content is False:\n            # Read the contents.\n            if self._content_consumed:\n                raise RuntimeError(\n                    'The content for this response was already consumed')\n\n            if self.status_code == 0 or self.raw is None:\n                self._content = None\n            else:\n                self._content = b''.join(self.iter_content(CONTENT_CHUNK_SIZE)) or b''\n\n        self._content_consumed = True\n        # don't need to release the connection; that's been handled by urllib3\n        # since we exhausted the data.\n        return self._content",
+      "truncated": false
+    },
+    {
+      "file": "requests/adapters.py",
+      "function": "BaseAdapter.send",
+      "start_line": 61,
+      "end_line": 77,
+      "score": 31.511858,
+      "text": "requests/adapters.py::BaseAdapter.send lines 61-77\n    def send(self, request, stream=False, timeout=None, verify=True,\n             cert=None, proxies=None):\n        \"\"\"Sends PreparedRequest object. Returns Response object.\n\n        :param request: The :class:`PreparedRequest <PreparedRequest>` being sent.\n        :param stream: (optional) Whether to stream the request content.\n        :param timeout: (optional) How long to wait for the server to send\n            data before giving up, as a float, or a :ref:`(connect timeout,\n            read timeout) <timeouts>` tuple.\n        :type timeout: float or tuple\n        :param verify: (optional) Either a boolean, in which case it controls whether we verify\n            the server's TLS certificate, or a string, in which case it must be a path\n            to a CA bundle to use\n        :param cert: (optional) Any user-provided SSL certificate to be trusted.\n        :param proxies: (optional) The proxies dictionary to apply to the request.\n        \"\"\"\n        raise NotImplementedError",
+      "truncated": false
+    }
+  ]
+}

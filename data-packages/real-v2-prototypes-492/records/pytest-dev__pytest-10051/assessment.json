@@ -1,0 +1,36 @@
+{
+  "run_id": "reproduce-20261122T202352603821Z",
+  "evidence_hashes": {
+    "manifest.json": "ced63292df1a9c2ba07af59b934627707ae532ba2fa05ccd654ff829e92c23ca",
+    "license-evidence.json": "c87103413b969840f5547e82dd122431624d1ea988ac6e2dc09b8b05f71b4c20",
+    "historical-base.stdout.txt": "3c45e7dccb8cfdaf0e8f444bb78b830ed1a28ed0c1c254ffa8ae61da6d834dbd",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "a381bdac21c98f5968f24a32c55e5dddc275d5f3cf2d51d7bca50a5e022854ff",
+    "historical-fixed.stdout.txt": "e810570dbebbc74c3ff5749a6e03a46c5c79155efabddcc9673e5ef67c41b8e7",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "52ef9d2f6bd1728f7f30a57bb885f32482541bd929da0fe0bc11fed206278b60"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureHandler.reset"
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureFixture.clear"
+    }
+  ],
+  "mechanism": "LogCaptureFixture.clear calls reset, which replaces handler.records with a new list. The per-phase stash still references the old list, so get_records(call) retains a_call_log. The repair clears the list in place through a separate handler.clear, preserving shared-list identity.",
+  "evidence_reason": "Saved test asserts get_records(call) == [] after caplog.clear(), but receives the previous LogRecord; repaired harness passes. Base lines399/699 show stash reads and storage of handler.records.",
+  "limitations": "This is shared-state/reference handling in production pytest code. File paths under src/_pytest are production, not tests despite the package name.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "leakage_review": "Observed log and reference-free failing source are diagnosis inputs. Repair, assessment and proposed labels stay separate; upstream comments are not excluded by keyword."
+}

@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/src/server.py\", line 320\nE           elif name == \"mobile_click_on_screen_at_coordinates\":\nE                                                                ^\nE       IndentationError: unindent does not match any outer indentation level\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "src/server.py",
+      "function": "create_mcp_server.handle_call_tool",
+      "start_line": 249,
+      "end_line": 320,
+      "score": 1100.466667,
+      "text": "src/server.py::create_mcp_server.handle_call_tool lines 249-320\n    async def handle_call_tool(\n[... source lines omitted ...]\n                await robot.terminate_app(package_name)\n                result = f\"앱 종료됨: {package_name}\"\n\n            elif name == \"mobile_get_screen_size\":\n                require_robot()\n                screen_size = await robot.get_screen_size()\n                result = f\"화면 크기: {screen_size.width}x{screen_size.height} 픽셀\"\n\n           elif name == \"mobile_click_on_screen_at_coordinates\":\n",
+      "truncated": true,
+      "scope_header_lines": [
+        52,
+        249
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "src/android.py",
+      "function": "get_adb_path",
+      "start_line": 49,
+      "end_line": 57,
+      "score": 1.032796,
+      "text": "src/android.py::get_adb_path lines 49-57\ndef get_adb_path() -> str:\n    \"\"\"ADB 실행 파일 경로를 반환합니다.\"\"\"\n    executable = \"adb\"\n    android_home = os.environ.get(\"ANDROID_HOME\")\n\n    if android_home:\n        executable = os.path.join(android_home, \"platform-tools\", \"adb\")\n\n    return executable",
+      "truncated": false
+    },
+    {
+      "file": "src/iphone_simulator.py",
+      "function": "Simctl.parse_ios_app_data",
+      "start_line": 99,
+      "end_line": 165,
+      "score": 1.0,
+      "text": "src/iphone_simulator.py::Simctl.parse_ios_app_data lines 99-165\n    def parse_ios_app_data(input_text: str) -> List[AppInfo]:\n        \"\"\"iOS 앱 데이터를 파싱합니다.\"\"\"\n        result: List[AppInfo] = []\n        \n        state = ParseState.LOOKING_FOR_APP\n        current_app: Dict[str, Any] = {}\n        app_identifier = \"\"\n        \n        lines = input_text.split(\"\\n\")\n        \n        for line in lines:\n            line = line.strip()\n            if not line:\n                continue\n            \n            if state == ParseState.LOOKING_FOR_APP:\n                # 앱 식별자 패턴 찾기: \"com.example.app\" = {\n                import re\n                app_match = re.match(r'^\"?([^\"=]+)\"?\\s*=\\s*\\{', line)\n                if app_match:\n                    app_identifier = app_ma\n[... source lines omitted ...]\n    prop_value = property_match.group(2).strip()\n                        \n                        # 따옴표 제거\n                        if prop_value.startswith('\"') and prop_value.endswith('\"'):\n                            prop_value = prop_value[1:-1]\n                        \n                        current_app[prop_name] = prop_value\n                    elif line.endswith(\"{\"):\n                        # 중첩된 속성\n                        state = ParseState.IN_PROPERTY\n            \n            elif state == ParseState.IN_PROPERTY:\n                if line == \"};\":\n                    # 중첩된 속성 끝\n                    state = ParseState.IN_APP\n                # 중첩된 속성 내용은 건너뛰기\n        \n        return result",
+      "truncated": true
+    },
+    {
+      "file": "src/android.py",
+      "function": "AndroidRobot.__init__",
+      "start_line": 82,
+      "end_line": 83,
+      "score": 0.894427,
+      "text": "src/android.py::AndroidRobot.__init__ lines 82-83\n    def __init__(self, device_id: str):\n        self.device_id = device_id",
+      "truncated": false
+    },
+    {
+      "file": "src/ios.py",
+      "function": "IosRobot.__init__",
+      "start_line": 65,
+      "end_line": 66,
+      "score": 0.894427,
+      "text": "src/ios.py::IosRobot.__init__ lines 65-66\n    def __init__(self, device_id: str):\n        self.device_id = device_id",
+      "truncated": false
+    }
+  ]
+}

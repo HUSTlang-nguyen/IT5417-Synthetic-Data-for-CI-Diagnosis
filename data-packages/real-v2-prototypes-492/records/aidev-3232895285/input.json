@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/analyse_gui.py\", line 3185\nE           if not should_write_command:\nE                                       ^\nE       IndentationError: unindent does not match any outer indentation level\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "analyse_gui.py",
+      "function": "AstroImageAnalyzerGUI.finalize_analysis",
+      "start_line": 3117,
+      "end_line": 3185,
+      "score": 1100.241453,
+      "text": "analyse_gui.py::AstroImageAnalyzerGUI.finalize_analysis lines 3117-3185\n    def finalize_analysis(self, results, success):\n[... source lines omitted ...]\n        if success:\n            processed_count = len(self.analysis_results)\n            if processed_count > 0:\n                 errors_count = sum(1 for r in self.analysis_results if r.get('status') == 'error')\n                 # L'action_count ici reflète les actions immédiates (ex: pour les traînées)\n                 action_count = sum(1 for r in self.analysis_results if r.get('action','').startswith(('moved_trail', 'deleted_trail')))\n                 final_status_key = \"status_analysis_done_some\" # Ajuster ce message si besoin pour refléter les actions en attente\n                 self.update_results_text(\"--- Analyse terminée ---\")\n                if not should_write_command:\n",
+      "truncated": true,
+      "scope_header_lines": [
+        573,
+        3117
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "stack_plan.py",
+      "function": "_extract_session_date",
+      "start_line": 26,
+      "end_line": 30,
+      "score": 0.774597,
+      "text": "stack_plan.py::_extract_session_date lines 26-30\ndef _extract_session_date(date_obs: str | None) -> str:\n    \"\"\"Return ``YYYY-MM-DD`` from DATE-OBS value or ``''`` if unavailable.\"\"\"\n    if not date_obs:\n        return \"\"\n    return str(date_obs).split(\"T\")[0]",
+      "truncated": false
+    },
+    {
+      "file": "bortle_utils.py",
+      "function": "load_bortle_raster",
+      "start_line": 59,
+      "end_line": 63,
+      "score": 0.755929,
+      "text": "bortle_utils.py::load_bortle_raster lines 59-63\ndef load_bortle_raster(path: str):\n    \"\"\"Open and return a rasterio dataset for the Bortle atlas.\"\"\"\n    if not path.lower().endswith(('.tif', '.tiff')):\n        raise ValueError(\"Seuls les fichiers GeoTIFF (.tif/.tiff) sont pris en charge\")\n    return rasterio.open(path, 'r')",
+      "truncated": false
+    },
+    {
+      "file": "analyse_logic.py",
+      "function": "debug_counts",
+      "start_line": 650,
+      "end_line": 657,
+      "score": 0.625543,
+      "text": "analyse_logic.py::debug_counts lines 650-657\ndef debug_counts(results):\n    total = len(results)\n    low_snr = sum(r.get('rejected_reason') == 'low_snr' for r in results)\n    high_fwhm = sum(r.get('rejected_reason') == 'high_fwhm' for r in results)\n    starcount = sum(r.get('rejected_reason') == 'starcount_out' for r in results)\n    ecc = sum(r.get('rejected_reason') == 'high_eccentricity' for r in results)\n    pending = sum(str(r.get('action', '')).startswith('pending') for r in results)\n    print(f\"total={total} | snr={low_snr} | fwhm={high_fwhm} | stars={starcount} | e={ecc} | pending={pending}\")",
+      "truncated": false
+    },
+    {
+      "file": "sat_trail.py",
+      "function": "AstroImageAnalyzerGUI.open_log_file",
+      "start_line": 255,
+      "end_line": 270,
+      "score": 0.596285,
+      "text": "sat_trail.py::AstroImageAnalyzerGUI.open_log_file lines 255-270\n    def open_log_file(self):\n        \"\"\"Ouvre le fichier log avec l'application par défaut du système\"\"\"\n        log_path = self.output_log.get()\n        if not log_path or not os.path.exists(log_path):\n            messagebox.showerror(\"Erreur\", \"Le fichier log n'existe pas ou n'est pas spécifié.\")\n            return\n\n        try:\n            if platform.system() == 'Windows':\n                os.startfile(log_path)\n            elif platform.system() == 'Darwin':  # macOS\n                subprocess.call(['open', log_path])\n            else:  # Linux et autres\n                subprocess.call(['xdg-open', log_path])\n        except Exception as e:\n            messagebox.showerror(\"Erreur\", f\"Impossible d'ouvrir le fichier log '{log_path}':\\n{str(e)}\")",
+      "truncated": false
+    }
+  ]
+}

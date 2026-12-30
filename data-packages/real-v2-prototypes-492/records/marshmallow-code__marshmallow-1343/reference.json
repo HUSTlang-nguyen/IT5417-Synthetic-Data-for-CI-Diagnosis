@@ -1,0 +1,35 @@
+{
+  "sample_id": "marshmallow-code__marshmallow-1343",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "src/marshmallow/schema.py",
+      "function": "BaseSchema._invoke_field_validators"
+    }
+  ],
+  "explanation": "After invalid nested data deserializes to None, field validation still subscripts data as a mapping. Only KeyError is caught, so None raises TypeError. The repair handles TypeError in both scalar and many-item branches.",
+  "retrieved_locations": [
+    {
+      "file": "src/marshmallow/marshalling.py",
+      "function": "Unmarshaller.deserialize"
+    },
+    {
+      "file": "src/marshmallow/marshalling.py",
+      "function": "ErrorStore.call_and_store"
+    },
+    {
+      "file": "src/marshmallow/schema.py",
+      "function": "BaseSchema.load"
+    },
+    {
+      "file": "src/marshmallow/fields.py",
+      "function": "Nested._deserialize"
+    },
+    {
+      "file": "src/marshmallow/schema.py",
+      "function": "BaseSchema._do_load"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

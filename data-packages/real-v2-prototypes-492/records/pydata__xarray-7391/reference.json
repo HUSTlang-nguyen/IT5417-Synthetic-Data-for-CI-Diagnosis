@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-7391",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/dataset.py",
+      "function": "Dataset._binary_op"
+    }
+  ],
+  "explanation": "Dataset._binary_op returns the computed dataset without applying the keep_attrs option. With keep_attrs enabled, original attributes are lost. The repair assigns the source attributes to the computed result when requested.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords.assign_coords"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords.isnull"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords.notnull"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "full_like"
+    },
+    {
+      "file": "xarray/core/common.py",
+      "function": "DataWithCoords.clip"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

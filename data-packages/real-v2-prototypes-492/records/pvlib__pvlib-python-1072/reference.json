@@ -1,0 +1,35 @@
+{
+  "sample_id": "pvlib__pvlib-python-1072",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "pvlib/temperature.py",
+      "function": "fuentes"
+    }
+  ],
+  "explanation": "Timezone-aware timestamp differences produce Timedelta objects; np.diff(index).astype(float) assumes directly float-convertible values and raises TypeError. The repair uses Series.diff().dt.total_seconds() before conversion to hours.",
+  "retrieved_locations": [
+    {
+      "file": "pvlib/temperature.py",
+      "function": "fuentes"
+    },
+    {
+      "file": "pvlib/temperature.py",
+      "function": "_fuentes_hconv"
+    },
+    {
+      "file": "pvlib/temperature.py",
+      "function": "_hydraulic_diameter"
+    },
+    {
+      "file": "pvlib/temperature.py",
+      "function": "sapm_module"
+    },
+    {
+      "file": "pvlib/temperature.py",
+      "function": "sapm_cell"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

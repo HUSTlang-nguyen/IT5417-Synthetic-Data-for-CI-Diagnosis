@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/lgff/eval_sc.py\", line 7\nE           reporting simple metrics (ADD / ADD-S / <2cm accuracy).\nE                                                    ^\nE       SyntaxError: invalid decimal literal\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "lgff/eval_sc.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 185,
+      "score": 1100.771389,
+      "text": "lgff/eval_sc.py::<module> lines 1-185\n\n[... source lines omitted ...]\n\"\"\"\n\"\"\"\nEvaluation entry point for Single-Class LGFF.\n\nThis script mirrors the training entry (`train_lgff_sc.py`) but focuses on\nloading a trained checkpoint, running inference on a chosen split, and\nreporting simple metrics (ADD / ADD-S / <2cm accuracy).\n\nUsage examples:\n    python lgff/eval_sc.py --config configs/helmet_sc.yaml --checkpoint output/helmet_sc/checkpoint_best.pth\n    python lgff/eval_sc.py --config configs/helmet_sc.yaml --checkpoint output/helmet_sc/checkpoint_last.pth --split val\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport logging\nimport os\nimport sys\nfrom typing import Any, Dict\n\nimport torch\nfrom torch.utils.data import DataLoader\n\n# Ensure project root is on PYTHONPATH when running as a script\nsys.path.append(os.getcwd())\n\nfrom common.ffb6d_utils.model_complexity import ModelComplexityLogger\nfrom lgff.utils.config import LGFFConfig, load_config\nfrom lgff.utils.geometry import GeometryToolkit\nfrom lgff.utils.logger import setup_logger, get_logger\nfrom lgff.datasets.single_loader import SingleObjectDataset\nfrom lgff.models.lgff_sc import LGFF_SC\nfrom lgff.engines",
+      "truncated": true
+    },
+    {
+      "file": "common/ffb6d_utils/basic_utils.py",
+      "function": "Basic_Utils.sv_lines",
+      "start_line": 185,
+      "end_line": 188,
+      "score": 0.948683,
+      "text": "common/ffb6d_utils/basic_utils.py::Basic_Utils.sv_lines lines 185-188\n    def sv_lines(self, p, line_lst):\n        with open(p, 'w') as f:\n            for line in line_lst:\n                print(line, file=f)",
+      "truncated": false
+    },
+    {
+      "file": "lgff/utils/config.py",
+      "function": "_read_yaml",
+      "start_line": 15,
+      "end_line": 19,
+      "score": 0.917663,
+      "text": "lgff/utils/config.py::_read_yaml lines 15-19\ndef _read_yaml(path: str) -> Dict[str, Any]:\n    if not os.path.exists(path):\n        raise FileNotFoundError(f\"Config file not found: {path}\")\n    with open(path, \"r\") as handle:\n        return yaml.safe_load(handle) or {}",
+      "truncated": false
+    },
+    {
+      "file": "lgff/utils/config.py",
+      "function": "LGFFConfig.save",
+      "start_line": 142,
+      "end_line": 145,
+      "score": 0.894427,
+      "text": "lgff/utils/config.py::LGFFConfig.save lines 142-145\n    def save(self, path: str) -> None:\n        \"\"\"Dump current config to a YAML file for reproducibility.\"\"\"\n        with open(path, \"w\") as f:\n            yaml.dump(asdict(self), f, default_flow_style=False)",
+      "truncated": false
+    },
+    {
+      "file": "lgff/utils/logger.py",
+      "function": "setup_logger",
+      "start_line": 57,
+      "end_line": 67,
+      "score": 0.75,
+      "text": "lgff/utils/logger.py::setup_logger lines 57-67\ndef setup_logger(\n    log_file: str,\n    name: str = \"lgff.train\",\n    level: int = logging.INFO,\n) -> logging.Logger:\n    \"\"\"\n    在脚本入口调用一次，用于初始化主 logger。\n    \"\"\"\n    logger = get_logger(name, log_file=log_file)\n    logger.setLevel(level)\n    return logger",
+      "truncated": false
+    }
+  ]
+}

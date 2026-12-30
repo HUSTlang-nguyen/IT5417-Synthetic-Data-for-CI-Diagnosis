@@ -4,8 +4,37 @@ from shutil import copyfile
 from .common import read_json, run_path, sha256, write_json
 from .compilation import source_provenance, verify_sources
 from .upstream_tests import cached_file
+from . import dependency_closure
 
 POLICY = 'local_build_backend_resolution_v1'
+LOKI_POLICY = 'local_original_loki_server_import_v1'
+LOKI_TARGET = 'test_loki_import.py::test_loki_server_import'
+LOKI_QUALIFICATION = 'Local original server-module import with complete pinned original core closure; no server run, Grafana request, upstream integration test or historical CI claim'
+LOKI_PINS = ('annotated-types==0.7.0', 'anyio==4.8.0', 'certifi==2025.1.31',
+    'charset-normalizer==3.4.1', 'click==8.1.8', 'colorama==0.4.6', 'exceptiongroup==1.2.2',
+    'fastmcp==0.4.1', 'h11==0.14.0', 'httpcore==1.0.7', 'httpx==0.28.1', 'httpx-sse==0.4.0',
+    'idna==3.10', 'markdown-it-py==3.0.0', 'mcp==1.3.0', 'mdurl==0.1.2',
+    'pydantic==2.10.6', 'pydantic-core==2.27.2', 'pydantic-settings==2.8.1',
+    'pygments==2.19.1', 'python-dotenv==1.0.1', 'requests==2.32.3', 'rich==13.9.4',
+    'shellingham==1.5.4', 'sniffio==1.3.1', 'sse-starlette==2.2.1', 'starlette==0.46.1',
+    'typer==0.15.2', 'typing-extensions==4.12.2', 'urllib3==2.3.0', 'uvicorn==0.34.0')
+LOKI_HARNESS = '''import importlib
+import os
+from pathlib import Path
+import sys
+from importlib.metadata import version
+
+
+def test_loki_server_import():
+    assert version("fastmcp") == "0.4.1"
+    assert version("requests") == "2.32.3"
+    source = Path(os.environ["CI_CONFIG_SOURCE"])
+    assert source.name == "server.py" and source.parent.name == "grafana_loki_mcp"
+    sys.path.insert(0, str(source.parent.parent))
+    module = importlib.import_module("grafana_loki_mcp.server")
+    assert Path(module.__file__).resolve() == source.resolve()
+    assert module.mcp is not None
+'''
 NOMADCAST_POLICY = 'local_missing_parent_probe_v1'
 NOMADCAST_TARGET = 'test_module_probe.py::test_missing_parent_probe'
 NOMADCAST_QUALIFICATION = 'Owned regression for optional module probing in the pinned production method; no Reticulum service or historical CI result'
@@ -60,6 +89,41 @@ from setuptools.config.pyprojecttoml import read_configuration
 def test_project_metadata_validates():
     assert version("setuptools") == "75.6.0"
     read_configuration(os.environ["CI_CONFIG_SOURCE"], expand=False)
+'''
+
+HATCH_METADATA_POLICY = 'local_hatchling_metadata_validation_v1'
+HATCH_METADATA_TARGET = 'test_hatch_metadata.py::test_hatch_metadata_validates'
+HATCH_METADATA_QUALIFICATION = 'Local Hatchling 1.27.0 static metadata validation only; no wheel build, application installation or historical CI claim'
+HATCH_METADATA_PINS = ('hatchling==1.27.0', 'packaging==24.2', 'pathspec==0.12.1',
+                       'pluggy==1.5.0', 'trove-classifiers==2024.10.21.16')
+HATCH_METADATA_HARNESS = '''import os
+import tomllib
+from importlib.metadata import version
+from pathlib import Path
+
+import pytest
+from packaging.requirements import Requirement
+from hatchling.metadata.core import ProjectMetadata
+
+
+def test_hatch_metadata_validates():
+    assert version("hatchling") == "1.27.0"
+    source = Path(os.environ["CI_CONFIG_SOURCE"])
+    config = tomllib.loads(source.read_text(encoding="utf-8"))
+    build = config.get("build-system", {})
+    requires = build.get("requires", [])
+    if (build.get("build-backend") != "hatchling.build" or build.get("backend-path")
+            or not isinstance(requires, list) or len(requires) != 1):
+        pytest.skip("Unsupported original backend contract; preserve as unconfirmed")
+    requirement = Requirement(requires[0])
+    if (requirement.name.lower() != "hatchling" or requirement.extras or requirement.marker
+            or requirement.url or not requirement.specifier.contains("1.27.0")):
+        pytest.skip("Pinned checker does not satisfy original backend requirement")
+    hatch = config.get("tool", {}).get("hatch", {})
+    if (config.get("project", {}).get("dynamic") or hatch.get("metadata", {}).get("hooks")
+            or (source.parent / "hatch.toml").exists()):
+        pytest.skip("Dynamic/custom metadata requires a separate original environment recipe")
+    ProjectMetadata(str(source.parent), None, config=config).validate_fields()
 '''
 
 DEPENDENCY_POLICY = 'local_offline_dependency_resolution_v1'
@@ -210,8 +274,27 @@ def test_dependency_resolves():
 
 
 def recipe(case):
+    if case.get('configuration_recipe') == 'original_loki_import':
+        if (case.get('source_case_id'), case.get('repo_url'), case.get('experiment_role'),
+                case.get('base'), case.get('head')) != (
+                'aidev-3155256809', 'https://github.com/tumf/grafana-loki-mcp', 'validation',
+                '49def9e6816a21557ca9b6186ea943b0a133820b', '7bc6f72703133f129e929472b608186616c24f2d'):
+            raise ValueError('Loki import requires exact original revision and validation role')
+        return LOKI_POLICY, LOKI_TARGET, LOKI_QUALIFICATION, LOKI_HARNESS
     if 'configuration_recipe' not in case:
         return POLICY, TARGET, QUALIFICATION, HARNESS
+    if case.get('configuration_recipe') in dependency_closure.KINDS:
+        spec = dependency_closure.definition(case)
+        return tuple(spec[key] for key in ('policy', 'target', 'qualification', 'harness'))
+    if case.get('configuration_recipe') in {'generic_setuptools_metadata', 'generic_hatchling_metadata'}:
+        if (case.get('local_configuration_check') is not True or case.get('source_kind') != 'aidev'
+                or case.get('dataset_protocol') != 'dataset-v2' or case.get('allowed_file') != 'pyproject.toml'):
+            raise ValueError('Generic metadata check requires original AIDev root pyproject provenance')
+        # provenance() still verifies the complete original one-file PR, pinned
+        # Git blobs/license, empty test delta and the isolated owned harness.
+        if case['configuration_recipe'] == 'generic_hatchling_metadata':
+            return HATCH_METADATA_POLICY, HATCH_METADATA_TARGET, HATCH_METADATA_QUALIFICATION, HATCH_METADATA_HARNESS
+        return METADATA_POLICY, METADATA_TARGET, METADATA_QUALIFICATION, METADATA_HARNESS
     if (case['configuration_recipe'], case.get('source_case_id'), case.get('repo_url'), case.get('base'),
             case.get('head'), case.get('experiment_role')) == (
             'role_isolated_filetype_import', 'aidev-4125407103', 'https://github.com/podonos/podonos-pysdk',
@@ -276,6 +359,8 @@ def fixed_install_options(case):
 
 
 def isolated_fixed_dependencies(case):
+    if case.get('configuration_recipe') in dependency_closure.KINDS:
+        return dependency_closure.pinned_closures(case)['added']
     if case.get('configuration_recipe') == 'role_isolated_filetype_import':
         return PODONOS_IMPORT_FIXED_DEPENDENCIES
     if case.get('configuration_recipe') == 'role_isolated_excel_import':
@@ -296,22 +381,40 @@ def isolated_fixed_dependencies(case):
 def provenance(case):
     policy, _, _, _ = recipe(case)
     filename = 'requirements.txt' if policy in (DEPENDENCY_POLICY, PARSEHEALTHLOG_POLICY) else 'pyproject.toml'
+    core_spec = (dependency_closure.definition(case)
+                 if case.get('configuration_recipe') in dependency_closure.KINDS else None)
+    if core_spec:
+        filename = core_spec['file']
     if policy == NOMADCAST_POLICY:
         filename = 'nomadcastd/fetchers.py'
+    if policy == LOKI_POLICY:
+        filename = 'grafana_loki_mcp/server.py'
+    expected_image = (core_spec.get('python_image', 'python:3.11-slim-bookworm') if core_spec else
+                      'python:3.10-slim-bookworm' if policy == CAPSULE_POLICY else 'python:3.11-slim-bookworm')
     if (case.get('local_compilation_check') or case.get('allowed_file') != filename
-            or case.get('python_image') != ('python:3.10-slim-bookworm' if policy == CAPSULE_POLICY else 'python:3.11-slim-bookworm')
+            or case.get('python_image') != expected_image
             or case.get('python_paths', ['.']) != ['.'] or case.get('system_tools', [])
             or case.get('writable_dirs', []) or case.get('stdlib_distutils', False)
             or case.get('git_test_fixture') or case.get('scm_build_version')):
         raise ValueError('Configuration checks require the declared file and isolated Python recipe')
     pins = {CAPSULE_POLICY: CAPSULE_DEPENDENCIES, PARSEHEALTHLOG_POLICY: PARSEHEALTHLOG_DEPENDENCIES,
-            OPENAPI_FORMAT_POLICY: OPENAPI_FORMAT_DEPENDENCIES}.get(policy, ())
+            OPENAPI_FORMAT_POLICY: OPENAPI_FORMAT_DEPENDENCIES,
+            HATCH_METADATA_POLICY: HATCH_METADATA_PINS,
+            LOKI_POLICY: LOKI_PINS}.get(policy, ())
+    auxiliary_files = ()
+    closures = None
+    if core_spec:
+        closures = dependency_closure.pinned_closures(case)
+        pins, auxiliary_files = closures['base'], core_spec['auxiliary_files']
     if (case.get('source_case_id') == 'aidev-4139291568'
             and case.get('repo_url') == 'https://github.com/CesarManzoCode/HiperForge'
             and case.get('base') == '1a4de020da1e402f43d5e8a4a94d43d8fdaf0ee0'
             and case.get('head') == '0c5890de327dd2d4c55ea756bf1792857c166d0c'):
         pins = HIPERFORGE_BACKEND_PINS
-    info = source_provenance(case, policy, 'local_configuration_check', 'configuration', pinned_dependencies=pins)
+    info = source_provenance(case, policy, 'local_configuration_check', 'configuration',
+                             pinned_dependencies=pins, auxiliary_files=auxiliary_files)
+    if closures and info['source_blobs'] != closures['source_blobs']:
+        raise ValueError('Original root metadata blobs differ from the full-core resolution')
     if policy == DEPENDENCY_POLICY:
         wheel = cached_file(info['wheel'], DEPENDENCY_WHEEL_SHA256)
         if wheel.name != DEPENDENCY_WHEEL:

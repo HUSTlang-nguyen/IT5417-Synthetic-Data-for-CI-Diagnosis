@@ -1,0 +1,88 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "dependencies": [
+    "numpy==1.23.5",
+    "scipy==1.9.3",
+    "Cython==0.29.36",
+    "pandas==1.5.3",
+    "matplotlib==3.7.5",
+    "joblib==1.2.0",
+    "threadpoolctl==3.1.0"
+  ],
+  "pytest_plugins": [],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 4096,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "scm_build_version": "1.3.0",
+  "stdlib_distutils": true,
+  "system_tools": [
+    "build-essential"
+  ],
+  "case_id": "scikit-learn__scikit-learn-26289-ds2-real700-tree26289",
+  "source_case_id": "scikit-learn__scikit-learn-26289",
+  "record_id": "scikit-learn__scikit-learn-26289",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/scikit-learn/scikit-learn",
+  "base": "8521819eecbacb93deb87fce28842680ab1a5301",
+  "head": "base+repair:b3feb43620cd9677a3f18dc0a0d0ad051ccf829674cdce95675990d4d4df36d7",
+  "allowed_file": "sklearn/tree/_export.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "test",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "1.3",
+  "fail_to_pass": [
+    "sklearn/tree/tests/test_export.py::test_export_text_errors",
+    "sklearn/tree/tests/test_export.py::test_export_text_feature_class_names_array_support[array]"
+  ],
+  "pass_to_pass": [
+    "sklearn/tree/tests/test_export.py::test_graphviz_toy",
+    "sklearn/tree/tests/test_export.py::test_graphviz_feature_class_names_array_support[list]",
+    "sklearn/tree/tests/test_export.py::test_graphviz_feature_class_names_array_support[array]",
+    "sklearn/tree/tests/test_export.py::test_graphviz_errors",
+    "sklearn/tree/tests/test_export.py::test_friedman_mse_in_graphviz",
+    "sklearn/tree/tests/test_export.py::test_precision",
+    "sklearn/tree/tests/test_export.py::test_export_text",
+    "sklearn/tree/tests/test_export.py::test_export_text_feature_class_names_array_support[list]",
+    "sklearn/tree/tests/test_export.py::test_plot_tree_entropy",
+    "sklearn/tree/tests/test_export.py::test_plot_tree_gini",
+    "sklearn/tree/tests/test_export.py::test_not_fitted_tree"
+  ],
+  "test_targets": [
+    "sklearn/tree/tests/test_export.py"
+  ],
+  "frozen_test_files": [
+    "sklearn/tree/tests/test_export.py"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "Same repository and source-version passing environment; fresh source, image and evidence gates required. No template result transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/scikit-learn__scikit-learn-26289-ds2-real700-tree26289/repair.patch",
+  "repair_patch_sha256": "b3feb43620cd9677a3f18dc0a0d0ad051ccf829674cdce95675990d4d4df36d7",
+  "test_patch": ".cache/dataset-v2-source/cases/scikit-learn__scikit-learn-26289-ds2-real700-tree26289/test.patch",
+  "test_patch_sha256": "d33004aededa65b5026cd69781de762bf1ee14d256625ecb05e3cfd0e7d53cf6",
+  "source_record_sha256": "e67581c849ddb50997b95821171f8bc943e4a93e7e47948e65f13b79b053dbcb",
+  "recipe_template": {
+    "case_id": "scikit-learn__scikit-learn-25744-ds2-real700-sklearn-contract3-next",
+    "case_sha256": "16d84c21c575175b39e39c41967901ab673246eb1a954841e3e7c9a07d1657a3",
+    "run_id": "reproduce-20261225T131511673842Z",
+    "manifest_sha256": "6a59beebb1236af383778a07c84f13cbe5f14d6f540ddff1f83de5e0a39d330e",
+    "environment_basis": "strict_reproduction",
+    "qualification": "Environment metadata only; fresh source/image/reference gates required."
+  }
+}

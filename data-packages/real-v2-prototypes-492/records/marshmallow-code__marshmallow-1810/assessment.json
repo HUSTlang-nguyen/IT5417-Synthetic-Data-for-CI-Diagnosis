@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261130T190720780255Z",
+  "evidence_hashes": {
+    "manifest.json": "d28fc16cbf2ce0871a0991162e891bab9d108815484a71887e809fed8893fd04",
+    "license-evidence.json": "7e2af116d2bb2c8af891d7f83d7e3f061e272e4309ac7ae14a8d75e13ff93c6b",
+    "historical-base.stdout.txt": "0cd6e66acdcee6b4b8680efa7f0fbaad4b64c00a7e96ff191878e06d2d3e1bad",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "85345b0c913d1eaae6f2239841c7016d5488e47a25148aef7d56e27f9df81f0e",
+    "historical-fixed.stdout.txt": "630a2a6ef25bfb2ea3683cd613875d342182ec57a919f87ecc9a2723ea59a02a",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "a0fc257ef35e6b1ac628dab10e985398518ab21d65704e5179ba69287de2a128"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/marshmallow/fields.py",
+      "function": "Field.root"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The root getter follows any parent attribute. A schema with a declared field named parent also has that attribute, so the loop continues past the owning schema and the getter returns None. The repair stores the owning root as fields are bound.",
+  "evidence_reason": "The pinned regression test fails on the base and passes after repair. All 111 source PASS_TO_PASS references match in both runs.",
+  "limitations": "Local reconstruction of the pinned source tests. Gold and training use remain pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

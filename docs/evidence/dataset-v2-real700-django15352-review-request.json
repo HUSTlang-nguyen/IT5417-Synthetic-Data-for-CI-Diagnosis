@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2026-12-26T12:57:51.3881581+07:00",
+  "scope": "One original real validation-role source,1F2P/87P2P descriptions including all original grouped members, proposed sensitive-cookie redaction fault",
+  "records": [
+    {
+      "source_case_id": "django__django-15352",
+      "run_id": "reproduce-20261226T055154437332Z",
+      "manifest_sha256": "09de3675495661573ec7c62388c94e9142f5092d67359233485d2b2186029835",
+      "role": "validation",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/views/debug.py",
+            "function": "ExceptionReporter.get_traceback_data"
+          },
+          {
+            "file": "django/views/debug.py",
+            "function": "SafeExceptionReporterFilter.cleanse_setting"
+          }
+        ],
+        "mechanism": "ExceptionReporter.get_traceback_data sends raw request.COOKIES.items() into report context instead of filtered cookies. SafeExceptionReporterFilter.cleanse_setting also has no explicit settings.SESSION_COOKIE_NAME recognition and its original sensitive-key regex omits HTTP_COOKIE. A local upstream test sets the custom cookie name djangosession to a literal sentinel; that sentinel appears twice in the base500response. The repair filters cookie values before constructing context, recognizes the configured session-cookie key, and masks HTTP_COOKIE metadata. This is omitted redaction logic in existing production methods; the assertNotContains/testcase equality check is a detector, not the root. No authentication, cryptographic scheme or session attack is executed or analyzed.",
+        "evidence_reason": "Read original complete production/test repair, original sensitive-filter docstrings, cleanse_setting/get_safe_request_meta/is_active, report-context construction and repaired get_safe_cookies/SESSION_COOKIE_NAME handling. Actual original1F2P/87P2P source identities all match both roles. Nine ambiguous source short descriptions are bound to all18exact original members, all checked pass both roles; those9descriptions are not silently reduced to one member. Whole commands97nodes: base1failed/96passed, fixed97passed, no skips/errors/timeouts, both containers removed. The only failing original test detects the literal twice (AssertionError2!=0), rather than recovering a real user session. Four product/test role hashes, identical frozen tests, six raw log/XML hashes and common immutable image checked. Native build23.516seconds, base3.297/fixed2.921seconds.",
+        "limitations": "One local original source/test-patch reconstruction with the existing Django/SQLite harness, not historical CI or proof of a deployed production exposure. The fixture covers a configured cookie name in an error-report response; it is not an exhaustive audit of all cookies, headers or redaction extensions. No session credentials, live users, network service, source/test/output changes, source reruns or project3B/7B/model training/evaluation. Two production locations in one case, not one sample per control/member. Root code may be missing from frozen V5 retrieval because the error is detected after response rendering; report actual raw visibility after audit, keep the reference and never substitute test/internal assert location. Human/gold/training and final semantic curation pending.",
+        "label_source": "agent_original_sensitive_cookie_redaction_logic_and_complete_local_reference_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver proposal only, not publication or human/gold/training approval. Follow the existing source/audit/metadata chain; no source replay or overlapping audit."
+}

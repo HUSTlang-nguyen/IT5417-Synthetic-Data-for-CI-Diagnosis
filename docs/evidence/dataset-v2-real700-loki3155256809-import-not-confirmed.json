@@ -1,0 +1,60 @@
+{
+  "recorded_at": "2026-12-28T05:36:28.3258684+07:00",
+  "source_case_id": "aidev-3155256809",
+  "role": "validation",
+  "run_id": "reproduce-20261227T223440024799Z",
+  "manifest": {
+    "path": "runs\\reproduce-20261227T223440024799Z\\manifest.json",
+    "sha256": "858ae4c77793fa8c11d9bbce988aac3df8b35c05de306e019789871f421c321b"
+  },
+  "base_result": "1 passed",
+  "fixed_result": "1 passed",
+  "raw_pins": [
+    {
+      "role": "base",
+      "kind": "stdout",
+      "path": "runs/reproduce-20261227T223440024799Z/historical-base.stdout.txt",
+      "sha256": "1e3a498b6f810265330fd78e8a7cc783c8c52ebeae43da7bcc75421398e4fc00"
+    },
+    {
+      "role": "base",
+      "kind": "stderr",
+      "path": "runs/reproduce-20261227T223440024799Z/historical-base.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "role": "base",
+      "kind": "junit",
+      "path": "runs/reproduce-20261227T223440024799Z/historical-base.junit.xml",
+      "sha256": "8f36c6c3d4f043b25dd328ad3b6edc2734e88ea0ac9b1121ba5b684b68b22315"
+    },
+    {
+      "role": "head",
+      "kind": "stdout",
+      "path": "runs/reproduce-20261227T223440024799Z/historical-fixed.stdout.txt",
+      "sha256": "1e3a498b6f810265330fd78e8a7cc783c8c52ebeae43da7bcc75421398e4fc00"
+    },
+    {
+      "role": "head",
+      "kind": "stderr",
+      "path": "runs/reproduce-20261227T223440024799Z/historical-fixed.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "role": "head",
+      "kind": "junit",
+      "path": "runs/reproduce-20261227T223440024799Z/historical-fixed.junit.xml",
+      "sha256": "cfa59d9f45e8aefbd46556a2597bcff7d3f2efd4414aa7c0f85b0eac0211fdc8"
+    }
+  ],
+  "assessment": "The same immutable local module-import smoke check passed on both original revisions. The removed FastMCP keyword arguments did not reproduce an import failure in the pinned original dependency environment. No supported causal error label or location established.",
+  "disposition": "terminal_not_reproduced_no_export_no_retry",
+  "qualification": "Local import smoke only; no original integration test, Grafana/server execution or historical CI claim. Preserve original raw artifacts and failed-hypothesis cost.",
+  "software_validation": {
+    "path": ".cache/real700-tests/loki-import-software-docker-r1-20261228.txt",
+    "sha256": "df3177d0912fad599e3460323b35a9db52eed68ade7251ebf99f1d06c2c80664",
+    "result": "32 passed in constrained Docker after one owned fixture correction"
+  },
+  "gold": "pending",
+  "training_eligibility": "pending"
+}

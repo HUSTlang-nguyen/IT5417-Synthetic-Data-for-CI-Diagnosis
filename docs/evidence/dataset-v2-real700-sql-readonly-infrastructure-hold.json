@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-12-25T20:56:12+07:00",
+  "registry": "runs/dataset-v2-20261122T190232092876Z/collection/infrastructure-holds.json",
+  "before_sha256": "3deffb9f4c1769926a3d34c2b7eed7e0cfa512cc7879bbcee9407ffb068c2154",
+  "after_sha256": "aee08fe097e8f15f11df8c5e31257bc8cb381e052c4ff0268a6bfd7e0624d34e",
+  "existing_entries_unchanged": true,
+  "new_hold": {
+    "error": "Read-only source fixture/CWD prevents original PASS_TO_PASS runtime outputs",
+    "source_operations": {
+      "sqlfluff__sqlfluff-4151": "real-sqlfluff__sqlfluff-4151-ds2-real700-sql-contract3-pilot",
+      "sqlfluff__sqlfluff-4834": "real-sqlfluff__sqlfluff-4834-ds2-real700-sql-contract3-pilot"
+    },
+    "recorded_at": "2026-12-25T20:56:12+07:00",
+    "status": "held_pending_environment_diagnosis",
+    "review": {
+      "path": "docs/evidence/dataset-v2-real700-sql3-terminal-scope-review.json",
+      "sha256": "2ae8313f2656d3164cfe5e2576192a9b729ffcf979651c03e51055d8ec66c6bd"
+    },
+    "qualification": "4151 writes root test.csv;4834 also creates sibling _fix.sql outputs inside fixtures. Do not allocate fresh SQL profiles, make original source/raw writable, skip/drop references or replay terminal profiles. A separately proved, one-per-source environment correction can be considered; no correction here."
+  },
+  "source_executions": 0,
+  "model_calls": 0
+}

@@ -1,0 +1,41 @@
+{
+  "run_id": "reproduce-20261123T065533438572Z",
+  "evidence_hashes": {
+    "manifest.json": "fdb26f65af83db1340f7146e6a292d1a9395800bfcdca7b29e8e8bc85f4bcb7c",
+    "license-evidence.json": "4086635bf1564d7ca9b51829f33adc44ba24a82d295a93b1a27bd57c17a71823",
+    "historical-base.stdout.txt": "25766a32c0f16427e57639a5f53d75d292ba1dbf2aaa2c706bdf48b7e549dccb",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "fba3cdcca7ea1548ec61982307b2663c3b7920f0edc424d15256fad2f6d3d013",
+    "historical-fixed.stdout.txt": "6ec934e4d0eacb827c3b15e8e0d546580d4466cce276f70226692c612ddebfc0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "270b42263d34126b1d7657e32c39cdb10e64f7a86b30bfbfd2619559f77c80bf"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureFixture._finalize"
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureFixture.set_level"
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureFixture.__init__"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "set_level changes both logger and handler levels, but fixture state/finalization save and restore only logger levels. The handler level leaks into subsequent tests. The repair captures initial handler level and restores it during finalization.",
+  "evidence_reason": "Saved regression runs three nested tests and sees two failures instead of three passes; source issue explicitly describes behavior changing at pytest6.0. Fixed suite passes.",
+  "limitations": "The supported claim is restoration for the saved tested sequence, not proof of all possible repeated set_level call patterns. This is pytest production lifecycle logic, not an environmental logging dependency.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 failing source/log only; issue, repair, proposed cause and assessment kept outside diagnosis input. Existing comments do not imply automatic exclusion."
+}

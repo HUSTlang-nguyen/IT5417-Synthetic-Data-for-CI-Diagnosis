@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-3156",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "GroupBy.__init__"
+    }
+  ],
+  "explanation": "The lookup branch accepts a zero-length grouping coordinate without an early validation error. Later operations can leak iteration behavior. The original repair rejects it with a descriptive ValueError immediately after lookup.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "_unique_and_monotonic"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "Variable.quantile"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/dataset.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

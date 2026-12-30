@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15648",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "django/contrib/syndication/views.py",
+      "function": "Feed._get_dynamic_attr"
+    }
+  ],
+  "explanation": "Feed._get_dynamic_attr counts the decorated wrapper's co_argcount rather than the underlying callable. A wrapper with *args/**kwargs has zero positional parameters, so the feed dispatcher calls attr() and omits the required item/obj. The repair unwraps the callable for arity inspection while still invoking the decorated attr, and explicitly diagnoses decorators without wraps.",
+  "retrieved_locations": [
+    {
+      "file": "django/contrib/syndication/views.py",
+      "function": "Feed.__call__"
+    },
+    {
+      "file": "django/core/handlers/base.py",
+      "function": "BaseHandler._get_response"
+    },
+    {
+      "file": "django/contrib/syndication/views.py",
+      "function": "Feed._get_dynamic_attr"
+    },
+    {
+      "file": "django/contrib/syndication/views.py",
+      "function": "Feed.get_feed"
+    },
+    {
+      "file": "django/core/handlers/base.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

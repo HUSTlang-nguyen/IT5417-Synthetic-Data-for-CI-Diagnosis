@@ -1,0 +1,35 @@
+{
+  "sample_id": "pypa__twine-1188",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "twine/commands/check.py",
+      "function": "check"
+    }
+  ],
+  "explanation": "check sends the unexpanded distribution arguments directly to _split_inputs. A wildcard reaches the checker as a single literal path instead of the matching distributions.",
+  "retrieved_locations": [
+    {
+      "file": "twine/commands/check.py",
+      "function": "check"
+    },
+    {
+      "file": "twine/commands/check.py",
+      "function": "_check_file"
+    },
+    {
+      "file": "twine/commands/check.py",
+      "function": "main"
+    },
+    {
+      "file": "twine/commands/check.py",
+      "function": "_WarningStream.__str__"
+    },
+    {
+      "file": "twine/commands/check.py",
+      "function": "_WarningStream.write"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

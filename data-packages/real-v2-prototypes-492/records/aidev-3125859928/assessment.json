@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "Original PEP621 project.dependencies has11requirements and omits platformdirs, but original src/compact_memory/plugin_loader.py:14 unconditionally imports user_data_dir and uses it to construct DEFAULT_PLUGIN_DIR. Full original-core resolution yields34distributions without platformdirs; fixed project metadata adds platformdirs4.16.0 and35distributions with all34baseline packages unchanged. The owned from platformdirs import user_data_dir fails ModuleNotFoundError base and succeeds fixed. The omission in pyproject.toml is the local root, not the owned test or production import site. No plugin loading, user-data-path function call, app or entrypoint was executed.",
+  "evidence_reason": "Complete original11direct requirements and all resolved baseline distributions/version/wheelURL/SHA are preserved; the fixed role adds only the proof-bound dependency delta. Actual Docker uses one immutable image, separate /opt/venv and /opt/venv-fixed, network-none/read-only/nonroot, one owned import target, base1failed/fixed1passed, no timeouts and containers removed. Original root and every auxiliary PR file hash match both manifest inventories; common owned harness and six raw log/XML hashes checked. This verifies local import availability, not a recovered historical CI log, supplied upstream F2P/P2P, full application installation/regression or functional generator seed. Full closure:34to35; proofSHAfbd750f99f9832b5e0f40ec2ccc06a99610a2be47ca99c3e9b92670797aeccff; owned harnessSHAb89fad8594dcae1b27a5dd5e3bf7ff14c5ca55899a3fdde9561b3064beb9e586.",
+  "limitations": "Metadata/current dependency resolution used Python3.11.13; actual runtime is3.11.18, same CPython3.11 ABI, not exact historical patch replay. No application/plugin/client/API/model/corpus execution or data download. Original source/docs remain immutable and outside the diagnostic reference channel except whatever frozen V5 actually retrieves. The declaration is the proposed root, the owned test/import consumer is the detection site. Preserve the root if absent from raw V5 retrieval; inspect actual output after audit, no visibility-driven relabeling. No repeated-failure/restoration claim: this real local check executes base/fixed once. Actor unknown; human/gold/training remain pending. Original README mentions pip -r requirements.txt although that file is absent from the pinned base; no execution/success of that README command is claimed. This check follows the actual PEP621 core dependency declaration. README/CHANGELOG and root metadata are all3original modified PR files, retained/verified; optional extras and plugin functionality are untested.",
+  "label_source": "agent_original_declaration_consumer_full_core_and_isolated_import_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261225T140134520666Z",
+  "evidence_hashes": {
+    "manifest.json": "6c0528bf3099582bc211d9571c62510a6a0023935ea5fbacf6f3ab7b483a6125",
+    "license-evidence.json": "3aa0a1fc57a53310dee49e2e156aeeec7d50dc3aefc6f7ce6884982c6c6af465",
+    "configuration-harness.json": "68461bbd1b5db62f8eb102798709220a245193070dc86caab297b07dc5e5d413",
+    "historical-base.stdout.txt": "69a31d72e87aaf5719a16f34622c2db19890e2406acc1bcd15c0826540c930b8",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "2a0cd349066ed19022bbdfd84ceac6e51941edbb0b2a5cd619656ea923f4e611",
+    "historical-fixed.stdout.txt": "54cdff8a3d72cd4c848694698e71666677a9c9433b2ae8771dfb235bab11f94b",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "7e177f9163f703927d201dec185beb837472d75e631123da2179055bd6223153"
+  }
+}

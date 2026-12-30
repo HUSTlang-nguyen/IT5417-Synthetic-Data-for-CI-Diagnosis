@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3854985534",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "nomadcastd/fetchers.py",
+      "function": "ReticulumFetcher._populate_rns_module"
+    }
+  ],
+  "explanation": "importlib.util.find_spec on a dotted name imports its parent and raises ModuleNotFoundError when that parent is absent. The optional-module population loop assumes missing modules return None, so an absent parent escapes the fallback.",
+  "retrieved_locations": [
+    {
+      "file": "nomadcastd/fetchers.py",
+      "function": "ReticulumFetcher._populate_rns_module"
+    },
+    {
+      "file": "nomadcastd/fetchers.py",
+      "function": "ReticulumFetcher._load_rns"
+    },
+    {
+      "file": "nomadcastd/fetchers.py",
+      "function": "ReticulumFetcher._validate_rns_module"
+    },
+    {
+      "file": "nomadcastd/fetchers.py",
+      "function": "ReticulumFetcher._ensure_reticulum"
+    },
+    {
+      "file": "nomadcastd/fetchers.py",
+      "function": "ReticulumFetcher._candidate_rns_modules"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

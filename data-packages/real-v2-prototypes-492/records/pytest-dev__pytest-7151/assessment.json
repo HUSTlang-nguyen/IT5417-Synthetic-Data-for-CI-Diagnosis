@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "TestCaseFunction.runtest.wrapped_testMethod",
+      "file": "src/_pytest/unittest.py"
+    }
+  ],
+  "mechanism": "The wrapped_testMethod inside TestCaseFunction.runtest converts an ordinary test failure into a private KeyboardInterrupt subclass to escape unittest. That exits the unittest lifecycle before registered cleanup callbacks run. The regression harness intentionally fails one child test, then finds only test_func_1 cleanup instead of test_func_1 plus test_func_2. Original repair lets unittest handle normal failures and limits postponed tearDown handling to the explicit debugger path; all supplied references then pass.",
+  "evidence_reason": "Original complete production and test patches, actual base assertion on the missing cleanup and changed wrapper/runtest control flow manually reviewed. Saved proof cad7229d10e3f0898e552a7e2413ecb5b602bfdac210b8d7894fb7615597f42e checks locked original source/base/repair/test bytes, MIT license, full base/head source/test inventories, identical test patch, rootless read-only no-network same-image execution, all1F2P and49P2P references, six log/XML hashes and removed containers. Both commands contain59 JUnit cases, with9 identical unreferenced skips, not skipped supplied controls. Outer regression test and intentional child assert0 are detectors/fixtures, not the production cause.",
+  "limitations": "Local supplied SWE regression under the pinned environment, not historical CI or actor attribution. Whole-command9skips remain reported. Repair also restructures debugger tracing, setup and teardown; no single-line ablation or claim about every debugger path. Proposed nested causal function must be validated by isolated exporter, not replaced by parent/test detector to improve visibility. No source/model replay, generation/SFT/evaluation, raw/input rewrite or human/gold/train approval. Preserve actual frozen raw retrieval limitation after publication.",
+  "label_source": "agent_original_unittest_control_flow_test_patch_and_saved_reference_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261227T104044492293Z",
+  "evidence_hashes": {
+    "manifest.json": "de9314e663b01aaa05c328fbd0df5f718ae3337721bb4260a86e9bf46b9836b3",
+    "license-evidence.json": "a7c8402b355e8467dae2d0417e20c2aae3e5049ee653fe7dc375c8709b987173",
+    "historical-base.stdout.txt": "30cc28d669f46bd28ed55b284d761491c5e915ddb2a8843d3d793a032f814b90",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "c1958d34910eaafd89556ce8352b07519ca58a43643b8868ade03da255b95dfd",
+    "historical-fixed.stdout.txt": "a447d8adcc6a31f1939914eafdada3cb846dc027c2c299f2a1a4b402117803e8",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "f1eceaf2d3c80c0c358993ff70db48370e464217dc296afdecdb919f490a4ec0"
+  }
+}

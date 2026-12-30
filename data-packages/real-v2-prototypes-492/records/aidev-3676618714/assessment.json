@@ -1,0 +1,33 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": ".github/scripts/context_chunker.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The base file starts with a module-scope self.config annotation followed by an indented configuration-loading suite without any enclosing class or function. The parser fails on cfg_file at line4. The original repair restores imports, ContextChunker and its initializer and restructures the remaining script so it compiles. The causal location is module structure, not the test harness or a function absent from base.",
+  "evidence_reason": "Saved base compilation raises IndentationError: unexpected indent at .github/scripts/context_chunker.py:4. The same owned Python3.11 compile test passes on fixed; the original repair adds the missing structural context around the indented suite.",
+  "limitations": "Compilation only, no module imports, dependency checks, context processing or application/model execution. Repair also changes implementation beyond the first syntax fault, so no claim of complete behavioral correctness. Original pinned license is Apache2.0 despite a differing current-repository hint. Natural comments are not automatic leakage; reference repair and assessment are excluded from diagnostic input. Human/gold/training pending.",
+  "label_source": "agent_original_source_patch_and_saved_local_compiler_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T022741394715Z",
+  "evidence_hashes": {
+    "manifest.json": "00516e07eb27c70a0c4a748486e67e7efb74314d4becdab073050d44a903658b",
+    "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "c06523fc0683a42306241d51c5b860dc8ba7d11a8e7cac540073d9749fb779ff",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "ee2b795be08d844fd97148dad4502e01eaee8d6b43be15c3df0f2ee0968deb79",
+    "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "47a6da5f5b6b79cc719a1082e899cd7cd985a8691e53e6d315b5f5e3725ab916"
+  }
+}

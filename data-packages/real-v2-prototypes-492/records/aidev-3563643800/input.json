@@ -1,0 +1,54 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/plugins/autoresponder/plugin.py\", line 63\nE           fallback_text = f\"{mention} {normalized_body.replace('\\n', ' ')}\"\nE                                                                            ^\nE       SyntaxError: f-string expression part cannot include a backslash\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "plugins/autoresponder/plugin.py",
+      "function": "_build_message_payload",
+      "start_line": 54,
+      "end_line": 63,
+      "score": 1100.685583,
+      "text": "plugins/autoresponder/plugin.py::_build_message_payload lines 54-63\ndef _build_message_payload(mention: str, body: str, *, prepend_mention: bool = False) -> Dict[str, Any]:\n    \"\"\"Prepare Slack payload with mrkdwn formatting and optional mention prefix.\"\"\"\n\n    normalized_body = _replace_markdown_links(body.strip())\n    requires_prepend = prepend_mention or (mention not in normalized_body)\n\n    if normalized_body:\n        if requires_prepend:\n            block_text = f\"{mention}\\n\\n{normalized_body}\"\n            fallback_text = f\"{mention} {normalized_body.replace('\\n', ' ')}\"\n",
+      "truncated": true,
+      "scope_header_lines": [
+        54
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "core/logging.py",
+      "function": "get_plugin_logger",
+      "start_line": 21,
+      "end_line": 22,
+      "score": 1.0,
+      "text": "core/logging.py::get_plugin_logger lines 21-22\ndef get_plugin_logger(key: str) -> logging.Logger:\n    return logging.getLogger(f\"plugins.{key}\")",
+      "truncated": false
+    },
+    {
+      "file": "core/plugins.py",
+      "function": "PluginContext.get_logger",
+      "start_line": 32,
+      "end_line": 33,
+      "score": 0.948683,
+      "text": "core/plugins.py::PluginContext.get_logger lines 32-33\n    def get_logger(self, key: str) -> logging.Logger:\n        return logging.getLogger(f\"plugins.{key}\")",
+      "truncated": false
+    },
+    {
+      "file": "plugins/modlog/utils.py",
+      "function": "_collapse_whitespace",
+      "start_line": 36,
+      "end_line": 37,
+      "score": 0.755929,
+      "text": "plugins/modlog/utils.py::_collapse_whitespace lines 36-37\ndef _collapse_whitespace(value: str) -> str:\n    return \" \".join(value.split())",
+      "truncated": false
+    },
+    {
+      "file": "core/plugins.py",
+      "function": "PluginManager.register_all",
+      "start_line": 113,
+      "end_line": 118,
+      "score": 0.75,
+      "text": "core/plugins.py::PluginManager.register_all lines 113-118\n    def register_all(self, context: PluginContext) -> None:\n        for plugin in self.plugins:\n            logger = context.get_logger(plugin.key)\n            logger.debug(\"Registering plugin %s\", plugin.key)\n            plugin.register(context)\n            plugin.register_routes(context)",
+      "truncated": false
+    }
+  ]
+}

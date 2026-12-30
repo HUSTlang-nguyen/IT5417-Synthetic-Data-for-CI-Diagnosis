@@ -1,0 +1,56 @@
+{
+  "recorded_at": "2026-12-30T16:08:19+07:00",
+  "result": {
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--network=none",
+      "--read-only",
+      "--user=65534:65534",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--pids-limit=128",
+      "--memory=1024m",
+      "--cpus=2",
+      "--tmpfs=/tmp:rw,noexec,nosuid,size=256m",
+      "--tmpfs=/src/.cache:rw,noexec,nosuid,size=64m,mode=1777",
+      "--mount=type=bind,src=C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis,dst=/src,readonly",
+      "--workdir=/src",
+      "--env=PYTHONDONTWRITEBYTECODE=1",
+      "--env=PYTHONPATH=/src",
+      "--env=HOME=/tmp",
+      "sha256:76709e89f6602685e85dd32b20e0fdb34bf2709f030841ae585b43dcd2d1700d",
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "tests.test_pip_test_assets",
+      "tests.test_multicase",
+      "tests.test_source_inspection",
+      "-v"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 1.328,
+    "recorded_at": "2026-12-30T16:08:19+07:00",
+    "stdout": "checks.stdout.txt",
+    "stderr": "checks.stderr.txt"
+  },
+  "logs": {
+    "stdout": {
+      "path": ".cache/real700-tests/pip-offline-assets-software-v2/checks.stdout.txt",
+      "sha256": "8411e16fff8651e2c3003d3bba19b32aa27b1f8b3597f8429d11ce4725727eef"
+    },
+    "stderr": {
+      "path": ".cache/real700-tests/pip-offline-assets-software-v2/checks.stderr.txt",
+      "sha256": "776d0180f9f915cd61ae537c6a9a4d03180742e2661cd4d17734c822d4a9596a"
+    }
+  },
+  "implementation": {
+    "ci_demo/pip_test_assets.py": "66fa2da6f7df6225c468f8190aff63b11df0779233056cd19e4209fa6b8e3e79",
+    "ci_demo/multicase.py": "e2c896ebdbf09a7c402558235dbd53eccca6febc41be42b7645569ff2b4fb6c8",
+    "tests/test_pip_test_assets.py": "2163cc7a47c9295df014aebb546ef2d15215a27d40d3d01148fdb175c9eb0901"
+  },
+  "qualification": "Owned isolated offline software fixtures only; no upstream source, model or actual reproduction profile executed."
+}

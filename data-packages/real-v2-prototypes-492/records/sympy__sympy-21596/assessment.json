@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T215514745787Z",
+  "evidence_hashes": {
+    "manifest.json": "5b5f340743fe2cc0643d2a7fdf7dee22a22034484abb6acbb594f36deb74b25f",
+    "license-evidence.json": "231e177bba7310658b6270bc15b47568c9c05dc9c6863541ec826950f4444e7f",
+    "historical-base.stdout.txt": "bcaa291895df01994b64b32b22e160d050112a56875569c740e4ef37d3c51250",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "1c38b23b05af0e45765d7942d4ca7ebe73968d5abe96cb3fafbbd6b3b52396a1",
+    "historical-fixed.stdout.txt": "3bc8d2df74dee9e8b461232d6114f9e26eb02139b9878b6de1639327914c753d",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "1bdd8c6ec9fb789f19281a71aaa317c04fea56f4bc4646f5df2323f1e9c9140c"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sympy/sets/handlers/intersection.py",
+      "function": "intersection_sets"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The ImageSet/Reals intersection handler subtracts roots of the imaginary component from the parameter domain, although real outputs require keeping those roots. It also packages the roots as one tuple instead of distinct values; denominator exclusions use the wrong expression.",
+  "evidence_reason": "Saved test_imageset_intersect_real receives Complement(Integers,FiniteSet((-1,1))) instead of FiniteSet(-1,1). Repair intersects with the imaginary-zero solution union and separately excludes denominator zeros; all47saved tests pass fixed.",
+  "limitations": "The file defines several dispatched functions named intersection_sets; the causal base overload is the definition spanning224–382, not a new _solution_union helper. Function-level schema cannot distinguish overload signatures; no separate symbolic solving experiment performed.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 failing source/log only; repair, issue, test patch and causal assessment stay separate. Natural comments/tracebacks are not automatically leakage."
+}

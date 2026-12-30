@@ -1,0 +1,21 @@
+{
+  "scope": "Original scikit-learn composite output regression after its only identifier-mapping correction; test-role development source",
+  "records": [
+    {
+      "source_case_id": "scikit-learn__scikit-learn-26323",
+      "run_id": "reproduce-20261222T084441826007Z",
+      "manifest_sha256": "5d77a5b6d59f11fc0c2eac826e7178b2074e52668815802f5deb2decee9c8db5",
+      "role": "test",
+      "assessment": {
+        "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "high",
+        "locations": [{"file": "sklearn/compose/_column_transformer.py", "function": "ColumnTransformer.set_output"}],
+        "mechanism": "set_output propagates the requested pandas mode to named transformers but omits an estimator supplied as remainder. That branch still returns an ndarray. Downstream _hstack consequently misses its all-DataFrame branch and uses np.hstack, coercing the boolean column into int64 before final DataFrame wrapping. The original repair also configures a non-string remainder estimator, allowing pandas concatenation to preserve column types.",
+        "evidence_reason": "Read complete original repair/test patch, saved set_output method and downstream _hstack branch. The immutable VarianceThreshold regression observes bool versus int64 at test_column_transformer.py:2208; this assertion is detection, not the production cause. Corrected base1failed188passed, fixed189passed; all1F2P/188P2P match expected state using the original source-parser canonical policy. Fixed regression additionally switches back to default mode and asserts ndarray output. No TypeError or historical CI claim.",
+        "limitations": "Original set_output docstring specifically lists transformers/transformers_, while the correction extends propagation to estimator remainder to satisfy the composite output contract. Local evidence verifies this original dtype regression and default-mode restoration, not every remainder estimator or all pipeline configurations. Initial parent had the same application result but unresolved21control names under our exact policy, so its raw verdict remains unconfirmed. Exactly one parser/environment correction was used; no third attempt, dropped control, source/test edit or retrospective raw rewrite. Proposed logic/value concerns control-flow propagation and representation; gold/human/training remain pending.",
+        "label_source": "agent_original_composite_output_branch_and_saved_dtype_regression_review",
+        "actor": "unknown", "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver recommendation only. Audit/export when existing queued guarded stages are free; do not launch overlapping Docker work or treat this request as a published/approved sample."
+}

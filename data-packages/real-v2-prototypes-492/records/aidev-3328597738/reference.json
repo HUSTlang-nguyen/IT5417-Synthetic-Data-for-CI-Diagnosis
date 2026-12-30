@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3328597738",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "bot/handlers/user/main.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "A trailing comma and explicit continuation in the unparenthesized import consumes the next from token, which Python rejects at line 27. The parenthesized import ends the broken line continuation. A separate incomplete call elsewhere also changes, so compilation proves the first reported failure was repaired and the entire fixed file parses; it does not isolate all effects.",
+  "retrieved_locations": [
+    {
+      "file": "bot/handlers/user/main.py",
+      "function": "<module>"
+    },
+    {
+      "file": "bot/database/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "bot/database/models/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "bot/filters/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "bot/handlers/__init__.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

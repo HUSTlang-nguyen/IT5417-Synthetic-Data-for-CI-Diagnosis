@@ -1,0 +1,35 @@
+{
+  "sample_id": "pvlib__pvlib-python-1606",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pvlib/tools.py",
+      "function": "_golden_sect_DataFrame"
+    }
+  ],
+  "explanation": "The golden-section loop uses a separately estimated iteration ceiling and raises when that ceiling is exceeded, even in the saved valid optimization case. The repair removes this premature termination, bases convergence on the interval width and evaluates the midpoint estimate; it also validates reversed bounds.",
+  "retrieved_locations": [
+    {
+      "file": "pvlib/tools.py",
+      "function": "_golden_sect_DataFrame"
+    },
+    {
+      "file": "pvlib/tools.py",
+      "function": "_build_args"
+    },
+    {
+      "file": "pvlib/tools.py",
+      "function": "_build_kwargs"
+    },
+    {
+      "file": "pvlib/tools.py",
+      "function": "_degrees_to_index"
+    },
+    {
+      "file": "pvlib/tools.py",
+      "function": "cosd"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

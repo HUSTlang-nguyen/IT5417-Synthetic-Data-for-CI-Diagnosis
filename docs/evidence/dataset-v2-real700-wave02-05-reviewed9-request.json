@@ -1,0 +1,286 @@
+{
+  "recorded_at": "2026-12-27T16:36:08.3619088+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-wave02-05-execution-review.json",
+    "sha256": "17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3160982376",
+      "run_id": "reproduce-20261227T051021570452Z",
+      "manifest_sha256": "d6c963bd6502fc8361bcf38b7e2f31762a6bf0eef57a3326c94a4f009b78c0b5",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "client/update_dns.py",
+            "function": "main"
+          }
+        ],
+        "mechanism": "Inside main the while True at44 has no indented body: verify and requests.post remain at the while indentation. Python reports expected an indented block at45. The original patch indents those two statements, and the same owned compilation harness then passes.",
+        "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+        "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No DNS update, network/TLS request or loop behavior was executed. Do not infer transport security or update correctness. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+        "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "client/update_dns.py",
+            "function": "main"
+          }
+        ]
+      }
+    },
+    {
+      "source_case_id": "aidev-3217094971",
+      "run_id": "reproduce-20261227T051438669931Z",
+      "manifest_sha256": "f2e801f842dd27b7c4b6bcff00c558306fb70689ef9e498d08f530f7b5aded3e",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "genesis_engine/core/orchestrator.py",
+            "function": "GenesisOrchestrator.shutdown"
+          }
+        ],
+        "mechanism": "GenesisOrchestrator.shutdown calls _cleanup_persistence then unexpectedly indents the final logger.info at1348 despite no new suite. The parser rejects the module. Repair aligns that logging statement with the surrounding async method body, and compilation passes.",
+        "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+        "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No orchestrator, agents, persistence cleanup, service or model was started; async cleanup behavior was not tested. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+        "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "genesis_engine/core/orchestrator.py",
+            "function": "GenesisOrchestrator.shutdown"
+          }
+        ]
+      }
+    },
+    {
+      "source_case_id": "aidev-3292667193",
+      "run_id": "reproduce-20261227T051603559067Z",
+      "manifest_sha256": "fe5b7eb0cb5e47706189037e41419d8d940f32d24a1fd7dcc4b8f143545d7067",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "gui.py",
+            "function": "MainWindow.create_document"
+          }
+        ],
+        "mechanism": "MainWindow.create_document has a nine-space output_path assignment at137 following ordinary eight-space method statements and a completed if guard. That indentation matches no open block, so Python reports unindent does not match any outer indentation level. Original repair aligns it to eight spaces; same compiler harness passes.",
+        "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+        "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No GUI, dialog, Excel document generation or installed Qt application was executed. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+        "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "gui.py",
+            "function": "MainWindow.create_document"
+          }
+        ]
+      }
+    },
+    {
+      "source_case_id": "aidev-3305487010",
+      "run_id": "reproduce-20261227T051726872410Z",
+      "manifest_sha256": "16ce164853178c39b395b14bfa33ef0dec60d33f08715ed72d053545262df78a",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "config_handler.py",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "The module-level default settings dictionary is missing a comma after the dashboard_api_token entry. The next nmap_options key at100 is therefore not a legal adjacent dictionary entry, and Python reports invalid syntax. Original repair adds the comma; compilation passes. The root is the module literal, not load_settings or a dependency failure merely because the filename contains config.",
+        "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+        "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No settings persistence, authentication token use, packet analysis or network scanner was executed. Module root represents the actual dictionary initializer. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+        "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "aidev-3494748759",
+      "run_id": "reproduce-20261227T052722766559Z",
+      "manifest_sha256": "e8c5970a744bca210d7a429dd3868f7b40d8932e87f9a518c6e4081f82122e62",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "app/auth.py",
+            "function": "_store_persistent_session"
+          }
+        ],
+        "mechanism": "In _store_persistent_session the original elif session.username != username at590 is immediately followed by a same-indented extra if at591, leaving the elif suite empty. Python rejects it before session logic executes. Original repair removes the duplicated if, making the already indented storage.delete the elif body; compilation passes.",
+        "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+        "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No session authentication, cookie deletion, login flow or deployed security behavior was exercised. Syntax proof is distinct from authentication-correctness evidence. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+        "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "app/auth.py",
+            "function": "_store_persistent_session"
+          }
+        ]
+      }
+    },
+    {
+      "source_case_id": "aidev-3502068824",
+      "run_id": "reproduce-20261227T052855285831Z",
+      "manifest_sha256": "8a345a8baf4119fd30e337898edfc34c7cdd56557adb0a13697194cff1ebe139",
+      "role": "validation",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "streamlit_app.py",
+            "function": "render_train_stage"
+          }
+        ],
+        "mechanism": "render_train_stage contains an elif for safe labels at5440 whose safe_examples.append(row) at5441 is aligned with the elif instead of nested inside it. Python reports an empty elif suite. Original repair indents the append; same owned compiler harness passes.",
+        "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+        "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No training UI, dataset loading, spam classifier, SFT, GPU or model execution. The complete module is large; raw frozen retrieval/token-crop visibility must be reported separately rather than assumed. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+        "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "streamlit_app.py",
+            "function": "render_train_stage"
+          }
+        ]
+      }
+    },
+    {
+      "source_case_id": "aidev-3696057569",
+      "run_id": "reproduce-20261227T054614983078Z",
+      "manifest_sha256": "716f56ddcb4faa44e5e98c0e189044876374a8cae12a732a84028feee1ac4d1d",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/simpm/dashboard.py",
+            "function": "build_app._render_detail"
+          }
+        ],
+        "mechanism": "Within build_app._render_detail, logs is assigned at855 and log_table at856 has an extra indentation level without any preceding suite opener. Python reports unexpected indent. Original repair moves the DataTable assignment and its expression to the same existing branch level as logs; compilation passes.",
+        "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+        "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No Dash server, callbacks, simulation dashboard, data table rendering or activity visualization was executed. The inner callback, rather than its outer build_app wrapper, is the fine causal location. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+        "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "src/simpm/dashboard.py",
+            "function": "build_app._render_detail"
+          }
+        ]
+      }
+    },
+    {
+      "source_case_id": "aidev-3699199899",
+      "run_id": "reproduce-20261227T054739073193Z",
+      "manifest_sha256": "c4a800e8a40c8731af2dfe5dfe1627bc2049d681557b12bdbfc5e298b1014195",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "lgff/eval_sc.py",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "The module begins with two consecutive triple-quote lines, which close an empty docstring before the following English documentation. That prose is then parsed as Python, producing invalid decimal literal at the later <2cm description. Original repair removes the premature closing triple quote so the documentation remains a module docstring; compilation passes. The metric prose is a downstream detector, not the cause.",
+        "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+        "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No evaluation, training, model, metrics or GPU ran. Module scope is the actual broken docstring, not a substitute for a missing function. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+        "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "aidev-3681055521",
+      "run_id": "reproduce-20261227T055828548269Z",
+      "manifest_sha256": "33c1427aede2ccfe70c1d20e4cc815a55c1159a5f33f9f07c562a6d3e2d93557",
+      "role": "test",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "lemonsqueezy/lemonsqueezy/api.py",
+            "function": "lemonsqueezy_checkout"
+          }
+        ],
+        "mechanism": "lemonsqueezy_checkout mixes space-indented try statements with tab-indented conditional logic at412, so Python reports TabError: inconsistent use of tabs and spaces. Original repair normalizes this function to spaces; same owned compiler harness passes. A whitespace-insensitive full-file diff leaves only an added blank line after the unchanged function header, supporting that the observed repair is indentation-focused.",
+        "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+        "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No payment request, ERP/database access, checkout URL generation, financial transaction, API or external service was executed. Compile-only success does not establish checkout or permission correctness. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+        "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "lemonsqueezy/lemonsqueezy/api.py",
+            "function": "lemonsqueezy_checkout"
+          }
+        ]
+      }
+    }
+  ],
+  "qualification": "Nine technical silver proposals, not human/gold/training approval. Two other strict cases retain explicit localization holds. Audit only after current metadata finishes and exact owner exits; no source/model rerun."
+}

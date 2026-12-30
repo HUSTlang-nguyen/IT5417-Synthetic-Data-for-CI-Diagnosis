@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3247728001",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "payroll_indonesia/config/gl_account_mapper.py",
+      "function": "map_gl_account"
+    }
+  ],
+  "explanation": "Inside map_gl_account, company_abbr is dedented out of the mapping block at line58, while formatted_account_name abruptly returns to a deeper indentation at59 without an opening compound statement. The original repair consistently indents account lookup, creation and return within the intended mapping block.",
+  "retrieved_locations": [
+    {
+      "file": "payroll_indonesia/config/gl_account_mapper.py",
+      "function": "map_gl_account"
+    },
+    {
+      "file": "scripts/audit_defaults.py",
+      "function": "main"
+    },
+    {
+      "file": "scripts/audit_defaults.py",
+      "function": "get_default_path"
+    },
+    {
+      "file": "scripts/audit_defaults.py",
+      "function": "load_defaults"
+    },
+    {
+      "file": "payroll_indonesia/setup/settings_migration.py",
+      "function": "_load_defaults"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

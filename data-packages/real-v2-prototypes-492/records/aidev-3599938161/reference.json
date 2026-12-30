@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3599938161",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "cogs/status.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "A duplicate player_lines assignment appears directly inside an open return list at 179-180, and orphaned logging/closing-parenthesis lines remain at 227-228. The compiler reports the mismatched close at 228 referring back to the open list at 179. The patch removes the duplicate and orphaned fragments.",
+  "retrieved_locations": [
+    {
+      "file": "cogs/status.py",
+      "function": "StatusCog._get_player_lines"
+    },
+    {
+      "file": "cogs/rewards.py",
+      "function": "RewardsCog.__init__"
+    },
+    {
+      "file": "cogs/building.py",
+      "function": "get_platform_id_for_player"
+    },
+    {
+      "file": "cogs/rewards.py",
+      "function": "RewardsCog._parse_player_lines"
+    },
+    {
+      "file": "cogs/building.py",
+      "function": "get_vip_level_for_player"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,63 @@
+{
+  "records": [
+    {
+      "source_case_id": "pytest-dev__pytest-7324",
+      "role": "train",
+      "manifest_sha256": "3f333ad4b3d3ecddc368fd4a024a1f1edcef2684bab167e5ce19f7aee9020475",
+      "run_id": "reproduce-20261221T232922267062Z",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "cause_type_confidence": "medium",
+        "locations": [
+          {
+            "file": "src/_pytest/mark/expression.py",
+            "function": "not_expr"
+          }
+        ],
+        "mechanism": "The match-expression parser copies legal matcher names True/False/None directly into ast.Name identifiers. Python interprets these names as constants rather than ordinary names and rejects the generated Name nodes. The repair gives AST identifiers an internal prefix and removes it in MatcherAdapter.__getitem__, preserving matcher semantics.",
+        "evidence_reason": "Original full repair and immutable test delta read. Saved3F2P failures are test_valid_idents[True/False/None], including ValueError:Name node cannot be used with None constant at Expression.compile. Base3failed/80passed versus fixed83passed; all3F2P/58P2P and whole fixed command pass in declared Python3.9environment. Production conversion in not_expr is causal; compile() and test assertions are detection sites.",
+        "limitations": "Local release-interpreter regression, not an observed debug-build interpreter crash or historical CI. Python source parses; no syntax label inferred from ast/compile names. Proposed logic/value describes incorrect name representation; API/type is a plausible alternative taxonomy granularity, so class confidence is medium while mechanism/location evidence is strong. Final class/human/gold/training remain pending. Original repair/tests and assessment are references outside diagnosis input.",
+        "label_source": "agent_original_match_identifier_representation_and_saved_local_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/sqlfluff/core/parser/segments/base.py",
+            "function": "BaseSegment.copy"
+          },
+          {
+            "file": "src/sqlfluff/core/parser/segments/base.py",
+            "function": "BaseSegment.apply_fixes"
+          }
+        ],
+        "mechanism": "Copied/edited SQL segment trees retain incorrect parent relationships. The old copy routine recursively copies children without explicitly rebinding their parents, while apply_fixes assigns segment parents to the pre-replacement tree. A later RF01 traversal can reach a segment whose position marker was cleared during fixing. The original repair explicitly rebinds copied-child parents and sets the new tree as parent after construction, instead of mutating relationships during buffering.",
+        "evidence_reason": "Original full repair and immutable test patch read, including copy/parent-reference tests and SELECT DISTINCT RF01/LT09 regression. Saved base logs an unexpected rule exception: path_to found SelectClauseElementSegment without position. The original regression fails1/28 while fixed28pass; all1F2P/27P2P and whole fixed command pass. The new auxiliary copy tests are not claimed to fail on base. RF01/path_to and the test assertion detect the broken tree; copy/apply_fixes are repaired production causes.",
+        "limitations": "Local Python3.9 original SQL parser/linter regression, not a database execution or historical CI. The patch changes copy and apply_fixes together; no independent ablation proves which change alone is sufficient. Proposed both locations with copy first, not a unique single-line claim. Original test-module comment naming root cause is reference-only; evaluate actual input after export before asserting comment leakage. Human/gold/training pending.",
+        "label_source": "agent_original_segment_parent_copy_source_and_saved_local_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "run_id": "reproduce-20261221T233346142491Z",
+      "manifest_sha256": "120a745cc762dd3e8365ef199691d5474c30a8a498f3ee0029068866d5e6125a",
+      "role": "train",
+      "source_case_id": "sqlfluff__sqlfluff-5206"
+    }
+  ],
+  "scope": "Two completed strict genuine train faults, prior failed SQL3435 retained separately",
+  "confirmation": "Human/gold/training pending; syntax is not inferred from compiler error names"
+}

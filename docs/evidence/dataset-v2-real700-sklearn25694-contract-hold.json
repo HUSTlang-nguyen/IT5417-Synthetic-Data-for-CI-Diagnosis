@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-12-28T05:13:53.7469230+07:00",
+  "source_case_id": "scikit-learn__scikit-learn-25694",
+  "role": "test",
+  "disposition": "contract_policy_hold_before_trial",
+  "source": "Locked SWE original problem_statement/repair/test_patch read as data",
+  "observation": "Source report describes TypeError None-minus-float after fit(early_stopping=True), then partial_fit. Original production repair adds explicit ValueError for early_stopping plus incremental; supplied new test asserts that new rejection, not successful incremental fitting.",
+  "reason": "This demonstrates a proposed unsupported-operation/validation policy but does not on its own prove intended original partial_fit support or a computational correction. Keep outside new source trial until original API contract is established; do not count changed exception text/type alone as regression resolution.",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "source_executions": 0,
+  "model_calls": 0,
+  "qualification": "No historical trace treated as local execution. No neural network training/model loading, target import/AST/execution on host, test alteration or forced label."
+}

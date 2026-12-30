@@ -1,0 +1,102 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "src",
+    "."
+  ],
+  "dependencies": [
+    "py==1.11.0",
+    "packaging==23.1",
+    "attrs==23.1.0",
+    "more-itertools==10.1.0",
+    "pluggy==0.13.1",
+    "wcwidth==0.2.6",
+    "iniconfig==2.0.0",
+    "tomli==2.0.1",
+    "setuptools-scm==7.1.0"
+  ],
+  "pytest_plugins": [
+    "pytester"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "scm_build_version": "5.4.0",
+  "case_id": "pytest-dev__pytest-7205-ds2-real700-pytest54-pilot2",
+  "source_case_id": "pytest-dev__pytest-7205",
+  "record_id": "pytest-dev__pytest-7205",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/pytest-dev/pytest",
+  "base": "5e7f1ab4bf58e473e5d7f878eb2b499d7deabd29",
+  "head": "base+repair:3c49041a5759e3b82c185699eca4abb784bc4c0df2c99677370d2a3f3f6ee4f2",
+  "allowed_file": "src/_pytest/setuponly.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "5.4",
+  "fail_to_pass": [
+    "testing/test_setuponly.py::test_show_fixtures_with_parameters[--setup-only]",
+    "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids[--setup-only]",
+    "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids_function[--setup-only]",
+    "testing/test_setuponly.py::test_show_fixtures_with_parameters[--setup-plan]",
+    "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids[--setup-plan]",
+    "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids_function[--setup-plan]",
+    "testing/test_setuponly.py::test_show_fixtures_with_parameters[--setup-show]",
+    "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids[--setup-show]",
+    "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids_function[--setup-show]",
+    "testing/test_setuponly.py::test_show_fixture_action_with_bytes"
+  ],
+  "pass_to_pass": [
+    "testing/test_setuponly.py::test_show_only_active_fixtures[--setup-only]",
+    "testing/test_setuponly.py::test_show_different_scopes[--setup-only]",
+    "testing/test_setuponly.py::test_show_nested_fixtures[--setup-only]",
+    "testing/test_setuponly.py::test_show_fixtures_with_autouse[--setup-only]",
+    "testing/test_setuponly.py::test_show_only_active_fixtures[--setup-plan]",
+    "testing/test_setuponly.py::test_show_different_scopes[--setup-plan]",
+    "testing/test_setuponly.py::test_show_nested_fixtures[--setup-plan]",
+    "testing/test_setuponly.py::test_show_fixtures_with_autouse[--setup-plan]",
+    "testing/test_setuponly.py::test_show_only_active_fixtures[--setup-show]",
+    "testing/test_setuponly.py::test_show_different_scopes[--setup-show]",
+    "testing/test_setuponly.py::test_show_nested_fixtures[--setup-show]",
+    "testing/test_setuponly.py::test_show_fixtures_with_autouse[--setup-show]",
+    "testing/test_setuponly.py::test_dynamic_fixture_request",
+    "testing/test_setuponly.py::test_capturing",
+    "testing/test_setuponly.py::test_show_fixtures_and_execute_test",
+    "testing/test_setuponly.py::test_setup_show_with_KeyboardInterrupt_in_test"
+  ],
+  "test_targets": [
+    "testing/test_setuponly.py"
+  ],
+  "frozen_test_files": [
+    "testing/test_setuponly.py"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "New declared environment pilot, not previously proven passing. Full fresh base/fixed/reference/image/evidence gates required; no verdict or label transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-7205-ds2-real700-pytest54-pilot2/repair.patch",
+  "repair_patch_sha256": "3c49041a5759e3b82c185699eca4abb784bc4c0df2c99677370d2a3f3f6ee4f2",
+  "test_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-7205-ds2-real700-pytest54-pilot2/test.patch",
+  "test_patch_sha256": "c7bcc2ef1cfc5051c19866d9538d8926f0c972c44c48007087a6eb547b616650",
+  "source_record_sha256": "38460df429582e39862c6f78c20fac3f665efc64039bd086d19c829d7459395e",
+  "recipe_template": {
+    "environment_basis": "new_declared_trial",
+    "evidence": {
+      "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+      "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+    },
+    "qualification": "New local environment trial, not a previously passing recipe. Pinned original SWE harness lines251-278/327-333 provide Python3.9 and five core dependency pins. Additional packaging/tooling pins and SCM build metadata5.4.0 are explicit local choices, not inferred original CI state. Bootstrap pytest is replaced by the editable subject project; actual runtime versions must be read from saved logs. Every fresh case requires complete original base/fixed F2P/P2P and whole fixed command pass. No historical verdict, passing gate, label or approval transfer."
+  }
+}

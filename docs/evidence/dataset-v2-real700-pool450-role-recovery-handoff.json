@@ -1,0 +1,218 @@
+{
+  "recorded_at": "2026-12-25T20:36:23.4725695+07:00",
+  "goal_complete": false,
+  "pool": {
+    "prototypes": 450,
+    "by_role": {
+      "train": 327,
+      "validation": 70,
+      "test": 53
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 37,
+        "dependency/configuration": 5,
+        "API/type": 66,
+        "logic/value": 219
+      },
+      "validation": {
+        "dependency/configuration": 8,
+        "syntax": 13,
+        "API/type": 4,
+        "logic/value": 45
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 6,
+        "logic/value": 30,
+        "API/type": 12
+      }
+    },
+    "repos_per_role": {
+      "train": 53,
+      "validation": 22,
+      "test": 16
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          31
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 327,
+      "validation": 70,
+      "test": 53
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 163,
+      "validation": 35,
+      "test": 52
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 25,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 2,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 4,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "publication": {
+    "path": "docs/evidence/dataset-v2-real700-sklearn25500-publication-r1-verification.json",
+    "sha256": "1536edf5981ff8612263fae1ea289abd65c6d0a77ddaaf9ffcd131118eb2e3bf"
+  },
+  "actual_new_json_hashes_verified": 4,
+  "old449_unchanged": true,
+  "raw_exact_causal_pair_present": true,
+  "corrected_review_envelopes": [
+    {
+      "path": "docs/evidence/dataset-v2-real700-sklearn25500-review-request-role-r1.json",
+      "sha256": "14d4d25cee45eff6c2e014bbe8cf9988d03455f4ebb3a1ad9df48691f1dec2f6"
+    },
+    {
+      "path": "docs/evidence/dataset-v2-real700-sklearn-constraint2-review-request-role-r1.json",
+      "sha256": "b9b7754556adbb11bd34b9d930924562af65e4871da1d32206b82ab6bd781c16"
+    }
+  ],
+  "metadata_closures": [
+    {
+      "dependency": "platformdirs",
+      "proof": {
+        "path": ".cache/dataset-v2-dependency-proofs/platformdirs-core-resolution-v2.json",
+        "sha256": "fbd750f99f9832b5e0f40ec2ccc06a99610a2be47ca99c3e9b92670797aeccff"
+      },
+      "status": "verified_dependency_delta",
+      "base_distributions": 34,
+      "fixed_distributions": 35,
+      "direct_requirements": 11,
+      "added": [
+        "platformdirs"
+      ],
+      "package_installations": 0,
+      "source_executions": 0,
+      "model_calls": 0,
+      "qualification": "Complete contemporary core metadata only, not source reproduction or a dataset sample"
+    },
+    {
+      "dependency": "openai",
+      "proof": {
+        "path": ".cache/dataset-v2-dependency-proofs/openai-core-resolution-v2.json",
+        "sha256": "ff81955ac318021ec337b6450fe84dc0fa0e4fa1b8d9259b0ba3a94fb3629d41"
+      },
+      "status": "verified_dependency_delta",
+      "base_distributions": 60,
+      "fixed_distributions": 66,
+      "direct_requirements": 11,
+      "added": [
+        "openai",
+        "httpx2",
+        "httpcore2",
+        "jiter",
+        "sniffio",
+        "truststore"
+      ],
+      "package_installations": 0,
+      "source_executions": 0,
+      "model_calls": 0,
+      "qualification": "Complete contemporary core metadata only, not source reproduction or a dataset sample"
+    }
+  ],
+  "software_fixture_check": {
+    "path": "docs/evidence/dataset-v2-real700-complete-core-probe-software-check.json",
+    "sha256": "620694b13f4f5c92c66922a7e3de326f3e0b1b534569ac59f3eca99be01995e3"
+  },
+  "recovery": {
+    "pid": 9708,
+    "script": {
+      "path": ".cache/real700-role-r1-recovery-20261225.ps1",
+      "sha256": "50beaccb437176e27a6f27eaff4a85738192c63ab8b8065dac7bbeb68d90ef13"
+    },
+    "checkpoint": ".cache/real700-role-r1-recovery-20261225-checkpoint.json",
+    "phase": "following_fresh_sql3_source_and_packets",
+    "status": "waiting",
+    "next": "Follow actual SQL3 campaign/source/packet results, then the recovery audits only already reviewed26242/25744 and verifies8actualJSONhashes. No automatic SQL labels/export."
+  },
+  "source": {
+    "campaign_attempt": "1573654250a04ad3b8e174c799e54c87",
+    "controller_pid": 23132,
+    "worker_attempt": "a42f7e0781794f6aa966c377069716be",
+    "worker_pid": 2404,
+    "campaign": "data-manifests/dataset-v2-real700-sql-contract3-pilot-campaign.json",
+    "sha256": "8213cad9e0148723acca452d7e9269ce9693959b06983e73c84607913eade851",
+    "qualification": "Actual bounded3-profile pilot; inspect progress/intake for prepared/outcome counts, never infer success from launch"
+  },
+  "retired_waiters": [
+    3912,
+    25980,
+    25360,
+    21608,
+    5108
+  ],
+  "validation_failure": {
+    "error": "KeyError: 'role'",
+    "stage": "validate_rows, before audit reservation/Docker",
+    "stderr": {
+      "path": ".cache/reviewed25500-after-core2-audit.stderr.txt",
+      "sha256": "1a0c78cd497f1521cd676b790faf8faa9fae03cf6129648258d3ca1759a78e04"
+    },
+    "qualification": "Original requests/failed queues retained. Required role=test copied from immutable raw manifests into new R1 envelopes; exact assessment values unchanged. No source/model/environment replay. PID25980 was reused as the new audit child, so match exact command, not PID alone."
+  },
+  "execution": {
+    "study_terminal_profiles": 693,
+    "study_strict_profiles": 382,
+    "study_profiles_by_status": {
+      "finished": 692,
+      "unknown": 1
+    },
+    "charged_seconds": 116605.547407,
+    "execution_limit_seconds": 259200,
+    "unsettled_reservations": [],
+    "volumes": {
+      "C:\\": {
+        "free_bytes": 93438046208,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      },
+      "D:\\": {
+        "free_bytes": 38897442816,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      }
+    },
+    "blockers": []
+  },
+  "next_action": "Read recovery9708checkpoint and actual SQL3controller23132/worker2404 first. If complete inspect publication4+8hashes and raw V5 presence before counting. Review SQL packets separately, then prepare the two actual full-core dependency source profiles only at a verified free boundary. Never restart retired waiters or edit active pinned code.",
+  "qualification": "Progress only, goal490/105/105 and all class/repo/dedup/portable gates remain. Human/gold/training pending, final selection0. No models/train/finaltest/cleanup/Git; raw/frozenV5 unchanged. Raw presence is not full causal coverage or model accuracy."
+}

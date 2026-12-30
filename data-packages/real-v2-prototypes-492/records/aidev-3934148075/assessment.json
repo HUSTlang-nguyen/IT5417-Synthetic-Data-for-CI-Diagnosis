@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "requirements.txt",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "Original requirements.txt lists11core requirements but omits openai. Original README explicitly installs this file; production suggest_activities locally imports OpenAI after API-key/configuration checks. Resolution of the complete original requirements yields60distributions without openai. Fixed declarations add openai>=1.0 and66distributions, preserving all60baseline packages, adding only openai3.76.1/httpx2/httpcore2/jiter/sniffio/truststore. The owned from openai import OpenAI fails ModuleNotFoundError in the base environment and succeeds fixed. Missing requirements declaration is the supported local root; the full application path and service exception-wrapper change were not executed.",
+  "evidence_reason": "Complete original11direct requirements and all resolved baseline distributions/version/wheelURL/SHA are preserved; the fixed role adds only the proof-bound dependency delta. Actual Docker uses one immutable image, separate /opt/venv and /opt/venv-fixed, network-none/read-only/nonroot, one owned import target, base1failed/fixed1passed, no timeouts and containers removed. Original root and every auxiliary PR file hash match both manifest inventories; common owned harness and six raw log/XML hashes checked. This verifies local import availability, not a recovered historical CI log, supplied upstream F2P/P2P, full application installation/regression or functional generator seed. Full closure:60to66; proofSHAff81955ac318021ec337b6450fe84dc0fa0e4fa1b8d9259b0ba3a94fb3629d41; owned harnessSHA68fe14d521c95addb88b22f08d6a8384ef2f5a46883def0801b65421b3b842d6.",
+  "limitations": "Metadata/current dependency resolution used Python3.11.13; actual runtime is3.11.18, same CPython3.11 ABI, not exact historical patch replay. No application/plugin/client/API/model/corpus execution or data download. Original source/docs remain immutable and outside the diagnostic reference channel except whatever frozen V5 actually retrieves. The declaration is the proposed root, the owned test/import consumer is the detection site. Preserve the root if absent from raw V5 retrieval; inspect actual output after audit, no visibility-driven relabeling. No repeated-failure/restoration claim: this real local check executes base/fixed once. Actor unknown; human/gold/training remain pending. The source PR also changes README/CHANGELOG and wraps ImportError in openai_activity_service.py; all4original files preserved/verified. This does not prove an unconditional startup failure or successful Responses API requests, and no key/client/request was used.",
+  "label_source": "agent_original_declaration_consumer_full_core_and_isolated_import_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261225T135840290910Z",
+  "evidence_hashes": {
+    "manifest.json": "88442e5976c3c91b0c38c9d63c8ae607254356fac1535c9845a7b0b1190f595f",
+    "license-evidence.json": "2c226d0ab0d300cacb3a91d62c58a949b526eed573294b415d7681909877324c",
+    "configuration-harness.json": "d83317a80a6c8827c2ae9971848a7b6ee0e06cebad48c4b2d4d6ff2d550f7144",
+    "historical-base.stdout.txt": "8fcb06b9d35a1b1257382216483504de16f832abd376e2830f7ce102f6acb902",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "cd086387ce82131509bfa567ebe23b4a3b7425d4adf2cb03d7442889e45dcbf1",
+    "historical-fixed.stdout.txt": "0e332ed03e28b8e1638968c60020bcf9666592066d574877c1b952058e3bf8db",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "99402c496e17ed9653d362d98a7e4a765fb0e4e088366b7445a2ac333d366c1c"
+  }
+}

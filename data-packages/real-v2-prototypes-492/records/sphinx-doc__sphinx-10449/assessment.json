@@ -1,0 +1,37 @@
+{
+  "run_id": "reproduce-20261124T071807077385Z",
+  "evidence_hashes": {
+    "manifest.json": "135adf40119eeb243161334d1f90b87035d134aab5fe061f6a46ac7f27209e49",
+    "license-evidence.json": "c465c85d881677430ec7b192b676f3a23198de84da8a4146eff58b0d7fcea833",
+    "historical-base.stdout.txt": "8c8a6a02c53af9d9c8ed6e644e6d50e23447e873c5bde89be7da8f6f8107d47a",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "59e29aef7df083614c0eddbeca39db8d3985d65e60596b556a8cb98235817ade",
+    "historical-fixed.stdout.txt": "6a206fdfc3b0d75101a605766409fc299282c83a8b7dd3be285d092cf4ba083b",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "2f8976a6f4b81071600cf7c61fef1c2a81788a9996dba11ef516ddf95aae18c4"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "merge_typehints"
+    },
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "modify_field_list"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The class documentation path inserts the constructor return annotation as if the class directive were a method. For a constructor annotated None, that emits a return type where no output field belongs.",
+  "evidence_reason": "test_autodoc_typehints_description_with_documented_init detects the rendered discrepancy. The patch passes class context and suppresses None only in that context.",
+  "limitations": "The target is the class/constructor rendering branch. Do not conflate with missing documented return types in 9673.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

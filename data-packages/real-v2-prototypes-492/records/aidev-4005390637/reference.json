@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-4005390637",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The TOML file declares project.scripts twice. The parser raises before resolving the declared build backend. The repair combines script metadata into one table; the owned check then confirms the pinned setuptools backend exposes build_wheel.",
+  "retrieved_locations": [
+    {
+      "file": "pyics/src/pyics/cli/main.py",
+      "function": "cli"
+    },
+    {
+      "file": "pyics/src/pyics/cli/main.py",
+      "function": "echo_json"
+    },
+    {
+      "file": "setup.py",
+      "function": "<module>"
+    },
+    {
+      "file": "scripts/development/validate_core_structure.py",
+      "function": "create_remediation_script"
+    },
+    {
+      "file": "pyics/src/pyics/core/_preserved_logic/lambda.py",
+      "function": "get_transform"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

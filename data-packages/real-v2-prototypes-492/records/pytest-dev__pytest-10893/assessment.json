@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T034819087362Z",
+  "evidence_hashes": {
+    "manifest.json": "6f6e4470f56eff671c70cbc1c560ecf5455747c45a8c1949f107edcfa229d27b",
+    "license-evidence.json": "0461de6c1deab23ff0012dbaa00505feb1d50e6e2be7ad7981234d71b38e4fb2",
+    "historical-base.stdout.txt": "6523937443feb0fa106fdae812027df5e616b61e03cb9ae1c2a56abf661d9db1",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "00afcc3c5d5628407bde679f59a572dc38a6de4e10d76b4aeffd627068601dc1",
+    "historical-fixed.stdout.txt": "08b96d245823c4c2ffcb9332e9e4d7c2db6e3e4f2bb50b22e3697355813c18af",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e2622153126e394df37f2b163fcb57e840f81cfb7d1b090da754e975c2032461"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "on_rm_rf_error"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The error handler assumes it always receives an exc_info tuple and slices it even when the callback passes a PermissionError instance.",
+  "evidence_reason": "test_on_rm_rf_error raises TypeError because a PermissionError is not subscriptable. The fixed handler accepts either representation.",
+  "limitations": "The local fixture proves the callback input mismatch. It does not establish full Python 3.12 support or separately validate the unittest hook from the same patch.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

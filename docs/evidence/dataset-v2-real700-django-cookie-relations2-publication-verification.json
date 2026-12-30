@@ -1,0 +1,132 @@
+{
+  "recorded_at": "2026-12-26T13:13:28.2321943+07:00",
+  "records": [
+    {
+      "source_case_id": "django__django-15352",
+      "role": "validation",
+      "publication": {
+        "recorded_at": "2026-12-26T13:13:27+07:00",
+        "operation": "review-87c74edfd6a0446ca5267f20f806be76",
+        "published": [
+          "django__django-15352",
+          "django__django-15819"
+        ],
+        "report": "D:\\it5417-v2\\audit-staging\\review-87c74edfd6a0446ca5267f20f806be76\\audit-results.json",
+        "sha256": "0009233442d36c4533f1486f3692213bc55a4d8663d410b683281f1fdb1f67e1"
+      },
+      "actual_json_hashes": [
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15352/manifest.json",
+          "sha256": "262bb0b3b644bc6a8562112d469a44f97e28377fc8bcbdfc8c6f271ebe578970"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15352/input.json",
+          "sha256": "ddb5aab5dd4ca6441c64382a19c5796dbb37e09aa43e0124f414618d55056c89"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15352/reference.json",
+          "sha256": "bff7414adb664defce0d17a2316b42abe7d94e2e9c202f5c15d3a916cf02cbf1"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15352/assessment.json",
+          "sha256": "8d354f055ada41d307a2e42f2aba67462b7c26ad82e93d78146c629c1cdccfe2"
+        }
+      ],
+      "old_pool_unchanged": true,
+      "retrieved_pairs": [
+        {
+          "file": "django/views/generic/base.py",
+          "function": "TemplateView.get"
+        },
+        {
+          "file": "django/views/generic/edit.py",
+          "function": "BaseCreateView.get"
+        },
+        {
+          "file": "django/views/generic/edit.py",
+          "function": "BaseUpdateView.get"
+        },
+        {
+          "file": "django/core/management/commands/makemigrations.py",
+          "function": "Command.log"
+        },
+        {
+          "file": "django/template/context_processors.py",
+          "function": "request"
+        }
+      ],
+      "proposed_root": [
+        {
+          "file": "django/views/debug.py",
+          "function": "ExceptionReporter.get_traceback_data"
+        },
+        {
+          "file": "django/views/debug.py",
+          "function": "SafeExceptionReporterFilter.cleanse_setting"
+        }
+      ]
+    },
+    {
+      "source_case_id": "django__django-15819",
+      "role": "validation",
+      "publication": {
+        "recorded_at": "2026-12-26T13:13:27+07:00",
+        "operation": "review-87c74edfd6a0446ca5267f20f806be76",
+        "published": [
+          "django__django-15352",
+          "django__django-15819"
+        ],
+        "report": "D:\\it5417-v2\\audit-staging\\review-87c74edfd6a0446ca5267f20f806be76\\audit-results.json",
+        "sha256": "0009233442d36c4533f1486f3692213bc55a4d8663d410b683281f1fdb1f67e1"
+      },
+      "actual_json_hashes": [
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15819/manifest.json",
+          "sha256": "02dae02ed2f5c9b9d6546e507fdc8fef085bce577627b11ac37b8953470ff912"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15819/input.json",
+          "sha256": "78671e61d884bba8517795ffa1bf55da2e3df7a42c7cf4da74b0fb81d74420fa"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15819/reference.json",
+          "sha256": "57cd7f654d65e4f4e2ac2a9c3d5fd8fe72e64a523bcefee87ad2065a30ac8c2b"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15819/assessment.json",
+          "sha256": "1ab230d9d722f5d86d965cf0d163585c9206972b73fe7d652d706e951fb95efb"
+        }
+      ],
+      "old_pool_unchanged": true,
+      "retrieved_pairs": [
+        {
+          "file": "django/db/models/fields/__init__.py",
+          "function": "Field.deconstruct"
+        },
+        {
+          "file": "django/db/models/fields/__init__.py",
+          "function": "Field.cached_col"
+        },
+        {
+          "file": "django/db/models/fields/__init__.py",
+          "function": "Field.contribute_to_class"
+        },
+        {
+          "file": "django/db/models/fields/__init__.py",
+          "function": "Field.__repr__"
+        },
+        {
+          "file": "django/db/models/fields/__init__.py",
+          "function": "Field.get_col"
+        }
+      ],
+      "proposed_root": [
+        {
+          "function": "Command.handle_inspection",
+          "file": "django/core/management/commands/inspectdb.py"
+        }
+      ]
+    }
+  ],
+  "qualification": "Two actual Django prototype publications/eightJSONhashes and pre-audit pool invariance verified. Original control-group members retained; inspectdb E304 is original narrative/static inference, not a new local model execution. Raw retrieval presence is not postcrop/full-cause/model coverage. Reference roots, frozeninput and gold/human/trainingpending preserved; no source/model execution/retry."
+}

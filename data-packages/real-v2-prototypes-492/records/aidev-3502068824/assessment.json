@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "streamlit_app.py",
+      "function": "render_train_stage"
+    }
+  ],
+  "mechanism": "render_train_stage contains an elif for safe labels at5440 whose safe_examples.append(row) at5441 is aligned with the elif instead of nested inside it. Python reports an empty elif suite. Original repair indents the append; same owned compiler harness passes.",
+  "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+  "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No training UI, dataset loading, spam classifier, SFT, GPU or model execution. The complete module is large; raw frozen retrieval/token-crop visibility must be reported separately rather than assumed. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+  "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "unparseable_definitions": [
+    {
+      "file": "streamlit_app.py",
+      "function": "render_train_stage"
+    }
+  ],
+  "run_id": "reproduce-20261227T052855285831Z",
+  "evidence_hashes": {
+    "manifest.json": "8a345a8baf4119fd30e337898edfc34c7cdd56557adb0a13697194cff1ebe139",
+    "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "051bf3280edee8648f9abbcc34670f60351cd26c392e2e4d0a79cb10e534c502",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "b0b23826d1411890e3ca3f4b9464e993ae9879d5f25d689ecfb2c9108c54d195",
+    "historical-fixed.stdout.txt": "02660f8e5e82f4eb20239ca60f20f30f7fff51cb8c99a8dbe1c0c4ae0170baae",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "f4438536683e1f29241ba22e6454069f7e8209c77e4678936c40a9db59b40281"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3127786300",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The original core package declarations omit nltk, although original src/compact_memory/chunker.py:7 imports it unconditionally. Complete Linux binary resolution of all twelve original core requirements produces35core distributions without nltk; fixed declarations add nltk and resolve39 while preserving every baseline distribution/version/wheel. The isolated original-core environment therefore fails import nltk; the fixed environment containing nltk3.10.4 and its additional closure imports it successfully. The declaration in pyproject.toml is the proposed root; the owned test and production import are detection/consumer sites.",
+  "retrieved_locations": [
+    {
+      "file": "src/compact_memory/package_utils.py",
+      "function": "import_module_from_path"
+    },
+    {
+      "file": "src/compact_memory/model_utils.py",
+      "function": "download_embedding_model"
+    },
+    {
+      "file": "src/compact_memory/chunker.py",
+      "function": "AgenticChunker.chunk"
+    },
+    {
+      "file": "src/compact_memory/memory_creation.py",
+      "function": "AgenticMemoryCreator.create_all"
+    },
+    {
+      "file": "src/compact_memory/package_utils.py",
+      "function": "load_manifest"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

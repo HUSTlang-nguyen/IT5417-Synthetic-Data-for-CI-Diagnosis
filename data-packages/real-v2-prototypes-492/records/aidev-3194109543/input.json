@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/UI_tabs/gallery_tab.py\", line 718\nE           last_tag = self.get_insert_last_tags_name(self.get_category_name(tag),\nE           ^^^^^^^^\nE       IndentationError: expected an indented block after 'if' statement on line 716\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "UI_tabs/gallery_tab.py",
+      "function": "Gallery_tab.add_tag_changes",
+      "start_line": 507,
+      "end_line": 718,
+      "score": 1100.464879,
+      "text": "UI_tabs/gallery_tab.py::Gallery_tab.add_tag_changes lines 507-718\n    def add_tag_changes(self, tag_string, apply_to_all_type_select_checkboxgroup, img_id, multi_select_ckbx_state,\n[... source lines omitted ...]\n                    ##### returns index -> [ext, img_id]\n                    for index in images_selected_state:\n                        ext, img_id = only_selected_state_object[index]\n                        if ext in apply_to_all_type_select_checkboxgroup:\n                            if img_id in list(self.all_images_dict[ext].keys()):\n                                for tag in tag_list:\n                                    if not tag in self.all_images_dict[ext][img_id]:\n                                        # get last tag in category\n                                    last_tag = self.get_insert_last_tags_name(self.get_category_name(tag),\n",
+      "truncated": true,
+      "scope_header_lines": [
+        10,
+        507
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "utils/features/tag_suggestions/tag_suggest.py",
+      "function": "Tag_Suggest.format_count",
+      "start_line": 32,
+      "end_line": 36,
+      "score": 1.06066,
+      "text": "utils/features/tag_suggestions/tag_suggest.py::Tag_Suggest.format_count lines 32-36\n    def format_count(self, count):\n        if count >= 1000:\n            return f\"{round(count / 1000, 1)}k\"\n        else:\n            return str(count)",
+      "truncated": false
+    },
+    {
+      "file": "UI_tabs/custom_dataset_tab.py",
+      "function": "Custom_dataset_tab.set_image_editor_manager",
+      "start_line": 121,
+      "end_line": 122,
+      "score": 1.0,
+      "text": "UI_tabs/custom_dataset_tab.py::Custom_dataset_tab.set_image_editor_manager lines 121-122\n    def set_image_editor_manager(self, image_editor_tab_manager):\n        self.image_editor_tab_manager = image_editor_tab_manager",
+      "truncated": false
+    },
+    {
+      "file": "UI_tabs/download_tab.py",
+      "function": "Download_tab.set_tag_ideas",
+      "start_line": 51,
+      "end_line": 52,
+      "score": 1.0,
+      "text": "UI_tabs/download_tab.py::Download_tab.set_tag_ideas lines 51-52\n    def set_tag_ideas(self, tag_ideas):\n        self.tag_ideas = tag_ideas",
+      "truncated": false
+    },
+    {
+      "file": "UI_tabs/download_tab.py",
+      "function": "Download_tab.set_advanced_settings_tab_manager",
+      "start_line": 54,
+      "end_line": 55,
+      "score": 1.0,
+      "text": "UI_tabs/download_tab.py::Download_tab.set_advanced_settings_tab_manager lines 54-55\n    def set_advanced_settings_tab_manager(self, advanced_settings_tab_manager):\n        self.advanced_settings_tab_manager = advanced_settings_tab_manager",
+      "truncated": false
+    }
+  ]
+}

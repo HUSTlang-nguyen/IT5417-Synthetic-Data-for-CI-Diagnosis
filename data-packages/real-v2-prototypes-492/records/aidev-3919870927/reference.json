@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3919870927",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "app.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The entry point contains duplicated staging text and code. The later triple-quote opens an unterminated literal, so Python cannot compile the module. The repair consolidates the import and docstring into one entry point.",
+  "retrieved_locations": [
+    {
+      "file": "app.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/utils/logger.py",
+      "function": "get_timestamp"
+    },
+    {
+      "file": "src/web/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/database/models.py",
+      "function": "DatabaseManager.auto_backup_watchlist"
+    },
+    {
+      "file": "src/gui/main_window.py",
+      "function": "run_app"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

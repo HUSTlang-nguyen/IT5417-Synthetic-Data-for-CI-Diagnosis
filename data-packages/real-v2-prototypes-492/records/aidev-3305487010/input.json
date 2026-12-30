@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/config_handler.py\", line 100\nE           \"nmap_options\": []\nE                         ^\nE       SyntaxError: invalid syntax\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "config_handler.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 142,
+      "score": 1100.433861,
+      "text": "config_handler.py::<module> lines 1-142\n\n[... source lines omitted ...]\n}\n    ],\n    \"llm_parameters\": { \n        \"temperature\": 0.7, \"num_ctx\": 4096, \"top_k\": 40, \"top_p\": 0.9, \"seed\": 0, \"stop\": [],\n        \"num_predict\": 1024 \n    },\n    \"llm_params_group_checked\": False,\n    \"wireshark_tasks\": {\n        \"tcp_conv\": True, \"ip_conv\": False, \"dns_stats\": True,\n        \"http_reqs\": True, \"tls_alerts\": True, \"slow_resps\": False\n    },\n    \"lite_mode\": {\n        \"limit_mat_memory\": True,\n        \"reduce_llm_context\": True,\n        \"basic_wireshark_tasks\": True\n    },\n    \"lite_mode_enabled\": False,\n\n    \"dashboard_api_token\": \"\"\n\n    \"nmap_options\": []\n\n}\n\ndef load_settings():\n    \"\"\"\n    Loads settings from config.json, merging with defaults to ensure all keys are present.\n    \"\"\"\n    loaded_settings = {}\n    try:\n        if CONFIG_FILE_PATH.exists():\n            with open(CONFIG_FILE_PATH, \"r\", encoding=\"utf-8\") as f:\n                loaded_settings = json.load(f)\n    except (json.JSONDecodeError, OSError) as e:\n        print(f\"Warning: Could not load config file at {CONFIG_FILE_PATH}: {e}\")\n        # Return defaults if the file is corrupted or unreadable\n        return DEFAULT_SET",
+      "truncated": true
+    },
+    {
+      "file": "resource_monitor.py",
+      "function": "run_metrics_path",
+      "start_line": 60,
+      "end_line": 71,
+      "score": 0.980581,
+      "text": "resource_monitor.py::run_metrics_path lines 60-71\ndef run_metrics_path(run_name: str) -> Path:\n    \"\"\"Return the metrics file path for a given run.\n\n    Parameters\n    ----------\n    run_name:\n        Name of the run directory inside ``Resultat``.\n    \"\"\"\n\n    run_dir = RESULTAT_DIR / run_name\n    run_dir.mkdir(parents=True, exist_ok=True)\n    return run_dir / METRICS_FILE_NAME",
+      "truncated": false
+    },
+    {
+      "file": "network_scanner.py",
+      "function": "scan_target",
+      "start_line": 112,
+      "end_line": 119,
+      "score": 0.917663,
+      "text": "network_scanner.py::scan_target lines 112-119\ndef scan_target(target: str, run_name: str):\n    run_name = sanitize_run_name(run_name)\n    run_dir = RESULTAT_DIR / run_name\n    os.makedirs(run_dir, exist_ok=True)\n\n    settings = config_handler.load_settings()\n    extra_opts = settings.get(\"nmap_options\", [])\n    return run_nmap_scan(target, run_dir, extra_opts)",
+      "truncated": false
+    },
+    {
+      "file": "main_window.py",
+      "function": "SecurityScanDialog.browse_target_file",
+      "start_line": 104,
+      "end_line": 107,
+      "score": 0.904534,
+      "text": "main_window.py::SecurityScanDialog.browse_target_file lines 104-107\n    def browse_target_file(self):\n        path, _ = QFileDialog.getOpenFileName(self, \"Select Target File\")\n        if path:\n            self.target_edit.setText(path)",
+      "truncated": false
+    },
+    {
+      "file": "main_window.py",
+      "function": "MainWindow.open_tool_manager",
+      "start_line": 614,
+      "end_line": 616,
+      "score": 0.816497,
+      "text": "main_window.py::MainWindow.open_tool_manager lines 614-616\n    def open_tool_manager(self):\n        dialog = ToolManagerDialog(self)\n        dialog.exec()",
+      "truncated": false
+    }
+  ]
+}

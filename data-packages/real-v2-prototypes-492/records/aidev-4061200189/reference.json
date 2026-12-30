@@ -1,0 +1,23 @@
+{
+  "sample_id": "aidev-4061200189",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "scripts/meshcore_advert_server.py",
+      "function": "Datenbank._event_schluessel"
+    }
+  ],
+  "explanation": "The f-string reuses its surrounding double quote for empty-string literals inside the replacement fields. The pinned Python 3.11 parser rejects the expression. The repair uses single quotes for the two inner literals.",
+  "retrieved_locations": [
+    {
+      "file": "scripts/meshcore_advert_server.py",
+      "function": "Datenbank._event_schluessel"
+    },
+    {
+      "file": "scripts/meshcore_companion_client.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

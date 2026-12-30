@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2026-12-26T12:47:20.6067278+07:00",
+  "scope": "One original real test-role source,7F2P/15P2P, public precomputed sparse interface fault plus private guard expectations",
+  "records": [
+    {
+      "source_case_id": "scikit-learn__scikit-learn-24677",
+      "run_id": "reproduce-20261226T053905556875Z",
+      "manifest_sha256": "e242e50535545451f1988231b84f1d702f1aef912b6e07489a9977f03a8799df",
+      "role": "test",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sklearn/metrics/cluster/_unsupervised.py",
+            "function": "silhouette_samples"
+          },
+          {
+            "file": "sklearn/metrics/cluster/_unsupervised.py",
+            "function": "_silhouette_reduce"
+          }
+        ],
+        "mechanism": "silhouette_samples explicitly accepts CSR/CSC in its original check_X_y call but treats precomputed sparse distance matrices as dense arrays: np.diagonal(X) at _unsupervised.py:222 raises ValueError in NumPy before a silhouette value is computed. The reducer also uses len(D_chunk) and dense row weights; the original direct non-CSR fixtures expose ambiguous sparse length at135. The original repair uses X.diagonal(), takes row count from shape[0], and accumulates CSR stored values/column-label indices into dense cluster-distance totals. These are sparse/dense interface incompatibilities, not invalid Python or missing packages. Proposed primary root is silhouette_samples; reducer is a second causal site in the same repaired source file, not a separate dataset case.",
+        "evidence_reason": "Read the complete original source/test repair, full original public silhouette input-validation/diagonal branch, reducer and downstream caller. Original public validation already accepts sparse CSR/CSC, supporting the pre-existing public sparse-input path. Actual7F2P/15P2P all match both roles, same immutable tests and image: whole base7failed/15passed, fixed22passed, no skips/errors/timeouts, both containers removed. Four public precomputed-sparse regressions fail on the NumPy diagonal call; the other3F2P are private non-CSR guard/message expectations, where an existing TypeError becomes the intended descriptive TypeError. Four Euclidean-sparse new parameters already pass baseline and are controls, not additional fault examples. Four product/test role hashes, identical test bytes and six raw log/XML hashes checked. Build340.422seconds; base2.234/fixed1.704seconds. error_msg is already a ValueError instance in original code; repaired raise error_msg does not raise a string.",
+        "limitations": "Local original source/reference reconstruction only, not historical CI, independent model diagnosis evaluation, three stable failures or restoration. Not all7F2P prove distinct faulty public inputs:3are private error-message contracts; the case is justified by4public precomputed sparse failures under the original accept_sparse path. No claim that the entire sparse-matrix API or every dtype/distance metric is covered. One case with two proposed causal functions, not7cases or22samples. Preserve both roots if raw V5 retrieval omits one; do not replace a missing root with NumPy/test detection or change frozen input. No source/tests/output modification or source/model rerun. CPU-only tiny upstream matrix fixtures, no external services/data download/project3B/7B calls. Human/gold/training remain pending and semantic-family curation is not completed.",
+        "label_source": "agent_original_public_sparse_acceptance_diagonal_and_csr_reducer_full_reference_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Technical silver proposal only, not publication or human/gold/training approval. Follow the existing source/audit/metadata chain; no source replay or overlapping audit."
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3750569004",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "src/app/ui/tabs/dashboard_tab.py",
+      "function": "DashboardTab.__init__"
+    }
+  ],
+  "explanation": "The stylesheet f-string at line137 ends its CSS block with one literal closing brace. An f-string requires a literal brace to be doubled; the original repair changes that closing character to }} while retaining the color interpolation.",
+  "retrieved_locations": [
+    {
+      "file": "src/app/ui/tabs/dashboard_tab.py",
+      "function": "DashboardTab.__init__"
+    },
+    {
+      "file": "project_launcher.py",
+      "function": "parse_env_file"
+    },
+    {
+      "file": "src/app/services/catalog_service.py",
+      "function": "CatalogService._normalize_dir"
+    },
+    {
+      "file": "project_launcher.py",
+      "function": "read_text"
+    },
+    {
+      "file": "project_launcher.py",
+      "function": "file_contains"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

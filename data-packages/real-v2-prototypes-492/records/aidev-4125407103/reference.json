@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-4125407103",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "Unchanged podonos/core/file.py imports filetype at line 7. Package metadata omits it before repair. Linux metadata reports 14 unchanged common packages and filetype 1.2.0 as the only addition.",
+  "retrieved_locations": [
+    {
+      "file": "podonos/errors/error.py",
+      "function": "InvalidFileError.__init__"
+    },
+    {
+      "file": "podonos/entity/flash_eval.py",
+      "function": "<module>"
+    },
+    {
+      "file": "podonos/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "podonos/entity/verification.py",
+      "function": "VerifyFilesResponse.from_dict"
+    },
+    {
+      "file": "podonos/core/upload_manager.py",
+      "function": "UploadManager.UploadQueue.empty"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

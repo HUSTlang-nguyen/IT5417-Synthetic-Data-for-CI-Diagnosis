@@ -1,0 +1,42 @@
+{
+  "run_id": "reproduce-20261124T031304995361Z",
+  "evidence_hashes": {
+    "manifest.json": "38ac8ee8d777fb8e787bf8a4c88d66615cef61e08631c0864638652faa555e2a",
+    "license-evidence.json": "0461de6c1deab23ff0012dbaa00505feb1d50e6e2be7ad7981234d71b38e4fb2",
+    "historical-base.stdout.txt": "5569d1399e8a67d2e6ce9064f1901c1f7573e0f39b93329b35d8635f50499165",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "436fcb32a0013bfe9638af64168a60c1a86ce1ea7d42467b520dead6cb21014a",
+    "historical-fixed.stdout.txt": "fd9f619d219f58f198c0b307ecc6312583c51d488d31b968fd1086c558329a6a",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0d39e6cf9745cb4fe31ecb8c6bc550749a6966eaae06f3dfe1187ed5c9f3d42a"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/python.py",
+      "function": "Function._getobj"
+    },
+    {
+      "file": "src/_pytest/unittest.py",
+      "function": "TestCaseFunction._getobj"
+    }
+  ],
+  "missing_definitions": [
+    {
+      "file": "src/_pytest/unittest.py",
+      "function": "TestCaseFunction._getobj"
+    }
+  ],
+  "mechanism": "Traceback pruning requests the test item object. The generic Function lookup instantiates the parent test class with no argument; a unittest.TestCase subclass may require a test_method argument.",
+  "evidence_reason": "Base log records INTERNALERROR through Function._getobj and parent.newinstance, then TypeError missing test_method. The existing test passes but the tearDownClass failure is not counted. Fixed resolves the class method without instantiation.",
+  "limitations": "The second location identifies the missing unittest override, verified in fixed source; the base stack directly locates the inherited implementation. This does not diagnose the unrelated original application test.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

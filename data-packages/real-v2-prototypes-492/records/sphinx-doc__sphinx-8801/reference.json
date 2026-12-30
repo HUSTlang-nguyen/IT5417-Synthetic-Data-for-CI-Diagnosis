@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-8801",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/importer.py",
+      "function": "get_class_members"
+    }
+  ],
+  "explanation": "The annotation scan adds an ObjectMember with INSTANCEATTR and no docstring. The later analyzer-doc pass inserts only missing names, so the existing row cannot receive the documented superclass attribute's docstring.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "warning"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.init"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "accesskey"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render_string"
+    },
+    {
+      "file": "sphinx/jinja2glue.py",
+      "function": "BuiltinTemplateLoader.render"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

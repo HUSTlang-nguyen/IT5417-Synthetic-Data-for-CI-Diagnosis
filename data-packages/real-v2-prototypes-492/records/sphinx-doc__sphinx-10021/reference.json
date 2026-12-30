@@ -1,0 +1,39 @@
+{
+  "sample_id": "sphinx-doc__sphinx-10021",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "record_typehints"
+    },
+    {
+      "file": "sphinx/domains/python.py",
+      "function": "PyXrefMixin.make_xref"
+    }
+  ],
+  "explanation": "The description-typehint recorder calls typing.stringify without the configured autodoc_typehints_format mode; its actual default is fully-qualified-except-typing, while existing autodoc configuration defaults to fully-qualified and also supports short. The repair passes smart/fully-qualified explicitly and adjusts Python-field target/type/title handling through existing PyXrefMixin.make_xref and shared parse_reftarget. In the supplied original regressions the return Tuple field is plain Tuple[int,int] before repair and becomes a typed/formatted *Tuple*[int,int] node rendering afterward. This is a configuration/representation logic inconsistency in existing features, not invalid Python, a missing package or a new configuration option. The two proposed existing methods are joint causal sites; no partial-patch ablation was run to isolate each edit.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/builders/__init__.py",
+      "function": "Builder.build"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_object_type"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.__init__"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_config_value"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

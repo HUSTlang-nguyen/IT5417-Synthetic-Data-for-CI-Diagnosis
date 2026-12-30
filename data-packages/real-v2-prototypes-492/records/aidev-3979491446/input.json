@@ -1,0 +1,54 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/GaiaOptics/cli.py\", line 343\nE           \"room_temp_c\": float(temps[i])if temps[i] is not None else None,if temps[i] is not None and temps[i] != \"\" else None,\nE                                                                           ^^\nE       SyntaxError: invalid syntax\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "GaiaOptics/cli.py",
+      "function": "run_data_center",
+      "start_line": 257,
+      "end_line": 343,
+      "score": 1100.621164,
+      "text": "GaiaOptics/cli.py::run_data_center lines 257-343\ndef run_data_center(normalized_cfg: dict) -> RunArtifacts:\n[... source lines omitted ...]\n    grid = imp_tr.get(\"grid_import_kw\", [0.0] * n) if imp_tr is not None else [0.0] * n\n    temps = imp_tr.get(\"room_temp_c\", [None] * n) if imp_tr is not None else [None] * n\n\n    traces_rows: List[Dict[str, Any]] = []\n    for i in range(n):\n        e_kwh = float(grid[i]) * dt\n        row = {\n            \"t\": int(t[i]) if isinstance(t, list) and i < len(t) else i,\n            \"room_temp_c\": float(temps[i])if temps[i] is not None else None,if temps[i] is not None and temps[i] != \"\" else None,\n",
+      "truncated": true,
+      "scope_header_lines": [
+        257
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "GaiaOptics/core/types.py",
+      "function": "clamp",
+      "start_line": 227,
+      "end_line": 230,
+      "score": 1.333333,
+      "text": "GaiaOptics/core/types.py::clamp lines 227-230\ndef clamp(x: float, lo: float, hi: float) -> float:\n    if lo > hi:\n        raise ValueError(f\"clamp bounds invalid: lo={lo} > hi={hi}\")\n    return lo if x < lo else hi if x > hi else x",
+      "truncated": false
+    },
+    {
+      "file": "GaiaOptics/core/output.py",
+      "function": "_write_text",
+      "start_line": 21,
+      "end_line": 23,
+      "score": 1.290994,
+      "text": "GaiaOptics/core/output.py::_write_text lines 21-23\ndef _write_text(path: Path, text: str) -> None:\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(text, encoding=\"utf-8\")",
+      "truncated": false
+    },
+    {
+      "file": "GaiaOptics/reporting/report_md.py",
+      "function": "_fmt_opt",
+      "start_line": 55,
+      "end_line": 62,
+      "score": 1.264911,
+      "text": "GaiaOptics/reporting/report_md.py::_fmt_opt lines 55-62\ndef _fmt_opt(x: Optional[float], digits: int = 6) -> str:\n    if x is None:\n        return \"n/a\"\n    if x == float(\"inf\"):\n        return \"inf\"\n    if x == float(\"-inf\"):\n        return \"-inf\"\n    return f\"{x:.{digits}g}\"",
+      "truncated": false
+    },
+    {
+      "file": "GaiaOptics/core/output.py",
+      "function": "_write_csv",
+      "start_line": 31,
+      "end_line": 55,
+      "score": 1.154701,
+      "text": "GaiaOptics/core/output.py::_write_csv lines 31-55\ndef _write_csv(path: Path, rows: List[Dict[str, Any]]) -> None:\n    path.parent.mkdir(parents=True, exist_ok=True)\n    if not rows:\n        path.write_text(\"\", encoding=\"utf-8\")\n        return\n    # Deterministic column order: sorted keys across all rows\n    cols = sorted({k for r in rows for k in r.keys()})\n    lines = [\",\".join(cols)]\n    for r in rows:\n        parts = []\n        for c in cols:\n            v = r.get(c, \"\")\n            # deterministic string conversion\n            if v is None:\n                s = \"\"\n            elif isinstance(v, float):\n                s = f\"{v:.10g}\"  # stable-ish\n            else:\n                s = str(v)\n            # basic CSV escaping\n            if any(ch in s for ch in [\",\", '\"', \"\\n\"]):\n                s = '\"' + s.replace('\"', '\"\"') + '\"'\n            parts.append(s)\n        lines.append(\",\".join(parts))\n    path.write_text(\"\\n\".join(lines) + \"\\n\", encoding=\"utf-8\")",
+      "truncated": false
+    }
+  ]
+}

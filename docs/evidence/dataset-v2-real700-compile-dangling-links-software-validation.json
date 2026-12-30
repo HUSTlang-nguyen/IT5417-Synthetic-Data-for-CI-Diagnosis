@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-28T06:25:19.3518735+07:00",
+  "image_id": "sha256:76709e89f6602685e85dd32b20e0fdb34bf2709f030841ae585b43dcd2d1700d",
+  "result": "62 software tests passed in constrained Docker with Git and private tmpfs",
+  "pins": [
+    {
+      "path": "ci_demo/multicase.py",
+      "sha256": "5ce71a6dd8aa2b7175d4f894d4d9141e70360bc33388f0dce0a913b0afba7f9e"
+    },
+    {
+      "path": "tests/test_compile_links.py",
+      "sha256": "ec2217e4a4de4b06fc9d015823e3aa4a0387cc54fa7e5e905471a8bc3af4a0c7"
+    },
+    {
+      "path": ".cache/real700-tests/compile-links-software-docker-r2-20261228.txt",
+      "sha256": "6df14d0384cd6ec1a17c3c0f773a8607a6319deb30f1ca42e7e75d9e84dc0ebb"
+    }
+  ],
+  "behavior": "Default source export still rejects missing symlink targets. Explicit compile_allow_dangling_links is restricted to isolated compilation-only recipes without project installation, dependencies or upstream execution. Internal missing targets retain exact original link strings; links remain data on Windows and are re-created inside Linux image. Existing absolute/escape/cycle/nested-member/special-file guards remain active.",
+  "scope": "Owned archive/Git/runner/reference/export fixtures only; initial software image lacked Git/cache tmpfs, fixed in dedicated tool image. Mocked generation_error messages are software fixtures, not actual model requests. No original source execution in software validation.",
+  "source_executions": 0,
+  "model_calls": 0,
+  "frozen": [
+    {
+      "path": "ci_demo/dataset.py",
+      "sha256": "d371e22a8ef72ca247026f851035816f711367a1167354576f9eac928c627014"
+    },
+    {
+      "path": "ci_demo/input_protocol_v5.py",
+      "sha256": "8fb79eeaa09221d2832fd982e01a45822a8591a02cb30fcb98947560c3eb0923"
+    },
+    {
+      "path": "ci_demo/retrieval_v5.py",
+      "sha256": "0bc0450a45b869aaeee6fe7525c0a44b07aa3dfb7126764e3f93040fa3726f40"
+    },
+    {
+      "path": "ci_demo/portable_dataset.py",
+      "sha256": "9efc7db9dad49627c4711c3f816d1bec8b198e1566fe5fee9b14a9cf73e61b03"
+    }
+  ]
+}

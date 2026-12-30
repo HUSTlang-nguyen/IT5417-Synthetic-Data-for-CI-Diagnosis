@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261129T212227607866Z",
+  "evidence_hashes": {
+    "manifest.json": "41ed24ccc5aff43ad7908d985519a57388918f26562a918c94991f3fc6263ac9",
+    "license-evidence.json": "b53ee76028cfea33b94b88c08588acfc2a4875d0df8c875eef3f6e7031069aa4",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "023701f683093688e975b6fbc387d8e7b97fdff28376c666780668483267f0f9",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "6150a7ec90a7f3328d5a22572ad3c96b517f4c21871bb9c37391310fbd0cab1d",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "1c5e352bd390b3f5762ac51732d97f12d3c1b9b30c1d7db09c915e0b0735a225"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "medical_agent.py",
+      "function": "MedicalAgent.suggest_treatment"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "medical_agent.py",
+      "function": "MedicalAgent.suggest_treatment"
+    }
+  ],
+  "mechanism": "An extra closing double quote at the end of the f-string starts an unterminated literal. The one-character repair removes it, and the same source file then compiles.",
+  "evidence_reason": "The pinned base fails the owned compile-only test at the verified source line. The same harness passes on the pinned repaired revision.",
+  "limitations": "Local Python 3.11 grammar only. No application runtime or original CI inference.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending"
+}

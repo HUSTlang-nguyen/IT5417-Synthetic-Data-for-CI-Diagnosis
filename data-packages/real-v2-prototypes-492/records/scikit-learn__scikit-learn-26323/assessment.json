@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "ColumnTransformer.set_output"
+    }
+  ],
+  "mechanism": "set_output propagates the requested pandas mode to named transformers but omits an estimator supplied as remainder. That branch still returns an ndarray. Downstream _hstack consequently misses its all-DataFrame branch and uses np.hstack, coercing the boolean column into int64 before final DataFrame wrapping. The original repair also configures a non-string remainder estimator, allowing pandas concatenation to preserve column types.",
+  "evidence_reason": "Read complete original repair/test patch, saved set_output method and downstream _hstack branch. The immutable VarianceThreshold regression observes bool versus int64 at test_column_transformer.py:2208; this assertion is detection, not the production cause. Corrected base1failed188passed, fixed189passed; all1F2P/188P2P match expected state using the original source-parser canonical policy. Fixed regression additionally switches back to default mode and asserts ndarray output. No TypeError or historical CI claim.",
+  "limitations": "Original set_output docstring specifically lists transformers/transformers_, while the correction extends propagation to estimator remainder to satisfy the composite output contract. Local evidence verifies this original dtype regression and default-mode restoration, not every remainder estimator or all pipeline configurations. Initial parent had the same application result but unresolved21control names under our exact policy, so its raw verdict remains unconfirmed. Exactly one parser/environment correction was used; no third attempt, dropped control, source/test edit or retrospective raw rewrite. Proposed logic/value concerns control-flow propagation and representation; gold/human/training remain pending.",
+  "label_source": "agent_original_composite_output_branch_and_saved_dtype_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T084441826007Z",
+  "evidence_hashes": {
+    "manifest.json": "5d77a5b6d59f11fc0c2eac826e7178b2074e52668815802f5deb2decee9c8db5",
+    "license-evidence.json": "93b9a4ca1929c55a6176ccd263193d105afb5b40e64f0500cd93c251f1fffa10",
+    "historical-base.stdout.txt": "c14b98217e3a593b68a845e2080e9b5cbdef2f0ae454e3fccc9e2eab60a7a25a",
+    "historical-base.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-base.junit.xml": "41c3694435e528bd2de5ecf1537bba5c5f6fed08e5d97602b5e8e09b94d979e8",
+    "historical-fixed.stdout.txt": "7ed7f1e077050c6223c33b223d7e654cc67f2e42a6e7b746bc6592e7b4c882f3",
+    "historical-fixed.stderr.txt": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2",
+    "historical-fixed.junit.xml": "920504f605486f08927a656b4537f0dd7f95423f45f3f3a11d87dffbaa71d20e"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /source/base\nconfigfile: pytest.ini\ncollecting ... collected 17 items\n\nsympy/printing/tests/test_pycode.py::test_frac FAILED                    [  5%]\nsympy/printing/tests/test_pycode.py::test_PythonCodePrinter PASSED       [ 11%]\nsympy/printing/tests/test_pycode.py::test_PythonCodePrinter_standard PASSED [ 17%]\nsympy/printing/tests/test_pycode.py::test_MpmathPrinter PASSED           [ 23%]\nsympy/printing/tests/test_pycode.py::test_NumPyPrinter PASSED            [ 29%]\nsympy/printing/tests/test_pycode.py::test_SciPyPrinter PASSED            [ 35%]\nsympy/printing/tests/test_pycode.py::test_pycode_reserved_words PASSED   [ 41%]\nsympy/printing/tests/test_pycode.py::test_sqrt PASSED                    [ 47%]\nsympy/printing/tests/test_pycode.py::test_printmethod PASSED             [ 52%]\nsympy/printing/tests/test_pycode.py::test_codegen_ast_nodes PASSED       [ 58%]\nsympy/printing/tests/test_pycode.py::test_issue_14283 PASSED             [ 64%]\nsympy/printing/tests/test_pycode.py::test_NumPyPrinter_print_seq PASSED  [ 70%]\nsympy/printing/tests/test_pycode.py::test_issue_16535_16536 PASSED       [ 76%]\nsympy/printing/tests/test_pycode.py::test_fresnel_integrals PASSED       [ 82%]\nsympy/printing/tests/test_pycode.py::test_beta PASSED                    [ 88%]\nsympy/printing/tests/test_pycode.py::test_airy PASSED                    [ 94%]\nsympy/printing/tests/test_pycode.py::test_airy_prime PASSED              [100%]\n\n=================================== FAILURES ===================================\n__________________________________ test_frac ___________________________________\n\n    def test_frac():\n        from sympy import frac\n    \n        expr = frac(x)\n    \n        prntr = NumPyPrinter()\n>       assert prntr.doprint(expr) == 'numpy.mod(x, 1)'\nE       AssertionError: assert '  # Not supp...frac\\nfrac(x)' == 'numpy.mod(x, 1)'\nE         - numpy.mod(x, 1)\nE         +   # Not supported in Python with NumPy:\nE         +   # frac\nE         + frac(x)\n\nsympy/printing/tests/test_pycode.py:209: AssertionError\n=============================== warnings summary ===============================\n../../opt/venv/lib/python3.9/site-packages/_pytest/config/__init__.py:1373\n  /opt/venv/lib/python3.9/site-packages/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: doctestplus\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n------------------- generated xml file: /results/results.xml -------------------\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/printing/tests/test_pycode.py::test_frac - AssertionError: asser...\n=================== 1 failed, 16 passed, 1 warning in 0.20s ====================\n",
+  "code": [
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "NumPyPrinter._print_FunctionMatrix",
+      "start_line": 675,
+      "end_line": 683,
+      "score": 51.372813,
+      "text": "sympy/printing/pycode.py::NumPyPrinter._print_FunctionMatrix lines 675-683\n    def _print_FunctionMatrix(self, expr):\n        from sympy.core.function import Lambda\n        from sympy.abc import i, j\n        lamda = expr.lamda\n        if not isinstance(lamda, Lambda):\n            lamda = Lambda((i, j), lamda(i, j))\n        return '{}(lambda {}: {}, {})'.format(self._module_format('numpy.fromfunction'),\n            ', '.join(self._print(arg) for arg in lamda.args[0]),\n            self._print(lamda.args[1]), self._print(expr.shape))",
+      "truncated": false
+    },
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "NumPyPrinter._print_Mod",
+      "start_line": 788,
+      "end_line": 790,
+      "score": 51.336306,
+      "text": "sympy/printing/pycode.py::NumPyPrinter._print_Mod lines 788-790\n    def _print_Mod(self, expr):\n        return \"%s(%s)\" % (self._module_format('numpy.mod'), ', '.join(\n            map(lambda arg: self._print(arg), expr.args)))",
+      "truncated": false
+    },
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "NumPyPrinter._print_CodegenArrayElementwiseAdd",
+      "start_line": 870,
+      "end_line": 871,
+      "score": 51.333333,
+      "text": "sympy/printing/pycode.py::NumPyPrinter._print_CodegenArrayElementwiseAdd lines 870-871\n    def _print_CodegenArrayElementwiseAdd(self, expr):\n        return self._expand_fold_binary_op('numpy.add', expr.args)",
+      "truncated": false
+    },
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "NumPyPrinter._print_Pow",
+      "start_line": 769,
+      "end_line": 774,
+      "score": 51.299867,
+      "text": "sympy/printing/pycode.py::NumPyPrinter._print_Pow lines 769-774\n    def _print_Pow(self, expr, rational=False):\n        # XXX Workaround for negative integer power error\n        from sympy.core.power import Pow\n        if expr.exp.is_integer and expr.exp.is_negative:\n            expr = Pow(expr.base, expr.exp.evalf(), evaluate=False)\n        return self._hprint_Pow(expr, rational=rational, sqrt='numpy.sqrt')",
+      "truncated": false
+    },
+    {
+      "file": "sympy/printing/pycode.py",
+      "function": "NumPyPrinter._print_arg",
+      "start_line": 782,
+      "end_line": 783,
+      "score": 51.264911,
+      "text": "sympy/printing/pycode.py::NumPyPrinter._print_arg lines 782-783\n    def _print_arg(self, expr):\n        return \"%s(%s)\" % (self._module_format('numpy.angle'), self._print(expr.args[0]))",
+      "truncated": false
+    }
+  ]
+}

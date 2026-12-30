@@ -1,0 +1,65 @@
+{
+  "recorded_at": "2026-12-25T20:24:26.0658531+07:00",
+  "scope": "Two completed strict source cases assessed as silver, not V5 publication or gold",
+  "records": [
+    {
+      "source_case_id": "scikit-learn__scikit-learn-26242",
+      "run_id": "reproduce-20261225T130742054593Z",
+      "manifest_sha256": "e97321e09ef86ca4fa562a94f7f139393938a230c76d087a67e61716065fa11d",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sklearn/ensemble/_weight_boosting.py",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "The BaseWeightBoosting._parameter_constraints class-level declaration allows a fit/predict estimator or the sentinel deprecated, but omits None for base_estimator. AdaBoost's existing parameter documentation explicitly says None selects the default DecisionTree estimator. fit therefore rejects the documented backward-compatible None value before boosting or the helper _validate_estimator is reached. The original repair adds None to this declaration. It also updates BaseEnsemble._validate_estimator so explicitly supplied None still selects the default while emitting the expected deprecation warning; this second obligation is supported by code and the fixed regression, not a separate ablation.",
+        "evidence_reason": "Read the complete two-file original repair and unchanged test patch, BaseWeightBoosting class declaration at _weight_boosting.py:62-68, existing base_estimator None/default docstring near385, and BaseEnsemble._validate_estimator at _base.py:145-172. Both original added tests instantiate AdaBoostClassifier/Regressor(base_estimator=None) and expect the renamed-parameter FutureWarning while fitting tiny2row upstream fixtures. Baseline produces2failed34passed with InvalidParameterError from generic _param_validation.py:97: base_estimator must implement fit/predict or be deprecated; gotNone. Fixed36passed, same9warnings across full commands, exit1/0, no timeout. Full2F2P/34P2P transitions resolve correctly; generic validator and test are detection, not the declaration cause. Test SHA8e909fb21def427fc47dae937e4f713b260067debaf12870f79cc474c3fe3a5c matches base/head/manifest. Product role hashes both match inventories: weightboosting7b7df8b1a8c5c4d42f2c809293a178de8720337d7aad50052bf2f5e9db7fb2e4→68d045c5e2e139436b293290f98f02df1f2ef52401f280231d2ff0278bbc1d86; basehelper e7cbdc53c8e786107bf3a37748736e69bcfef9ebb091c6fe2054710a4ba41035→05bd861fd9f6b6f68829a4a83b692b75adfeb832bfa454895cf6f72f52e3ebe6. Source449.922seconds includes353.110native build,3.687base and3.047fixed; guards/preparation remain charged.",
+        "limitations": "The primary cause is a class-level constraint assignment, not a function. <module> deliberately expresses that existing schema's coarse outside-function granularity; it must not be interpreted as an actual module statement or a precisely localized method. The exact class attribute and lines are retained in this assessment; finer class-attribute labeling remains pending before gold. Do not substitute fit, __init__ or the generic validator merely because they exist as functions. The warning-helper change is causally relevant to the full new oracle, but baseline execution stops earlier, so it is not added as an alternative observed root location. This is only the two tiny upstream classifier/regressor compatibility regressions, not every estimator, all deprecation pathways, historical CI or project diagnosis-model training. Actual V5 visibility/leakage remains to be inspected after audit; input must stay frozen. Human/gold/training pending, actor unknown.",
+        "label_source": "agent_original_documented_none_contract_constraint_declaration_and_local_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "role": "test"
+    },
+    {
+      "source_case_id": "scikit-learn__scikit-learn-25744",
+      "run_id": "reproduce-20261225T131511673842Z",
+      "manifest_sha256": "6a59beebb1236af383778a07c84f13cbe5f14d6f540ddff1f83de5e0a39d330e",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "API/type",
+        "confidence": "medium",
+        "locations": [
+          {
+            "file": "sklearn/tree/_classes.py",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "BaseDecisionTree._parameter_constraints intends min_samples_split to be either an integer at least2 or a floating fraction in(0,1]. Its second branch uses numbers.Real, which also accepts integer1, so that invalid integer bypasses the first branch's lower bound. The original repair uses an internal real_not_int discriminator and corresponding Interval support, keeping1.0 valid while rejecting1. Generic Interval's former isinstance(val,Real) check is correct for the declared Real set; the tree's overly broad declaration is the primary public-contract cause, not an arbitrary generic-validator frame.",
+        "evidence_reason": "Read both full original product patches and both immutable regression files, tree class-level constraints near90-114, existing integer/fraction handling near257 and Interval.__contains__/is_satisfied_by near434-453. Four original estimator tests first fit with1.0, then require ValueError for1; base logs at test_tree.py:2449 report DID NOT RAISE for DecisionTreeClassifier/Regressor and ExtraTreeClassifier/Regressor. A fifth original test exercises the new internal Interval discriminator; baseline rejects that previously unsupported string. Fixed490passed, baseline5failed485passed, both49warnings, whole fixed exit0/no timeout; all5F2P/485P2P resolve correctly. Both test hashes match both roles and manifests: tree40f7de71f6e9a0c8e76a3e5765933eef459b69fb05ed99967f481bfa488ceed4 andparam97699d15f774563351dd12a6e572fa1ccafaab43dce42aaaa7cc2a6b51944f64. Product inventory hashes verified: tree8df6438c26c045242d80699fbc098351d521c4e97da9e4169222bc49f74f76c4→d057928671d5ac2aa3e003bb209652c073897b170614da8d7720aa20e1611b56 andparam5b8ce5123f7a5337766fa8d43b83407c45c1dfce6833321fabeeecb48402f6a9→17103758e7d98929b01ba43fe9c7128a87fe7a569062e3b932fe921adeb794ca. Source419.172seconds includes318.594nativebuild,8.203base/7.500fixed; other guards/preparation remain charged.",
+        "limitations": "The primary declaration is a class attribute outside functions, represented coarsely as<module> by the present file/function schema; the exact BaseDecisionTree._parameter_constraints attribute is retained above, and finer class-attribute granularity remains pending before gold. Do not invent a missing function or move the cause to the test/generic validator for better retrieval coverage. API/type is proposed consistently with input-constraint defects; logic/value is a plausible alternative for the overly permissive predicate, hence medium overall confidence. The fifth F2P covers private support introduced by the repair, not a fifth independent public defect. Other constraint changes and every decision-tree parameter combination are not independently established. The tiny upstream tree fits are source regression fixtures, not training the project3B diagnoser. Historical CI, actor, gold and training approval are not established. Actual frozen V5 visibility/leakage awaits publication; no input or labels may be adjusted to hide misses.",
+        "label_source": "agent_original_integer_fraction_contract_constraint_and_complete_local_reference_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "role": "test"
+    }
+  ],
+  "confirmation": "Only the prepared technical assessments are combined. Class-attribute module granularity and taxonomy limitations remain; all human/gold/training pending. Existing source/metadata/audit/successor chain keeps ownership.",
+  "envelope_correction": {
+    "recorded_at": "2026-12-25T20:32:02.4223538+07:00",
+    "parent_request": "docs/evidence/dataset-v2-real700-sklearn-constraint2-review-request.json",
+    "parent_sha256": "8315e75d1c5c81aa912802fc5d4be5dfe580327bc03006e55d226ba3cd577f3b",
+    "change": "Add required role=test from each immutable source execution manifest. Assessment and source references unchanged. Original invalid request and validation stderr preserved; validation stopped before audit reservation/Docker."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3271366868",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "runepy/client.py",
+      "function": "Client.tile_click_event"
+    }
+  ],
+  "explanation": "Client.tile_click_event assigns intervals then unexpectedly indents prev_world_x/prev_world_y at original line190 without opening a new block. Python3.11 rejects the complete module before imports or event handling. The original patch aligns that tuple assignment and its continuations, and also fixes later diagnostic logging indentation. The same owned compile harness then passes. The causal production method is Client.tile_click_event; the compiler detector line and pipeline test_source_compiles are not separate causal roots. No isolated partial-patch ablation was performed.",
+  "retrieved_locations": [
+    {
+      "file": "runepy/client.py",
+      "function": "Client.tile_click_event"
+    },
+    {
+      "file": "runepy/ui/editor/serializer.py",
+      "function": "dump_layout"
+    },
+    {
+      "file": "runepy/config.py",
+      "function": "load_key_bindings"
+    },
+    {
+      "file": "runepy/map_manager.py",
+      "function": "MapManager.unload_region"
+    },
+    {
+      "file": "runepy/debug/manager.py",
+      "function": "DebugManager.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

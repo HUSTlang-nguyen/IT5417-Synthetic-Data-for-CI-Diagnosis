@@ -1,0 +1,36 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "GoogleDocstring._parse_yields_section"
+    },
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "GoogleDocstring._consume_returns_section"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The Google Yields parser consumes return fields without the configured type preprocessing, leaving a type as raw text formatted with emphasis rather than a reST class reference. The repair enables preprocessing on that path and converts the type specification before field formatting.",
+  "evidence_reason": "The original test_preprocess_types fails on base: expected :Yields: :class:`str` but got :Yields: *str*. It passes on fixed, with all46original P2P references passing in both roles.",
+  "limitations": "Local Google-docstring conversion tests only; no live intersphinx resolution, generated site inspection or historical CI claim. The repair also changes shared field/custom-return paths, whose behavior is bounded by the saved references.",
+  "label_source": "agent_original_source_patch_and_saved_local_test_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T003818790674Z",
+  "evidence_hashes": {
+    "manifest.json": "cc9a2821867b8d63d47f60526178703325702277617f79b7c02ec3b09b61051c",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "4b77c45969715eb574b6e8db6057854dfd1db0fbd0f1f51296b37cb73eaacb3e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "0daca356e16ac27abfa794ec9ae9b1a28bb57af1c5466ce66d2b00070707e296",
+    "historical-fixed.stdout.txt": "06f3960dec560742475f3810ae38e007affe824e37f28c600c4778addf7e71da",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "bfed50929092c174219247cb9968b4e778bf2286e6bd30f4764494ce40308034"
+  }
+}

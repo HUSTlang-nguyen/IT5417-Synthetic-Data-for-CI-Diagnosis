@@ -1,0 +1,35 @@
+{
+  "sample_id": "pylint-dev__astroid-1196",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Dict.getitem"
+    }
+  ],
+  "explanation": "For dictionary unpacking, Dict.getitem calls getitem directly on an AST Name expression rather than inferring the expression to its dictionary value. Name has no getitem interface. The repair infers the value, checks it is a Dict and handles unsupported inference.",
+  "retrieved_locations": [
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Dict.getitem"
+    },
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "<module>"
+    },
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Const.getitem"
+    },
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "List.getitem"
+    },
+    {
+      "file": "astroid/nodes/node_classes.py",
+      "function": "Tuple.getitem"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

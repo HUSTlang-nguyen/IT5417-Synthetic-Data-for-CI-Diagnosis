@@ -1,0 +1,132 @@
+{
+  "recorded_at": "2026-12-26T13:08:06.9054305+07:00",
+  "records": [
+    {
+      "source_case_id": "scikit-learn__scikit-learn-19664",
+      "role": "test",
+      "publication": {
+        "recorded_at": "2026-12-26T13:08:06+07:00",
+        "operation": "review-675ab69b7f214f59b10a2959d05a75d1",
+        "published": [
+          "scikit-learn__scikit-learn-19664",
+          "scikit-learn__scikit-learn-24677"
+        ],
+        "report": "D:\\it5417-v2\\audit-staging\\review-675ab69b7f214f59b10a2959d05a75d1\\audit-results.json",
+        "sha256": "7bb78adfc67ffbb267ba953a4f8e59561bc6a0d9737c93d1079a74d0ef7f3dfd"
+      },
+      "actual_json_hashes": [
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/scikit-learn__scikit-learn-19664/manifest.json",
+          "sha256": "b56aa719e9b2f2c2cedfc2bf0be88ce50e9e6bf46e5b40a34c24aadca9d10d84"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/scikit-learn__scikit-learn-19664/input.json",
+          "sha256": "6b59b947284d25f098ead159bcb77b611404bd50ca5e01d303755873f8442c8a"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/scikit-learn__scikit-learn-19664/reference.json",
+          "sha256": "fb4b7a850d99c1a863dc7fded4c031f967cd4427acfbac8705da17e301d3ca07"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/scikit-learn__scikit-learn-19664/assessment.json",
+          "sha256": "87fd352f139d0a2ec07011bbc1114818797d9cf51c93f8b377c332ad3a5d9508"
+        }
+      ],
+      "old_pool_unchanged": true,
+      "retrieved_pairs": [
+        {
+          "file": "sklearn/utils/validation.py",
+          "function": "_ensure_sparse_format"
+        },
+        {
+          "file": "sklearn/utils/validation.py",
+          "function": "check_X_y"
+        },
+        {
+          "file": "sklearn/utils/validation.py",
+          "function": "check_array"
+        },
+        {
+          "file": "sklearn/ensemble/_bagging.py",
+          "function": "BaseBagging.fit"
+        },
+        {
+          "file": "sklearn/base.py",
+          "function": "BaseEstimator._validate_data"
+        }
+      ],
+      "proposed_root": [
+        {
+          "file": "sklearn/semi_supervised/_label_propagation.py",
+          "function": "BaseLabelPropagation.fit"
+        }
+      ]
+    },
+    {
+      "source_case_id": "scikit-learn__scikit-learn-24677",
+      "role": "test",
+      "publication": {
+        "recorded_at": "2026-12-26T13:08:06+07:00",
+        "operation": "review-675ab69b7f214f59b10a2959d05a75d1",
+        "published": [
+          "scikit-learn__scikit-learn-19664",
+          "scikit-learn__scikit-learn-24677"
+        ],
+        "report": "D:\\it5417-v2\\audit-staging\\review-675ab69b7f214f59b10a2959d05a75d1\\audit-results.json",
+        "sha256": "7bb78adfc67ffbb267ba953a4f8e59561bc6a0d9737c93d1079a74d0ef7f3dfd"
+      },
+      "actual_json_hashes": [
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/scikit-learn__scikit-learn-24677/manifest.json",
+          "sha256": "3ff244447a8140c7712dc4a59fb3637b0ef89b6cb40042fd3358703f9fbdaef1"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/scikit-learn__scikit-learn-24677/input.json",
+          "sha256": "39f80b1c2fa9af07699924b5e51725e28bb48033657f35980be4dd3cea7f54c6"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/scikit-learn__scikit-learn-24677/reference.json",
+          "sha256": "e1ca5217062edc475e1e4306fb2343cc03f863fe6f60984b2332f564e66fc1ca"
+        },
+        {
+          "path": ".cache/dataset-v2/records-retrieval-v5/scikit-learn__scikit-learn-24677/assessment.json",
+          "sha256": "111bb43d617e21ad3dcb0241d1d4774db3eb9f8f0ae1fc26b98686a233a63eb4"
+        }
+      ],
+      "old_pool_unchanged": true,
+      "retrieved_pairs": [
+        {
+          "file": "sklearn/metrics/pairwise.py",
+          "function": "pairwise_distances"
+        },
+        {
+          "file": "sklearn/metrics/cluster/_unsupervised.py",
+          "function": "silhouette_samples"
+        },
+        {
+          "file": "sklearn/metrics/cluster/_unsupervised.py",
+          "function": "_silhouette_reduce"
+        },
+        {
+          "file": "sklearn/gaussian_process/kernels.py",
+          "function": "Sum.diag"
+        },
+        {
+          "file": "sklearn/gaussian_process/kernels.py",
+          "function": "Product.diag"
+        }
+      ],
+      "proposed_root": [
+        {
+          "file": "sklearn/metrics/cluster/_unsupervised.py",
+          "function": "silhouette_samples"
+        },
+        {
+          "file": "sklearn/metrics/cluster/_unsupervised.py",
+          "function": "_silhouette_reduce"
+        }
+      ]
+    }
+  ],
+  "qualification": "Two actual prototype publications/eightJSONhashes and pre-audit pool invariance verified.19664medium prior-intent confidence and original58unreferenced skips preserved;24677fourpublic regressions plus3private guard-message F2P, not7cases. Raw retrieval presence is not postcrop/full-cause/model coverage. Reference roots, frozeninput and gold/human/trainingpending preserved; no source/model execution/retry."
+}

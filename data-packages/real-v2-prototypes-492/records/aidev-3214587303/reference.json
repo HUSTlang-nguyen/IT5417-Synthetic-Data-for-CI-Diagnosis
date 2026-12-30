@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3214587303",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "ogum/ogum80.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "At module level, the original try at44 with scipy import45 has no except/finally clause before the unindented R assignment50. Python cannot parse the module and reports expected except or finally at that assignment. The original patch adds an except ImportError suite with fallback definition, completing the try statement; the same source-compilation test passes on fixed bytes.",
+  "retrieved_locations": [
+    {
+      "file": "ogum/ogum80.py",
+      "function": "<module>"
+    },
+    {
+      "file": "ogum/core.py",
+      "function": "DataHistory.__init__"
+    },
+    {
+      "file": "ogum/core.py",
+      "function": "<module>"
+    },
+    {
+      "file": "ogum/core.py",
+      "function": "DataHistory.get_all"
+    },
+    {
+      "file": "ogum/core.py",
+      "function": "DataHistory.pop"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

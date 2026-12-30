@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-12-22T16:49:00+07:00",
+  "scope": "Two original Git metadata inspections following the dependency40screen; no execution, admission or labels",
+  "screen": "data-manifests/dataset-v2-real700-dependency-groups815-fresh40-results.json",
+  "records": [
+    {
+      "source_case_id": "aidev-3127786300",
+      "repo": "scottfalconer/compact-memory",
+      "role": "test",
+      "inspection": ".cache/dataset-v2-source-inspections/aidev-3127786300/inspection.json",
+      "inspection_sha256": "af948c959fbcd50e518471108718b0afcacb74ab18a4ea67cf37506716c059af",
+      "base": "a3970155070a7c84cf07ccad6e691449e5870da9",
+      "head": "9b144d81aaf1036a24f574309a82912de0857887",
+      "pinned_license": "MIT",
+      "observations": [
+        "Original src/compact_memory/chunker.py:7 imports nltk unconditionally; original core pyproject dependencies omit nltk, while the repair adds it. The change also adds pre-commit to a dev extra and edits .codex/setup.sh; those are distinct from a proved core runtime omission.",
+        "The package __init__ is lazy; chunker imports tiktoken and spacy_utils, whose heavy spaCy load is inside get_nlp. An import-only investigation need not instantiate a chunker, download punkt or load a spaCy/embedding/LLM model.",
+        "The full core declarations include openai, tiktoken, numpy, faiss-cpu, click, tqdm, pydantic, pyyaml, typer, portalocker, rich and platformdirs. Their transitive closure has not yet been resolved for this case; absence in the direct list alone is not an observed missing-package failure.",
+        "Original tests/conftest.py imports MockEncoder and autouse-patches local/embedding model loaders. tests/test_chunker.py also imports nltk and has corpus-download fixtures. Do not run that broad test file or upstream setup shell automatically under the real-only/no-model/no-network goal."
+      ],
+      "next": "Resolve and pin the complete original base/fixed core dependency closure in an isolated Linux metadata stage; prove whether nltk is absent/present before admitting a bounded import-only harness. Keep NLP data/model availability separate. Do not omit transitive dependencies or assume source tests are service-free.",
+      "status": "awaiting_full_dependency_closure_before_first_trial"
+    },
+    {
+      "source_case_id": "aidev-3127581233",
+      "repo": "norwegian-geotechnical-institute/geospatial-dataset-publishing",
+      "role": "test",
+      "inspection": ".cache/dataset-v2-source-inspections/aidev-3127581233/inspection.json",
+      "inspection_sha256": "1eee7479c29d8b41af236a8100cd4bb542cf9ab896cf5552bb7037d8b2fdf663",
+      "base": "5d9a8be6ac0396b4cec689a756252f4fab73f37d",
+      "head": "dd92d45ad5f6f8799f2cd2adbecc9af2f554ece9",
+      "pinned_license": "MIT",
+      "observations": [
+        "Original patch adds flask-cors>=3.0.10 to pygeoapi/installation.txt. There is no owned Python production file or Python test in either pinned tree; the app entrypoint is the third-party pygeoapi.flask_app:APP.",
+        "Makefile:29 installs the complete installation.txt, which already includes pygeoapi>=0.16.0, gunicorn, GDAL==3.4.1, Flask and other dependencies. pygeoapi-config.yml:9 enables cors. Whether pygeoapi or another existing dependency already supplies flask-cors is unverified.",
+        "An artificial environment containing only Flask would omit the documented baseline and cannot prove this source's bug. The GDAL/native and external-package version contract also requires explicit bounded preparation before an application reproduction."
+      ],
+      "next": "Defer source execution pending full original dependency-closure and third-party import/configuration proof. Do not classify a requirements addition as an observed failure or start the web service to fill missing evidence.",
+      "status": "defer_unproven_missing_dependency_and_native_environment"
+    }
+  ],
+  "source_trials": 0,
+  "v5_exports": 0,
+  "model_calls": 0,
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "qualification": "Git show/grep inspected immutable objects as text; no host source execution, imported dataset modules, tests, setup shell or model calls. Existing source roles and all licensing/evidence gates remain unchanged."
+}

@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-12-27T17:12:29.4073479+07:00",
+  "cpu": {
+    "passed": 38,
+    "command": "python -m unittest tests.test_hatch_metadata tests.test_configuration tests.test_compilation_intake tests.test_collection_campaign tests.test_compilation",
+    "tests": 39,
+    "test_log": {
+      "path": ".cache/real700-tests/hatch-metadata-software-20261227-controlled-git-env.txt",
+      "sha256": "f5bac34b79fdf1821aa3d94e8ccc6a83a0311b213c7f9e082151e3090b375b24"
+    },
+    "qualification": "Fixture-only GIT_CONFIG_COUNT=0; initial Windows empty-env inline config failures retained in earlier logs, isolated Git fixture and controlled grouped run passed. No global/repo Git config changed.",
+    "skipped": 1
+  },
+  "docker": {
+    "result": {
+      "path": "D:\\it5417-v2\\audit-staging\\software-hatch-metadata-v1/result.json",
+      "sha256": "e805b0bad74f851dac30c3b205e6e7bef22621ed601cfd087f378151163db48c"
+    },
+    "model_calls": 0,
+    "tests": 1,
+    "source_executions": 0,
+    "checks": [
+      "valid SPDX accepted",
+      "invalid URL list rejected",
+      "unsupported version/backend/dynamic/custom hook skipped before validation"
+    ],
+    "passed": 1
+  },
+  "implementation": [
+    {
+      "path": "ci_demo/configuration.py",
+      "sha256": "94f25edbbc3519ad36522895ac58878c8d57185542ba6f04ab4973959b9b6ebd"
+    },
+    {
+      "path": "ci_demo/compilation_intake.py",
+      "sha256": "e5de477c40d0973b2c096e79f5a5b67d2805ad0f5879b91f83a9052e7d4c5c1c"
+    },
+    {
+      "path": "ci_demo/collection_campaign.py",
+      "sha256": "57ee8cb9a0395f4c04f6b90802daf82fc4a09d56c909c2c4f91adde9814fa83a"
+    },
+    {
+      "path": "tests/test_hatch_metadata.py",
+      "sha256": "0dcff6702d93454cb217bd5557fc2d327e43708790a45ada1fb2c75f5b5ff76d"
+    }
+  ],
+  "qualification": "Software acceptance with owned fixtures, not new data or gold/train approval. Frozen dataset/inputV5/retrievalV5/portable hashes preserved."
+}

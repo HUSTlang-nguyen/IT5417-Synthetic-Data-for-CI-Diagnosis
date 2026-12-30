@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "Client.tile_click_event",
+      "file": "runepy/client.py"
+    }
+  ],
+  "unparseable_definitions": [
+    {
+      "function": "Client.tile_click_event",
+      "file": "runepy/client.py"
+    }
+  ],
+  "mechanism": "Client.tile_click_event assigns intervals then unexpectedly indents prev_world_x/prev_world_y at original line190 without opening a new block. Python3.11 rejects the complete module before imports or event handling. The original patch aligns that tuple assignment and its continuations, and also fixes later diagnostic logging indentation. The same owned compile harness then passes. The causal production method is Client.tile_click_event; the compiler detector line and pipeline test_source_compiles are not separate causal roots. No isolated partial-patch ablation was performed.",
+  "evidence_reason": "Read full original two-hunk repair, original source and exact IndentationError at190, fixed1pass. Execution proof independently matches both SHA256 source inventories and original Git blobs, common immutable image and isolated1test/role/no skips/errors/timeouts/removedcontainers; all six raw log/XML hashes recorded. Base is unparseable; explicit unparseable_definitions is anchored by identical original base/head prefix through126 including the qualified method header. No source test/model rerun.",
+  "limitations": "Owned local Python3.11 grammar smoke only; no imports, upstream regression suite, 3Dgame/graphics/event/pathfinding execution, real CI history, generator seed or actor attribution. Original patch includes two indentation sites; complete repair tested together. Proposed silver/function and raw retrieval presence remain distinct from gold/training approval/postcrop/model coverage. No synthetic generator label; normal diagnostic comments/logstrings are source data, not automatic leakage. Preserve exact source/log/input/reference and report limitations.",
+  "label_source": "agent_original_indentation_patch_compiler_log_and_unchanged_header_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261226T070123539736Z",
+  "evidence_hashes": {
+    "manifest.json": "5de196e2bdd6ca5dfd429c65b87a56827693c605bb4a71823c98d48d61db3ffb",
+    "license-evidence.json": "ece7c2a4276761a5a0b1c745877c60046126ac0bb7707614aa5ca011f14766d8",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "84282a3750d13c05ad62ed8b5c858fe06fa2efe9c81bd22b9e30795e20c55e6c",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f8a369bb19b39c64ce2849404f6660127e7546657d7fb19d2b83d317ec7dddbc",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0380e12fb41e92fa407e4bcab7dc29c604c5d66e426191a105e8d3ce2cc5a231"
+  }
+}

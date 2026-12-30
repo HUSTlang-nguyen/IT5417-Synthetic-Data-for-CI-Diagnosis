@@ -1,0 +1,50 @@
+{
+  "execution_log": "Test session starts (platform: linux, Python 3.9.25, pytest 6.2.5, pytest-sugar 0.9.7)\nrootdir: /source/base, configfile: pyproject.toml\ncollecting ... collected 3 items\n\n\n――――――――――――――――――――――――― TestUtils.test_utctz_to_altz ―――――――――――――――――――――――――\n\nself = <test.test_util.TestUtils testMethod=test_utctz_to_altz>\n\n    def test_utctz_to_altz(self):\n        self.assertEqual(utctz_to_altz(\"+0000\"), 0)\n        self.assertEqual(utctz_to_altz(\"+1400\"), -(14 * 3600))\n        self.assertEqual(utctz_to_altz(\"-1200\"), 12 * 3600)\n>       self.assertEqual(utctz_to_altz(\"+0001\"), -60)\nE       AssertionError: -36 != -60\n\n/source/base/test/test_util.py:340: AssertionError\n\n\n test/test_util.py::TestUtils.test_utctz_to_altz ⨯                33% ███▍      \n\n――――――――――――――――――――――― TestUtils.test_altz_to_utctz_str ―――――――――――――――――――――――\n\nself = <test.test_util.TestUtils testMethod=test_altz_to_utctz_str>\n\n    def test_altz_to_utctz_str(self):\n        self.assertEqual(altz_to_utctz_str(0), \"+0000\")\n        self.assertEqual(altz_to_utctz_str(-(14 * 3600)), \"+1400\")\n        self.assertEqual(altz_to_utctz_str(12 * 3600), \"-1200\")\n        self.assertEqual(altz_to_utctz_str(-60), \"+0001\")\n>       self.assertEqual(altz_to_utctz_str(-(5 * 3600 + 1800)), \"+0530\")\nE       AssertionError: '+0550' != '+0530'\nE       - +0550\nE       ?    ^\nE       + +0530\nE       ?    ^\n\n/source/base/test/test_util.py:349: AssertionError\n\n\n test/test_util.py::TestUtils.test_altz_to_utctz_str ⨯            67% ██████▋   \n\n test/test_util.py::TestUtils.test_it_should_dashify ✓           100% ██████████\n------------------- generated xml file: /results/results.xml -------------------\n\n---------- coverage: platform linux, python 3.9.25-final-0 -----------\nName                                             Stmts   Miss  Cover\n--------------------------------------------------------------------\n/source/base/git/__init__.py                        42      8    81%\n/source/base/git/cmd.py                            568    352    38%\n/source/base/git/compat.py                          52     24    54%\n/source/base/git/config.py                         438    236    46%\n/source/base/git/db.py                              27     10    63%\n/source/base/git/diff.py                           271    216    20%\n/source/base/git/exc.py                             66     34    48%\n/source/base/git/index/__init__.py                   2      0   100%\n/source/base/git/index/base.py                     493    412    16%\n/source/base/git/index/fun.py                      186    154    17%\n/source/base/git/index/typ.py                       76     26    66%\n/source/base/git/index/util.py                      50     22    56%\n/source/base/git/objects/__init__.py                13      0   100%\n/source/base/git/objects/base.py                    91     48    47%\n/source/base/git/objects/blob.py                    17      4    76%\n/source/base/git/objects/commit.py                 296    237    20%\n/source/base/git/objects/fun.py                    101     84    17%\n/source/base/git/objects/submodule/__init__.py       0      0   100%\n/source/base/git/objects/submodule/base.py         584    486    17%\n/source/base/git/objects/submodule/root.py         137    109    20%\n/source/base/git/objects/submodule/util.py          51     33    35%\n/source/base/git/objects/tag.py                     47     33    30%\n/source/base/git/objects/tree.py                   181    124    31%\n/source/base/git/objects/util.py                   232    149    36%\n/source/base/git/refs/__init__.py                    6      0   100%\n/source/base/git/refs/head.py                       98     68    31%\n/source/base/git/refs/log.py                       149    100    33%\n/source/base/git/refs/reference.py                  55     27    51%\n/source/base/git/refs/remote.py                     32     17    47%\n/source/base/git/refs/symbolic.py                  337    263    22%\n/source/base/git/refs/tag.py                        48     28    42%\n/source/base/git/remote.py                         465    349    25%\n/source/base/git/repo/__init__.py                    1      0   100%\n/source/base/git/repo/base.py                      573    387    32%\n/source/base/git/repo/fun.py                       201    172    14%\n/source/base/git/types.py                           42      8    81%\n/source/base/git/util.py                           540    329    39%\n--------------------------------------------------------------------\nTOTAL                                             6568   4549    31%\n\n=========================== short test summary info ============================\nFAILED ../source/base/test/test_util.py::TestUtils::test_utctz_to_altz - Asse...\nFAILED ../source/base/test/test_util.py::TestUtils::test_altz_to_utctz_str - ...\n\nResults (0.45s):\n       1 passed\n       2 failed\n         - test/test_util.py:336 TestUtils.test_utctz_to_altz\n         - test/test_util.py:344 TestUtils.test_altz_to_utctz_str\n",
+  "code": [
+    {
+      "file": "git/util.py",
+      "function": "IndexFileSHA1Writer.__init__",
+      "start_line": 875,
+      "end_line": 877,
+      "score": 51.224745,
+      "text": "git/util.py::IndexFileSHA1Writer.__init__ lines 875-877\n    def __init__(self, f: IO) -> None:\n        self.f = f\n        self.sha1 = make_sha(b\"\")",
+      "truncated": false
+    },
+    {
+      "file": "git/util.py",
+      "function": "CallableRemoteProgress.__init__",
+      "start_line": 675,
+      "end_line": 677,
+      "score": 51.06066,
+      "text": "git/util.py::CallableRemoteProgress.__init__ lines 675-677\n    def __init__(self, fn: Callable) -> None:\n        self._callable = fn\n        super(CallableRemoteProgress, self).__init__()",
+      "truncated": false
+    },
+    {
+      "file": "git/util.py",
+      "function": "Actor.__init__",
+      "start_line": 705,
+      "end_line": 707,
+      "score": 51.06066,
+      "text": "git/util.py::Actor.__init__ lines 705-707\n    def __init__(self, name: Optional[str], email: Optional[str]) -> None:\n        self.name = name\n        self.email = email",
+      "truncated": false
+    },
+    {
+      "file": "git/util.py",
+      "function": "Stats.__init__",
+      "start_line": 832,
+      "end_line": 834,
+      "score": 51.0,
+      "text": "git/util.py::Stats.__init__ lines 832-834\n    def __init__(self, total: Total_TD, files: Dict[PathLike, Files_TD]):\n        self.total = total\n        self.files = files",
+      "truncated": false
+    },
+    {
+      "file": "git/util.py",
+      "function": "LockFile.__init__",
+      "start_line": 908,
+      "end_line": 910,
+      "score": 51.0,
+      "text": "git/util.py::LockFile.__init__ lines 908-910\n    def __init__(self, file_path: PathLike) -> None:\n        self._file_path = file_path\n        self._owns_lock = False",
+      "truncated": false
+    }
+  ]
+}

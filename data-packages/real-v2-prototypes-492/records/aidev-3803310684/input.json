@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/imogi_finance/imogi_finance/doctype/expense_request/expense_request.py\", line 335\nE           \t\tself._ensure_route_ready(route)\nE           ^\nE       TabError: inconsistent use of tabs and spaces in indentation\n\n/compilation-harness/test_source_compiles.py:6: TabError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "imogi_finance/imogi_finance/doctype/expense_request/expense_request.py",
+      "function": "ExpenseRequest.before_submit",
+      "start_line": 307,
+      "end_line": 335,
+      "score": 1100.375097,
+      "text": "imogi_finance/imogi_finance/doctype/expense_request/expense_request.py::ExpenseRequest.before_submit lines 307-335\n    def before_submit(self):\n[... source lines omitted ...]\n\t            _(\"No approval route configured for Cost Center {0}. Request auto-approved.\").format(\n\t                self.cost_center\n\t            ),\n\t            alert=True,\n\t            indicator=\"green\",\n\t        )\n\t        return\n\t\t\t\n\t\tself._ensure_route_ready(route)\n",
+      "truncated": true,
+      "scope_header_lines": [
+        35,
+        307
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "imogi_finance/imogi_finance/doctype/branch_expense_request/branch_expense_request.py",
+      "function": "BranchExpenseRequest._ensure_route_ready",
+      "start_line": 526,
+      "end_line": 535,
+      "score": 30.872872,
+      "text": "imogi_finance/imogi_finance/doctype/branch_expense_request/branch_expense_request.py::BranchExpenseRequest._ensure_route_ready lines 526-535\n    def _ensure_route_ready(self, route: dict):\n        \"\"\"Validate route is ready for submission.\"\"\"\n        if self._skip_approval_route:\n            return\n\n        if not route:\n            frappe.throw(\n                branch_approval_setting_required_message(self.branch),\n                title=_(\"Approval Route Not Found\"),\n            )",
+      "truncated": false
+    },
+    {
+      "file": "imogi_finance/workflows/workflow_engine.py",
+      "function": "WorkflowEngine.__init__",
+      "start_line": 16,
+      "end_line": 19,
+      "score": 1.333333,
+      "text": "imogi_finance/workflows/workflow_engine.py::WorkflowEngine.__init__ lines 16-19\n    def __init__(self, config_path: str):\n        self.config_path = Path(config_path)\n        self.config = self._load_config()\n        self._validate_config()",
+      "truncated": false
+    },
+    {
+      "file": "imogi_finance/imogi_finance/indonesia_tax_setup.py",
+      "function": "AccountResolver._record",
+      "start_line": 71,
+      "end_line": 73,
+      "score": 1.206045,
+      "text": "imogi_finance/imogi_finance/indonesia_tax_setup.py::AccountResolver._record lines 71-73\n    def _record(self, label: str, account: str, source: str) -> str:\n        self.log.append({\"label\": label, \"account\": account, \"source\": source, \"company\": self.company})\n        return account",
+      "truncated": false
+    },
+    {
+      "file": "imogi_finance/branching.py",
+      "function": "doc_supports_branch",
+      "start_line": 121,
+      "end_line": 122,
+      "score": 1.133893,
+      "text": "imogi_finance/branching.py::doc_supports_branch lines 121-122\ndef doc_supports_branch(doctype: str) -> bool:\n    return _has_branch_field(doctype)",
+      "truncated": false
+    }
+  ]
+}

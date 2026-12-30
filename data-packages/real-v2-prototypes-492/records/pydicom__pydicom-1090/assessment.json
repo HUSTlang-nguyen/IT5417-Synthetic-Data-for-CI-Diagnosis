@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T222947716794Z",
+  "evidence_hashes": {
+    "manifest.json": "37ff5041a90f524da5d0d9c504f8ef0afe00639446ab3862c5f570e79a244cd3",
+    "license-evidence.json": "c73ca482d08d7b9e851883dea29ff7e9aeeb35ec5ab8f617f481c07eba3074e6",
+    "historical-base.stdout.txt": "efd7167335e23ecc4f334fee6b8a203f0566189e005fa066b18ca0ad5bb89676",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "2876f750a231648479b3422e1d66e48e92e73392bd5c125fd71084f50cbf9aff",
+    "historical-fixed.stdout.txt": "115082619c680ffe6f54e2573c0ae2ea6edd35804654fc3bb30e3b4540944796",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "006331960f89b86e98c0205e4d867a5934b125bf2b8766e4e9e62dc6190ed5c8"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pydicom/filewriter.py",
+      "function": "dcmwrite"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The writer writes the dataset body uncompressed even when the metadata advertises Deflated Explicit VR Little Endian. The reader then tries to inflate the uncompressed bytes.",
+  "evidence_reason": "The saved file-writer tests hit zlib invalid stored block lengths in direct decompression and on reopen. The fixed writer applies raw DEFLATE after file metadata.",
+  "limitations": "The decompressor and reader stack frame detect the failure. The writer chooses the wrong serialization, and the compression-library failure is a consequence.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\ndjango: version: 4.2, settings: test_sqlite (from env)\nrootdir: /source/base\ncollecting ... collected 14 items\n\n../source/base/tests/validators/tests.py::TestValidatorEquality::test_basic_equality PASSED [  7%]\n../source/base/tests/validators/tests.py::TestValidatorEquality::test_decimal_equality PASSED [ 14%]\n../source/base/tests/validators/tests.py::TestValidatorEquality::test_email_equality PASSED [ 21%]\n../source/base/tests/validators/tests.py::TestValidatorEquality::test_file_extension_equality PASSED [ 28%]\n../source/base/tests/validators/tests.py::TestValidatorEquality::test_prohibit_null_characters_validator_equality PASSED [ 35%]\n../source/base/tests/validators/tests.py::TestValidatorEquality::test_regex_equality PASSED [ 42%]\n../source/base/tests/validators/tests.py::TestValidatorEquality::test_regex_equality_blank PASSED [ 50%]\n../source/base/tests/validators/tests.py::TestValidatorEquality::test_regex_equality_nocache PASSED [ 57%]\n../source/base/tests/validators/tests.py::TestValidators::test_max_length_validator_message PASSED [ 64%]\n../source/base/tests/validators/tests.py::TestValidators::test_message_dict PASSED [ 71%]\n../source/base/tests/validators/tests.py::TestValidators::test_message_list PASSED [ 78%]\n../source/base/tests/validators/tests.py::TestValidators::test_regex_validator_flags PASSED [ 85%]\n../source/base/tests/validators/tests.py::TestValidators::test_single_message PASSED [ 92%]\n../source/base/tests/validators/tests.py::TestValidators::test_validators FAILED [100%]\n\n=================================== FAILURES ===================================\n________________________ TestValidators.test_validators ________________________\n\nself = <validators.tests.TestValidators testMethod=test_validators>\n\n    def test_validators(self):\n        for validator, value, expected in TEST_DATA:\n            name = (\n                validator.__name__\n                if isinstance(validator, types.FunctionType)\n                else validator.__class__.__name__\n            )\n            exception_expected = expected is not None and issubclass(\n                expected, Exception\n            )\n            with self.subTest(name, value=value):\n                if (\n                    validator is validate_image_file_extension\n                    and not PILLOW_IS_INSTALLED\n                ):\n                    self.skipTest(\n                        \"Pillow is required to test validate_image_file_extension.\"\n                    )\n                if exception_expected:\n                    with self.assertRaises(expected):\n                        validator(value)\n                else:\n>                   self.assertEqual(expected, validator(value))\n\n/source/base/tests/validators/tests.py:621: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <django.core.validators.DecimalValidator object at 0x762451c81710>\nvalue = Decimal('0E+1')\n\n    def __call__(self, value):\n        digit_tuple, exponent = value.as_tuple()[1:]\n        if exponent in {\"F\", \"n\", \"N\"}:\n            raise ValidationError(\n                self.messages[\"invalid\"], code=\"invalid\", params={\"value\": value}\n            )\n        if exponent >= 0:\n            # A positive exponent adds that many trailing zeros.\n            digits = len(digit_tuple) + exponent\n            decimals = 0\n        else:\n            # If the absolute value of the negative exponent is larger than the\n            # number of digits, then it's the same as the number of digits,\n            # because it'll consume all of the digits in digit_tuple and then\n            # add abs(exponent) - len(digit_tuple) leading zeros after the\n            # decimal point.\n            if abs(exponent) > len(digit_tuple):\n                digits = decimals = abs(exponent)\n            else:\n                digits = len(digit_tuple)\n                decimals = abs(exponent)\n        whole_digits = digits - decimals\n    \n        if self.max_digits is not None and digits > self.max_digits:\n            raise ValidationError(\n                self.messages[\"max_digits\"],\n                code=\"max_digits\",\n                params={\"max\": self.max_digits, \"value\": value},\n            )\n        if self.decimal_places is not None and decimals > self.decimal_places:\n            raise ValidationError(\n                self.messages[\"max_decimal_places\"],\n                code=\"max_decimal_places\",\n                params={\"max\": self.decimal_places, \"value\": value},\n            )\n        if (\n            self.max_digits is not None\n            and self.decimal_places is not None\n            and whole_digits > (self.max_digits - self.decimal_places)\n        ):\n>           raise ValidationError(\n                self.messages[\"max_whole_digits\"],\n                code=\"max_whole_digits\",\n                params={\"max\": (self.max_digits - self.decimal_places), \"value\": value},\n            )\nE           django.core.exceptions.ValidationError: ['Ensure that there are no more than 1 digit before the decimal point.']\n\n/source/base/django/core/validators.py:522: ValidationError\n--------------------------- Captured stderr teardown ---------------------------\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/validators/tests.py::TestValidators::test_validators\n========================= 1 failed, 13 passed in 0.23s =========================\n",
+  "code": [
+    {
+      "file": "django/core/validators.py",
+      "function": "DecimalValidator.__call__",
+      "start_line": 482,
+      "end_line": 526,
+      "score": 1137.0,
+      "text": "django/core/validators.py::DecimalValidator.__call__ lines 482-526\n\n[... source lines omitted ...]\n  else:\n                digits = len(digit_tuple)\n                decimals = abs(exponent)\n        whole_digits = digits - decimals\n\n        if self.max_digits is not None and digits > self.max_digits:\n            raise ValidationError(\n                self.messages[\"max_digits\"],\n                code=\"max_digits\",\n                params={\"max\": self.max_digits, \"value\": value},\n            )\n        if self.decimal_places is not None and decimals > self.decimal_places:\n            raise ValidationError(\n                self.messages[\"max_decimal_places\"],\n                code=\"max_decimal_places\",\n                params={\"max\": self.decimal_places, \"value\": value},\n            )\n        if (\n            self.max_digits is not None\n            and self.decimal_places is not None\n            and whole_digits > (self.max_digits - self.decimal_places)\n        ):\n            raise ValidationError(\n                self.messages[\"max_whole_digits\"],\n                code=\"max_whole_digits\",\n                params={\"max\": (self.max_digits - self.decimal_places), \"value\": value},\n            )",
+      "truncated": true
+    },
+    {
+      "file": "django/core/validators.py",
+      "function": "FileExtensionValidator.__call__",
+      "start_line": 555,
+      "end_line": 569,
+      "score": 132.752989,
+      "text": "django/core/validators.py::FileExtensionValidator.__call__ lines 555-569\n    def __call__(self, value):\n        extension = Path(value.name).suffix[1:].lower()\n        if (\n            self.allowed_extensions is not None\n            and extension not in self.allowed_extensions\n        ):\n            raise ValidationError(\n                self.message,\n                code=self.code,\n                params={\n                    \"extension\": extension,\n                    \"allowed_extensions\": \", \".join(self.allowed_extensions),\n                    \"value\": value,\n                },\n            )",
+      "truncated": false
+    },
+    {
+      "file": "django/core/validators.py",
+      "function": "DecimalValidator.__eq__",
+      "start_line": 528,
+      "end_line": 533,
+      "score": 132.529822,
+      "text": "django/core/validators.py::DecimalValidator.__eq__ lines 528-533\n    def __eq__(self, other):\n        return (\n            isinstance(other, self.__class__)\n            and self.max_digits == other.max_digits\n            and self.decimal_places == other.decimal_places\n        )",
+      "truncated": false
+    },
+    {
+      "file": "django/core/validators.py",
+      "function": "RegexValidator.__call__",
+      "start_line": 47,
+      "end_line": 55,
+      "score": 132.414039,
+      "text": "django/core/validators.py::RegexValidator.__call__ lines 47-55\n    def __call__(self, value):\n        \"\"\"\n        Validate that the input contains (or does *not* contain, if\n        inverse_match is True) a match for the regular expression.\n        \"\"\"\n        regex_matches = self.regex.search(str(value))\n        invalid_input = regex_matches if self.inverse_match else not regex_matches\n        if invalid_input:\n            raise ValidationError(self.message, code=self.code, params={\"value\": value})",
+      "truncated": false
+    },
+    {
+      "file": "django/core/validators.py",
+      "function": "ProhibitNullCharactersValidator.__call__",
+      "start_line": 609,
+      "end_line": 611,
+      "score": 132.412091,
+      "text": "django/core/validators.py::ProhibitNullCharactersValidator.__call__ lines 609-611\n    def __call__(self, value):\n        if \"\\x00\" in str(value):\n            raise ValidationError(self.message, code=self.code, params={\"value\": value})",
+      "truncated": false
+    }
+  ]
+}

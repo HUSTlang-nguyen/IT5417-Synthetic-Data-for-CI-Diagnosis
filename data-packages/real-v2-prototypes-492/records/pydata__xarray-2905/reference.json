@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-2905",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "xarray/core/variable.py",
+      "function": "as_compatible_data"
+    }
+  ],
+  "explanation": "The generic getattr(data, values, data) unwraps arbitrary objects exposing values as if they were pandas data. Their representation/dimensionality changes before Variable construction. The repair unwraps only Series/Index/DataFrame.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/variable.py",
+      "function": "Variable._parse_dimensions"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "Variable.chunk"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "Variable.quantile"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "Variable.__init__"
+    },
+    {
+      "file": "xarray/core/variable.py",
+      "function": "Variable.quantile._wrapper"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

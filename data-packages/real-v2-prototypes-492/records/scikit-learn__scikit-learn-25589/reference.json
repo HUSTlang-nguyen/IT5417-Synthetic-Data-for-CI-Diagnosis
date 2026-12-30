@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-25589",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sklearn/preprocessing/_encoders.py",
+      "function": "OneHotEncoder._compute_drop_idx"
+    }
+  ],
+  "explanation": "Drop indices are computed in grouped-category coordinates and exposed directly as drop_idx_, which is documented relative to original categories_. With infrequent a grouped separately and frequent b dropped, public categories_[drop_idx_] incorrectly returns a rather than b. Original repair separates grouped internal indices from public original-category indices and maps back to original coordinates. Saved original tests show four a-vs-b assertion failures on base and all222 pass after repair.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/preprocessing/_encoders.py",
+      "function": "OneHotEncoder._map_drop_idx_to_infrequent"
+    },
+    {
+      "file": "sklearn/preprocessing/_encoders.py",
+      "function": "OneHotEncoder.__init__"
+    },
+    {
+      "file": "sklearn/preprocessing/_encoders.py",
+      "function": "OneHotEncoder._compute_drop_idx"
+    },
+    {
+      "file": "sklearn/preprocessing/_encoders.py",
+      "function": "OneHotEncoder._compute_transformed_categories"
+    },
+    {
+      "file": "sklearn/preprocessing/_encoders.py",
+      "function": "OneHotEncoder.transform"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

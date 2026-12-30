@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-11160",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/recwarn.py",
+      "function": "WarningsRecorder.pop"
+    }
+  ],
+  "explanation": "WarningsRecorder.pop returns the first subclass match, so an earlier child warning wins over a later exact requested category or a less-derived match. The repair prioritizes exact category and otherwise tracks the best inexact match.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/recwarn.py",
+      "function": "WarningsRecorder.pop"
+    },
+    {
+      "file": "src/_pytest/recwarn.py",
+      "function": "warns"
+    },
+    {
+      "file": "src/_pytest/recwarn.py",
+      "function": "warns"
+    },
+    {
+      "file": "src/_pytest/recwarn.py",
+      "function": "warns"
+    },
+    {
+      "file": "src/_pytest/_py/path.py",
+      "function": "Checkers.file"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

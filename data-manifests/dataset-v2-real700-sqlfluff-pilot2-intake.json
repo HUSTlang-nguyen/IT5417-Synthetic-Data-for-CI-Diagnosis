@@ -1,0 +1,96 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-22T06:05:18.9462163+07:00",
+  "repositories": [
+    "sqlfluff/sqlfluff"
+  ],
+  "candidate_ids": [
+    "sqlfluff__sqlfluff-3435",
+    "sqlfluff__sqlfluff-5206"
+  ],
+  "new_environment_recipes": [
+    {
+      "repository": "sqlfluff/sqlfluff",
+      "source_version": "0.13",
+      "license": "MIT",
+      "dataset": "princeton-nlp/SWE-bench",
+      "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "evidence": {
+        "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+        "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+      },
+      "environment": {
+        "runner_kind": "python-source-v2",
+        "python_image": "python:3.9-slim-bookworm",
+        "python_paths": [
+          "src",
+          "."
+        ],
+        "pytest_plugins": [
+          "pytest_mock"
+        ],
+        "install_project": true,
+        "scm_build_version": "0.13.0",
+        "test_workdir": "work",
+        "dependencies": [
+          "sqlfluff==0.13.0",
+          "click==8.1.7",
+          "pytest-mock==3.11.1",
+          "setuptools-scm==7.1.0",
+          "tomli==2.0.1"
+        ],
+        "resources": {
+          "memory_mb": 2048,
+          "cpus": 1
+        },
+        "build_timeout": 1200,
+        "test_timeout": 300
+      },
+      "qualification": "New declared local pilot, not a proven environment. Pinned original SWE harness declares Python3.9, requirements-based dependency installation and editable project installation. Released SQLFluff pin supplies runtime dependency resolution only; both immutable original base/fixed sources are installed editable without deps afterward with explicit local SCM version, and role PYTHONPATH selects source under test. Do not use installed release source as oracle or claim historical CI. All supplied exact F2P/P2P and whole fixed command required."
+    },
+    {
+      "repository": "sqlfluff/sqlfluff",
+      "source_version": "2.2",
+      "license": "MIT",
+      "dataset": "princeton-nlp/SWE-bench",
+      "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "evidence": {
+        "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+        "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+      },
+      "environment": {
+        "runner_kind": "python-source-v2",
+        "python_image": "python:3.9-slim-bookworm",
+        "python_paths": [
+          "src",
+          "."
+        ],
+        "pytest_plugins": [
+          "pytest_mock"
+        ],
+        "install_project": true,
+        "scm_build_version": "2.2.0",
+        "test_workdir": "work",
+        "dependencies": [
+          "sqlfluff==2.2.0",
+          "click==8.1.7",
+          "pytest-mock==3.11.1",
+          "setuptools-scm==7.1.0",
+          "tomli==2.0.1"
+        ],
+        "resources": {
+          "memory_mb": 2048,
+          "cpus": 1
+        },
+        "build_timeout": 1200,
+        "test_timeout": 300
+      },
+      "qualification": "New declared local pilot, not a proven environment. Pinned original SWE harness declares Python3.9, requirements-based dependency installation and editable project installation. Released SQLFluff pin supplies runtime dependency resolution only; both immutable original base/fixed sources are installed editable without deps afterward with explicit local SCM version, and role PYTHONPATH selects source under test. Do not use installed release source as oracle or claim historical CI. All supplied exact F2P/P2P and whole fixed command required."
+    }
+  ],
+  "fault_hypotheses": {
+    "sqlfluff__sqlfluff-3435": "L027 incorrectly reports valid qualified references as absent from select-local aliases; original regression expects one actual unqualified-reference violation, not a spurious second violation.",
+    "sqlfluff__sqlfluff-5206": "BaseSegment.copy/apply_fixes retain or mutate incorrect parent references, causing conflicting RF01/LT09 rules to raise an unexpected exception on valid SELECT DISTINCT SQL."
+  },
+  "qualification": "Two fresh train sources outside locked v1, original full product/test patches read. Exact original references, no matcher relaxation. SQL3066/3170/3220 deferred because source references include truncated parameter IDs unsupported by present exact-template intake. No label or passing gate transferred."
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydicom__pydicom-996",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pydicom/dataset.py",
+      "function": "Dataset.__getitem__"
+    }
+  ],
+  "explanation": "Reading a sequence by index does not attach its parent dataset in the base code; that happens only in the attribute accessor. An ambiguous nested element then cannot inherit its parent PixelRepresentation.",
+  "retrieved_locations": [
+    {
+      "file": "pydicom/benchmarks/bench_handler_numpy.py",
+      "function": "TimeGetPixelData_LargeDataset.setup"
+    },
+    {
+      "file": "pydicom/dataset.py",
+      "function": "Dataset.save_as"
+    },
+    {
+      "file": "pydicom/tag.py",
+      "function": "BaseTag.element"
+    },
+    {
+      "file": "pydicom/filereader.py",
+      "function": "dcmread"
+    },
+    {
+      "file": "pydicom/benchmarks/bench_encaps.py",
+      "function": "TimeFragmentFrame.setup"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

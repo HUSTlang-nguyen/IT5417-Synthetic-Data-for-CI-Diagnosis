@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-7910",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/napoleon/__init__.py",
+      "function": "_skip_member"
+    }
+  ],
+  "explanation": "Decorated method ownership is resolved through the wrapper __globals__ instead of the wrapped function namespace. A failed lookup is swallowed and cls_is_owner becomes false, so the documented special method is not explicitly included. The repair unwraps the object before resolving its class.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/ext/inheritance_diagram.py",
+      "function": "skip"
+    },
+    {
+      "file": "sphinx/transforms/__init__.py",
+      "function": "SphinxTransform.app"
+    },
+    {
+      "file": "sphinx/ext/napoleon/__init__.py",
+      "function": "_skip_member"
+    },
+    {
+      "file": "sphinx/io.py",
+      "function": "SphinxBaseReader.app"
+    },
+    {
+      "file": "sphinx/parsers.py",
+      "function": "Parser.app"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

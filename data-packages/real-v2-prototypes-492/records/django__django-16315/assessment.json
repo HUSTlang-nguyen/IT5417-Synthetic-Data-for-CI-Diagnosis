@@ -1,0 +1,35 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/db/models/query.py",
+      "function": "QuerySet.bulk_create"
+    },
+    {
+      "file": "django/db/models/sql/compiler.py",
+      "function": "SQLInsertCompiler.as_sql"
+    }
+  ],
+  "mechanism": "bulk_create keeps update_fields/unique_fields as model attribute names while the conflict SQL needs database column names. Conversion inside _check_bulk_create_options is local and does not normalize the stored query fields. SQLInsertCompiler then passes those original names into the backend suffix builder. The repair resolves Field objects at bulk_create and passes each field.column during SQL compilation.",
+  "evidence_reason": "Original INSERT uses real columns rAnK and oTheRNaMe, but its conflict update says SET name=EXCLUDED.name. Saved SQLite error is no such column: EXCLUDED.name at sqlite3/base.py:378. Base1fail/43pass; fixed44pass, complete1F2P/42P2P and both members of the one duplicated control description pass in both roles. Original repair/test hashes match.",
+  "limitations": "The observed failure is incorrect physical-column mapping; merely changing letter case is not the whole cause (SQLite is case-insensitive for identifiers). The cursor/backend line detects invalid SQL generated earlier. No claim about all backends, other bulk_create options or historical CI. Repair/review excluded from diagnosis input, ordinary SQL/trace evidence valid. V5 visibility pending; human/gold/training pending.",
+  "label_source": "agent_original_bulk_upsert_field_column_patch_and_saved_sql_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T121708134495Z",
+  "evidence_hashes": {
+    "manifest.json": "dca950d4d22130b99a2a2c7b376f9651726973245db830b12b9429548141dd69",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "b8780f772db4cccf6bc98dccaaddc68dd6a95090cf9a212681b6562ab0ef894f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f56f0baa477ce0ed179a90c70f30c23456a6e84d97c41065ba0f5b65a685b155",
+    "historical-fixed.stdout.txt": "8fc6c008e9806c4dfb178c5136eb598cfae2bc27c9b0334376fcf82db183784c",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9f5fbc2b05c8162c7fc50d7f6636795fccf923579196b0a9cef4645267cec4a4"
+  }
+}

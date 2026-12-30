@@ -1,0 +1,35 @@
+{
+  "sample_id": "projectmesa__mesa-2463",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "mesa/visualization/solara_viz.py",
+      "function": "_check_model_params"
+    }
+  ],
+  "explanation": "Signature validation treats a variadic keyword parameter named kwargs as a mandatory named parameter because its default is inspect.Parameter.empty. Calling the validator with valid model parameters then raises ValueError for missing kwargs.",
+  "retrieved_locations": [
+    {
+      "file": "mesa/visualization/solara_viz.py",
+      "function": "_check_model_params"
+    },
+    {
+      "file": "mesa/visualization/solara_viz.py",
+      "function": "ModelCreator"
+    },
+    {
+      "file": "mesa/time.py",
+      "function": "RandomActivationByType.__init__"
+    },
+    {
+      "file": "mesa/time.py",
+      "function": "StagedActivation.__init__"
+    },
+    {
+      "file": "mesa/visualization/solara_viz.py",
+      "function": "ModelController"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

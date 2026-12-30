@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261130T070509540618Z",
+  "evidence_hashes": {
+    "manifest.json": "7297c101d372f79b52e45b475a15d3533be42b15a47599306c55f8ec8027254f",
+    "license-evidence.json": "0e50870e8136c0537ef7ef31d3598470654646e053563bfdf5951f8b74322fc0",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "b7c200787e423ca544bbfcae3b15bfff63600c15e7c80fbf122c978de214dc40",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4f7a2c1f7bbd91997feb337d2a9a0b68cbff52cf8e4d510234767d36e9dc845f",
+    "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "c8da7843d88f5995ad2cc30169ba10196ba622e184bc853de94c4e14fde5fc42"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "vermietung/models.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The CharField declaration for umsatzsteuer_satz in the Vertrag class body starts a call without a matching closing parenthesis. The repair closes it before the next field declaration.",
+  "evidence_reason": "The base compile smoke reports that the opening parenthesis on line 333 was never closed. The fixed file passes the identical compile smoke.",
+  "limitations": "The fault is in a class body outside a method. The file/function schema encodes this as module scope. Compilation does not establish Django model behavior or historical CI.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

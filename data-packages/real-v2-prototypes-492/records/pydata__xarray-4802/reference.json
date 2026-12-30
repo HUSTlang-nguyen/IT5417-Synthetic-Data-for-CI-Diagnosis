@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-4802",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "xarray/coding/variables.py",
+      "function": "CFScaleOffsetCoder.decode"
+    }
+  ],
+  "explanation": "A positive np.ndim is treated as proof that scale_factor/add_offset implement ndarray.item. Length-one Python lists do not expose that method. The original repair converts the values to arrays before item extraction.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/coding/variables.py",
+      "function": "CFScaleOffsetCoder.decode"
+    },
+    {
+      "file": "xarray/core/dask_array_compat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/pdcompat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/coding/times.py",
+      "function": "to_datetime_unboxed"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "Original SWE7236 issue/source/patch and terminal regression evidence",
+  "records": [
+    {
+      "source_case_id": "pytest-dev__pytest-7236",
+      "role": "train",
+      "run_id": "reproduce-20261221T220405395391Z",
+      "manifest_sha256": "989d7bb8dc9e5973a350c0432242693677aa861fc87b92e865cdd8960ac5d744",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/_pytest/unittest.py",
+            "function": "TestCaseFunction.runtest"
+          }
+        ],
+        "mechanism": "With usepdb enabled, runtest unconditionally saves the unittest tearDown method for explicit later execution, even when the bound test has an original unittest.skip marker. This bypasses unittest normal skip lifecycle and calls teardown for a test whose setup/body never ran. The original repair guards deferral with not _is_skipped(self.obj).",
+        "evidence_reason": "Read original issue, complete repair/regression and production runtest208-233. The original regression runs in-process with tracked setup/teardown: base observes tearDown:test_pdb_teardown_skipped.MyTestCase.test_1 instead of an empty list. Base1failed/51passed/9skipped, fixed52passed/9skipped; all original1F2P/51P2P meet required transitions on both sides.",
+        "limitations": "Local original upstream regression under Python3.9/Pytest5.4, not historical CI or an interactive debugger session. Nine extra Twisted/asynctest-related tests are skipped outside all supplied reference IDs; no claim those integrations were tested. Repair also replaces two equivalent skip-marker lookups with a helper; observed causal fault is the missing runtest deferral gate. Diagnosis input excludes original test/repair patches and this assessment. Human/gold/training pending.",
+        "label_source": "agent_original_swe_issue_repair_source_and_saved_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Silver recommendation only; human/gold/training pending"
+}

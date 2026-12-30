@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/contrib/auth/forms.py",
+      "function": "UserChangeForm.__init__"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The password-field help link uses ../password/, retaining the identifier from the current admin change URL. When that URL addresses a user by username through to_field, URL joining produces a password-change URL containing the username, while that endpoint requires the primary key. The repair constructs a relative link using self.instance.pk explicitly.",
+  "evidence_reason": "Original test_link_to_password_reset_in_helptext_via_to_field fails at tests/auth_tests/test_forms.py:915: joined path /admin/auth/user/testclient/password/ versus expected /admin/auth/user/1/password/. Saved base has1failure/86passes and fixed passes the same87tests; all1F2P/86P2P references match both roles. Production statement is forms.py:166, test line915 only detects the mismatch.",
+  "limitations": "Local isolated form/URL regression only, no HTTP service, password operation or security claim. Original source/test comments and stack paths are evidence, reference repair/assessment remain outside input. Retrieval visibility not measured yet. No generator label; actor unknown. Human/gold/training pending.",
+  "label_source": "agent_original_source_patch_and_saved_local_test_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T024509201502Z",
+  "evidence_hashes": {
+    "manifest.json": "3aab530b0c1afd0c36ce2cd6df0d7d384790c8d434f2a3a6c38472d4c426c5dc",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "550c06f8e0125534b135df15d6d9b0b454603061c00ede070e9295f7278aeb02",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f5da71a6cca1d337b35dc97b63b140e9fc22955884a5ba0dfac2a9f9b47076bd",
+    "historical-fixed.stdout.txt": "a00223742f9822f17d4a488f6fefd45acb556221a599aea3aafd061eb83a8fc4",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e73a224398418731498bfc4a2a77717312c19db08dd01bd6878f1a8be04fe2d9"
+  }
+}

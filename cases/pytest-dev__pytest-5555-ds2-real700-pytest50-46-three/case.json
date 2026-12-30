@@ -1,0 +1,85 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.9-slim-bookworm",
+  "python_paths": [
+    "src",
+    "."
+  ],
+  "dependencies": [
+    "atomicwrites==1.4.1",
+    "attrs==23.1.0",
+    "more-itertools==10.1.0",
+    "packaging==23.1",
+    "pluggy==0.13.1",
+    "py==1.11.0",
+    "wcwidth==0.2.6",
+    "setuptools-scm==7.1.0",
+    "tomli==2.0.1",
+    "mock==4.0.3"
+  ],
+  "pytest_plugins": [
+    "pytester"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "scm_build_version": "5.0.0",
+  "case_id": "pytest-dev__pytest-5555-ds2-real700-pytest50-46-three",
+  "source_case_id": "pytest-dev__pytest-5555",
+  "record_id": "pytest-dev__pytest-5555",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/pytest-dev/pytest",
+  "base": "95824c588a333c54780e6ea82393488b6a6a81d4",
+  "head": "base+repair:d0608908ceb575352a5b0ddd95823840652e82d4ec6ef891d7d971286a1a70b6",
+  "allowed_file": "src/_pytest/stepwise.py",
+  "license": "MIT",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "train",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "5.0",
+  "fail_to_pass": [
+    "testing/test_stepwise.py::test_xfail_handling"
+  ],
+  "pass_to_pass": [
+    "testing/test_stepwise.py::test_run_without_stepwise",
+    "testing/test_stepwise.py::test_fail_and_continue_with_stepwise",
+    "testing/test_stepwise.py::test_run_with_skip_option",
+    "testing/test_stepwise.py::test_fail_on_errors",
+    "testing/test_stepwise.py::test_change_testfile",
+    "testing/test_stepwise.py::test_stop_on_collection_errors[True]",
+    "testing/test_stepwise.py::test_stop_on_collection_errors[False]"
+  ],
+  "test_targets": [
+    "testing/test_stepwise.py"
+  ],
+  "frozen_test_files": [
+    "testing/test_stepwise.py"
+  ],
+  "source_id_matching": "swebench_pytest_whitespace",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "New declared environment pilot, not previously proven passing. Full fresh base/fixed/reference/image/evidence gates required; no verdict or label transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-5555-ds2-real700-pytest50-46-three/repair.patch",
+  "repair_patch_sha256": "d0608908ceb575352a5b0ddd95823840652e82d4ec6ef891d7d971286a1a70b6",
+  "test_patch": ".cache/dataset-v2-source/cases/pytest-dev__pytest-5555-ds2-real700-pytest50-46-three/test.patch",
+  "test_patch_sha256": "8ee33488158b867f009104f419185fb660ddcf273028d70bb38f58f53033625a",
+  "source_record_sha256": "4e93193d95ca7dfbebb00678e83c28ee61ee48c67228d6134b128ccf8ceadeb7",
+  "recipe_template": {
+    "environment_basis": "new_declared_trial",
+    "evidence": {
+      "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+      "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+    },
+    "qualification": "Declared fresh local environment, not a passing recipe. Pinned original SWE harness declares Python3.9/editable source and version-specific core dependency pins at249-318. SCM version/build helpers and mock4.0.3 for upstream optional mock regression controls are explicit local environment choices. Full original F2P/P2P and whole fixed command required; no source/test/reference changes or inherited verdict."
+  }
+}

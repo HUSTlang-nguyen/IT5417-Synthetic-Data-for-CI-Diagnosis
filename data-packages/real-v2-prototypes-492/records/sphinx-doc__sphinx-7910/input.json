@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nlibraries: Sphinx-3.2.0, docutils-0.16\nbase tempdir: /tmp/pytest-of-nobody/pytest-0\nrootdir: /source/base\nconfigfile: setup.cfg\ncollecting ... collected 17 items\n\ntests/test_ext_napoleon.py::ProcessDocstringTest::test_modify_in_place PASSED [  5%]\ntests/test_ext_napoleon.py::SetupTest::test_add_config_values PASSED     [ 11%]\ntests/test_ext_napoleon.py::SetupTest::test_unknown_app_type PASSED      [ 17%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_class_decorated_doc FAILED [ 23%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_class_private_doc PASSED [ 29%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_class_private_undoc PASSED [ 35%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_class_special_doc PASSED [ 41%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_class_special_undoc PASSED [ 47%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_exception_private_doc PASSED [ 52%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_exception_private_undoc PASSED [ 58%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_exception_special_doc PASSED [ 64%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_exception_special_undoc PASSED [ 70%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_module_private_doc PASSED [ 76%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_module_private_undoc PASSED [ 82%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_module_special_doc PASSED [ 88%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_module_special_undoc PASSED [ 94%]\ntests/test_ext_napoleon.py::SkipMemberTest::test_namedtuple PASSED       [100%]\n\n=================================== FAILURES ===================================\n___________________ SkipMemberTest.test_class_decorated_doc ____________________\n\nself = <test_ext_napoleon.SkipMemberTest testMethod=test_class_decorated_doc>\n\n    def test_class_decorated_doc(self):\n>       self.assertSkip('class', '__decorated_func__',\n                        SampleClass.__decorated_func__, False,\n                        'napoleon_include_special_with_doc')\n\ntests/test_ext_napoleon.py:180: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_ext_napoleon.py:139: in assertSkip\n    self.assertIs(_skip_member(app, what, member, obj, skip,\nE   AssertionError: None is not False\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED tests/test_ext_napoleon.py::SkipMemberTest::test_class_decorated_doc\n========================= 1 failed, 16 passed in 0.10s =========================\n",
+  "code": [
+    {
+      "file": "sphinx/ext/inheritance_diagram.py",
+      "function": "skip",
+      "start_line": 457,
+      "end_line": 458,
+      "score": 31.264911,
+      "text": "sphinx/ext/inheritance_diagram.py::skip lines 457-458\ndef skip(self: nodes.NodeVisitor, node: inheritance_diagram) -> None:\n    raise nodes.SkipNode",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/transforms/__init__.py",
+      "function": "SphinxTransform.app",
+      "start_line": 56,
+      "end_line": 58,
+      "score": 31.264911,
+      "text": "sphinx/transforms/__init__.py::SphinxTransform.app lines 56-58\n    def app(self) -> \"Sphinx\":\n        \"\"\"Reference to the :class:`.Sphinx` object.\"\"\"\n        return self.env.app",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/ext/napoleon/__init__.py",
+      "function": "_skip_member",
+      "start_line": 381,
+      "end_line": 463,
+      "score": 31.127243,
+      "text": "sphinx/ext/napoleon/__init__.py::_skip_member lines 381-463\ndef _skip_member(app: Sphinx, what: str, name: str, obj: Any,\n                 skip: bool, options: Any) -> bool:\n    \"\"\"Determine if private and special class members are included in docs.\n\n    The following settings in conf.py determine if private and special class\n    members or init methods are included in the generated documentation:\n\n    * ``napoleon_include_init_with_doc`` --\n      include init methods if they have docstrings\n    * ``napoleon_include_private_with_doc`` --\n      include private members if they have docstrings\n    * ``napoleon_include_special_with_doc`` --\n      include special members if they have docstrings\n\n    Parameters\n    ----------\n    app : sphinx.application.Sphinx\n        Application object representing the Sphinx process\n    what : str\n        A string specifying the type of the object to which the member\n        belongs. Valid values: \"module\", \"class\"\n[... source lines omitted ...]\n               cls_is_owner = (cls and hasattr(cls, name) and  # type: ignore\n                                    name in cls.__dict__)\n            else:\n                cls_is_owner = False\n\n        if what == 'module' or cls_is_owner:\n            is_init = (name == '__init__')\n            is_special = (not is_init and name.startswith('__') and\n                          name.endswith('__'))\n            is_private = (not is_init and not is_special and\n                          name.startswith('_'))\n            inc_init = app.config.napoleon_include_init_with_doc\n            inc_special = app.config.napoleon_include_special_with_doc\n            inc_private = app.config.napoleon_include_private_with_doc\n            if ((is_special and inc_special) or\n                    (is_private and inc_private) or\n                    (is_init and inc_init)):\n                return False\n    return None",
+      "truncated": true
+    },
+    {
+      "file": "sphinx/io.py",
+      "function": "SphinxBaseReader.app",
+      "start_line": 68,
+      "end_line": 71,
+      "score": 30.866025,
+      "text": "sphinx/io.py::SphinxBaseReader.app lines 68-71\n    def app(self) -> \"Sphinx\":\n        warnings.warn('SphinxBaseReader.app is deprecated.',\n                      RemovedInSphinx40Warning, stacklevel=2)\n        return self._app",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/parsers.py",
+      "function": "Parser.app",
+      "start_line": 66,
+      "end_line": 68,
+      "score": 30.866025,
+      "text": "sphinx/parsers.py::Parser.app lines 66-68\n    def app(self) -> \"Sphinx\":\n        warnings.warn('parser.app is deprecated.', RemovedInSphinx50Warning, stacklevel=2)\n        return self._app",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "cached_eval",
+      "file": "src/_pytest/mark/evaluate.py"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Skip/xfail string condition results are cached by expression alone in config._store and reused across different test-module globals. The same expression skip evaluated True in module1 is reused for module2 with skip=False. Repair evaluates freshly through compiled_eval rather than reusing a context-insensitive result.",
+  "evidence_reason": "Original TestFunctional.test_reevaluate_dynamic_expr builds two modules and expects one pass/one skip, but base records two skips; outer assertion at testing/test_mark.py:737 fails. Base90pass/1failure/1skip; fixed91pass/1skip. All1F2P/81P2P references match, with additional unreferenced outcomes reported separately.",
+  "limitations": "Local Python3.9 self-tests with SCM build metadata5.4.0; not historical CI. Function cached_eval exists in original base and is replaced by repair; location names causal base definition. Original snippets/log are untrusted diagnosis data, repair/assessment excluded; comment absence/presence alone does not determine leakage. Retrieval visibility pending export. Human/gold/training pending.",
+  "label_source": "agent_original_patch_code_and_saved_local_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T040939401835Z",
+  "evidence_hashes": {
+    "manifest.json": "ab25f6d85b23c1082c0e5f5f5b2f2182d460d93e63988c9a33ae06e0d10c7a19",
+    "license-evidence.json": "a7c8402b355e8467dae2d0417e20c2aae3e5049ee653fe7dc375c8709b987173",
+    "historical-base.stdout.txt": "f96624e16d1d7210bfb289842c968110e4c3cc49de3364e73fdbc03927407768",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "90e65df28807913524ea7dde751704ed6e58c8f43783120ef1217195f54bddd7",
+    "historical-fixed.stdout.txt": "2dd73edb7f92c830158cc6639fa4425a16bd2fb3d3ca115a0f3573de39709a1f",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "937bf3a95cc3563bb23d04bf2be6a2e072bd8d513bfff26b54bd846895345afd"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /configuration-harness\ncollecting ... collected 1 item\n\n../configuration-harness/test_build_backend.py::test_build_backend_resolves FAILED [100%]\n\n=================================== FAILURES ===================================\n_________________________ test_build_backend_resolves __________________________\n\n    def test_build_backend_resolves():\n        path = Path(os.environ['CI_CONFIG_SOURCE'])\n>       config = tomllib.loads(path.read_text(encoding='utf-8'))['build-system']\n\n/configuration-harness/test_build_backend.py:9: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.11/tomllib/_parser.py:121: in loads\n    pos, header = create_dict_rule(src, pos, out)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nsrc = '[build-system]\\nrequires = [\"setuptools>=45\", \"wheel\", \"setuptools-scm[toml]>=6.2\"]\\nbuild-backend = \"setuptools.buil...ptools.package-data]\\n\"pyics.config\" = [\"*.json\", \"*.yaml\", \"*.toml\"]\\n\"pyics.core\" = [\"*.py\"]\\n\"pyics.cli\" = [\"*.py\"]'\npos = 1692\nout = Output(data=<tomllib._parser.NestedDict object at 0x7c814f0fdb10>, flags=<tomllib._parser.Flags object at 0x7c814f17b750>)\n\n    def create_dict_rule(src: str, pos: Pos, out: Output) -> tuple[Pos, Key]:\n        pos += 1  # Skip \"[\"\n        pos = skip_chars(src, pos, TOML_WS)\n        pos, key = parse_key(src, pos)\n    \n        if out.flags.is_(key, Flags.EXPLICIT_NEST) or out.flags.is_(key, Flags.FROZEN):\n>           raise suffixed_err(src, pos, f\"Cannot declare {key} twice\")\nE           tomllib.TOMLDecodeError: Cannot declare ('project', 'scripts') twice (at line 59, column 17)\n\n/usr/local/lib/python3.11/tomllib/_parser.py:298: TOMLDecodeError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../configuration-harness/test_build_backend.py::test_build_backend_resolves\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "pyics/src/pyics/cli/main.py",
+      "function": "cli",
+      "start_line": 191,
+      "end_line": 206,
+      "score": 30.948683,
+      "text": "pyics/src/pyics/cli/main.py::cli lines 191-206\ndef cli(ctx, verbose, quiet, config):\n    \"\"\"\n    Pyics Architecture Management CLI\n\n    Comprehensive command-line interface for managing, validating, and\n    diagnosing the Pyics single-pass domain architecture.\n\n    Engineering Lead: Nnamdi Okpala / OBINexus Computing\n    \"\"\"\n    ctx.ensure_object(_Context)\n    ctx.obj.verbose = verbose\n    ctx.obj.quiet = quiet\n    ctx.obj.config_file = config\n\n    if verbose and quiet:\n        raise click.UsageError(\"Cannot use both --verbose and --quiet\")",
+      "truncated": false
+    },
+    {
+      "file": "pyics/src/pyics/cli/main.py",
+      "function": "echo_json",
+      "start_line": 109,
+      "end_line": 111,
+      "score": 1.147079,
+      "text": "pyics/src/pyics/cli/main.py::echo_json lines 109-111\ndef echo_json(data: Any, pretty: bool = True) -> None:\n    \"\"\"Output data as formatted JSON.\"\"\"\n    click.echo(json.dumps(data, indent=2 if pretty else None, default=str))",
+      "truncated": false
+    },
+    {
+      "file": "setup.py",
+      "function": "<module>",
+      "start_line": 2,
+      "end_line": 157,
+      "score": 1.133333,
+      "text": "setup.py::<module> lines 2-157\n\"\"\"\nsetup.py\nPyics Package Configuration - Single-Pass Architecture\n\nGenerated: 2025-05-31T20:32:31.107552\nEngineering Lead: Nnamdi Okpala / OBINexus Computing\nPurpose: Python package configuration with first-pass module exposure\n\"\"\"\n\nfrom setuptools import setup, find_packages\nfrom pathlib import Path\n\n\n# Read README for long description\nthis_directory = Path(__file__).parent\nlong_description = \"\"\nreadme_path = this_directory / \"README.md\"\nif readme_path.exists():\n    try:\n        with open(readme_path, encoding='utf-8') as f:\n            long_description = f.read()\n    except Exception:\n        long_description = \"Pyics - Data-Oriented Calendar Automation System\"\nelse:\n    long_description = \"Pyics - Data-Oriented Calendar Automation System\"\n\n# Package metadata\nsetup(\n    name=\"obinexusmk2-pyics\",\n    version=\"1.0.0\",\n    desc\n[... source lines omitted ...]\n:\n            # We check the actual path to avoid circular imports during setup\n            spec = importlib.util.find_spec(f\"pyics.core.{domain}\")\n            if spec is None:\n                print(f\"[WARNING] First-pass domain '{domain}' not found\")\n                validation_passed = False\n        except ImportError:\n            print(f\"[ERROR] Cannot validate first-pass domain '{domain}'\")\n            validation_passed = False\n\n    if validation_passed:\n        print(f\"[SUCCESS] First-pass domain validation passed: {', '.join(first_pass_domains)}\")\n    else:\n        print(\"[CRITICAL] First-pass domain validation warnings detected\")\n\n    return validation_passed\n\nif __name__ == \"__main__\":\n    print(\"[INFO] Validating first-pass domains...\")\n    validate_first_pass_domains()\n    print(\"[INFO] Setup.py configuration complete\")",
+      "truncated": true
+    },
+    {
+      "file": "scripts/development/validate_core_structure.py",
+      "function": "create_remediation_script",
+      "start_line": 553,
+      "end_line": 597,
+      "score": 1.099525,
+      "text": "scripts/development/validate_core_structure.py::create_remediation_script lines 553-597\ndef create_remediation_script(validation_results: Dict[str, Any], project_root: Path) -> str:\n    \"\"\"Generate remediation script based on validation results\"\"\"\n    script_lines = [\n        \"#!/usr/bin/env python3\",\n        '\"\"\"',\n        \"Auto-generated remediation script for pyics structure issues\",\n        f\"Generated: {datetime.now().isoformat()}\",\n        '\"\"\"',\n        \"\",\n        \"import os\",\n        \"from pathlib import Path\",\n        \"\",\n        f\"PROJECT_ROOT = Path('{project_root}')\",\n        \"\"\n    ]\n    \n    # Add remediation steps based on validation issues\n    if not validation_results[\"setup_structure\"][\"valid\"]:\n        script_lines.extend([\n            \"# Setup.py remediation\",\n            \"def fix_setup_structure():\",\n            \"    print('Creating setup.py at project root...')\",\n            \"    # Implementation would go here\",\n            \"    pass\",\n            \"\"\n        ])\n    \n    if not validation_results[\"core_domains\"][\"valid\"]:\n        script_lines.extend([\n            \"# Core domains remediation\", \n            \"def fix_core_domains():\",\n            \"    print('Creating missing domain structure...')\",\n            \"    # Implementation would go here\",\n            \"    pass\",\n            \"\"\n        ])\n    \n    script_lines.extend([\n        \"if __name__ == '__main__':\",\n        \"    print('Running pyics structure remediation...')\",\n        \"    # Call remediation functions here\",\n        \"    print('Remediation complete - please re-run validation')\"\n    ])\n    \n    return \"\\n\".join(script_lines)",
+      "truncated": false
+    },
+    {
+      "file": "pyics/src/pyics/core/_preserved_logic/lambda.py",
+      "function": "get_transform",
+      "start_line": 78,
+      "end_line": 81,
+      "score": 1.069045,
+      "text": "pyics/src/pyics/core/_preserved_logic/lambda.py::get_transform lines 78-81\ndef get_transform(name: str, version: str = \"core\") -> Callable:\n    \"\"\"Retrieve registered transformation\"\"\"\n    key = f\"{version}::{name}\"\n    return _TRANSFORM_REGISTRY.get(key)",
+      "truncated": false
+    }
+  ]
+}

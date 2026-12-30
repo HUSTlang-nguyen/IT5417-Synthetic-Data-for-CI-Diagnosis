@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-7373",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/mark/evaluate.py",
+      "function": "cached_eval"
+    }
+  ],
+  "explanation": "Skip/xfail string condition results are cached by expression alone in config._store and reused across different test-module globals. The same expression skip evaluated True in module1 is reused for module2 with skip=False. Repair evaluates freshly through compiled_eval rather than reusing a context-insensitive result.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "pytest_configure"
+    },
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "pytest_addoption"
+    },
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "LogXML.__init__"
+    },
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "record_testsuite_property"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T203426406513Z",
+  "evidence_hashes": {
+    "manifest.json": "6b585f39695d68a30ae8397a2f542750fbc109964f7ea6349c5aa71bcebe86ce",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "4d94117e56ac7a5ce3f09d62561bc4245597a7644e97b59d694237783f26eb08",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "426e3454204b4b430607fca5a796156b6040a1ddbbaa2059ef4baceeb441fe77",
+    "historical-fixed.stdout.txt": "cb9f675e6a992d4119139aaa39aacd6770a3e22b6b408cecbe9f2bba56fe5655",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "653a46f225fa310c163c1fbb2720831bddaac6ab51e5a4d3e5d81b36c21d6622"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/weighted.py",
+      "function": "Weighted._sum_of_weights"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The data-validity mask and boolean weights are reduced without converting weights to an arithmetic dtype. A boolean dot reduction yields true rather than the number of valid weights, so normalization divides by one instead of two.",
+  "evidence_reason": "Saved base tests observe sum_of_weights=1 instead of2 and weighted_mean=2 instead of1; the unchanged test patch passes on the repaired source after converting boolean weights to integer.",
+  "limitations": "logic/value describes the wrong normalization result, not a TypeError. The local weighted test suite includes two unrelated skips; declared F2P/P2P checks were satisfied. No additional dtype combinations or historical CI measured.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log input only. Reference repair, source issue, assessment and causal label remain separate; natural comments and traceback are not automatically leakage."
+}

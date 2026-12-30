@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nlibraries: Sphinx-4.1.0, docutils-0.17.1\nbase tempdir: /tmp/pytest-of-nobody/pytest-0\nrootdir: /source/base\nconfigfile: setup.cfg\ncollecting ... collected 38 items\n\ntests/test_util_inspect.py::test_TypeAliasNamespace PASSED               [  2%]\ntests/test_util_inspect.py::test_signature PASSED                        [  5%]\ntests/test_util_inspect.py::test_signature_partial PASSED                [  7%]\ntests/test_util_inspect.py::test_signature_methods PASSED                [ 10%]\ntests/test_util_inspect.py::test_signature_partialmethod PASSED          [ 13%]\ntests/test_util_inspect.py::test_signature_annotations PASSED            [ 15%]\ntests/test_util_inspect.py::test_signature_annotations_py38 PASSED       [ 18%]\ntests/test_util_inspect.py::test_signature_from_str_basic PASSED         [ 21%]\ntests/test_util_inspect.py::test_signature_from_str_default_values PASSED [ 23%]\ntests/test_util_inspect.py::test_signature_from_str_annotations PASSED   [ 26%]\ntests/test_util_inspect.py::test_signature_from_str_complex_annotations PASSED [ 28%]\ntests/test_util_inspect.py::test_signature_from_str_kwonly_args PASSED   [ 31%]\ntests/test_util_inspect.py::test_signature_from_str_positionaly_only_args PASSED [ 34%]\ntests/test_util_inspect.py::test_signature_from_str_invalid PASSED       [ 36%]\ntests/test_util_inspect.py::test_signature_from_ast PASSED               [ 39%]\ntests/test_util_inspect.py::test_safe_getattr_with_default PASSED        [ 42%]\ntests/test_util_inspect.py::test_safe_getattr_with_exception PASSED      [ 44%]\ntests/test_util_inspect.py::test_safe_getattr_with_property_exception PASSED [ 47%]\ntests/test_util_inspect.py::test_safe_getattr_with___dict___override PASSED [ 50%]\ntests/test_util_inspect.py::test_dictionary_sorting PASSED               [ 52%]\ntests/test_util_inspect.py::test_set_sorting PASSED                      [ 55%]\ntests/test_util_inspect.py::test_set_sorting_fallback PASSED             [ 57%]\ntests/test_util_inspect.py::test_frozenset_sorting PASSED                [ 60%]\ntests/test_util_inspect.py::test_frozenset_sorting_fallback PASSED       [ 63%]\ntests/test_util_inspect.py::test_dict_customtype PASSED                  [ 65%]\ntests/test_util_inspect.py::test_getslots PASSED                         [ 68%]\ntests/test_util_inspect.py::test_isclassmethod PASSED                    [ 71%]\ntests/test_util_inspect.py::test_isstaticmethod PASSED                   [ 73%]\ntests/test_util_inspect.py::test_iscoroutinefunction PASSED              [ 76%]\ntests/test_util_inspect.py::test_isfunction PASSED                       [ 78%]\ntests/test_util_inspect.py::test_isbuiltin PASSED                        [ 81%]\ntests/test_util_inspect.py::test_isdescriptor PASSED                     [ 84%]\ntests/test_util_inspect.py::test_isattributedescriptor PASSED            [ 86%]\ntests/test_util_inspect.py::test_isproperty PASSED                       [ 89%]\ntests/test_util_inspect.py::test_isgenericalias PASSED                   [ 92%]\ntests/test_util_inspect.py::test_unpartial PASSED                        [ 94%]\ntests/test_util_inspect.py::test_getdoc_inherited_decorated_method FAILED [ 97%]\ntests/test_util_inspect.py::test_is_builtin_class_method PASSED          [100%]\n\n=================================== FAILURES ===================================\n____________________ test_getdoc_inherited_decorated_method ____________________\n\n    def test_getdoc_inherited_decorated_method():\n        class Foo:\n            def meth(self):\n                \"\"\"\n                docstring\n                    indented text\n                \"\"\"\n    \n        class Bar(Foo):\n            @functools.lru_cache()\n            def meth(self):\n                # inherited and decorated method\n                pass\n    \n        assert inspect.getdoc(Bar.meth, getattr, False, Bar, \"meth\") is None\n>       assert inspect.getdoc(Bar.meth, getattr, True, Bar, \"meth\") == Foo.meth.__doc__\nE       AssertionError: assert 'docstring\\n    indented text' == '\\n          ...n            '\nE         + docstring\nE         +     indented text\nE         - \nE         -             docstring\nE         -                 indented text\nE         -\n\ntests/test_util_inspect.py:689: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED tests/test_util_inspect.py::test_getdoc_inherited_decorated_method - A...\n========================= 1 failed, 37 passed in 0.52s =========================\n",
+  "code": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "getdoc",
+      "start_line": 827,
+      "end_line": 853,
+      "score": 31.680336,
+      "text": "sphinx/util/inspect.py::getdoc lines 827-853\ndef getdoc(obj: Any, attrgetter: Callable = safe_getattr,\n           allow_inherited: bool = False, cls: Any = None, name: str = None) -> str:\n    \"\"\"Get the docstring for the object.\n\n    This tries to obtain the docstring for some kind of objects additionally:\n\n    * partial functions\n    * inherited docstring\n    * inherited decorated methods\n    \"\"\"\n    doc = attrgetter(obj, '__doc__', None)\n    if ispartial(obj) and doc == obj.__class__.__doc__:\n        return getdoc(obj.func)\n    elif doc is None and allow_inherited:\n        doc = inspect.getdoc(obj)\n\n        if doc is None and cls and name:\n            # inspect.getdoc() does not support some kind of inherited and decorated methods.\n            # This tries to obtain the docstring from super classes.\n            for basecls in getattr(cls, '__mro__', []):\n                meth = safe_getattr(basecls, name, None)\n                if meth is not None:\n                    doc = inspect.getdoc(meth)\n                    if doc:\n                        break\n\n    return doc",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/testing/path.py",
+      "function": "path.text",
+      "start_line": 160,
+      "end_line": 166,
+      "score": 30.852803,
+      "text": "sphinx/testing/path.py::path.text lines 160-166\n    def text(self, encoding: str = 'utf-8', **kwargs: Any) -> str:\n        \"\"\"\n        Returns the text in the file.\n        \"\"\"\n        warnings.warn('Path.text() is deprecated.  Please use read_text() instead.',\n                      RemovedInSphinx50Warning, stacklevel=2)\n        return self.read_text(encoding, **kwargs)",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/builders/_epub_base.py",
+      "function": "EpubBuilder.copy_download_files",
+      "start_line": 452,
+      "end_line": 453,
+      "score": 1.788854,
+      "text": "sphinx/builders/_epub_base.py::EpubBuilder.copy_download_files lines 452-453\n    def copy_download_files(self) -> None:\n        pass",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/builders/changes.py",
+      "function": "ChangesBuilder.finish",
+      "start_line": 156,
+      "end_line": 157,
+      "score": 1.788854,
+      "text": "sphinx/builders/changes.py::ChangesBuilder.finish lines 156-157\n    def finish(self) -> None:\n        pass",
+      "truncated": false
+    },
+    {
+      "file": "sphinx/builders/dummy.py",
+      "function": "DummyBuilder.init",
+      "start_line": 26,
+      "end_line": 27,
+      "score": 1.788854,
+      "text": "sphinx/builders/dummy.py::DummyBuilder.init lines 26-27\n    def init(self) -> None:\n        pass",
+      "truncated": false
+    }
+  ]
+}

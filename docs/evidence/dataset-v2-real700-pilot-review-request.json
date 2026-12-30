@@ -1,0 +1,73 @@
+{
+  "recorded_at": "2026-12-21T03:55:19.4119966+07:00",
+  "scope": "Technical review of the two strict real700 pilot source cases only",
+  "records": [
+    {
+      "source_case_id": "aidev-3118241762",
+      "run_id": "reproduce-20261220T204929593400Z",
+      "role": "train",
+      "manifest_sha256": "bb28da3330a7ddfcb2933f8df1981391aff0cb2c842fc4b0a67a00cd07c80157",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "comparateur_jsonV9/app.py",
+            "function": "FaultEditor.run_coherence_check_step"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "comparateur_jsonV9/app.py",
+            "function": "FaultEditor.run_coherence_check_step"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "Two statements are joined on base line529: print(result.stdout) followed directly by return. Python cannot parse the method. The repair separates those statements and repairs other malformed lines in the same file.",
+        "evidence_reason": "Saved base compilation raises SyntaxError: invalid syntax at app.py:529; the unchanged compilation harness passes on the fixed revision.",
+        "limitations": "Owned Python3.11 compilation only; no GUI, subprocess, translation API or complete application execution. The repair addresses several syntax sites and exception handling; this sample is one source case, with the first observed compiler failure as primary location.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "aidev-3509799464",
+      "run_id": "reproduce-20261220T205054341420Z",
+      "role": "train",
+      "manifest_sha256": "10170e9fcc82f5683ecf283ef7eb0c074e2953ad1a1f331d05c88e46c5becf03",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "src/knowledge_base/git_ops.py",
+            "function": "GitOperations.push"
+          }
+        ],
+        "unparseable_definitions": [
+          {
+            "file": "src/knowledge_base/git_ops.py",
+            "function": "GitOperations.push"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "An outer try statement in GitOperations.push has no matching except or finally before the following method definition. The parser reports the next def at line181. The repair removes that unmatched wrapper, dedents its body and retains the narrower exception handlers.",
+        "evidence_reason": "Saved base compilation raises SyntaxError: expected except or finally block at the following add_commit_push header, git_ops.py:181; the fixed file passes the same compilation harness.",
+        "limitations": "Owned Python3.11 compilation only; no module import, repository mutation, Git push, network or behavioral test. The detection line is the next method header, while the causal incomplete try is in GitOperations.push. Additional exception-handling edits are not independently behaviorally verified.",
+        "label_source": "agent_code_patch_and_saved_execution_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "confirmation": "Recommendations only; gold and training eligibility remain pending"
+}

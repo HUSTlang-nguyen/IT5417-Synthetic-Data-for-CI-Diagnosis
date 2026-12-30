@@ -1,0 +1,18 @@
+{
+  "scope": "Original pytest fixture-reporting fault, saved evidence only",
+  "records": [{
+    "source_case_id": "pytest-dev__pytest-7205", "role": "train",
+    "run_id": "reproduce-20261221T032952080703Z",
+    "manifest_sha256": "954d736776e8cda7e9f5eb611a8df736d7dc1a9b0eb5a89fc888b34446579c98",
+    "assessment": {
+      "quality": "silver", "disposition": "include", "cause_type": "logic/value", "confidence": "medium",
+      "locations": [{"file": "src/_pytest/setuponly.py", "function": "_show_fixture_action"}],
+      "missing_definitions": [],
+      "mechanism": "Fixture-action reporting formats cached_param with implicit string conversion. With a bytes parameter and Python -bb, conversion raises BytesWarning and the reporting hook interrupts setup/teardown. The original repair uses bounded saferepr instead, producing a safe literal representation including quotes for string parameters.",
+      "evidence_reason": "The original new bytes regression runs a nested python -bb -m pytest --setup-show. Saved base traceback points to setuponly.py:69, tw.write with format(cached_param), and BytesWarning: str() on a bytes instance. Base10failures/16passes, fixed26passes; all10original F2P and16P2P references match both roles. Nine F2P cases also check the changed quoted representation; these are not nine independent fault samples.",
+      "limitations": "Local Python3.9 pytest self-tests with an explicitly recorded SCM build version, not exact historical CI. One original source case only. logic/value is proposed for unsafe/incorrect value representation; the boundary with API/type for implicit bytes coercion remains open to taxonomy review, hence medium confidence. Original tests/comments/stack traces are evidence, repair/assessment stay outside input. No generator label or actor attribution; retrieval visibility pending export. Human/gold/training pending.",
+      "label_source": "agent_original_source_test_patch_and_saved_local_test_review", "actor": "unknown",
+      "gold": "pending", "human_confirmation": "pending", "training_eligibility": "pending"
+    }
+  }]
+}

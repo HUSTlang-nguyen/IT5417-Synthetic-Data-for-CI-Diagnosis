@@ -1,0 +1,58 @@
+{
+  "recorded_at": "2026-12-26T12:31:21.2496338+07:00",
+  "goal_state": "active_user_resumed",
+  "previous_turn": "progress: completed original-lock export evidence, retained wheel-resolution failure, prepared2source profiles, and honored pause without starting source",
+  "pool": {
+    "prototypes": 456,
+    "by_role": {
+      "train": 328,
+      "validation": 70,
+      "test": 58
+    },
+    "selected": 0,
+    "gold": "pending",
+    "human_review": "pending",
+    "training_eligibility": "pending"
+  },
+  "campaign": "91e647d596df43c6820153fed5d41817",
+  "campaign_manifest": "data-manifests/dataset-v2-real700-sklearn-sparse-counter3-campaign.json",
+  "campaign_sha256": "d6ec91a6127852ad673637e8598d4927ec9f8a447c90551a7cb1975e5442ca59",
+  "worker": "ac717c2523344f3fad0b0218de03713f",
+  "worker_progress": {
+    "status": "running",
+    "stage": "docker-build",
+    "pid": 21108,
+    "skipped": [],
+    "case_id": "scikit-learn__scikit-learn-19664-ds2-real700-sklearn-sparse-counter3",
+    "run_id": "reproduce-20261226T053047508462Z",
+    "updated_at": "2026-12-26T12:31:11+07:00"
+  },
+  "exact_processes": [
+    {
+      "ProcessId": 27156,
+      "CommandLine": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_campaign worker --attempt 91e647d596df43c6820153fed5d41817"
+    },
+    {
+      "ProcessId": 21108,
+      "CommandLine": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_worker worker --attempt ac717c2523344f3fad0b0218de03713f"
+    }
+  ],
+  "prepared_plan": {
+    "path": "data-manifests/dataset-v2-real700-sklearn-sparse-counter3-plan.json",
+    "sha256": "bdcbf0f55e238812ccb6b52d51b192efa5a7c65094e634071197441c1a7ac6e0",
+    "source_ids": [
+      "scikit-learn__scikit-learn-19664",
+      "scikit-learn__scikit-learn-24677"
+    ],
+    "preparation_reused": true,
+    "rejected_without_trial": "25443 needs separately reviewed test-reference/network recipe; references not dropped"
+  },
+  "metadata_discovery": {
+    "operation": "discover-real700-fresh-proven-swe40-20261226",
+    "script": ".cache/real700-tests/discover_fresh_proven_swe40_20261226.py",
+    "sha256": "f015b02c064cdf6b26d93d3a90dd761edfd87d920884be44e8f42459fd8d5701",
+    "pid": 17588,
+    "scope": "Cached JSON/hash prioritization only; proven same repo/version; exclude prior terminal/unknown/v1/requested/reviewed/held sources; titles never labels, no source/Docker/model execution."
+  },
+  "next_action": "Follow exact current source2 worker and bounded metadata discovery; do not relaunch stopped campaign or duplicate preparation. Review code, original contracts, full logs/XML/references/hashes at terminal. Queue only fresh prepared sources; no automatic exports or approval. Keep72h/20GiB/100GiB/roles/repo/classes/family/frozenV5/no-cleanup/no-model/no-Git gates."
+}

@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-12-22T03:15:37.9029467+07:00",
+  "scope": "Three fresh original Django validation faults, part1",
+  "records": [
+    {
+      "source_case_id": "django__django-15732",
+      "role": "validation",
+      "run_id": "reproduce-20261221T120930959854Z",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/backends/base/schema.py",
+            "function": "BaseDatabaseSchemaEditor._delete_composed_index"
+          }
+        ],
+        "mechanism": "Removing unique_together on a column that also has unique=True yields two matching unique constraints. _delete_composed_index assumes exactly one match instead of choosing the default-named unique_together constraint. The repair identifies that default constraint name and selects it when the backend permits multiple constraints on the same columns.",
+        "evidence_reason": "The original supplied unique-field regression fails with ValueError: Found wrong number (2) of constraints for test_rutouf_pony(name) at base/schema.py:572. Base1fail/130pass; fixed131pass, all1F2P/125originalP2P identities and all9members across4duplicated control groups pass on both roles. Repair/test hashes match.",
+        "limitations": "Only the supplied unique-field scenario on local SQLite is proven. The same repair also adds primary-key filtering and an additional primary-key regression, which is not the supplied selected F2P; do not claim that separate branch was reproduced here. Production constraint selection is causal; tests/migrations and raised ValueError are detection. Local pinned Python3.11/bootstrap, not historical CI or other backends. Original repair/review stay outside diagnosis input, traces are legitimate; V5 visibility pending. Human/gold/training pending.",
+        "label_source": "agent_original_schema_constraint_selection_patch_and_saved_regression_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "4482841d7ef146d9f97b635d2d13c0c3390ec8b328e9eaaafc4da6d2f96c6072"
+    },
+    {
+      "source_case_id": "django__django-16281",
+      "role": "validation",
+      "run_id": "reproduce-20261221T121320804188Z",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/db/backends/sqlite3/schema.py",
+            "function": "DatabaseSchemaEditor._alter_many_to_many"
+          },
+          {
+            "file": "django/db/backends/sqlite3/schema.py",
+            "function": "DatabaseSchemaEditor._remake_table"
+          }
+        ],
+        "mechanism": "When an M2M relation changes target to self, the SQLite migration remakes the through table with only the target-side field alteration. The source-side field also changes from pony_id to from_pony_id, but the caller supplies just one pair and the table-remake interface handles only one pair. The repair supplies both field alterations and iterates them in one remake, updating both column mappings.",
+        "evidence_reason": "Saved original test_alter_model_table_m2m_field fails after AlterField(ManyToManyField('self')): expected from_pony_id is absent from actual columns ['id','pony_id','to_pony_id'], detected at tests/migrations/test_operations.py:1829. Base1fail/134pass; fixed135pass. Complete1F2P/129P2P and all9members in4duplicate control groups match on both roles; original repair/test hashes match.",
+        "limitations": "This proves an existing local SQLite migration schema transition, not all databases or historical CI. The absence assertion detects an earlier schema-mapping omission; it is not a missing Python method or syntax error. The repair's unrelated signature adaptations are not separately labeled. Original repair/test patch/review are reference-only; stack traces valid. V5 visibility pending; human/gold/training pending.",
+        "label_source": "agent_original_sqlite_through_table_mapping_patch_and_saved_migration_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      },
+      "manifest_sha256": "7c1232a5f18fc88bab535ab6578c7b14af7ca2b7cabfc17a733ae5daceedb837"
+    }
+  ],
+  "qualification": "Strict original refs plus every duplicated control member retained; no source rerun, no gold/human/train approval. Local source evidence only."
+}

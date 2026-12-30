@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T025256373667Z",
+  "evidence_hashes": {
+    "manifest.json": "c659af4fa5d5883e508ab1ec5bdcd0852ddc4be983f7a88fad9260051af913d5",
+    "license-evidence.json": "0461de6c1deab23ff0012dbaa00505feb1d50e6e2be7ad7981234d71b38e4fb2",
+    "historical-base.stdout.txt": "b4e67617dc7ea2b810c96c7feff9b1f5ed1a6d64637d1b0c9e09d06e14a199ca",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "5ab211635915918d95a75f9303a97af976eb924399faf98afa8739bce3be6123",
+    "historical-fixed.stdout.txt": "1c0a8d1980681cfc060ce446c77f7986d6d5986e6b879d04563da3b2292c0a30",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "74d59453bdf42059de23bf6440cb0f5bdd90bb737ed5f53995c840d83b152a11"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxSequenceLike._repr_compare"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "When a native sequence comparison fails, its diagnostic formatting imports optional NumPy unconditionally just to obtain infinity. A NumPy-free installation cannot render that diff.",
+  "evidence_reason": "test_error_messages_native_dtypes obtains the assertion plugin fallback containing ModuleNotFoundError for numpy, where the detailed native-sequence mismatch text is expected. The patch removes the import and uses math.inf.",
+  "limitations": "The missing dependency is in a product diagnostic path. It is not a Docker failure or evidence that pytest.approx requires NumPy for native sequence comparison.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

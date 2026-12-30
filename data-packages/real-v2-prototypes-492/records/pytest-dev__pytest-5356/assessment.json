@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/_pytest/mark/structures.py",
+      "function": "ParameterSet._parse_parametrize_args"
+    }
+  ],
+  "mechanism": "The shared argument-name parser eagerly iterates argvalues to construct ParameterSets. Fixture discovery invokes it while collecting parameter names, consuming a single-use generator before actual parametrization invokes it again. The exhausted iterator then looks like an empty parameter set, so the generated test is skipped instead of executing its three values. The repair separates name/force_tuple parsing from value materialization and consumes values only during actual parametrization.",
+  "evidence_reason": "Read complete original repair/test patch, original structures helper and fixtures.py:1144 caller that only needs p_argnames. Saved base nested output collects one skipped empty-param case, and outer regression fails at test_mark.py:435 because '*3 passed*' is absent. Base1failed74passed1xfailed, fixed75passed1xfailed; every original1F2P/72P2P matches and whole fixed command exits0. The repair does not change tests to skip a failing case; it restores the upstream generator regression.",
+  "limitations": "The outer failing test is detection, while eager iterator consumption is production cause. One unrelated expected xfail test_keyword_extra_dash remains in each whole-file result and is not counted as a passing reference or omitted from evidence. This verifies the immutable local regression, not every generator/fixture configuration or historical CI.5356had no prior source execution; earlier queue creation failed validation before reservation because of a null study ID, not a failed project trial. No model training, synthetic output, retry or actor attribution. Gold/human/training pending.",
+  "label_source": "agent_original_fixture_discovery_callsite_and_saved_empty_generator_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261222T084839496236Z",
+  "evidence_hashes": {
+    "manifest.json": "1d33184bd58e8292451211343fa04517cd4cb5fe49436645998ae1996a19e4e8",
+    "license-evidence.json": "fb366f3b49a0f17cb6ace411aadaf8a7ba6d727202e04892ea0d4b5d9c6978af",
+    "historical-base.stdout.txt": "fb51062ae49ca4631a66ee5a942be1eb916daddf9e326eadba8f2e64191f479f",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "499dc9145c6e276c6c9eb31e89d77661af29af162cb29a7a97936791688af192",
+    "historical-fixed.stdout.txt": "4ec00929df8c6906fede1b9d8095639468a54094dbfcdb9bd5632a5790484f8d",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "ae653a328eae878d3b585477fa938fc35db5962f3ed2c58b947c967f805be457"
+  }
+}

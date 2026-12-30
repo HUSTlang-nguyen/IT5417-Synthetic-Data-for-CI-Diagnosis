@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261130T185912841920Z",
+  "evidence_hashes": {
+    "manifest.json": "90fd889944655f5a9ff23ba356b4f345ae0cb90689dcc61fedcf3e31e3288a9a",
+    "license-evidence.json": "5c2a49698af2a4943cd5ecc233513e936e251d6148e79bc5e1d4bd9afa22970a",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "27bf6b0b5d1df7517f32b798c986d14ce0e31aeec7b516def7869e06f09deb57",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "76d509017d18994b5bb46f0728cbdb85d0979baeb7f33ee081230704c9c69a67",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "95f7a1f70489e65bb3018f2d25238b17f78d4c77a0e52c023a324aa90c7753e2"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "app.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "The entry point contains duplicated staging text and code. The later triple-quote opens an unterminated literal, so Python cannot compile the module. The repair consolidates the import and docstring into one entry point.",
+  "evidence_reason": "The original file fails the pinned Docker compilation test at line 16. The fixed file passes the same test.",
+  "limitations": "This local check verifies parsing. It does not verify Flask deployment or application startup.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

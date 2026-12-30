@@ -1,0 +1,32 @@
+{
+  "run_id": "reproduce-20261123T060252918758Z",
+  "evidence_hashes": {
+    "manifest.json": "a7da7214775c82f4ab87c1580e58156accdbfab415fec5094afd37b31df53828",
+    "license-evidence.json": "fda60ea955e31ae6f1b2138273062b5155f351df1d76935ebf9589ba525bcdb6",
+    "historical-base.stdout.txt": "882fde439f2f7c7b359c8435af7f287885cadd1caae7dbe571439967670fc60d",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4cc4b9c9294f868e3ebc5e7b34249f11b8ebdbadfc4404145962710e49c8d7cd",
+    "historical-fixed.stdout.txt": "677c27e9961961d78b5f582ec87500e0cfe44735d1c9f1d0f4e4eabb709740bf",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "22c0142c3b3245cb7bc6959e8158164873298ebfa19cd4c6302779b51cf46300"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "seaborn/matrix.py",
+      "function": "_HeatMapper.plot"
+    }
+  ],
+  "mechanism": "The condition checks whether norm is a dictionary key rather than whether its value is non-None. Passing norm=None therefore suppresses vmin/vmax defaults, changing the color normalization relative to omitting norm. The repair checks kws.get(norm) is None.",
+  "evidence_reason": "Base JUnit reports different RGBA colors; issue statement explicitly describes norm=None losing vmin/vmax; repair changes matrix.py:301 and the same frozen harness passes.",
+  "limitations": "This is incorrect keyword-state branching with a visual/numeric effect, not a syntax error or missing plotting dependency. No claim of historical CI log provenance.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v3 retrieval uses failing code/log only. Repair, issue narrative and proposed target remain outside diagnosis input."
+}

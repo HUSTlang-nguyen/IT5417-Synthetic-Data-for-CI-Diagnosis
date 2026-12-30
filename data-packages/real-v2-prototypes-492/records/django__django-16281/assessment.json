@@ -1,0 +1,35 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/db/backends/sqlite3/schema.py",
+      "function": "DatabaseSchemaEditor._alter_many_to_many"
+    },
+    {
+      "file": "django/db/backends/sqlite3/schema.py",
+      "function": "DatabaseSchemaEditor._remake_table"
+    }
+  ],
+  "mechanism": "When an M2M relation changes target to self, the SQLite migration remakes the through table with only the target-side field alteration. The source-side field also changes from pony_id to from_pony_id, but the caller supplies just one pair and the table-remake interface handles only one pair. The repair supplies both field alterations and iterates them in one remake, updating both column mappings.",
+  "evidence_reason": "Saved original test_alter_model_table_m2m_field fails after AlterField(ManyToManyField('self')): expected from_pony_id is absent from actual columns ['id','pony_id','to_pony_id'], detected at tests/migrations/test_operations.py:1829. Base1fail/134pass; fixed135pass. Complete1F2P/129P2P and all9members in4duplicate control groups match on both roles; original repair/test hashes match.",
+  "limitations": "This proves an existing local SQLite migration schema transition, not all databases or historical CI. The absence assertion detects an earlier schema-mapping omission; it is not a missing Python method or syntax error. The repair's unrelated signature adaptations are not separately labeled. Original repair/test patch/review are reference-only; stack traces valid. V5 visibility pending; human/gold/training pending.",
+  "label_source": "agent_original_sqlite_through_table_mapping_patch_and_saved_migration_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T121320804188Z",
+  "evidence_hashes": {
+    "manifest.json": "7c1232a5f18fc88bab535ab6578c7b14af7ca2b7cabfc17a733ae5daceedb837",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "8f2813b424e81aa90ea356781893b7d3904b52a47b3487e5d43e3215fe7734cf",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "55782583b01b9f337db90fb0a300f79867c83c010afc42108d39daffd106b240",
+    "historical-fixed.stdout.txt": "541ab75bf56a39d84bb17b70b610fe669712be138ac5b9adf0f734cf5d0a5ac9",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "c146e9f63be0d70124746dae0e7258801630f739fb9c006f095287c02990018c"
+  }
+}

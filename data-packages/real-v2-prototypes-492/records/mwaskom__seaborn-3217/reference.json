@@ -1,0 +1,39 @@
+{
+  "sample_id": "mwaskom__seaborn-3217",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plotter._unscale_coords"
+    },
+    {
+      "file": "seaborn/_marks/bar.py",
+      "function": "BarBase._make_patches"
+    }
+  ],
+  "explanation": "Width is converted to data coordinates separately, then patches are centered by subtracting half that width in data space. Nonlinear log transforms make those edges asymmetric. The repair computes both edges by inverse-transforming center plus/minus half width in scale space.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/_marks/bar.py",
+      "function": "Bars._plot"
+    },
+    {
+      "file": "seaborn/regression.py",
+      "function": "_LinearPlotter.plot"
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.__add__"
+    },
+    {
+      "file": "seaborn/categorical.py",
+      "function": "_PointPlotter.plot"
+    },
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plot.plot"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

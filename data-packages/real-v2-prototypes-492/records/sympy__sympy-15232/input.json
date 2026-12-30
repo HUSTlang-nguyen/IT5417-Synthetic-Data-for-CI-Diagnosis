@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\narchitecture: 64-bit\ncache:        yes\nground types: python \n\nrootdir: /source/base\ncollecting ... collected 10 items\n\nsympy/core/tests/test_exprtools.py::test_issue_8263 FAILED               [ 10%]\nsympy/core/tests/test_exprtools.py::test_decompose_power PASSED          [ 20%]\nsympy/core/tests/test_exprtools.py::test_Factors PASSED                  [ 30%]\nsympy/core/tests/test_exprtools.py::test_Term PASSED                     [ 40%]\nsympy/core/tests/test_exprtools.py::test_gcd_terms PASSED                [ 50%]\nsympy/core/tests/test_exprtools.py::test_factor_terms PASSED             [ 60%]\nsympy/core/tests/test_exprtools.py::test_xreplace PASSED                 [ 70%]\nsympy/core/tests/test_exprtools.py::test_factor_nc PASSED                [ 80%]\nsympy/core/tests/test_exprtools.py::test_issue_6360 PASSED               [ 90%]\nsympy/core/tests/test_exprtools.py::test_issue_7903 PASSED               [100%]\n\n=================================== FAILURES ===================================\n_______________________________ test_issue_8263 ________________________________\n\n    def test_issue_8263():\n        F, G = symbols('F, G', commutative=False, cls=Function)\n        x, y = symbols('x, y')\n        expr, dummies, _ = _mask_nc(F(x)*G(y) - G(y)*F(x))\n        for v in dummies.values():\n            assert not v.is_commutative\n>       assert not expr.is_zero\nE       assert not True\nE        +  where True = 0.is_zero\n\nsympy/core/tests/test_exprtools.py:385: AssertionError\n=============================== warnings summary ===============================\nsympy/solvers/diophantine.py:3188\n  /source/base/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n    if feasible is 1:  # it's prime and k == 2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n------------------- generated xml file: /results/results.xml -------------------\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/core/tests/test_exprtools.py::test_issue_8263 - assert not True\n==================== 1 failed, 9 passed, 1 warning in 0.72s ====================\n",
+  "code": [
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "power_representation",
+      "start_line": 3098,
+      "end_line": 3206,
+      "score": 1101.546778,
+      "text": "sympy/solvers/diophantine.py::power_representation lines 3098-3206\n\n[... source lines omitted ...]\n                    yield (b**d,)\n        return\n\n    if p == 1:\n        for t in partition(n, k, zeros=zeros):\n            yield t\n        return\n\n    if p == 2:\n        feasible = _can_do_sum_of_squares(n, k)\n        if not feasible:\n            return\n        if not zeros and n > 33 and k >= 5 and k <= n and n - k in (\n                13, 10, 7, 5, 4, 2, 1):\n            '''Todd G. Will, \"When Is n^2 a Sum of k Squares?\", [online].\n                Available: https://www.maa.org/sites/default/files/Will-MMz-201037918.pdf'''\n            return\n        if feasible is 1:  # it's prime and k == 2\n            yield prime_as_sum_of_two_squares(n)\n            return\n\n    if k == 2 and p > 2:\n        be = perfect_power(n)\n        if be and be[1] % p == 0:\n            return  # Fermat: a**n + b**n = c**n has no solution for n > 2\n\n    if n >= k:\n        a = integer_nthroot(n - (k - 1), p)[0]\n        for t in pow_rep_recursive(a, k, n, [], p):\n            yield tuple(reversed(t))\n\n    if zeros:\n        a = integer_nthroot(n, p)[0]\n        for i in range(1, k):\n            for t in pow_rep_recu",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 3209,
+      "score": 1100.808171,
+      "text": "sympy/solvers/diophantine.py::<module> lines 1-3209\n\n[... source lines omitted ...]\n not r:\n                    yield (b**d,)\n        return\n\n    if p == 1:\n        for t in partition(n, k, zeros=zeros):\n            yield t\n        return\n\n    if p == 2:\n        feasible = _can_do_sum_of_squares(n, k)\n        if not feasible:\n            return\n        if not zeros and n > 33 and k >= 5 and k <= n and n - k in (\n                13, 10, 7, 5, 4, 2, 1):\n            '''Todd G. Will, \"When Is n^2 a Sum of k Squares?\", [online].\n                Available: https://www.maa.org/sites/default/files/Will-MMz-201037918.pdf'''\n            return\n        if feasible is 1:  # it's prime and k == 2\n            yield prime_as_sum_of_two_squares(n)\n            return\n\n    if k == 2 and p > 2:\n        be = perfect_power(n)\n        if be and be[1] % p == 0:\n            return  # Fermat: a**n + b**n = c**n has no solution for n > 2\n\n    if n >= k:\n        a = integer_nthroot(n - (k - 1), p)[0]\n        for t in pow_rep_recursive(a, k, n, [], p):\n            yield tuple(reversed(t))\n\n    if zeros:\n        a = integer_nthroot(n, p)[0]\n        for i in range(1, k):\n            for t in pow_rep_recursive(a",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "diophantine",
+      "start_line": 96,
+      "end_line": 343,
+      "score": 131.048195,
+      "text": "sympy/solvers/diophantine.py::diophantine lines 96-343\ndef diophantine(eq, param=symbols(\"t\", integer=True), syms=None,\n                permute=False):\n    \"\"\"\n    Simplify the solution procedure of diophantine equation ``eq`` by\n    converting it into a product of terms which should equal zero.\n\n    For example, when solving, `x^2 - y^2 = 0` this is treated as\n    `(x + y)(x - y) = 0` and `x + y = 0` and `x - y = 0` are solved\n    independently and combined. Each term is solved by calling\n    ``diop_solve()``.\n\n    Output of ``diophantine()`` is a set of tuples. The elements of the\n    tuple are the sol\n[... source lines omitted ...]\n.update(permuted_sign)\n            elif permute_few_signs:\n                lst = list(permute_signs(sol))\n                lst = list(filter(lambda x: x[0]*x[1] == sol[1]*sol[0], lst))\n                permuted_sign = set(lst)\n                final_soln.update(permuted_sign)\n            elif do_permute_signs_var:\n                permuted_sign_var = set(signed_permutations(sol))\n                final_soln.update(permuted_sign_var)\n            else:\n                final_soln.add(sol)\n        else:\n                final_soln.add(sol)\n    return final_soln",
+      "truncated": true
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "divisible",
+      "start_line": 860,
+      "end_line": 864,
+      "score": 101.666667,
+      "text": "sympy/solvers/diophantine.py::divisible lines 860-864\ndef divisible(a, b):\n    \"\"\"\n    Returns `True` if ``a`` is divisible by ``b`` and `False` otherwise.\n    \"\"\"\n    return not a % b",
+      "truncated": false
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "diop_general_pythagorean",
+      "start_line": 2678,
+      "end_line": 2706,
+      "score": 101.414214,
+      "text": "sympy/solvers/diophantine.py::diop_general_pythagorean lines 2678-2706\ndef diop_general_pythagorean(eq, param=symbols(\"m\", integer=True)):\n    \"\"\"\n    Solves the general pythagorean equation,\n    `a_{1}^2x_{1}^2 + a_{2}^2x_{2}^2 + . . . + a_{n}^2x_{n}^2 - a_{n + 1}^2x_{n + 1}^2 = 0`.\n\n    Returns a tuple which contains a parametrized solution to the equation,\n    sorted in the same order as the input variables.\n\n    Usage\n    =====\n\n    ``diop_general_pythagorean(eq, param)``: where ``eq`` is a general\n    pythagorean equation which is assumed to be zero and ``param`` is the base\n    parameter used to construct other parameters by subscripting.\n\n    Examples\n    ========\n\n    >>> from sympy.solvers.diophantine import diop_general_pythagorean\n    >>> from sympy.abc import a, b, c, d, e\n    >>> diop_general_pythagorean(a**2 + b**2 + c**2 - d**2)\n    (m1**2 + m2**2 - m3**2, 2*m1*m3, 2*m2*m3, m1**2 + m2**2 + m3**2)\n    >>> diop_general_pythagorean(9*a**2 - 4*b**2 + 16*c**2 + 25*d**2 + e**2)\n    (10*m1**2  + 10*m2**2  + 10*m3**2 - 10*m4**2, 15*m1**2  + 15*m2**2  + 15*m3**2  + 15*m4**2, 15*m1*m4, 12*m2*m4, 60*m3*m4)\n    \"\"\"\n    var, coeff, diop_type  = classify_diop(eq, _dict=False)\n\n    if diop_type == \"general_pythagorean\":\n        return _diop_general_pythagorean(var, coeff, param)",
+      "truncated": false
+    }
+  ]
+}

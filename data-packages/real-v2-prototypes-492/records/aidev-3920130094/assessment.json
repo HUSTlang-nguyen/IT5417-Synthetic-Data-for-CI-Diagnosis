@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "app.py",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "A duplicated entrypoint prefix closes the module docstring at4, before the intended descriptive text at14-15. The triple quote at16 therefore opens a new string that never closes before EOF27. Python reports that unterminated triple-quoted string; the original repair removes the duplicated11-line prefix, so the original opening quote2 and remaining quote (fixed5) delimit one valid module docstring. The unchanged subsequent imports and main guard then compile. Both malformed prose placement and dangling quote belong to the same duplicated top-level header.",
+  "evidence_reason": "All27base/16fixed lines and original single-file deletion manually read. Actual base exactly1failed owned compilation test, SyntaxError at production16 with EOF27; fixed exactly1passed. Harness test_source_compiles.py:6 is the detector, not production cause. No function or class encloses this fault, so app.py::<module> is an actual causal scope. Saved checker verifies original Git blobs/inventory, pinned MIT license/metadata/repair/empty test patch, immutable harness/image/no-network/read-only/cap-drop/no-new-privileges, no error/skip/timeout and removed containers plus six stdout/stderr/JUnit hashes. Original base/head unchanged; full frozen audit required before publication.",
+  "limitations": "Local Python3.11 grammar compilation only, not historical CI, Flask import/server startup, deployment correctness, upstream regression or a runtime-passing generator seed. The malformed header also leaves prose outside the first closed string; the observed first diagnostic is the unterminated quote, not a guessed runtime exception. Module scope is not a fallback for missing function evidence. Source explanatory comments are ordinary deployment documentation; no generator instructions/actor claim. Final semantic/fork selection and all human/gold/training approvals pending; retrieval visibility is diagnostic only.",
+  "label_source": "manual_original_duplicated_module_docstring_and_saved_compiler_log_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261230T075333424631Z",
+  "evidence_hashes": {
+    "manifest.json": "b338055c0a022c0bdfb0b6edefc4e0bfcb4742759fee5681f9fba603c2aa328e",
+    "license-evidence.json": "5c2a49698af2a4943cd5ecc233513e936e251d6148e79bc5e1d4bd9afa22970a",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "27bf6b0b5d1df7517f32b798c986d14ce0e31aeec7b516def7869e06f09deb57",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4621747843d76be16023d23c963d27509b1bf6e7baae55f6e9723d8ba5382571",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "0c2ebd6522f8f62511ff5cf2b1be563c9968fcbaab7a620b941d57d0576a0dfe"
+  }
+}

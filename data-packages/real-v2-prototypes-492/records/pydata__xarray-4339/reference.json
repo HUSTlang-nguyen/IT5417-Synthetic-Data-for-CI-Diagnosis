@@ -1,0 +1,39 @@
+{
+  "sample_id": "pydata__xarray-4339",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "xarray/core/accessor_str.py",
+      "function": "StringAccessor.get"
+    },
+    {
+      "file": "xarray/core/accessor_str.py",
+      "function": "StringAccessor.wrap"
+    }
+  ],
+  "explanation": "get omits its documented fallback argument; wrap accepts keyword options but fails to forward them to TextWrapper.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/duck_array_ops.py",
+      "function": "array_equiv"
+    },
+    {
+      "file": "xarray/core/duck_array_ops.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/dask_array_compat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/core/pdcompat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "xarray/__init__.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,58 @@
+{
+  "source_case_id": "aidev-3605722985",
+  "repo_url": "https://github.com/osoleve/glitchlings",
+  "experiment_role": "validation",
+  "base": "ff3de09009832c316465e17fb22b11050925bbb7",
+  "head": "7c82441e20eb44b4c166eb86a99f929e00d95f15",
+  "configuration_recipe": "role_isolated_full_core_import",
+  "case_id": "aidev-3605722985-ds2-real700-marker-core1",
+  "record_id": 3605722985,
+  "source_kind": "aidev",
+  "dataset": "hao-li/AIDev",
+  "dataset_revision": "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+  "revision": "v5",
+  "table": "all_pull_request",
+  "allowed_file": "pyproject.toml",
+  "license": "Apache-2.0",
+  "verify_pinned_license": true,
+  "runner_kind": "python-source-v2",
+  "split": "development",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "local_configuration_check": true,
+  "configuration_provenance": ".cache/dataset-v2-source/cases/aidev-3605722985-ds2-real700-marker-core1/configuration-provenance.json",
+  "configuration_provenance_sha256": "82cb5d56a355c17525a61998451ec1f89bf3630fea465489cee27017d2376f49",
+  "core_dependency_proof": ".cache/dataset-v2-dependency-proofs/glitchlings-backport-core-v4.json",
+  "core_dependency_proof_sha256": "2171b7b7951118d1a9e2ce5f28beb81fb96be8417340d704159eb270165ba52f",
+  "source_record_sha256": "cbe534802e0a4c9046bd3284adeafe608453938ec2c597c67ebd53fa8e557c16",
+  "source_id_matching": "exact",
+  "frozen_test_files": [],
+  "fail_to_pass": [],
+  "pass_to_pass": [],
+  "test_targets": [
+    "pyproject.toml"
+  ],
+  "test_workdir": "work",
+  "python_image": "python:3.10-slim-bookworm",
+  "python_paths": [
+    "."
+  ],
+  "install_project": false,
+  "pytest_plugins": [],
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "actor": "unknown",
+  "historical_hypothesis": "The original complete core dependency declaration omits an SDK/utility import used by production code; local import availability only. No application, client/API/model execution or historical CI claim. Auxiliary source/docs retained and hashed, not executed.",
+  "repair_patch": ".cache/dataset-v2-source/cases/aidev-3605722985-ds2-real700-marker-core1/repair.patch",
+  "repair_patch_sha256": "7d448e8a8d11dc8c028e79908f718a6b566f46c64d4fcb2d915a249cb3fc0f98",
+  "test_patch": ".cache/dataset-v2-source/cases/aidev-3605722985-ds2-real700-marker-core1/test.patch",
+  "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [
+    "pyyaml @ https://files.pythonhosted.org/packages/52/10/9353718c84348188b7c5e1674630c8a0c93c4bdcdc92ea5558010468cce7/pyyaml-6.0.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl#sha256=b8af7b47814023c0a0be0a7d33e1d33100c02d11a3adbd77c04eb9e1d25c32b6",
+    "tomli @ https://files.pythonhosted.org/packages/60/3f/3e3f8fd0919249b0200c80fbc4f9a1e70be19f9883da71dfb7f8b9ab8aca/tomli-2.5.0-py3-none-any.whl#sha256=32a7b79ac57a2e83670ce329ccf675798bc5a2094783a63676866b70503f2e2b"
+  ]
+}

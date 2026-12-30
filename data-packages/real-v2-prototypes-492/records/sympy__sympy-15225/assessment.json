@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T210206301730Z",
+  "evidence_hashes": {
+    "manifest.json": "c1b473230227c257ff9f0e40da4a5d6da6a0af254d867a667c2a437b78ace1a0",
+    "license-evidence.json": "9bd8bac30047332f7664aec254cd29da02960590e2d3eb332b4c6cf6e19ce70b",
+    "historical-base.stdout.txt": "a42feeda4870a94fe4822c99d9bb94dd70c8c9e2aeb36936577b9ce45e3f8883",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "66dcc32984d33d834da5f16342861747a068f5e0b556fc24334c8e54f8023273",
+    "historical-fixed.stdout.txt": "4646f4e32d2af20eb1230b5af3f88118816de50a4bdda9b37f0b3263ae129732",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "c9552e6339fec6dfef73adfa5cb8c36d5b62bb414cff207e5ee0513c0847c394"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sympy/logic/boolalg.py",
+      "function": "_finger"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Boolean-variable fingerprints add argument-count weight for negated occurrences as well as positive ones. Distinct positive/negative structures can receive the same fingerprint, allowing bool_map to return a false symbol mapping for XOR and XNOR.",
+  "evidence_reason": "Saved test_bool_map receives a nonempty expression/mapping tuple for Xor(x,y) versus its negation where False is required. Repair stops adding that weight for negated terms, adjusts nesting validation and preserves the no-match sentinel; all48tests pass fixed.",
+  "limitations": "Primary cause is fingerprint construction; bool_map is the downstream consumer. The combined repair also changes the failure return path, so the saved test alone does not isolate each edit. Causal high confidence follows issue, old _finger code and exact failing counterexample; no new truth-table execution.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only. Repair/test patch, issue and review labels remain outside input; natural comments and traceback locations are not automatic leakage."
+}

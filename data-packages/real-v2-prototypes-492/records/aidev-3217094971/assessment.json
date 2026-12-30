@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "genesis_engine/core/orchestrator.py",
+      "function": "GenesisOrchestrator.shutdown"
+    }
+  ],
+  "mechanism": "GenesisOrchestrator.shutdown calls _cleanup_persistence then unexpectedly indents the final logger.info at1348 despite no new suite. The parser rejects the module. Repair aligns that logging statement with the surrounding async method body, and compilation passes.",
+  "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+  "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No orchestrator, agents, persistence cleanup, service or model was started; async cleanup behavior was not tested. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+  "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "unparseable_definitions": [
+    {
+      "file": "genesis_engine/core/orchestrator.py",
+      "function": "GenesisOrchestrator.shutdown"
+    }
+  ],
+  "run_id": "reproduce-20261227T051438669931Z",
+  "evidence_hashes": {
+    "manifest.json": "f2e801f842dd27b7c4b6bcff00c558306fb70689ef9e498d08f530f7b5aded3e",
+    "license-evidence.json": "6b0d6bab7908dcf0200e2e76aa3b96d360a3e27b5ba7dd1094df0cd704669697",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "ef4cfd60f42da7450a2137174bd16cec5fca039ca20df226d452b539dcd5bc80",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "a2931abaeefda3385f73e69428f3a9200795af30ad620ed511c66a2a2d165675",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e53d0671d48ddcb579bcf49c148ed4e926a6a3dad474e89ce97d761a9de97949"
+  }
+}

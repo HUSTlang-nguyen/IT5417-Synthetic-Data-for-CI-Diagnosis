@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T221234980068Z",
+  "evidence_hashes": {
+    "manifest.json": "34f64c4768d316cd90f97ab502fbdbca83d106b0b9598f6c9321ad0693bfdfaf",
+    "license-evidence.json": "3ecd4e968788db9923d687487a9bbc060933ed62a17cf2d878011a336f014412",
+    "historical-base.stdout.txt": "649b96f15dd3fe5b8ad666d74542a088d5ee0d82d21ea9f967776c16608f3fa1",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "fa3871e58b9e0ef649d6aef3bec967d51d9551f7eeaad579086c85a3f64d7105",
+    "historical-fixed.stdout.txt": "96ec74971dd962a2e4adcba4f2782c5e179692e3a41253d214830a2db6b4f113",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e91c445aac4abeff7bdf21d168221c6da792c433fdd58c74a9f09f2ccd9bb5e7"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pvlib/tools.py",
+      "function": "_golden_sect_DataFrame"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Golden-section search stops once its interval error is below0.01, too coarse for the requested numerical result. This produces inaccurate scalar/vector maxima and solar current calculations; repair tightens convergence with a declared tolerance and a scale-derived iteration limit.",
+  "evidence_reason": "Saved analytic objective tests return0.4934221912517876 instead of0.5 and other wrong maxima. The current array comparison differs by up to0.01326605. These failures use existing calls; the separate new-atol keyword failure is not the basis for the label. Fixed saved suite passes.",
+  "limitations": "Repair also adds an atol parameter and filters NaN in another function. Only the demonstrated search/convergence defect is proposed, not every changed branch or an independently validated physical PV model.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 failing source/log only; repair, issue, test patch and causal assessment stay separate. Natural comments/tracebacks are not automatically leakage."
+}

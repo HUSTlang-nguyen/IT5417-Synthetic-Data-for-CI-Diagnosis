@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/src/app/ui/tabs/dashboard_tab.py\", line 139\nE           )\nE           ^\nE       SyntaxError: f-string: single '}' is not allowed\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "src/app/ui/tabs/dashboard_tab.py",
+      "function": "DashboardTab.__init__",
+      "start_line": 72,
+      "end_line": 139,
+      "score": 1100.361158,
+      "text": "src/app/ui/tabs/dashboard_tab.py::DashboardTab.__init__ lines 72-139\n    def __init__(self, main_window):\n[... source lines omitted ...]\n            (\"indexed\", \"已索引\", \"#16A34A\"),\n        ]:\n            btn = QPushButton(label)\n            btn.setProperty(\"status_code\", code)\n            btn.setStyleSheet(\n                \"QPushButton{border:1px solid #E2E8F0;border-radius:10px;padding:8px 12px;\"\n                f\"color:{color};background:#FFFFFF;text-align:left;}\"\n                \"QPushButton:hover{background:#F1F5F9;}\"\n            )\n",
+      "truncated": true,
+      "scope_header_lines": [
+        71,
+        72
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "project_launcher.py",
+      "function": "parse_env_file",
+      "start_line": 146,
+      "end_line": 156,
+      "score": 1.066004,
+      "text": "project_launcher.py::parse_env_file lines 146-156\ndef parse_env_file(env_path: Path) -> Dict[str, str]:\n    out: Dict[str, str] = {}\n    if not env_path.exists():\n        return out\n    for line in env_path.read_text(encoding=\"utf-8\", errors=\"ignore\").splitlines():\n        s = line.strip()\n        if not s or s.startswith(\"#\") or \"=\" not in s:\n            continue\n        k, v = s.split(\"=\", 1)\n        out[k.strip()] = v.strip()\n    return out",
+      "truncated": false
+    },
+    {
+      "file": "src/app/services/catalog_service.py",
+      "function": "CatalogService._normalize_dir",
+      "start_line": 35,
+      "end_line": 36,
+      "score": 1.06066,
+      "text": "src/app/services/catalog_service.py::CatalogService._normalize_dir lines 35-36\n    def _normalize_dir(self, dir_path: str) -> str:\n        return str(Path(dir_path).resolve())",
+      "truncated": false
+    },
+    {
+      "file": "project_launcher.py",
+      "function": "read_text",
+      "start_line": 112,
+      "end_line": 113,
+      "score": 1.0,
+      "text": "project_launcher.py::read_text lines 112-113\ndef read_text(p: Path) -> str:\n    return p.read_text(encoding=\"utf-8\", errors=\"ignore\")",
+      "truncated": false
+    },
+    {
+      "file": "project_launcher.py",
+      "function": "file_contains",
+      "start_line": 394,
+      "end_line": 398,
+      "score": 1.0,
+      "text": "project_launcher.py::file_contains lines 394-398\ndef file_contains(path: Path, pattern: re.Pattern) -> bool:\n    try:\n        return pattern.search(read_text(path)) is not None\n    except Exception:\n        return False",
+      "truncated": false
+    }
+  ]
+}

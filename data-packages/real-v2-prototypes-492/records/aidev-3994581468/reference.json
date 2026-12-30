@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3994581468",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "cr_pos_einvoice/models/pos_order.py",
+      "function": "PosOrder._cr_build_virtual_move"
+    }
+  ],
+  "explanation": "The refund conditional is indented by seven spaces inside a method body whose outer indentation requires eight. The parser cannot match its indentation to a previous level. The repair adds one leading space.",
+  "retrieved_locations": [
+    {
+      "file": "cr_pos_einvoice/models/pos_order.py",
+      "function": "PosOrder._cr_build_virtual_move"
+    },
+    {
+      "file": "cr_pos_einvoice/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "file": "cr_pos_einvoice/models/account_move.py",
+      "function": "AccountMove._cr_pos_send_to_hacienda"
+    },
+    {
+      "file": "cr_pos_einvoice/models/account_move.py",
+      "function": "AccountMove._cr_pos_sync_order_fe_data"
+    },
+    {
+      "file": "cr_pos_einvoice/models/__init__.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

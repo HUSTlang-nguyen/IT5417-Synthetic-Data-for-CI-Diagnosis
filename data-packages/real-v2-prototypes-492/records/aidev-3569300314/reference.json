@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3569300314",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "palletizer_core/selector.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "A misplaced _edge_buffer_score definition interrupts _edge_buffer_metrics, followed by an unexpectedly indented line 195 after a return. The patch removes the stray lines and moves the score wrapper after the metrics method.",
+  "retrieved_locations": [
+    {
+      "file": "palletizer_core/selector.py",
+      "function": "PatternSelector._edge_buffer_score"
+    },
+    {
+      "file": "packing_app/core/pattern_io.py",
+      "function": "pattern_path"
+    },
+    {
+      "file": "palletizer_core/sequencer.py",
+      "function": "EvenOddSequencer._score_candidate"
+    },
+    {
+      "file": "pack_layer.py",
+      "function": "score_short_side"
+    },
+    {
+      "file": "core/utils.py",
+      "function": "save_slip_sheets"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

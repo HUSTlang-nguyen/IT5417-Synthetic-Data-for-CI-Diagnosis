@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3696057569",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "src/simpm/dashboard.py",
+      "function": "build_app._render_detail"
+    }
+  ],
+  "explanation": "Within build_app._render_detail, logs is assigned at855 and log_table at856 has an extra indentation level without any preceding suite opener. Python reports unexpected indent. Original repair moves the DataTable assignment and its expression to the same existing branch level as logs; compilation passes.",
+  "retrieved_locations": [
+    {
+      "file": "src/simpm/dashboard.py",
+      "function": "build_app._render_detail"
+    },
+    {
+      "file": "src/simpm/log_cfg.py",
+      "function": "LogConfig.file_path"
+    },
+    {
+      "file": "src/simpm/recorder.py",
+      "function": "SimulationObserver.on_log_event"
+    },
+    {
+      "file": "src/simpm/des.py",
+      "function": "Preempted.__init__"
+    },
+    {
+      "file": "src/simpm/recorder.py",
+      "function": "SimulationObserver.on_activity_finished"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

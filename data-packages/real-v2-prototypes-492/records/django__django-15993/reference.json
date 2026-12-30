@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15993",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/db/migrations/operations/models.py",
+      "function": "RenameModel.database_forwards"
+    }
+  ],
+  "explanation": "RenameModel.database_forwards returns immediately when the explicit main db_table name is unchanged. A model rename still changes related auto-created M2M column names, so skipping all remaining operations leaves pony_riders with the old model column rather than pinkpony_id. Removing the early return allows the existing related-table updates.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper.execute"
+    },
+    {
+      "file": "django/db/backends/sqlite3/base.py",
+      "function": "SQLiteCursorWrapper.execute"
+    },
+    {
+      "file": "django/db/backends/utils.py",
+      "function": "CursorWrapper._execute_with_wrappers"
+    },
+    {
+      "file": "django/db/models/sql/compiler.py",
+      "function": "SQLInsertCompiler.execute_sql"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

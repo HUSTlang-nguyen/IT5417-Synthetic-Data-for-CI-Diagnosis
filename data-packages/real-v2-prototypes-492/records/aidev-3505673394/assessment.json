@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "library/cli/commands/get_target_data.py",
+      "function": "fetch_chembl"
+    }
+  ],
+  "mechanism": "fetch_chembl closes pd.read_csv normally, then contains a second standalone closing parenthesis at2833. Python rejects this unmatched delimiter. The original single-file repair removes exactly that extra line; the same owned compilation test then passes.",
+  "evidence_reason": "Original buggy/fixed source, one-line repair and actual compiler logs manually read. Base exactly1failed with SyntaxError unmatched parenthesis at2833; fixed exactly1passed, no errors/skips/timeouts, same immutable compiler harness/image with network none/read-only/cap-drop and removed containers. Saved proof binds source Git blobs/inventories, original metadata/patch/license/harness and six log/XML hashes. fetch_chembl header2743 and full preceding prefix unchanged, supporting the causal function although buggy file cannot parse. Additional explicit provenance binds original API base, original PR merge-base and single head parent/file/blob via saved API response and independently fetched Git graph; old mismatch evidence preserved.",
+  "limitations": "Local Python3.11 grammar compilation only: no pandas/ChEMBL imports, downloads, external services or function/app execution; not an upstream regression, runtime passing generator seed or historical CI log. Actual tested buggy commit is original PR merge-base aac0203d8e8b77acf4f746fd0a09920c17d4db55; independently advanced API target base cc923c96cbdf20c40f3d5c8c955b4a2775314565 is preserved as provenance, not claimed tested. No old source baseline was replaced. Proposed silver reference, semantic/fork/final selection and all approvals pending; retrieval visibility is diagnostic only.",
+  "label_source": "agent_original_source_diff_compiler_log_and_saved_hash_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "unparseable_definitions": [
+    {
+      "file": "library/cli/commands/get_target_data.py",
+      "function": "fetch_chembl"
+    }
+  ],
+  "run_id": "reproduce-20261229T125258793987Z",
+  "evidence_hashes": {
+    "manifest.json": "b6bdf96f0688e4b788d7373ea37bc738170a00d6be5a8c073747fdba325dbe50",
+    "license-evidence.json": "e9c5eeb400963b2a9c76bdf04a9ff3cd123c46f529b9cb35fcd51e6ce34e8bc9",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "ff78f1fd605a69f8cb86dfe13e4c763ef94e6237a38cbfce3b50c9e9e04c3764",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "7b11814b6539ae1d6ade850c20c51d38c466b6bfa430d6dd93d112fb74736383",
+    "historical-fixed.stdout.txt": "8bb5a289e928c8aceb3f03196220d301f6b129ad5d2c770d2c658932bf7765c0",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "41599aa24ab52d5d53378f8b7bb17cbc555f633656245292bd9d60e43bc4d3f2"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-25973",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sklearn/feature_selection/_sequential.py",
+      "function": "SequentialFeatureSelector._get_best_new_feature_score"
+    }
+  ],
+  "explanation": "Each candidate feature invokes cross_val_score with the same original self.cv generator. check_cv wraps an iterable by materializing list(cv); the first evaluation consumes its folds, and later candidate evaluations receive an empty split list. Their scores list is empty and the downstream aggregator indexes scores[0], raising IndexError. The original repair normalizes cv once in SequentialFeatureSelector.fit and passes that reusable splitter into _get_best_new_feature_score rather than repeatedly forwarding the one-shot generator.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/model_selection/_validation.py",
+      "function": "_aggregate_score_dicts"
+    },
+    {
+      "file": "sklearn/externals/_packaging/version.py",
+      "function": "Version.major"
+    },
+    {
+      "file": "sklearn/model_selection/_search.py",
+      "function": "BaseSearchCV.fit"
+    },
+    {
+      "file": "sklearn/feature_selection/_rfe.py",
+      "function": "RFECV.fit"
+    },
+    {
+      "file": "sklearn/feature_selection/_univariate_selection.py",
+      "function": "_BaseFilter.fit"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

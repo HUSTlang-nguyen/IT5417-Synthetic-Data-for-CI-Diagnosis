@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/scripts/auto_fixer_logic.py\", line 394\nE           logger.info(f\"✓ Committed changes: {commit_message.split('\\n')[0]}\")\nE                                                                              ^\nE       SyntaxError: f-string expression part cannot include a backslash\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "scripts/auto_fixer_logic.py",
+      "function": "AutoFixer.commit_changes",
+      "start_line": 361,
+      "end_line": 394,
+      "score": 1100.856448,
+      "text": "scripts/auto_fixer_logic.py::AutoFixer.commit_changes lines 361-394\n    def commit_changes(self, file_path: str, issue_id: str) -> bool:\n[... source lines omitted ...]\n                [\"git\", \"commit\", \"-m\", commit_message],\n                cwd=self.repo_path,\n                capture_output=True,\n                text=True,\n                timeout=30,\n            )\n            \n            if result.returncode == 0:\n                logger.info(f\"✓ Committed changes: {commit_message.split('\\n')[0]}\")\n",
+      "truncated": true,
+      "scope_header_lines": [
+        48,
+        361
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "app/application/services/task_runner.py",
+      "function": "StructuredLogger.info",
+      "start_line": 32,
+      "end_line": 33,
+      "score": 30.707107,
+      "text": "app/application/services/task_runner.py::StructuredLogger.info lines 32-33\n    def info(self, msg, **extra):\n        self._log(logging.INFO, msg, **extra)",
+      "truncated": false
+    },
+    {
+      "file": "app/application/services/browser_manager.py",
+      "function": "PersistentBrowserManager.get_generated_code",
+      "start_line": 299,
+      "end_line": 323,
+      "score": 1.333333,
+      "text": "app/application/services/browser_manager.py::PersistentBrowserManager.get_generated_code lines 299-323\n    def get_generated_code(self, code_file: str) -> Optional[str]:\n        \"\"\"\n        Read the generated code from a file\n        \n        Args:\n            code_file: Path to the generated code file\n            \n        Returns:\n            Generated code as string, or None if failed\n        \"\"\"\n        try:\n            code_path = Path(code_file)\n            \n            if not code_path.exists():\n                logger.error(f\"Code file not found: {code_file}\")\n                return None\n            \n            code = code_path.read_text()\n            logger.info(f\"Read {len(code)} characters from {code_file}\")\n            \n            return code\n            \n        except Exception as e:\n            logger.error(f\"Error reading generated code: {e}\")\n            return None",
+      "truncated": false
+    },
+    {
+      "file": "app/application/services/github_worker.py",
+      "function": "GitHubWorker.file_write",
+      "start_line": 345,
+      "end_line": 377,
+      "score": 0.980196,
+      "text": "app/application/services/github_worker.py::GitHubWorker.file_write lines 345-377\n    def file_write(self, file_path: str, content: str) -> Dict[str, Any]:\n        \"\"\"\n        Write content to a file (for applying patches)\n        \n        Args:\n            file_path: Path to file (relative to repo)\n            content: Content to write\n            \n        Returns:\n            Result dictionary with success status\n        \"\"\"\n        try:\n            target_path = self.repo_path / file_path\n            \n            # Ensure parent directory exists\n            target_path.parent.mkdir(parents=True, exist_ok=True)\n            \n            # Write file\n            target_path.write_text(content)\n            \n            logger.info(f\"Wrote {len(content)} chars to {file_path}\")\n            return {\n                \"success\": True,\n                \"message\": f\"Wrote to {file_path}\",\n                \"path\": str(target_path),\n            }\n            \n        except Exception as e:\n            logger.error(f\"Error writing file: {e}\")\n            return {\n                \"success\": False,\n                \"message\": str(e),\n            }",
+      "truncated": false
+    },
+    {
+      "file": "app/adapters/infrastructure/dummy_voice_provider.py",
+      "function": "DummyVoiceProvider.speak",
+      "start_line": 23,
+      "end_line": 31,
+      "score": 0.970143,
+      "text": "app/adapters/infrastructure/dummy_voice_provider.py::DummyVoiceProvider.speak lines 23-31\n    def speak(self, text: str) -> None:\n        \"\"\"\n        Log text that would be spoken\n\n        Args:\n            text: Text to be spoken\n        \"\"\"\n        logger.info(f\"[DummyVoiceProvider.speak]: {text}\")\n        print(f\"[VOICE]: {text}\")",
+      "truncated": false
+    }
+  ]
+}

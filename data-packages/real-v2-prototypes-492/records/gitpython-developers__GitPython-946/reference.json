@@ -1,0 +1,39 @@
+{
+  "sample_id": "gitpython-developers__GitPython-946",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "git/objects/util.py",
+      "function": "tzoffset.__reduce__"
+    },
+    {
+      "file": "git/objects/util.py",
+      "function": "tzoffset.__init__"
+    }
+  ],
+  "explanation": "tzoffset requires secs_west_of_utc at construction, but its inherited pickle reconstruction supplies no such argument. The missing custom reduction contract prevents deserialization. The repair supplies the constructor and preserved offset/name arguments through __reduce__.",
+  "retrieved_locations": [
+    {
+      "file": "git/util.py",
+      "function": "Actor.__init__"
+    },
+    {
+      "file": "git/util.py",
+      "function": "Stats.__init__"
+    },
+    {
+      "file": "git/util.py",
+      "function": "IndexFileSHA1Writer.__init__"
+    },
+    {
+      "file": "git/util.py",
+      "function": "CallableRemoteProgress.__init__"
+    },
+    {
+      "file": "git/objects/util.py",
+      "function": "tzoffset.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T071443427476Z",
+  "evidence_hashes": {
+    "manifest.json": "9fb083af6a20f9c03eb12f3f2cbea8be71a3faa6131ecde9361cc97515d1d49a",
+    "license-evidence.json": "c73ca482d08d7b9e851883dea29ff7e9aeeb35ec5ab8f617f481c07eba3074e6",
+    "historical-base.stdout.txt": "abb2092c3e481ab5703ea70373448d0a0f3271aa41a99c5c0a946dea9ceac468",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "bd2007dad009a348762da615f90b9e79933eae1d7118c6b6c9c5963a7c26c184",
+    "historical-fixed.stdout.txt": "206e47d1a86406bf3b3477184e0a5dfbdded14036f74d8db71da957ff8fd37cb",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "273d440e7febb48ff85af7af2af586f6a5713324262357ea9863bb4491cbeb46"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pydicom/jsonrep.py",
+      "function": "JsonDataElementConverter.get_sequence_item"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The nested sequence conversion omits the current bulk-data handler argument from its call into element conversion. The nested BulkDataURI value cannot use the supplied loader.",
+  "evidence_reason": "test_bulk_data_reader_is_called_within_SQ expects b'xyzzy' and obtains None. The repair forwards self.bulk_data_element_handler to the nested call.",
+  "limitations": "The issue title also mentions mypy. No type-checker run is used as evidence, and the retained label covers only the observed handler propagation defect.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

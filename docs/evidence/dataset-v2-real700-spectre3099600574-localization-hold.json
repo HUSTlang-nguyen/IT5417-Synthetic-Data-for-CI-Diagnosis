@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-12-27T12:02:31.6209700+07:00",
+  "source_case_id": "aidev-3099600574",
+  "run_id": "reproduce-20261227T050015878559Z",
+  "manifest_sha256": "db68722bbbd657d4403a829aaed2155afe7c76cb45e3a9dd8bea1c4e17f64931",
+  "strict_local_compilation": true,
+  "proposed_cause_type": "syntax",
+  "proposed_location": {
+    "function": "TradingEnvironment.step",
+    "file": "strategy_brains/reinforcement_brain.py"
+  },
+  "observed": "Owned compiler reports SyntaxError: unterminated string literal at1602 on prose containing an apostrophe. Original patch removes duplicated initialization/step/observation fragments104-228, including malformed Returns prose and stray triple quotes at186-188. The early orphaned fragments unbalance Python lexical quoting; the detector at1602 is downstream, not proof the save-state method caused the fault. Fixed file compiles, no imports/application/training/model calls.",
+  "localization_limit": "Original and repaired TradingEnvironment contain duplicate step definitions. First header97 has unchanged prefix but the repaired qualified-name lookup resolves the later definition161, whose prefix differs after fragment removal. Fine causal site removed/restructured; current frozen unparseable-prefix verifier does not establish one matching causal definition. No partial ablation or AST of broken source on host; do not map target to downstream1602 detector or a coarse module solely to pass export.",
+  "v5_export": "held_pending_localization_protocol",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "source_retry": false,
+  "qualification": "Actual full original repair and saved compiler logs read. One strict local syntax profile, not an approved training sample or full trading/RL/application regression. Keep raw/source/reference/input protocol unchanged."
+}

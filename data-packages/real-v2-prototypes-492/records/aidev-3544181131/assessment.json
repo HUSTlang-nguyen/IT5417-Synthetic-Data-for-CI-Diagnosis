@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261130T125325139930Z",
+  "evidence_hashes": {
+    "manifest.json": "9a75ea00e5153b3ca48374f379308927cb3596a0c687f2b81a6e06a363a4e280",
+    "license-evidence.json": "8712c479d57946b29ec520f5becdc9df1e9f13fe2028ac55c4f64af29b6a1f15",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "dc02b71b55cdbdeda43700cf8cffb9ec2c87d273af3e56adc4be104bb82258e2",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "453edd45166bd32b3b590464d33889a75a8a147176671079bb7be862553f189d",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9ea79e70df7ed7cf2e2a056a5e6e8806922dc2c09c358d9c51532a27a79fcf77"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "libs/aifts-mcp-manager/src/aifts_mcp_manager/cli.py",
+      "function": "serve"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "libs/aifts-mcp-manager/src/aifts_mcp_manager/cli.py",
+      "function": "serve"
+    }
+  ],
+  "mechanism": "A console.print call is left open in serve. The parser then encounters the following function declaration inside the unfinished expression. The repair closes this call and two analogous later ones.",
+  "evidence_reason": "Base compile smoke fails at def status on line 80 after the unclosed call on line 74. Fixed passes the identical compile smoke.",
+  "limitations": "The first causal site is serve. The saved base log does not independently test later missing delimiters or runtime behavior.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

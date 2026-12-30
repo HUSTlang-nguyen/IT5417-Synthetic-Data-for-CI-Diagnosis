@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-27T16:55:53.8838682+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-copilot-metadata1-execution-review.json",
+    "sha256": "4e815adadcb92ca364f5294abcf0a198ed7d1fd246633ba17c43dc8e0caefac5"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3867797669",
+      "run_id": "reproduce-20261227T094833454583Z",
+      "manifest_sha256": "3256d05409619659a910233781233719d0570a13e0320e1170bc8b0ff6e12f9e",
+      "role": "validation",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "dependency/configuration",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "pyproject.toml",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "The dependencies array follows [project.urls], so TOML assigns it to project.urls.dependencies instead of project.dependencies. URL metadata values must be strings. Saved base test reports project.urls.dependencies must be string; the original one-file repair moves the same dependency list above [project.urls], under [project], and the identical local metadata validator passes.",
+        "evidence_reason": "Original complete one-file repair and base/head pyproject bytes reviewed with actual ValueError and one fixed passing test. Saved-evidence proof verifies original provenance/license/PR/patch hashes, full source/test inventories, both original Git blobs, immutable common harness/image, rootless no-network read-only executions, one test per role, no error/skip/timeout, removed containers and all six log/XML hashes. The metadata table placement is the module-level causal configuration; the test/Setuptools validation frame is its detector.",
+        "limitations": "Independent local PEP621 schema validation only: Setuptools75.6/Python3.11, while the source declares Hatch/Python>=3.13. This is an invalid standard URL value, not rejection of a valid modern SPDX/version field. No original Hatch build, project/dependency installation, app/SDK/service/model/GPU execution, full regression, historical CI, actor attribution, generator seed or model accuracy claim. No source rerun, output/input rewrite, partial-patch ablation or gold/training approval. Preserve actual frozen retrieval and report its visibility separately.",
+        "label_source": "agent_original_toml_patch_and_saved_metadata_validation_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

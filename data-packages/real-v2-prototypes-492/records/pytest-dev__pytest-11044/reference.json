@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-11044",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/config/__init__.py",
+      "function": "Config.parse"
+    }
+  ],
+  "explanation": "Configured testpaths glob to no files, then Config.parse silently falls back to the invocation directory without the expected configuration warning. The repair emits PytestConfigWarning before retaining that fallback behavior.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.getinicfg"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.getitems"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.getitem"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.makeini"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "pytester"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

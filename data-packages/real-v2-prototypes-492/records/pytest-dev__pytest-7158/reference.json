@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-7158",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/skipping.py",
+      "function": "pytest_runtest_makereport"
+    }
+  ],
+  "explanation": "Skip reports use item.location, whose filename is relative to rootdir, in an output interpreted relative to invocation directory. The repair takes item.reportinfo and stringifies its path, preserving the tests/ prefix under --rootdir=tests.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureRequest.session"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "testdir"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.genitems"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.inline_genitems"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Testdir.inline_runsource"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

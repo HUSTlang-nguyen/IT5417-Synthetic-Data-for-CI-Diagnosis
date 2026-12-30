@@ -1,0 +1,31 @@
+{
+  "sample_id": "aidev-3876745163",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "main.py",
+      "function": "fetch_article_text"
+    }
+  ],
+  "explanation": "Inside fetch_article_text, logging.info at236 is dedented to module scope while a nested try block still requires except/finally. Python reports expected except or finally block. The original repair indents the statement into the redirect branch and fixed source compiles.",
+  "retrieved_locations": [
+    {
+      "file": "main.py",
+      "function": "<module>"
+    },
+    {
+      "file": "keywords.py",
+      "function": "_keywords"
+    },
+    {
+      "file": "keywords.py",
+      "function": "generate_broad_scan_queries"
+    },
+    {
+      "file": "keywords.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

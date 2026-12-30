@@ -1,0 +1,132 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.11-slim-bookworm",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0",
+    "Pillow==10.0.0",
+    "Jinja2==3.1.2",
+    "MarkupSafe==2.1.5"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "django_sqlite": true,
+  "django_disable_nose": true,
+  "case_id": "django__django-15819-ds2-real700-django-cookie-relations2",
+  "source_case_id": "django__django-15819",
+  "record_id": "django__django-15819",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "877c800f255ccaa7abde1fb944de45d1616f5cc9",
+  "head": "base+repair:07d68979a689112f14cf682cb3896c72659818db8c319e2d3129c4b40b229c9f",
+  "allowed_file": "django/core/management/commands/inspectdb.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "fail_to_pass": [
+    "test_same_relations (inspectdb.tests.InspectDBTestCase)"
+  ],
+  "pass_to_pass": [
+    "test_composite_primary_key (inspectdb.tests.InspectDBTransactionalTests)",
+    "inspectdb --include-views creates models for database views.",
+    "test_attribute_name_not_python_keyword (inspectdb.tests.InspectDBTestCase)",
+    "test_char_field_db_collation (inspectdb.tests.InspectDBTestCase)",
+    "Introspection of columns with a custom field (#21090)",
+    "Introspection of column names consist/start with digits (#16536/#17676)",
+    "Test introspection of various Django field types",
+    "test_foreign_key_to_field (inspectdb.tests.InspectDBTestCase)",
+    "Introspection errors should not crash the command, and the error should",
+    "test_json_field (inspectdb.tests.InspectDBTestCase)",
+    "By default the command generates models with `Meta.managed = False`.",
+    "Introspection of column names containing special characters,",
+    "test_stealth_table_name_filter_option (inspectdb.tests.InspectDBTestCase)",
+    "Introspection of table names containing special characters,",
+    "inspectdb can inspect a subset of tables by passing the table names as",
+    "test_table_with_func_unique_constraint (inspectdb.tests.InspectDBTestCase)",
+    "test_text_field_db_collation (inspectdb.tests.InspectDBTestCase)",
+    "test_unique_together_meta (inspectdb.tests.InspectDBTestCase)"
+  ],
+  "test_targets": [
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_attribute_name_not_python_keyword",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_char_field_db_collation",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_custom_fields",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_digits_column_name_introspection",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_field_types",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_foreign_key_to_field",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_introspection_errors",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_json_field",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_managed_models",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_number_field_types",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_same_relations",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_special_column_name_introspection",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_stealth_table_name_filter_option",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_table_name_introspection",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_table_option",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_table_with_func_unique_constraint",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_text_field_db_collation",
+    "tests/inspectdb/tests.py::InspectDBTestCase::test_unique_together_meta",
+    "tests/inspectdb/tests.py::InspectDBTransactionalTests::test_composite_primary_key",
+    "tests/inspectdb/tests.py::InspectDBTransactionalTests::test_include_views"
+  ],
+  "frozen_test_files": [
+    "tests/inspectdb/models.py",
+    "tests/inspectdb/tests.py"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "Same repository and source-version passing environment; fresh source, image and evidence gates required. No template result transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-15819-ds2-real700-django-cookie-relations2/repair.patch",
+  "repair_patch_sha256": "07d68979a689112f14cf682cb3896c72659818db8c319e2d3129c4b40b229c9f",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-15819-ds2-real700-django-cookie-relations2/test.patch",
+  "test_patch_sha256": "2e7a782b2dce4af4188bffd770b5042aa926db9021e67f03bedc95c3acd6559f",
+  "django_test_descriptions": {
+    "inspectdb --include-views creates models for database views.": "tests/inspectdb/tests.py::InspectDBTransactionalTests::test_include_views",
+    "Introspection of columns with a custom field (#21090)": "tests/inspectdb/tests.py::InspectDBTestCase::test_custom_fields",
+    "Introspection of column names consist/start with digits (#16536/#17676)": "tests/inspectdb/tests.py::InspectDBTestCase::test_digits_column_name_introspection",
+    "Introspection errors should not crash the command, and the error should": "tests/inspectdb/tests.py::InspectDBTestCase::test_introspection_errors",
+    "By default the command generates models with `Meta.managed = False`.": "tests/inspectdb/tests.py::InspectDBTestCase::test_managed_models",
+    "Introspection of column names containing special characters,": "tests/inspectdb/tests.py::InspectDBTestCase::test_special_column_name_introspection",
+    "Introspection of table names containing special characters,": "tests/inspectdb/tests.py::InspectDBTestCase::test_table_name_introspection",
+    "inspectdb can inspect a subset of tables by passing the table names as": "tests/inspectdb/tests.py::InspectDBTestCase::test_table_option"
+  },
+  "django_test_description_groups": {
+    "Test introspection of various Django field types": [
+      "tests/inspectdb/tests.py::InspectDBTestCase::test_field_types",
+      "tests/inspectdb/tests.py::InspectDBTestCase::test_number_field_types"
+    ]
+  },
+  "source_record_sha256": "ee10e6f64ff848739593ef4643f08621d808752ea59ceed1a705925f89d3e2d2",
+  "django_upstream_test_apps": [
+    "inspectdb"
+  ],
+  "recipe_template": {
+    "case_id": "django__django-16306-ds2-real700-django-fresh8",
+    "run_id": "reproduce-20261221T025208270741Z",
+    "manifest_sha256": "66ba656953291ac8f409e6ed9dde9d07762a62f3eb640f31c8d4ea19791e7c17"
+  },
+  "django_preserve_warning_filters": true,
+  "django_test_provenance": ".cache/dataset-v2-source/cases/django__django-15819-ds2-real700-django-cookie-relations2/django-test-provenance.json",
+  "django_test_provenance_sha256": "7e575ab56b7bc67a824fa1df0c629fab99be1b54163fea23361e0312ebe5489c"
+}

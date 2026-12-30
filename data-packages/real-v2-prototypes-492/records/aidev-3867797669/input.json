@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /configuration-harness\ncollecting ... collected 1 item\n\n../configuration-harness/test_project_metadata.py::test_project_metadata_validates FAILED [100%]\n\n=================================== FAILURES ===================================\n_______________________ test_project_metadata_validates ________________________\n\n    def test_project_metadata_validates():\n        assert version(\"setuptools\") == \"75.6.0\"\n>       read_configuration(os.environ[\"CI_CONFIG_SOURCE\"], expand=False)\n\n/configuration-harness/test_project_metadata.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/opt/venv/lib/python3.11/site-packages/setuptools/config/pyprojecttoml.py:140: in read_configuration\n    validate(subset, filepath)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nconfig = {'project': {'authors': [{'email': 'derf974@users.noreply.github.com', 'name': 'derf974'}], 'classifiers': ['Developme...ywords': ['langchain', 'copilot', 'github', 'llm', 'ai'], ...}, 'tool': {'setuptools': {'include-package-data': True}}}\nfilepath = '/source/base/pyproject.toml'\n\n    def validate(config: dict, filepath: StrPath) -> bool:\n        from . import _validate_pyproject as validator\n    \n        trove_classifier = validator.FORMAT_FUNCTIONS.get(\"trove-classifier\")\n        if hasattr(trove_classifier, \"_disable_download\"):\n            # Improve reproducibility by default. See abravalheri/validate-pyproject#31\n            trove_classifier._disable_download()  # type: ignore[union-attr]\n    \n        try:\n            return validator.validate(config)\n        except validator.ValidationError as ex:\n            summary = f\"configuration error: {ex.summary}\"\n            if ex.name.strip(\"`\") != \"project\":\n                # Probably it is just a field missing/misnamed, not worthy the verbosity...\n                _logger.debug(summary)\n                _logger.debug(ex.details)\n    \n            error = f\"invalid pyproject.toml config: {ex.name}.\"\n>           raise ValueError(f\"{error}\\n{summary}\") from None\nE           ValueError: invalid pyproject.toml config: `project.urls.dependencies`.\nE           configuration error: `project.urls.dependencies` must be string\n\n/opt/venv/lib/python3.11/site-packages/setuptools/config/pyprojecttoml.py:61: ValueError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../configuration-harness/test_project_metadata.py::test_project_metadata_validates\n============================== 1 failed in 0.14s ===============================\n",
+  "code": [
+    {
+      "file": "src/langchain_copilot/chat_models.py",
+      "function": "CopilotChatModel.bind_tools",
+      "start_line": 460,
+      "end_line": 632,
+      "score": 1.543951,
+      "text": "src/langchain_copilot/chat_models.py::CopilotChatModel.bind_tools lines 460-632\n    def bind_tools(\n        self,\n        tools: Sequence[Union[dict[str, Any], type, Callable, BaseTool]],\n        *,\n        tool_choice: Optional[str] = None,\n        **kwargs: Any,\n    ) -> Runnable[LanguageModelInput, AIMessage]:\n        \"\"\"Bind tools to the model.\n\n        Transforms LangChain tools into Copilot SDK Tool format and creates\n        a new model instance with these tools bound.\n\n        Args:\n            tools: Sequence of tools to bind. Can be:\n                - Dict representing an OpenAI-style tool schema\n          \n[... source lines omitted ...]\n         except Exception as e:\n                    raise ValueError(\n                        f\"Failed to convert Pydantic class {tool} to tool schema: {e}\"\n                    )\n            else:\n                raise ValueError(f\"Unsupported tool type: {type(tool)}\")\n\n        # Return a RunnableBinding with the tools bound as kwargs\n        # This is the standard LangChain pattern\n        return RunnableBinding(\n            bound=self,\n            kwargs={\"tools\": copilot_tools} if copilot_tools else {},\n            config={},\n        )",
+      "truncated": true
+    },
+    {
+      "file": "examples/08_bind_tools.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 93,
+      "score": 1.281536,
+      "text": "examples/08_bind_tools.py::<module> lines 1-93\n\"\"\"Example 8: Using bind_tools for LangChain integration.\"\"\"\n\nfrom langchain_copilot import CopilotChatModel\nfrom langchain_core.messages import HumanMessage\nfrom langchain_core.tools import tool\nfrom copilot import define_tool\nfrom pydantic import BaseModel, Field\n\n\n# Method 1: Using Copilot SDK's @define_tool decorator\nclass WeatherParams(BaseModel):\n    \"\"\"Parameters for weather lookup.\"\"\"\n\n    location: str = Field(description=\"City name\")\n\n\n@define_tool(description=\"Get current weather for a location\")\nasync def get_weather(params: WeatherParams) ->\n[... source lines omitted ...]\n    print(\"\\n[Query 3] Using in a chain:\")\n    from langchain_core.prompts import ChatPromptTemplate\n    from langchain_core.output_parsers import StrOutputParser\n\n    prompt = ChatPromptTemplate.from_messages(\n        [\n            (\"system\", \"You are a helpful assistant with access to tools.\"),\n            (\"human\", \"{question}\"),\n        ]\n    )\n\n    chain = prompt | model_with_tools | StrOutputParser()\n\n    result = chain.invoke({\"question\": \"What's the weather in Tokyo?\"})\n    print(f\"Chain result: {result}\\n\")\n\n\nif __name__ == \"__main__\":\n    main()",
+      "truncated": true
+    },
+    {
+      "file": "src/langchain_copilot/chat_models.py",
+      "function": "CopilotChatModel._llm_type",
+      "start_line": 89,
+      "end_line": 91,
+      "score": 1.264911,
+      "text": "src/langchain_copilot/chat_models.py::CopilotChatModel._llm_type lines 89-91\n    def _llm_type(self) -> str:\n        \"\"\"Return type of chat model.\"\"\"\n        return \"copilot-chat\"",
+      "truncated": false
+    },
+    {
+      "file": "src/langchain_copilot/chat_models.py",
+      "function": "CopilotChatModel._create_session_config",
+      "start_line": 154,
+      "end_line": 194,
+      "score": 1.1717,
+      "text": "src/langchain_copilot/chat_models.py::CopilotChatModel._create_session_config lines 154-194\n    def _create_session_config(\n        self, messages: Optional[list[BaseMessage]] = None, **kwargs: Any\n    ) -> dict[str, Any]:\n        \"\"\"Create session configuration for Copilot SDK.\n\n        Args:\n            messages: Optional list of messages to extract system message from\n            **kwargs: Additional arguments (e.g., tools from bind_tools)\n\n        Returns:\n            Configuration dictionary for creating a Copilot session\n        \"\"\"\n        config = {\n            \"model\": self.model_name,\n            \"streaming\": self.streaming,\n        }\n\n        if self.temperature is not None:\n            config[\"temperature\"] = self.temperature\n        if self.max_tokens is not None:\n            config[\"max_tokens\"] = self.max_tokens\n\n        # Tools can come from instance attribute or kwargs (from bind_tools)\n        tools = kwargs.get(\"tools\", self.tools)\n        if tools is not None:\n            config[\"tools\"] = tools\n\n        # Extract system messages if provided\n        if messages:\n            system_messages = [\n                msg for msg in messages if isinstance(msg, SystemMessage)\n            ]\n            if system_messages:\n                # Concatenate all system messages\n                system_content = \"\\n\".join(msg.content for msg in system_messages)\n                config[\"system_message\"] = {\n                    \"mode\": \"replace\",\n                    \"content\": system_content,\n                }\n\n        return config",
+      "truncated": false
+    },
+    {
+      "file": "examples/08_bind_tools.py",
+      "function": "search_web",
+      "start_line": 33,
+      "end_line": 48,
+      "score": 1.150793,
+      "text": "examples/08_bind_tools.py::search_web lines 33-48\ndef search_web(query: str) -> str:\n    \"\"\"Search the web for information.\n\n    Args:\n        query: The search query string\n    \"\"\"\n    # Simulated search results\n    results = {\n        \"python\": \"Python is a high-level programming language...\",\n        \"langchain\": \"LangChain is a framework for developing applications with LLMs...\",\n        \"copilot\": \"GitHub Copilot is an AI pair programmer...\",\n    }\n    for key in results:\n        if key in query.lower():\n            return results[key]\n    return f\"No results found for: {query}\"",
+      "truncated": false
+    }
+  ]
+}

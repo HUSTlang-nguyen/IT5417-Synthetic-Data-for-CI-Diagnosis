@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-11787",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/solvers/solvers.py",
+      "function": "nsolve"
+    }
+  ],
+  "explanation": "nsolve drops the denominator before numerical solving. For (x**2+3*x+2)/(x+2), the numerator-only equation introduces the cancelled root -2; the original expression should yield -1 in the saved regression.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/solvers/solveset.py",
+      "function": "solveset"
+    },
+    {
+      "file": "sympy/sets/sets.py",
+      "function": "Set.complement"
+    },
+    {
+      "file": "sympy/simplify/radsimp.py",
+      "function": "radsimp"
+    },
+    {
+      "file": "sympy/core/symbol.py",
+      "function": "symbols"
+    },
+    {
+      "file": "sympy/ntheory/factor_.py",
+      "function": "core"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

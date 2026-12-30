@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-9709",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "approx"
+    }
+  ],
+  "explanation": "The dispatch accepts any Sized Iterable as an ordered sequence, including unordered sets, and fails to recognize an indexed sequence without an explicit __iter__. Approximate pairwise comparison requires a positional interface; the repair checks __getitem__ and rejects unordered Collections.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/capture.py",
+      "function": "CaptureResult.__len__"
+    },
+    {
+      "file": "src/_pytest/mark/expression.py",
+      "function": "MatcherAdapter.__len__"
+    },
+    {
+      "file": "src/_pytest/mark/structures.py",
+      "function": "NodeKeywords.__getitem__"
+    },
+    {
+      "file": "src/_pytest/_code/source.py",
+      "function": "Source.__len__"
+    },
+    {
+      "file": "src/_pytest/_code/source.py",
+      "function": "Source.__getitem__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

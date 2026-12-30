@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-10893",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "on_rm_rf_error"
+    }
+  ],
+  "explanation": "The error handler assumes it always receives an exc_info tuple and slices it even when the callback passes a PermissionError instance.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "on_rm_rf_error"
+    },
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "rm_rf"
+    },
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "on_rm_rf_error.chmod_rw"
+    },
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "ensure_deletable"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

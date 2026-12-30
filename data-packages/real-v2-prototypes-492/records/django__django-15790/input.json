@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\ndjango: version: 4.2, settings: test_sqlite (from env)\nrootdir: /source/base\ncollecting ... collected 13 items\n\n../source/base/tests/check_framework/test_templates.py::CheckTemplateSettingsAppDirsTest::test_app_dirs_and_loaders PASSED [  7%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateSettingsAppDirsTest::test_app_dirs_removed PASSED [ 15%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateSettingsAppDirsTest::test_loaders_removed PASSED [ 23%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateStringIfInvalidTest::test_string_if_invalid_both_are_strings PASSED [ 30%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateStringIfInvalidTest::test_string_if_invalid_first_is_string PASSED [ 38%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateStringIfInvalidTest::test_string_if_invalid_not_specified PASSED [ 46%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateStringIfInvalidTest::test_string_if_invalid_not_string PASSED [ 53%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_same_library_in_installed_apps_libraries FAILED [ 61%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_with_different_library_name PASSED [ 69%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_with_different_name PASSED [ 76%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_with_same_library_name PASSED [ 84%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_with_same_library_name_and_module_name PASSED [ 92%]\n../source/base/tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_with_same_name PASSED [100%]\n\n=================================== FAILURES ===================================\n_ CheckTemplateTagLibrariesWithSameName.test_template_tags_same_library_in_installed_apps_libraries _\n\nself = <check_framework.test_templates.CheckTemplateTagLibrariesWithSameName testMethod=test_template_tags_same_library_in_installed_apps_libraries>\n\n    @override_settings(\n        INSTALLED_APPS=[\"check_framework.template_test_apps.same_tags_app_1\"]\n    )\n    def test_template_tags_same_library_in_installed_apps_libraries(self):\n        with self.settings(\n            TEMPLATES=[\n                self.get_settings(\n                    \"same_tags\", \"same_tags_app_1.templatetags.same_tags\"\n                ),\n            ]\n        ):\n>           self.assertEqual(check_for_template_tags_with_the_same_name(None), [])\nE           AssertionError: Lists differ: [<Error: level=40, msg=\"'same_tags' is use[229 chars]03'>] != []\nE           \nE           First list contains 1 additional elements.\nE           First extra element 0:\nE           <Error: level=40, msg=\"'same_tags' is used for multiple template tag modules: 'check_framework.template_test_apps.same_tags_app_1.templatetags.same_tags', 'check_framework.template_test_apps.same_tags_app_1.templatetags.same_tags'\", hint=None, obj=None, id='templates.E003'>\nE           \nE           - [<Error: level=40, msg=\"'same_tags' is used for multiple template tag modules: 'check_framework.template_test_apps.same_tags_app_1.templatetags.same_tags', 'check_framework.template_test_apps.same_tags_app_1.templatetags.same_tags'\", hint=None, obj=None, id='templates.E003'>]\nE           + []\n\n/source/base/tests/check_framework/test_templates.py:172: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/tests/check_framework/test_templates.py::CheckTemplateTagLibrariesWithSameName::test_template_tags_same_library_in_installed_apps_libraries\n========================= 1 failed, 12 passed in 0.19s =========================\n",
+  "code": [
+    {
+      "file": "django/core/checks/templates.py",
+      "function": "check_for_template_tags_with_the_same_name",
+      "start_line": 51,
+      "end_line": 75,
+      "score": 51.643168,
+      "text": "django/core/checks/templates.py::check_for_template_tags_with_the_same_name lines 51-75\ndef check_for_template_tags_with_the_same_name(app_configs, **kwargs):\n    errors = []\n    libraries = defaultdict(list)\n\n    for conf in settings.TEMPLATES:\n        custom_libraries = conf.get(\"OPTIONS\", {}).get(\"libraries\", {})\n        for module_name, module_path in custom_libraries.items():\n            libraries[module_name].append(module_path)\n\n    for module_name, module_path in get_template_tag_modules():\n        libraries[module_name].append(module_path)\n\n    for library_name, items in libraries.items():\n        if len(items) > 1:\n            errors.append(\n                Error(\n                    E003.msg.format(\n                        repr(library_name),\n                        \", \".join(repr(item) for item in items),\n                    ),\n                    id=E003.id,\n                )\n            )\n\n    return errors",
+      "truncated": false
+    },
+    {
+      "file": "django/utils/archive.py",
+      "function": "Archive.list",
+      "start_line": 94,
+      "end_line": 95,
+      "score": 31.5,
+      "text": "django/utils/archive.py::Archive.list lines 94-95\n    def list(self):\n        self._archive.list()",
+      "truncated": false
+    },
+    {
+      "file": "django/utils/archive.py",
+      "function": "TarArchive.list",
+      "start_line": 166,
+      "end_line": 167,
+      "score": 31.224745,
+      "text": "django/utils/archive.py::TarArchive.list lines 166-167\n    def list(self, *args, **kwargs):\n        self._archive.list(*args, **kwargs)",
+      "truncated": false
+    },
+    {
+      "file": "django/utils/connection.py",
+      "function": "BaseConnectionHandler.settings",
+      "start_line": 44,
+      "end_line": 46,
+      "score": 31.224745,
+      "text": "django/utils/connection.py::BaseConnectionHandler.settings lines 44-46\n    def settings(self):\n        self._settings = self.configure_settings(self._settings)\n        return self._settings",
+      "truncated": false
+    },
+    {
+      "file": "django/utils/archive.py",
+      "function": "ZipArchive.list",
+      "start_line": 209,
+      "end_line": 210,
+      "score": 31.133893,
+      "text": "django/utils/archive.py::ZipArchive.list lines 209-210\n    def list(self, *args, **kwargs):\n        self._archive.printdir(*args, **kwargs)",
+      "truncated": false
+    }
+  ]
+}

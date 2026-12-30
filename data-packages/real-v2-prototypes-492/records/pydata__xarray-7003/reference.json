@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-7003",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "xarray/core/indexes.py",
+      "function": "Indexes.get_unique"
+    }
+  ],
+  "explanation": "Unique-index selection inserts pandas Int64Index objects into a set and also tests membership. These objects are unhashable. The patch tracks each object identity as an integer, preserving encounter order.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/indexes.py",
+      "function": "Indexes.get_unique"
+    },
+    {
+      "file": "xarray/core/indexes.py",
+      "function": "Indexes._id_index"
+    },
+    {
+      "file": "xarray/core/indexes.py",
+      "function": "Indexes.group_by_index"
+    },
+    {
+      "file": "xarray/core/indexes.py",
+      "function": "Indexes.copy_indexes"
+    },
+    {
+      "file": "xarray/core/indexes.py",
+      "function": "Indexes.__init__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

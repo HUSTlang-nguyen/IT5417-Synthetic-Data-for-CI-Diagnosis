@@ -1,0 +1,55 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/cr_pos_einvoice/models/pos_order.py\", line 1095\nE           if is_credit_note:\nE                             ^\nE       IndentationError: unindent does not match any outer indentation level\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "cr_pos_einvoice/models/pos_order.py",
+      "function": "PosOrder._cr_build_virtual_move",
+      "start_line": 1054,
+      "end_line": 1095,
+      "score": 1100.295689,
+      "text": "cr_pos_einvoice/models/pos_order.py::PosOrder._cr_build_virtual_move lines 1054-1095\n    def _cr_build_virtual_move(self, *, document_type, consecutivo, clave):\n[... source lines omitted ...]\n            \"invoice_line_ids\": line_commands,\n            \"fp_is_electronic_invoice\": True,\n            \"fp_document_type\": (document_type or \"te\").upper(),\n            \"fp_sale_condition\": self.fp_sale_condition,\n            \"fp_payment_method\": self.fp_payment_method,\n            \"fp_economic_activity_id\": self.fp_economic_activity_id.id if self.fp_economic_activity_id else False,\n            \"fp_consecutive_number\": consecutivo,\n        }\n       if is_credit_note:\n",
+      "truncated": true,
+      "scope_header_lines": [
+        13,
+        1054
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "cr_pos_einvoice/__init__.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 1,
+      "score": 0.57735,
+      "text": "cr_pos_einvoice/__init__.py::<module> lines 1-1\nfrom . import models",
+      "truncated": false
+    },
+    {
+      "file": "cr_pos_einvoice/models/account_move.py",
+      "function": "AccountMove._cr_pos_send_to_hacienda",
+      "start_line": 65,
+      "end_line": 98,
+      "score": 0.433013,
+      "text": "cr_pos_einvoice/models/account_move.py::AccountMove._cr_pos_send_to_hacienda lines 65-98\n    def _cr_pos_send_to_hacienda(self):\n        self.ensure_one()\n        if self.cr_pos_fe_state == \"sent\":\n            return True\n        if self.state != \"posted\" or self.move_type not in (\"out_invoice\", \"out_refund\"):\n            raise UserError(_(\"Solo se pueden enviar facturas de cliente publicadas.\"))\n\n        self.write({\"cr_pos_fe_state\": \"sending\"})\n        try:\n            self._cr_pos_call_send_method()\n            self.write(\n                {\n                    \"cr_pos_fe_state\": \"sent\",\n                    \"cr_pos_fe_last_error\": False,\n                    \"cr_pos_fe_error_code\": False,\n                    \"cr_pos_fe_last_send_date\": fields.Datetime.now(),\n                    \"cr_pos_fe_next_try\": False,\n                }\n            )\n            self._cr_pos_sync_order_fe_data()\n            return True\n        except Exception as error:  # noqa: BLE001\n            retries = self.cr_pos_fe_retry_count + 1\n            next_try = fields.Datetime.now() + timedelta(minutes=min(60, retries * 5))\n            self.write(\n                {\n                    \"cr_pos_fe_state\": \"error\",\n                    \"cr_pos_fe_retry_count\": retries,\n                    \"cr_pos_fe_error_code\": \"send_exception\",\n                    \"cr_pos_fe_last_error\": str(error),\n                    \"cr_pos_fe_next_try\": next_try,\n                }\n            )\n            return False",
+      "truncated": false
+    },
+    {
+      "file": "cr_pos_einvoice/models/account_move.py",
+      "function": "AccountMove._cr_pos_sync_order_fe_data",
+      "start_line": 131,
+      "end_line": 171,
+      "score": 0.433013,
+      "text": "cr_pos_einvoice/models/account_move.py::AccountMove._cr_pos_sync_order_fe_data lines 131-171\n    def _cr_pos_sync_order_fe_data(self):\n        for move in self:\n            order = move.cr_pos_order_id\n            if not order:\n                continue\n            status = move.cr_pos_fe_state\n            for candidate in (\"l10n_cr_hacienda_status\", \"l10n_cr_state_tributacion\", \"l10n_cr_status\", \"state_tributacion\"):\n                if candidate in move._fields and move[candidate]:\n                    status = move[candidate]\n                    break\n\n            status = order._cr_normalize_hacienda_status(status, default_status=(status == \"sent\"))\n            clave = False\n            for candidate in (\"l10n_cr_clave\", \"l10n_cr_einvoice_key\", \"l10n_cr_numero_consecutivo\"):\n                if candidate in move._fields and move[c\n[... source lines omitted ...]\n           consecutivo = move[candidate]\n                    break\n            xml_attachment = self.env[\"ir.attachment\"].search(\n                [\n                    (\"res_model\", \"=\", \"account.move\"),\n                    (\"res_id\", \"=\", move.id),\n                    (\"mimetype\", \"in\", [\"application/xml\", \"text/xml\"]),\n                ],\n                order=\"id desc\",\n                limit=1,\n            )\n            order.write(\n                {\n                    \"cr_fe_status\": status,\n                    \"cr_fe_error_code\": False,\n                    \"cr_fe_clave\": clave,\n                    \"cr_fe_consecutivo\": consecutivo,\n                    \"cr_fe_xml_attachment_id\": xml_attachment.id or False,\n                }\n            )",
+      "truncated": true
+    },
+    {
+      "file": "cr_pos_einvoice/models/__init__.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 5,
+      "score": 0.408248,
+      "text": "cr_pos_einvoice/models/__init__.py::<module> lines 1-5\nfrom . import account_move\nfrom . import pos_payment_method\nfrom . import pos_order\n\nfrom . import pos_config",
+      "truncated": false
+    }
+  ]
+}

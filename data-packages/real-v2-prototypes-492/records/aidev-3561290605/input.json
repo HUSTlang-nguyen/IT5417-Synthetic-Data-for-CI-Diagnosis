@@ -1,0 +1,54 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/multi_day_ui.py\", line 67\nE           combined_ips = ip_list1  ip_list2\nE                                    ^^^^^^^^\nE       SyntaxError: invalid syntax\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.03s ===============================\n",
+  "code": [
+    {
+      "file": "multi_day_ui.py",
+      "function": "get_unique_ips",
+      "start_line": 62,
+      "end_line": 67,
+      "score": 1100.52381,
+      "text": "multi_day_ui.py::get_unique_ips lines 62-67\ndef get_unique_ips(csv1: Sequence[Sequence[str]], csv2: Sequence[Sequence[str]]) -> List[str]:\n    \"\"\"Return IPs from both CSVs, preserving the first occurrence order.\"\"\"\n\n    ip_list1 = _extract_ip_list(csv1)\n    ip_list2 = _extract_ip_list(csv2)\n    combined_ips = ip_list1  ip_list2\n",
+      "truncated": true,
+      "scope_header_lines": [
+        62
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "main.py",
+      "function": "get_unique_ips_custom",
+      "start_line": 58,
+      "end_line": 64,
+      "score": 1.032796,
+      "text": "main.py::get_unique_ips_custom lines 58-64\ndef get_unique_ips_custom(csv1: Sequence[Sequence[str]], csv2: Sequence[Sequence[str]]) -> Iterable[str]:\n    ip_list1 = extract_ip_list(csv1)\n    ip_list2 = extract_ip_list(csv2)\n    print(\"ip_list1: \" + str(len(ip_list1)))\n    print(\"ip_list2: \" + str(len(ip_list2)))\n    print(len(set(ip_list1).symmetric_difference(set(ip_list2))))\n    return set(ip_list1).symmetric_difference(set(ip_list2))",
+      "truncated": false
+    },
+    {
+      "file": "main.py",
+      "function": "get_unique_ips",
+      "start_line": 67,
+      "end_line": 80,
+      "score": 0.857493,
+      "text": "main.py::get_unique_ips lines 67-80\ndef get_unique_ips(csv1: Sequence[Sequence[str]], csv2: Sequence[Sequence[str]]) -> List[str]:\n    \"\"\"Return IPs from both CSVs, preserving the first occurrence order.\"\"\"\n\n    ip_list1 = extract_ip_list(csv1)\n    ip_list2 = extract_ip_list(csv2)\n    combined_ips = ip_list1 + ip_list2\n    seen = set()\n    unique_ips: List[str] = []\n    for ip in combined_ips:\n        if ip and ip not in seen:\n            unique_ips.append(ip)\n            seen.add(ip)\n    print(\"Number of unique IPs: \" + str(len(unique_ips)))\n    return unique_ips",
+      "truncated": false
+    },
+    {
+      "file": "main.py",
+      "function": "write_output_file",
+      "start_line": 100,
+      "end_line": 106,
+      "score": 0.755929,
+      "text": "main.py::write_output_file lines 100-106\ndef write_output_file(cleared_list: Sequence[Dict[str, object]], export_path: str) -> None:\n    \"\"\"Write the processed results to a CSV file.\"\"\"\n\n    with open(export_path, \"w\", newline=\"\", encoding=\"utf-8\") as csv_file:\n        writer = csv.DictWriter(csv_file, fieldnames=API_RESPONSE_FIELDS)\n        writer.writeheader()\n        writer.writerows(cleared_list)",
+      "truncated": false
+    },
+    {
+      "file": "main.py",
+      "function": "read_csv",
+      "start_line": 28,
+      "end_line": 33,
+      "score": 0.639602,
+      "text": "main.py::read_csv lines 28-33\ndef read_csv(file_path: str) -> List[List[str]]:\n    \"\"\"Return a list of rows from a CSV file.\"\"\"\n\n    with open(file_path, \"r\", newline=\"\", encoding=\"utf-8\") as csvfile:\n        reader = csv.reader(csvfile)\n        return [row for row in reader]",
+      "truncated": false
+    }
+  ]
+}

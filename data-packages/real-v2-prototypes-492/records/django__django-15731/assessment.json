@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/db/models/manager.py",
+      "function": "BaseManager._get_queryset_methods.create_method"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The queryset-to-manager proxy factory manually copies only __name__ and __doc__, omitting the wrapped-callable link used by inspect.signature. The resulting manager method reports generic args/kwargs instead of the delegated queryset parameters. functools.wraps preserves the metadata and restores the original signature.",
+  "evidence_reason": "The original ManagerTest.test_manager_method_signature fails at tests/basic/tests.py:745: observed (*args, **kwargs), expected the bulk_create parameter list. Fixed passes the same assertion and all58original P2P controls; one F2P matches both roles.",
+  "limitations": "Classified as incorrect metadata value/representation; no incompatible application call was observed, and taxonomy boundary with API/interface remains open to human review. Local SQLite tests only, not historical CI or all dynamic queryset subclasses. Retrieval visibility pending unchanged V5 export; human/gold/training pending.",
+  "label_source": "agent_original_source_patch_and_saved_local_test_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T014543792268Z",
+  "evidence_hashes": {
+    "manifest.json": "1ffb36e50ac7ebdb2a4d96b8cbd2b84cb16111c9237f80d97dc52464bb87e873",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "91dc03fce965bfaf6317870ccfb3ea54dc784b7ae8a686bffdd4644264e8f169",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "22bb00bced0a2e552ba1705a0784d89bc4e8cace195f2236c9f5dcdf8e4afa08",
+    "historical-fixed.stdout.txt": "fe974e8f5a0a8c3e06ce4612ce79c737772cdecddae3bc9eb79550bc670a0cae",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "2398ff3a0572a844e6a33272a3fb3bfa2b7f978145d8c1c3955d409ccb878d8e"
+  }
+}

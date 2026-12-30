@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-9681",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "insert_missing_modules"
+    }
+  ],
+  "explanation": "When a parent module is absent from sys.modules, insert_missing_modules creates an empty ModuleType even if a real importable package exists. The placeholder shadows the package and lacks the subpackage import context. The repair tries the real import first.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pathlib.py",
+      "function": "insert_missing_modules"
+    },
+    {
+      "file": "src/_pytest/_io/terminalwriter.py",
+      "function": "TerminalWriter.__init__"
+    },
+    {
+      "file": "src/_pytest/fixtures.py",
+      "function": "FixtureRequest.module"
+    },
+    {
+      "file": "src/_pytest/_argcomplete.py",
+      "function": "FastFilesCompleter.__init__"
+    },
+    {
+      "file": "src/_pytest/python.py",
+      "function": "PyobjMixin.module"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

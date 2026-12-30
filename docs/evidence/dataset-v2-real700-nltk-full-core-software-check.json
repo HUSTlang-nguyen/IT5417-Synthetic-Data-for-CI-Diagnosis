@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-12-25T19:48:09.2275974+07:00",
+  "status": "passed",
+  "tests": 77,
+  "test_scope": "tests.test_compilation tests.test_configuration tests.test_dependency_closure tests.test_multicase",
+  "execution": "Owned Docker fixture, no subject code executed on host",
+  "log": {
+    "path": ".cache/real700-tests/nltk-full-core-recipe-checks.log",
+    "sha256": "ee0c013fb325fbecc767cf99afc0f2964aceffac4752afe992d55c8cabe55077"
+  },
+  "implementation": [
+    {
+      "path": "ci_demo/dependency_closure.py",
+      "sha256": "dd79222389dc37825f07c60adae9682454bf31050c06c51590fcc3baf6b9c4ae"
+    },
+    {
+      "path": "ci_demo/compilation.py",
+      "sha256": "f5f8beff85acc5bb3dbd9e5e24e70005f0b30e5f4f7232897e468d08a5d93281"
+    },
+    {
+      "path": "ci_demo/configuration.py",
+      "sha256": "6661ed467ccecdf8fadd353aa3970e6d16f539a166b88422425ed89ff56297c4"
+    },
+    {
+      "path": "ci_demo/multicase.py",
+      "sha256": "f959f7a359d138c8e6a0f5ec3dbce4f284d70054900f4de010c0d4ce866c7dc1"
+    },
+    {
+      "path": "tests/test_dependency_closure.py",
+      "sha256": "e8758aa6772962e251845016b303842687401bb9f5ed7fc15ba14048a774c39c"
+    },
+    {
+      "path": "tests/test_compilation.py",
+      "sha256": "8205d31701c81f8475dd62ec037ed34b6f98899f95c460b533f3d6dd4fd2be2b"
+    }
+  ],
+  "policy": "local_role_isolated_full_core_nltk_import_v1",
+  "qualification": "Scoped to original NLTK source, commits and test role. Complete closure/hash-pinned wheels, unchanged default file guard, recipe-owned exact auxiliary file, separate runtimes, no corpus/model/project setup execution. Not a full project test suite."
+}

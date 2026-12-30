@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/contrib/admin/options.py",
+      "function": "ModelAdmin.changelist_view"
+    }
+  ],
+  "mechanism": "The list_editable save loop updates objects and writes change logs without a transaction spanning the formset. A later DatabaseError does not roll back earlier successful writes. The repair wraps that loop in transaction.atomic using the model's write database, restoring all original values after failure.",
+  "evidence_reason": "Original test_list_editable_atomicity mocks log_change to raise DatabaseError and then refreshes stored rows. Saved base assertion is load9.0!=4 after the exception was correctly caught, proving an escaped partial write rather than merely observing the injected exception. Base1fail/63pass; fixed64pass including both immediate and later log failure scenarios. Complete1F2P/59originalP2P match; all6members across two duplicated control descriptions pass on both revisions.",
+  "limitations": "The error injection is part of the immutable supplied regression; it exercises an existing multi-row edit consistency fault, not an unobserved production outage. Assertion/test and log_change detection sites differ from missing transaction in ModelAdmin.changelist_view. Only local transactional SQLite behavior, not historical CI or all backends. Repair/review remain reference-only, traceback valid; V5 visibility pending. Human/gold/training pending.",
+  "label_source": "agent_original_admin_save_transaction_patch_and_saved_atomicity_regression",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T112324956395Z",
+  "evidence_hashes": {
+    "manifest.json": "b9d648930ed3ca983ab58047b7dd158b668d591ed5bc0bf7f7c2d98dd9d545d1",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "f35a0804d5646f21153fd1013458fd33978290ff8c1d11c88c3640cca2244f6b",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "9fb7be337dd81c8aa5a59bc2e2704659ab8f1769c616f7b117f0bc026d459184",
+    "historical-fixed.stdout.txt": "1f0157685e9328806285664ea89ee160bd33f464e21dfb27b9b4a770c177348c",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "e4cd67e3d99fb4b66d853b58c8b1d0d922791432af3e6546c0b3b2586e18b1b9"
+  }
+}

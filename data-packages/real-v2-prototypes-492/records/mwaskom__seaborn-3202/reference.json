@@ -1,0 +1,39 @@
+{
+  "sample_id": "mwaskom__seaborn-3202",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/_core/plot.py",
+      "function": "Plotter._setup_split_generator.split_generator"
+    },
+    {
+      "file": "seaborn/_core/scales.py",
+      "function": "Nominal._setup"
+    }
+  ],
+  "explanation": "An empty faceted slice can be yielded as a plot group, and nominal scaling tries to infer the vectorized formatter output type from an empty array. The repair skips empty groups and declares the formatter output type explicitly.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/_core/scales.py",
+      "function": "Nominal._setup"
+    },
+    {
+      "file": "seaborn/_core/properties.py",
+      "function": "<module>"
+    },
+    {
+      "file": "seaborn/_core/rules.py",
+      "function": "categorical_order"
+    },
+    {
+      "file": "seaborn/_core/properties.py",
+      "function": "Color._get_categorical_mapping"
+    },
+    {
+      "file": "seaborn/_core/properties.py",
+      "function": "ObjectProperty.get_mapping.mapping"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

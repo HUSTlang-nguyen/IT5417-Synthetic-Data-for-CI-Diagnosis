@@ -1,0 +1,35 @@
+{
+  "sample_id": "mwaskom__seaborn-3010",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "seaborn/_stats/regression.py",
+      "function": "PolyFit.__call__"
+    }
+  ],
+  "explanation": "PolyFit.__call__ sends rows with missing x or y to the polynomial fitter. The supplied missing-data case reaches NumPy least squares and raises LinAlgError. The repair drops rows missing either coordinate before grouped fitting.",
+  "retrieved_locations": [
+    {
+      "file": "seaborn/_stats/regression.py",
+      "function": "PolyFit.__call__"
+    },
+    {
+      "file": "seaborn/_stats/regression.py",
+      "function": "PolyFit._fit_predict"
+    },
+    {
+      "file": "seaborn/_core/groupby.py",
+      "function": "GroupBy.apply"
+    },
+    {
+      "file": "seaborn/_core/groupby.py",
+      "function": "GroupBy._reorder_columns"
+    },
+    {
+      "file": "seaborn/_core/groupby.py",
+      "function": "GroupBy.agg"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

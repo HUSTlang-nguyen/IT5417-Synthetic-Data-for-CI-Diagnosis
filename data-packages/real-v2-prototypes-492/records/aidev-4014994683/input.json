@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /configuration-harness\ncollecting ... collected 1 item\n\n../configuration-harness/test_dependency_resolution.py::test_dependency_resolves FAILED [100%]\n\n=================================== FAILURES ===================================\n___________________________ test_dependency_resolves ___________________________\n\n    def test_dependency_resolves():\n        source = Path(os.environ[\"CI_CONFIG_SOURCE\"])\n        entries = [(index, line) for index, line in enumerate(source.read_text(encoding=\"utf-8\").splitlines(), 1)\n                   if line.startswith(\"streamlit-cookies-controller\")]\n        if len(entries) != 1 or not re.fullmatch(r\"streamlit-cookies-controller>=\\d+\\.\\d+\\.\\d+\", entries[0][1]):\n            pytest.skip(\"The pinned simple requirement was not found\")\n        line, requirement = entries[0]\n        try:\n            result = subprocess.run([sys.executable, \"-I\", \"-m\", \"pip\", \"--isolated\", \"install\",\n                                     \"--dry-run\", \"--ignore-installed\", \"--no-index\", \"--no-deps\",\n                                     \"--disable-pip-version-check\", \"--no-cache-dir\",\n                                     \"--find-links=/configuration-harness/wheels\", requirement],\n                                    capture_output=True, text=True, timeout=60)\n        except (OSError, subprocess.TimeoutExpired) as error:\n            pytest.skip(f\"Could not finish the offline pip dry-run: {error}\")\n        output = result.stdout + result.stderr\n        if result.returncode == 0 and \"Would install streamlit-cookies-controller-0.0.4\" in output:\n            return\n        if result.returncode != 1 or \"No matching distribution found for \" + requirement not in output:\n            pytest.skip(\"Unexpected pip dry-run result: \" + output)\n>       pytest.fail(f\"{source}:{line}: {output}\")\nE       Failed: /source/base/requirements.txt:23: Looking in links: /configuration-harness/wheels\nE       ERROR: Could not find a version that satisfies the requirement streamlit-cookies-controller>=0.4.0 (from versions: 0.0.4)\nE       ERROR: No matching distribution found for streamlit-cookies-controller>=0.4.0\n\n/configuration-harness/test_dependency_resolution.py:29: Failed\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../configuration-harness/test_dependency_resolution.py::test_dependency_resolves\n============================== 1 failed in 0.88s ===============================\n",
+  "code": [
+    {
+      "file": "app/application/ports/knowledge_agent_port.py",
+      "function": "KnowledgeAgentPort.run",
+      "start_line": 8,
+      "end_line": 15,
+      "score": 31.042572,
+      "text": "app/application/ports/knowledge_agent_port.py::KnowledgeAgentPort.run lines 8-15\n    async def run(self, telegram_id: int, query: str) -> None:\n        \"\"\"Run the agent for a user query and send response via Telegram.\n\n        Args:\n            telegram_id: User's Telegram ID\n            query: User question/query\n        \"\"\"\n        pass",
+      "truncated": false
+    },
+    {
+      "file": "app/infrastructure/adapters/knowledge_agent_adapter.py",
+      "function": "KnowledgeAgentAdapter.run",
+      "start_line": 17,
+      "end_line": 20,
+      "score": 30.5,
+      "text": "app/infrastructure/adapters/knowledge_agent_adapter.py::KnowledgeAgentAdapter.run lines 17-20\n    async def run(self, telegram_id: int, query: str) -> None:\n        \"\"\"KnowledgeAgentPort 구현: KnowledgeAgent 실행.\"\"\"\n        await self._telegram.send_message(telegram_id, \"🤖 답변을 생성하는 중입니다...\")\n        await self._knowledge_agent.handle(telegram_id, query)",
+      "truncated": false
+    },
+    {
+      "file": "scripts/backfill_summary_embeddings.py",
+      "function": "backfill_tsv_chunks",
+      "start_line": 79,
+      "end_line": 114,
+      "score": 1.507557,
+      "text": "scripts/backfill_summary_embeddings.py::backfill_tsv_chunks lines 79-114\nasync def backfill_tsv_chunks() -> None:\n    \"\"\"tsv(tsvector)가 NULL인 chunks를 배치로 to_tsvector 업데이트.\"\"\"\n    async with AsyncSessionLocal() as session:\n        result = await session.execute(\n            text(\"SELECT id FROM chunks WHERE tsv IS NULL ORDER BY id\")\n        )\n        ids = [row.id for row in result.fetchall()]\n\n    if not ids:\n        logger.info(\"tsvector 백필 대상 chunk 없음\")\n        return\n\n    logger.info(f\"tsvector 백필 대상: {len(ids)}개\")\n\n    for batch_start in range(0, len(ids), TSV_BATCH_SIZE):\n        batch_ids = ids[batch_start : batch_start + TSV_BATCH_SIZE]\n        try:\n            async with AsyncSessionLocal() as session:\n                await session.execute(\n                    text(\n                        \"UPDATE chunks SET tsv = to_tsvector('simple', content)\"\n                        \" WHERE id = ANY(:ids)\"\n                    ),\n                    {\"ids\": batch_ids},\n                )\n                await session.commit()\n\n            logger.info(\n                f\"tsvector 배치 완료: {batch_start + 1}–{batch_start + len(batch_ids)} / {len(ids)}\"\n            )\n        except Exception:\n            logger.exception(\n                f\"tsvector 배치 실패: {batch_start + 1}–{batch_start + len(batch_ids)}, 다음 배치 계속\"\n            )\n\n    logger.info(f\"tsvector 백필 완료: 총 {len(ids)}개 처리\")",
+      "truncated": false
+    },
+    {
+      "file": "app/domain/scoring.py",
+      "function": "compute_interest_centroid",
+      "start_line": 23,
+      "end_line": 40,
+      "score": 1.5,
+      "text": "app/domain/scoring.py::compute_interest_centroid lines 23-40\ndef compute_interest_centroid(embeddings: list[list[float]]) -> list[float] | None:\n    \"\"\"임베딩 목록의 평균 벡터(centroid) 계산.\n\n    Args:\n        embeddings: 임베딩 벡터 목록.\n\n    Returns:\n        centroid 벡터. 목록이 비어있으면 None 반환.\n    \"\"\"\n    if not embeddings:\n        return None\n    dim = len(embeddings[0])\n    centroid = [0.0] * dim\n    for emb in embeddings:\n        for i, v in enumerate(emb):\n            centroid[i] += v\n    n = len(embeddings)\n    return [v / n for v in centroid]",
+      "truncated": false
+    },
+    {
+      "file": "dashboard/tabs/discover_tab.py",
+      "function": "render",
+      "start_line": 10,
+      "end_line": 83,
+      "score": 1.367527,
+      "text": "dashboard/tabs/discover_tab.py::render lines 10-83\ndef render(client: DashboardAPIClient) -> None:\n    # ── 스마트 검색 ───────────────────────────────────────────────\n    st.subheader(\"🔍 스마트 검색\")\n    st.caption(\"저장한 링크를 의미 기반으로 검색합니다\")\n\n    col1, col2 = st.columns([0.8, 0.2])\n    with col1:\n        query = st.text_input(\"검색어\", placeholder=\"예: 머신러닝, LLM 최적화, 커리어 전환\",\n                              label_visibility=\"collapsed\")\n    with col2:\n        search_btn = st.button(\"검색\", type=\"primary\", use_container_width=True)\n\n    if search_btn and query.strip():\n        with st.spinner(\"검색 중...\"):\n            try:\n                data = client.search(q=query.strip())\n                st.session_state[\"search_results\"] = data\n                st.session_state[\"search_query\"] = query.strip()\n                logger.info(f\"Search: '{query.strip()}' → {len(data.get('results', []))} results\")\n            except Exception as e:\n                logger.error(f\"Search failed: {e}\")\n                st.error(f\"검색 실패: {e}\")\n\n    if \"search_results\" in st.session_state:\n        results = st.session_state[\"search_results\"].get(\"results\", [])\n        q_label = st.session_state.get(\"search_query\", \"\")\n        st.caption(f\"**'{q_label}'** 검색 결과 — {len(results)}개\")\n\n        if not results:\n            st.info(\"검색 결과가 없습니다.\")\n        else:\n            seen_link_ids: set[int] = set()\n            for r in results:\n                link_id = r.get(\"link_id\")\n                if link_id in seen_link_ids:\n                    continue\n                seen_link_ids.add(link_id)\n                _render_result_card(r)\n\n    st.divider()\n\n    # ── 잊고 있던 글 ─────────────────────────────────────────────\n    st.subheader(\"🔁 잊고 있던 글\")\n    st.caption(\"14일 이상 저장해두고 읽지 않은 글 중 관심사와 유사한 글을 추천합니다\")\n\n    if st.button(\"불러오기\", key=\"forgotten_load\"):\n        st.session_state.pop(\"forgotten_data\", None)\n\n    if \"forgotten_data\" not in st.session_state:\n        with st.spinner(\"분석 중...\"):\n            try:\n                data = cached_get_reactivation(st.session_state[\"jwt_token\"])\n                # 14일 이상만 필터\n                items = data.get(\"items\", [])\n                from datetime import datetime, timezone, timedelta\n                cutoff = datetime.now(timezone.utc) - timedelta(days=14)\n                forgotten = [\n                    i for i in items\n                    if i.get(\"created_at\") and\n                    i[\"created_at\"][:10] <= cutoff.date().isoformat()\n                ]\n                st.session_state[\"forgotten_data\"] = forgotten\n            except Exception as e:\n                st.error(f\"로딩 실패: {e}\")\n                return\n\n    forgotten = st.session_state.get(\"forgotten_data\", [])\n\n    if not forgotten:\n        st.info(\"14일 이상 된 미열람 글이 없습니다.\")\n    else:\n        st.caption(f\"{len(forgotten)}개 발견\")\n        for item in forgotten[:10]:\n            _render_forgotten_card(item)",
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "confirmation": "Technical silver recommendations only; gold/human/training pending",
+  "recorded_at": "2026-12-21T09:56:03.8057567+07:00",
+  "records": [
+    {
+      "source_case_id": "django__django-16139",
+      "role": "validation",
+      "run_id": "reproduce-20261221T024509201502Z",
+      "manifest_sha256": "3aab530b0c1afd0c36ce2cd6df0d7d384790c8d434f2a3a6c38472d4c426c5dc",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/contrib/auth/forms.py",
+            "function": "UserChangeForm.__init__"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "The password-field help link uses ../password/, retaining the identifier from the current admin change URL. When that URL addresses a user by username through to_field, URL joining produces a password-change URL containing the username, while that endpoint requires the primary key. The repair constructs a relative link using self.instance.pk explicitly.",
+        "evidence_reason": "Original test_link_to_password_reset_in_helptext_via_to_field fails at tests/auth_tests/test_forms.py:915: joined path /admin/auth/user/testclient/password/ versus expected /admin/auth/user/1/password/. Saved base has1failure/86passes and fixed passes the same87tests; all1F2P/86P2P references match both roles. Production statement is forms.py:166, test line915 only detects the mismatch.",
+        "limitations": "Local isolated form/URL regression only, no HTTP service, password operation or security claim. Original source/test comments and stack paths are evidence, reference repair/assessment remain outside input. Retrieval visibility not measured yet. No generator label; actor unknown. Human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "django__django-15799",
+      "role": "validation",
+      "run_id": "reproduce-20261221T024833968403Z",
+      "manifest_sha256": "5df6288acbb504c618350a27c42b3d842fa98975df0f8c657271f05bfd5683af",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/contrib/admin/options.py",
+            "function": "BaseModelAdmin.formfield_for_manytomany"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "The admin form-field builder chooses multiple-selection help text using only isinstance(widget, SelectMultiple) and two subtype exclusions. A SelectMultiple subclass can explicitly disable allow_multiple_selected, but the base branch still appends the Control/Command multi-selection instruction. The original repair checks that widget capability before adding the text.",
+        "evidence_reason": "Original test_m2m_widgets_no_allow_multiple_selected fails at tests/admin_widgets/tests.py:294 because help_text contains the multi-selection instruction instead of the empty string. Base1failure/63passes, fixed64passes, all1F2P/63P2P references match in both roles. The condition at production options.py:317 causes the wrong text; the assertion only detects it.",
+        "limitations": "Local form construction and help-text assertion only, not browser rendering or a new feature. Existing single-selection widget capability is ignored by the original branch. Source comments/stack trace are evidence; repair and assessment excluded from model input. Retrieval visibility not measured. Actor unknown; human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "django__django-16306",
+      "role": "validation",
+      "run_id": "reproduce-20261221T025208270741Z",
+      "manifest_sha256": "66ba656953291ac8f409e6ed9dde9d07762a62f3eb640f31c8d4ea19791e7c17",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "django/forms/forms.py",
+            "function": "BaseForm.__getitem__"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "BaseForm.__getitem__ returns a cached BoundField before checking the current self.fields mapping. After a field is removed, its stale cached value remains accessible instead of raising KeyError. The original repair checks self.fields first, then creates or reuses a cached BoundField only for a still-present field.",
+        "evidence_reason": "Original test_remove_cached_field populates the cache by iterating the form, deletes name from fields, and expects KeyError when accessing it again. Both normal and Jinja2 variants fail at tests/forms_tests/tests/test_forms.py:4595 with KeyError not raised. Base2failures/223passes; the same225tests pass on fixed and all2F2P/223P2P references match both roles.",
+        "limitations": "Local form cache-invalidation regression only, not a performance claim despite the original task title. Both supplied template-engine variants and every control retained. No new source modification or environment correction. Reference patch/test/assessment are separate from diagnostic input; natural comments and stack trace are evidence. Retrieval visibility not measured yet; human/gold/training pending.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "scope": "Reuse three completed original-fault assessments from saved source/test/patch/log review; no new labels beyond those requests"
+}

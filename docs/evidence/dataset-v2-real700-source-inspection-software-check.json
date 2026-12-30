@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-22T05:32:43.9448878+07:00",
+  "operation": "software-source-inspection-20261222",
+  "test_log": {
+    "path": ".cache/real700-tests/source-inspection-checks.log",
+    "sha256": "1751a8c462051e5639c4c4bbf0a19ebf765bbfba13249e6cf9561028696eef27"
+  },
+  "tests": 22,
+  "status": "passed",
+  "modules": [
+    "tests.test_source_inspection",
+    "tests.test_github_metadata",
+    "tests.test_compilation_intake",
+    "tests.test_source_roles"
+  ],
+  "implementation": {
+    "path": "ci_demo/source_inspection.py",
+    "sha256": "f490e5d1f5463e73b82a9cda91577c724c6f3953bd3855d8a254eea54c898228"
+  },
+  "owned_tests": {
+    "path": "tests/test_source_inspection.py",
+    "sha256": "644d9a1867a867c6ec8740b3c92e316dacfdbd74f51b0e7fff3f1dcf7e95e420"
+  },
+  "container_image": "sha256:b2e12567352c6e87974aa1f4d40e1b9cb5d759ee9ffe03d16d70dc5d0eb70437",
+  "qualification": "Owned fixtures executed in offline read-only nonroot Docker; actual Git transport replaced with a local fixture, no network, application/source imports or research source execution. Inspector only records pinned Git metadata and does not admit cases or label/export data.",
+  "verified_boundaries": [
+    "original projection/worklist/source metadata hashes and roles",
+    "canonical repository/base/head/merge identity",
+    "exact original changed-file and head blob agreement",
+    "case admission absent, only Git commands executed",
+    "retained failure and no implicit retry",
+    "existing source dispositions/roles remain authoritative",
+    "escaping/duplicate Git tree paths rejected",
+    "active guarded stages rejected"
+  ],
+  "next": "Inspect fresh Farkle and validation API source metadata before selecting an original causal test recipe. No pipeline edits while the metadata inspector is live."
+}

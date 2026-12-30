@@ -1,0 +1,143 @@
+{
+  "checked_at": "2026-12-22T05:04:08.8871122+07:00",
+  "goal": "real700_490_105_105",
+  "goal_complete": false,
+  "previous_turn_classification": "progress",
+  "publication": "docs/evidence/dataset-v2-real700-knownfirst-five-publication-handoff.json",
+  "source_denominator": "docs/evidence/dataset-v2-real700-knownfirst-source-denominator.json",
+  "pool": {
+    "prototypes": 420,
+    "by_role": {
+      "train": 311,
+      "validation": 64,
+      "test": 45
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 37,
+        "dependency/configuration": 5,
+        "API/type": 65,
+        "logic/value": 204
+      },
+      "validation": {
+        "dependency/configuration": 8,
+        "syntax": 12,
+        "API/type": 4,
+        "logic/value": 40
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 4,
+        "logic/value": 26,
+        "API/type": 10
+      }
+    },
+    "repos_per_role": {
+      "train": 52,
+      "validation": 21,
+      "test": 13
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          26
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 311,
+      "validation": 64,
+      "test": 45
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 179,
+      "validation": 41,
+      "test": 60
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 25,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 2,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 6,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "controller": {
+    "stage": "batch_launched",
+    "campaign": "data-manifests/dataset-v2-real700-pytest-fresh2-next-campaign.json",
+    "pid": 18792,
+    "attempt": "932c7ea628354840b2470c1870ad6ae5",
+    "status": "running"
+  },
+  "worker": {
+    "job_id": "6a8dc0a1ff6d4e25956b0a4dfcb24ad2",
+    "pid": 23644,
+    "attempt": "99d6c40689394d538ba9e6fbfdf1a424",
+    "progress": {
+      "status": "running",
+      "stage": "base-fetch",
+      "case_id": "pytest-dev__pytest-7236-ds2-real700-pytest-fresh2-next",
+      "run_id": "reproduce-20261221T220405395391Z",
+      "error": null
+    }
+  },
+  "observed_processes": [
+    {
+      "ProcessId": 18792,
+      "CommandLine": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_campaign worker --attempt 932c7ea628354840b2470c1870ad6ae5"
+    },
+    {
+      "ProcessId": 23644,
+      "CommandLine": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_worker worker --attempt 99d6c40689394d538ba9e6fbfdf1a424"
+    }
+  ],
+  "next_metadata": {
+    "launched": false,
+    "qualification": "Preserve earlier prospective and admitted repo roles. Title signal is not causal label. Do not launch until guarded worker/controller/audits are terminal.",
+    "path": "data-manifests/dataset-v2-real700-config-import-next40-worklist-r1.json",
+    "superseded_unlaunched": "data-manifests/dataset-v2-real700-config-import-next40-worklist.json",
+    "requested": 40,
+    "roles": {
+      "train": 20,
+      "test": 9,
+      "validation": 11
+    },
+    "sha256": "f47c85d1ce77ee63794f60f0800dd434021eca99d06428b4be8bd4016357dc97"
+  },
+  "next_action": "Follow the exact live SWE2 job, summarize before raw logs and causally review only new finished profiles. When Docker free, assess/export eligible sources and screen config/import40-r1. No replay of terminal/unknown sources. Continue toward full700 and all class/repo/dedup/portable gates.",
+  "qualification": "Live flags/PIDs are observations at checked_at, not a guarantee for next turn. Use exact CIM command and official CampaignStatus; if terminal continue from summary, never restart based on stale pointer. No new source code, models, cleanup or Git push."
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydicom__pydicom-916",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement.to_json"
+    }
+  ],
+  "explanation": "PN serialization uses mutually exclusive branches to output just one component group for a value with multiple DICOM name representations.",
+  "retrieved_locations": [
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement.to_json"
+    },
+    {
+      "file": "pydicom/dataset.py",
+      "function": "Dataset.to_json"
+    },
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "<module>"
+    },
+    {
+      "file": "pydicom/dataelem.py",
+      "function": "DataElement.from_json"
+    },
+    {
+      "file": "pydicom/dataset.py",
+      "function": "Dataset.from_json"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

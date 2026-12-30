@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-15819",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/core/management/commands/inspectdb.py",
+      "function": "Command.handle_inspection"
+    }
+  ],
+  "explanation": "Command.handle_inspection emits separate ForeignKey declarations to the same related model without tracking previously used relation targets. In the original regression schema, both from_field and author point to People. Baseline generated author declaration has no related_name; the original repair records used_relations per table and adds a model/attribute-specific related_name for subsequent repeated targets. The expected author reverse accessor becomes inspectdbmessage_author_set, while the first relation can retain its default. Root is missing repeated-target handling in the production model generator, not the test assertIn, the existing reserved-word field rename, or the downstream reverse-accessor validation routine.",
+  "retrieved_locations": [
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "Field.deconstruct"
+    },
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "Field.cached_col"
+    },
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "Field.contribute_to_class"
+    },
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "Field.__repr__"
+    },
+    {
+      "file": "django/db/models/fields/__init__.py",
+      "function": "Field.get_col"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

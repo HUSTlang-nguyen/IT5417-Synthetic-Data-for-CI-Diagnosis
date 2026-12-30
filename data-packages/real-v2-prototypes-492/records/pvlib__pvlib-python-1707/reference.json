@@ -1,0 +1,35 @@
+{
+  "sample_id": "pvlib__pvlib-python-1707",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pvlib/iam.py",
+      "function": "physical"
+    }
+  ],
+  "explanation": "At n=1 and L=0, grazing/backside incidence creates zero denominators and NaN in the optical calculation. The function lacks an explicit zero-transmission boundary for aoi >= 90. The repair handles numerical warnings and assigns zero for this boundary while preserving Series representation.",
+  "retrieved_locations": [
+    {
+      "file": "pvlib/iam.py",
+      "function": "physical"
+    },
+    {
+      "file": "pvlib/iam.py",
+      "function": "martin_ruiz_diffuse"
+    },
+    {
+      "file": "pvlib/iam.py",
+      "function": "interp"
+    },
+    {
+      "file": "pvlib/iam.py",
+      "function": "ashrae"
+    },
+    {
+      "file": "pvlib/iam.py",
+      "function": "sapm"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261214T234503698846Z",
+  "evidence_hashes": {
+    "manifest.json": "19d530d965ae389319fbfb9f428a0793ae15e447768ad3f8e8f3c48522cbeb54",
+    "license-evidence.json": "7568ad170b1ed5fa30ac8da450c96d7d95652b11c6a2cfd700e17bc38b9a1edd",
+    "configuration-harness.json": "7c55a07b679974c29416b78dfda87aee57074dfec32bb983b81764e30da5414d",
+    "historical-base.stdout.txt": "6d50d13f655001fff3b8109366a61c2cdeb42294dc9b07d84cd7bf61f93e76c2",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "217e64ca4f3c506bd56eea1c4b4e3f63b077cbac6ced848f7f7f90adbe0bd2dd",
+    "historical-fixed.stdout.txt": "d901267417662f5c36afcb00d92ff4610ddedc0a161bafe399e32bc8e6644a38",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "098583bc8fdd5891e637c82bc9e2be1f8203d57021532ffe840302d2a1988e8f"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "dependency/configuration",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "Unchanged podonos/core/file.py imports filetype at line 7. Package metadata omits it before repair. Linux metadata reports 14 unchanged common packages and filetype 1.2.0 as the only addition.",
+  "evidence_reason": "Base import fails with ModuleNotFoundError for filetype; the identical fixed import passes. Original source, patch, harness, JUnit and logs are hash verified.",
+  "limitations": "No audio operation, SDK network request or historical CI claim. Frozen V5 does not select the dependency declaration for this signal.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /configuration-harness\ncollecting ... collected 1 item\n\n../configuration-harness/test_table_import.py::test_table_import FAILED  [100%]\n\n=================================== FAILURES ===================================\n______________________________ test_table_import _______________________________\n\n    def test_table_import():\n>       from prettytable import PrettyTable\nE       ModuleNotFoundError: No module named 'prettytable'\n\n/configuration-harness/test_table_import.py:2: ModuleNotFoundError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../configuration-harness/test_table_import.py::test_table_import - Mod...\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "DSA/pykoopman/analytics/_base_analyzer.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 7,
+      "score": 0.83205,
+      "text": "DSA/pykoopman/analytics/_base_analyzer.py::<module> lines 1-7\n\"\"\"module for implement modes analyzer for Koopman approximation\"\"\"\n\nfrom __future__ import annotations\n\nimport abc\n\nimport numpy as np",
+      "truncated": false
+    },
+    {
+      "file": "DSA/pykoopman/regression/_base.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 9,
+      "score": 0.774597,
+      "text": "DSA/pykoopman/regression/_base.py::<module> lines 1-9\n\"\"\"module for base class of regressor\"\"\"\n\nfrom __future__ import annotations\n\nfrom abc import ABC\nfrom abc import abstractmethod\n\nimport numpy as np\nfrom sklearn.base import BaseEstimator",
+      "truncated": false
+    },
+    {
+      "file": "DSA/pykoopman/regression/_dmdc.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 8,
+      "score": 0.75,
+      "text": "DSA/pykoopman/regression/_dmdc.py::<module> lines 1-8\n\"\"\"module for dmd with control\"\"\"\n\nfrom __future__ import annotations\n\nimport numpy as np\nfrom sklearn.utils.validation import check_is_fitted\n\nfrom ._base import BaseRegressor",
+      "truncated": false
+    },
+    {
+      "file": "DSA/pykoopman/analytics/_ms_pd21.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 12,
+      "score": 0.742781,
+      "text": "DSA/pykoopman/analytics/_ms_pd21.py::<module> lines 1-12\n\"\"\"Module for implementing Pan-Duraisamy modes selection algorithm\"\"\"\n\nfrom __future__ import annotations\n\nimport numpy as np\nfrom matplotlib import pyplot as plt\nfrom prettytable import PrettyTable\nfrom DSA.pykoopman.koopman import Koopman\nfrom sklearn.linear_model import enet_path\n\nfrom ._base_analyzer import BaseAnalyzer\nfrom ._pruned_koopman import PrunedKoopman",
+      "truncated": false
+    },
+    {
+      "file": "DSA/pykoopman/observables/_identity.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 9,
+      "score": 0.727607,
+      "text": "DSA/pykoopman/observables/_identity.py::<module> lines 1-9\n\"\"\"module for Linear observables\"\"\"\n\nfrom __future__ import annotations\n\nimport numpy as np\nfrom sklearn.utils.validation import check_is_fitted\n\nfrom ..common import validate_input\nfrom ._base import BaseObservables",
+      "truncated": false
+    }
+  ]
+}

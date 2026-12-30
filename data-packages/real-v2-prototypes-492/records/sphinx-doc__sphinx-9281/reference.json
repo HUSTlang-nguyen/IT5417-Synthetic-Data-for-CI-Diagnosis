@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9281",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "object_description"
+    }
+  ],
+  "explanation": "Enum defaults fall through to generic repr, exposing the angle-bracket name/value form instead of the intended class.member signature representation. The original repair handles enum.Enum explicitly.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "object_description"
+    },
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "isenumclass"
+    },
+    {
+      "file": "sphinx/util/inspect.py",
+      "function": "isenumattribute"
+    },
+    {
+      "file": "sphinx/testing/path.py",
+      "function": "path.unlink"
+    },
+    {
+      "file": "sphinx/domains/c.py",
+      "function": "Symbol.__copy__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

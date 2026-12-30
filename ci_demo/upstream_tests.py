@@ -22,6 +22,9 @@ def cached_file(path, digest):
 
 def provenance(case):
     from .multicase import patch_paths, is_test, safe_relative
+    from .aidev_upstream import POLICY as AIDEV_POLICY, provenance as aidev_provenance
+    if case.get('test_reference_policy') == AIDEV_POLICY:
+        return aidev_provenance(case)
     if (case.get('test_reference_policy') != POLICY or case.get('source_kind') != 'swebench'
             or case.get('dataset_protocol') != 'dataset-v2' or case.get('experiment_role') != 'train'
             or case.get('source_id_matching', 'exact') != 'exact'):
@@ -84,6 +87,9 @@ def verify_products(case, fixed_tree):
         actual = hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest()
         if actual != row['upstream_blob']:
             raise ValueError('Repaired product differs from pinned upstream blob')
+    from .aidev_upstream import POLICY as AIDEV_POLICY, verify_harness
+    if case.get('test_reference_policy') == AIDEV_POLICY:
+        verify_harness(case, fixed_tree)
 
 
 def references(case):

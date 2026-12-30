@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-6386",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DatasetGroupByBase._combine"
+    }
+  ],
+  "explanation": "DatasetGroupByBase._combine can receive a DataArray result when mapping over a dataset. It invokes _overwrite_indexes with variables as a keyword, which DataArray does not accept. The fix supplies the index variables positionally, matching both result implementations.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DatasetGroupByBase._combine"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DatasetGroupByBase.map"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DataArrayGroupByBase._combine"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "GroupBy._infer_concat_args"
+    },
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "DatasetGroupByBase.assign"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

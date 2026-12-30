@@ -1,0 +1,29 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-21T10:40:01.8912978+07:00",
+  "repositories": [
+    "pytest-dev/pytest"
+  ],
+  "candidate_ids": [
+    "pytest-dev__pytest-7158",
+    "pytest-dev__pytest-6283",
+    "pytest-dev__pytest-7046",
+    "pytest-dev__pytest-7352",
+    "pytest-dev__pytest-7186",
+    "pytest-dev__pytest-7220",
+    "pytest-dev__pytest-6926",
+    "pytest-dev__pytest-7373"
+  ],
+  "fault_hypotheses": {
+    "pytest-dev__pytest-7220": "Failure formatting treats paths as relative to the current working directory even after a fixture changed it, displaying a misleading location.",
+    "pytest-dev__pytest-6283": "Logging during collection with no root handler triggers basicConfig and leaves a StreamHandler that duplicates later captured output.",
+    "pytest-dev__pytest-7352": "A cleanup lock can disappear after stat and before unlink; the original patch handles that race rather than propagating FileNotFoundError.",
+    "pytest-dev__pytest-6926": "Binary capture writes bytes through a text stream and must use its binary buffer; text subclasses retain their own write/encoding path.",
+    "pytest-dev__pytest-7158": "Skip reporting uses an item-relative location rather than reportinfo when a file is above invocation directory.",
+    "pytest-dev__pytest-7046": "Keyword matching includes the Session/parent directory path instead of only the local directory name, matching unrelated folders above the test root.",
+    "pytest-dev__pytest-7186": "Doctest setup.py detection decodes using the locale although it only needs ASCII marker presence; UTF8 source fails under an ASCII locale.",
+    "pytest-dev__pytest-7373": "Skipif/xfail string results are cached solely by expression text, reusing a prior globals context evaluation."
+  },
+  "selection_basis": "Original cached repair patches read before execution. Eight fresh fault hypotheses, not labels; full original F2P/P2P and whole fixed command required. No services/GPU selected. Omit NO_COLOR/logging-warning features, debug-interpreter-only source, one duplicate unittest repair pair and unreviewed saferepr metadata scope. Path-reporting members remain a semantic-family review hint, not independent-family claims.",
+  "qualification": "Deferred preparation only after the exact toml-corrected7432profile is strict. Use normal same-repo/version strict recipe selection; do not provide/override a new environment or inherit labels/gates. Existing attempted/unknown/v1 identities and infrastructure holds remain excluded."
+}

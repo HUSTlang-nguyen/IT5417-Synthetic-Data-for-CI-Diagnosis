@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3797621902",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "pyproject.toml",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The project metadata uses a bare LICENSE string where the pinned Setuptools schema expects a license-file or license-text table. The repair declares LICENSE as the file value.",
+  "retrieved_locations": [
+    {
+      "file": "scripts/parse_aap_docs.py",
+      "function": "ParseAAPDocs.validate"
+    },
+    {
+      "file": "scripts/generate_embeddings-aap.py",
+      "function": "got_whitespace"
+    },
+    {
+      "file": "scripts/generate_embeddings-aap.py",
+      "function": "ping_url"
+    },
+    {
+      "file": "scripts/generate_embeddings-llama-stack.py",
+      "function": "DocumentIngestionTool.ping_url"
+    },
+    {
+      "file": "scripts/parse_aap_docs.py",
+      "function": "<module>"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

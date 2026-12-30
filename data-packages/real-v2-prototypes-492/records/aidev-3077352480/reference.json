@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3077352480",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "epub_converter.py",
+      "function": "create_epub"
+    }
+  ],
+  "explanation": "Inside create_epub, the original epub.writestr( at194 opens a call for OEBPS/content.opf but the following multiline XML string closes without closing the call. The parser rejects the complete file: SyntaxError: ( was never closed. The original repair assigns the XML text to opf, closes that parenthesized expression, and uses the existing subsequent epub.writestr call. Same owned compiler harness then passes. The production cause is the unmatched parenthesis in create_epub, not the owned test detector.",
+  "retrieved_locations": [
+    {
+      "file": "epub_converter.py",
+      "function": "create_epub"
+    },
+    {
+      "file": "excel_sales_summary_processor.py",
+      "function": "target_sheets"
+    },
+    {
+      "file": "excel_sales_summary_processor.py",
+      "function": "list_target_files"
+    },
+    {
+      "file": "excel_sales_summary_processor.py",
+      "function": "<module>"
+    },
+    {
+      "file": "excel_sales_summary_processor.py",
+      "function": "trim_columns"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

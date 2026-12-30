@@ -1,0 +1,107 @@
+{
+  "runner_kind": "python-source-v2",
+  "python_image": "python:3.11-slim-bookworm",
+  "python_paths": [
+    ".",
+    "tests"
+  ],
+  "dependencies": [
+    "asgiref==3.6.0",
+    "sqlparse==0.4.4",
+    "pytest-django==4.8.0",
+    "Pillow==10.0.0"
+  ],
+  "pytest_plugins": [
+    "pytest_django.plugin"
+  ],
+  "install_project": true,
+  "resources": {
+    "memory_mb": 2048,
+    "cpus": 1
+  },
+  "build_timeout": 1200,
+  "test_timeout": 300,
+  "test_workdir": "work",
+  "django_sqlite": true,
+  "case_id": "django__django-16208-ds2-real700-django-pilot4",
+  "source_case_id": "django__django-16208",
+  "record_id": "django__django-16208",
+  "source_kind": "swebench",
+  "dataset": "princeton-nlp/SWE-bench",
+  "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "table": "test",
+  "repo_url": "https://github.com/django/django",
+  "base": "c0a93d39411004300dfda2deb3dc093b69ac6368",
+  "head": "base+repair:015aa6b43b22bc1b5a247f8f8cd490e2c9f181749ac606c6e0c6f8f8bd8c1e1a",
+  "allowed_file": "django/db/backends/base/base.py",
+  "license": "BSD-3-Clause",
+  "verify_pinned_license": true,
+  "split": "development",
+  "experiment_role": "validation",
+  "dataset_protocol": "dataset-v2",
+  "generation_protocol": "single-line-site-v3",
+  "source_version": "4.2",
+  "fail_to_pass": [
+    "test_commit_debug_log (backends.base.test_base.DatabaseWrapperLoggingTests)",
+    "test_rollback_debug_log (backends.base.test_base.DatabaseWrapperLoggingTests)"
+  ],
+  "pass_to_pass": [
+    "test_check_database_version_supported_with_none_as_database_version (backends.base.test_base.DatabaseWrapperTests)",
+    "test_get_database_version (backends.base.test_base.DatabaseWrapperTests)",
+    "The \"initialization\" class attributes like client_class and",
+    "test_initialization_display_name (backends.base.test_base.DatabaseWrapperTests)",
+    "test_repr (backends.base.test_base.DatabaseWrapperTests)",
+    "test_database_queried (backends.base.test_base.ExecuteWrapperTests)",
+    "test_nested_wrapper_invoked (backends.base.test_base.ExecuteWrapperTests)",
+    "test_outer_wrapper_blocks (backends.base.test_base.ExecuteWrapperTests)",
+    "test_wrapper_connection_specific (backends.base.test_base.ExecuteWrapperTests)",
+    "test_wrapper_gets_sql (backends.base.test_base.ExecuteWrapperTests)",
+    "test_wrapper_invoked (backends.base.test_base.ExecuteWrapperTests)",
+    "test_wrapper_invoked_many (backends.base.test_base.ExecuteWrapperTests)",
+    "test_multi_database_init_connection_state_called_once (backends.base.test_base.MultiDatabaseTests)",
+    "test_no_logs_without_debug (backends.base.test_base.DatabaseWrapperLoggingTests)"
+  ],
+  "test_targets": [
+    "tests/backends/base/test_base.py::DatabaseWrapperLoggingTests::test_commit_debug_log",
+    "tests/backends/base/test_base.py::DatabaseWrapperLoggingTests::test_no_logs_without_debug",
+    "tests/backends/base/test_base.py::DatabaseWrapperLoggingTests::test_rollback_debug_log",
+    "tests/backends/base/test_base.py::DatabaseWrapperTests::test_check_database_version_supported_with_none_as_database_version",
+    "tests/backends/base/test_base.py::DatabaseWrapperTests::test_get_database_version",
+    "tests/backends/base/test_base.py::DatabaseWrapperTests::test_initialization_class_attributes",
+    "tests/backends/base/test_base.py::DatabaseWrapperTests::test_initialization_display_name",
+    "tests/backends/base/test_base.py::DatabaseWrapperTests::test_repr",
+    "tests/backends/base/test_base.py::ExecuteWrapperTests::test_database_queried",
+    "tests/backends/base/test_base.py::ExecuteWrapperTests::test_nested_wrapper_invoked",
+    "tests/backends/base/test_base.py::ExecuteWrapperTests::test_outer_wrapper_blocks",
+    "tests/backends/base/test_base.py::ExecuteWrapperTests::test_wrapper_connection_specific",
+    "tests/backends/base/test_base.py::ExecuteWrapperTests::test_wrapper_gets_sql",
+    "tests/backends/base/test_base.py::ExecuteWrapperTests::test_wrapper_invoked",
+    "tests/backends/base/test_base.py::ExecuteWrapperTests::test_wrapper_invoked_many",
+    "tests/backends/base/test_base.py::MultiDatabaseTests::test_multi_database_init_connection_state_called_once"
+  ],
+  "frozen_test_files": [
+    "tests/backends/base/test_base.py"
+  ],
+  "source_id_matching": "django_unittest_pytest",
+  "actor": "unknown",
+  "historical_hypothesis": "Execute the complete supplied F2P/P2P references on base and repaired source with the same test patch. No causal label or historical CI result inferred.",
+  "recipe_basis": "Same repository and source-version passing environment; fresh source, image and evidence gates required. No template result transfer.",
+  "repair_patch": ".cache/dataset-v2-source/cases/django__django-16208-ds2-real700-django-pilot4/repair.patch",
+  "repair_patch_sha256": "015aa6b43b22bc1b5a247f8f8cd490e2c9f181749ac606c6e0c6f8f8bd8c1e1a",
+  "test_patch": ".cache/dataset-v2-source/cases/django__django-16208-ds2-real700-django-pilot4/test.patch",
+  "test_patch_sha256": "d9d070f348feadd06d3889aa8c396530082c75c310219200ef97906119edcd77",
+  "django_test_descriptions": {
+    "The \"initialization\" class attributes like client_class and": "tests/backends/base/test_base.py::DatabaseWrapperTests::test_initialization_class_attributes"
+  },
+  "source_record_sha256": "1546660ac532793a7e962f3c0a8a75a632bcfc96a9fafdeb8de0691fc85ab304",
+  "django_upstream_test_apps": [
+    "backends"
+  ],
+  "recipe_template": {
+    "case_id": "django__django-16067-ds2-pytest-sqlite-pillow-r1",
+    "run_id": "reproduce-20261129T222342317628Z",
+    "manifest_sha256": "8885adcd0dd51221f4f432590394643c5c748033ff16b2b9e692cba1ba946274"
+  },
+  "django_test_provenance": ".cache/dataset-v2-source/cases/django__django-16208-ds2-real700-django-pilot4/django-test-provenance.json",
+  "django_test_provenance_sha256": "3dd5859003cec5a12d120e5dd1454f926e1ca1b8ee5c70aa31adf4dbad5d4730"
+}

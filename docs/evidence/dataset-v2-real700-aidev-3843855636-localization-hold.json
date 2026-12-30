@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-12-27T17:27:30.6975922+07:00",
+  "source_case_id": "aidev-3843855636",
+  "run_id": "reproduce-20261227T102030230802Z",
+  "manifest_sha256": "9b39dc7cde4c81fa782a0b422ec09049b1b79a1d7ff0c8f9b190819e840e5143",
+  "role": "train",
+  "strict_local_compile": true,
+  "head_passed": true,
+  "observed_failure": "SyntaxError: ':' expected after dictionary key",
+  "proposed_causal_pair": {
+    "function": "get_traffic_data",
+    "file": "backend/app.py"
+  },
+  "head_header_line": 28,
+  "unchanged_frozen_prefix": false,
+  "reason": "Logging statement at37 is inside jsonify dictionary rather than an except body; original repair moves it to except and also fixes other logger placements. Earlier logging.basicConfig/comment deletion changes prefix before the causal qualified header. Do not replace fine root with module or later stats detector.",
+  "raw_log_hashes": [
+    {
+      "path": "runs/reproduce-20261227T102030230802Z/historical-base.stdout.txt",
+      "sha256": "00d907111cbe556a6e2ecc3e5751c755ce66ac74563a95b9925cf87d66adb37b"
+    },
+    {
+      "path": "runs/reproduce-20261227T102030230802Z/historical-base.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/reproduce-20261227T102030230802Z/historical-base.junit.xml",
+      "sha256": "52923c043f71ca38395946afcee49b963d9ad1d5f0f0817048c51fd7eed144c4"
+    },
+    {
+      "path": "runs/reproduce-20261227T102030230802Z/historical-fixed.stdout.txt",
+      "sha256": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607"
+    },
+    {
+      "path": "runs/reproduce-20261227T102030230802Z/historical-fixed.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/reproduce-20261227T102030230802Z/historical-fixed.junit.xml",
+      "sha256": "ef64969513ebffc6fef69fe8a7edd874ddce7df0a949545f66a54450e91d4b9e"
+    }
+  ],
+  "v5": "held",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "qualification": "Read-only causal localization hold from original source/patch/compiler logs. Source-file inventories and six log hashes checked; not a full export audit or app regression. No source/model rerun or forced coarser target."
+}

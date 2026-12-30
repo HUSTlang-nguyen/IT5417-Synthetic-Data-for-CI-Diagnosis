@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T111750318138Z",
+  "evidence_hashes": {
+    "manifest.json": "a684733f339b407c25507f60c606dc5e9609b2eadafa5b646dc9bfedbbfd32e7",
+    "license-evidence.json": "7eccccdf911ce64c46bbfc77ddcecc1e09e1f63dade37cce68738ecf6df23eda",
+    "historical-base.stdout.txt": "77b4849ec92d73786348a30db2980a0f11829996d90829c65c366794f9ddce7c",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "0900fbeca39f8b32538b18779dfbf26305a32d67b997bcc34c8841b9dc61aa6a",
+    "historical-fixed.stdout.txt": "57e8887866073b19d577f7ab78c610c2723b23efd5d2ee117520012dc34c9add",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "c24d38443b73db04718b8edb080c51038c40a39cc1397dcfc229219c5d2a6eec"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sympy/solvers/solvers.py",
+      "function": "nsolve"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "nsolve drops the denominator before numerical solving. For (x**2+3*x+2)/(x+2), the numerator-only equation introduces the cancelled root -2; the original expression should yield -1 in the saved regression.",
+  "evidence_reason": "Saved test_nsolve_denominator receives -2 instead of -1. Fixed passes after passing the full expression to findroot.",
+  "limitations": "The source issue gives another numerical example; do not present that example as an additional measured run or guarantee numerical convergence generally.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair, issue, references and assessment excluded. Natural comments and traceback locations are not automatic leakage."
+}

@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-16046",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/utils/numberformat.py",
+      "function": "format"
+    }
+  ],
+  "explanation": "Number formatting converts the input to a string and then indexes str_number[0] without checking that it is nonempty. An empty string reaches that index and raises IndexError. Repair handles None/empty input before numeric grouping/sign processing.",
+  "retrieved_locations": [
+    {
+      "file": "django/utils/numberformat.py",
+      "function": "format"
+    },
+    {
+      "file": "django/utils/numberformat.py",
+      "function": "<module>"
+    },
+    {
+      "file": "django/contrib/gis/geos/mutable_list.py",
+      "function": "ListMixin.index"
+    },
+    {
+      "file": "django/utils/log.py",
+      "function": "ServerFormatter.format"
+    },
+    {
+      "file": "django/contrib/sitemaps/views.py",
+      "function": "index"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

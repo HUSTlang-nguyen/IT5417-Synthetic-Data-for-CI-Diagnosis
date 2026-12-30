@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-19664",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "sklearn/semi_supervised/_label_propagation.py",
+      "function": "BaseLabelPropagation.fit"
+    }
+  ],
+  "explanation": "BaseLabelPropagation.fit calls self._validate_data(X,y) without accept_sparse. That propagates accept_sparse=False through check_X_y/check_array and rejects CSR/CSC at sklearn/utils/validation.py:522 before graph construction. The actual50source F2P cases fail at this validation boundary, including48sparse-format/index/dtype/estimator combinations and2sparse convergence parameters. The original repair explicitly accepts CSR/CSC and all50pass. The proposed root is the fit validator call at _label_propagation.py:259, not the test assertion, subclass fit wrapper at480 or generic validation detector. Original predict_proba already accepts sparse formats and kernel implementation handles sparse graph paths; this supports an input-interface inconsistency, not Python syntax or a missing dependency.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/utils/validation.py",
+      "function": "_ensure_sparse_format"
+    },
+    {
+      "file": "sklearn/utils/validation.py",
+      "function": "check_X_y"
+    },
+    {
+      "file": "sklearn/utils/validation.py",
+      "function": "check_array"
+    },
+    {
+      "file": "sklearn/ensemble/_bagging.py",
+      "function": "BaseBagging.fit"
+    },
+    {
+      "file": "sklearn/base.py",
+      "function": "BaseEstimator._validate_data"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

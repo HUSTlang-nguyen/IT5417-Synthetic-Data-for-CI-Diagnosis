@@ -1,0 +1,73 @@
+{
+  "recorded_at": "2026-12-27T17:34:51.5169928+07:00",
+  "execution_proof": {
+    "sha256": "e14dcb2c4fb9bf3f6e95ad3ed5afdcf81237d2ab44e034bb4702690d0a9be4a8",
+    "path": "docs/evidence/dataset-v2-real700-syntax-replenish2-execution-review.json"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3876745163",
+      "run_id": "reproduce-20261227T102405095023Z",
+      "manifest_sha256": "6de76d56fb37dcfeef576bc980eb69ee5c7523b0344d59fef82e134a01d261ef",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "main.py",
+            "function": "fetch_article_text"
+          }
+        ],
+        "mechanism": "Inside fetch_article_text, logging.info at236 is dedented to module scope while a nested try block still requires except/finally. Python reports expected except or finally block. The original repair indents the statement into the redirect branch and fixed source compiles.",
+        "evidence_reason": "Original production source/complete repair/compiler failure and fixed passing log manually reviewed. Saved proof e14dcb2c4fb9bf3f6e95ad3ed5afdcf81237d2ab44e034bb4702690d0a9be4a8 independently verifies original Git blobs and changed-file inventory, original license/PR/source/repair/test evidence hashes, immutable owned harness/image/isolation, one base failed/fixed passed test with no error/skip/timeout and removed containers, six raw log/XML hashes, and unchanged complete prefix including qualified header. Full frozen source/test inventory audit remains in isolated export.",
+        "limitations": "Compilation only; no HTTP request, URL validation, SSRF/security guarantee, scraper, SDK, model or GPU execution. Original repair also adds initial URL validation, redirect handling and logging; those runtime effects were not tested. No historical CI/actor attribution/generator seed/model accuracy claim. No source rerun, partial-patch ablation, raw/input rewrite, gold/human/training approval or inferred model visibility. Report frozen raw causal pair presence separately.",
+        "label_source": "agent_original_source_diff_and_saved_compiler_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "main.py",
+            "function": "fetch_article_text"
+          }
+        ]
+      }
+    },
+    {
+      "source_case_id": "aidev-3830712722",
+      "run_id": "reproduce-20261227T102549890259Z",
+      "manifest_sha256": "90ffbdddb32a75d59aa63d0a9067e5f2ffbcb61d5c5f22e3137bde18f50311da",
+      "role": "train",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "programs/meow_record_calc.py",
+            "function": "run_record_calculator"
+          }
+        ],
+        "mechanism": "After run_record_calculator has started, prints at100-105 are dedented to module scope and are followed by an indented calculator call at108 without a corresponding open suite. Python reports unexpected indent. Original repair removes the misplaced prints and keeps the subsequent calculation inside the unchanged function; fixed compilation passes.",
+        "evidence_reason": "Original production source/complete repair/compiler failure and fixed passing log manually reviewed. Saved proof e14dcb2c4fb9bf3f6e95ad3ed5afdcf81237d2ab44e034bb4702690d0a9be4a8 independently verifies original Git blobs and changed-file inventory, original license/PR/source/repair/test evidence hashes, immutable owned harness/image/isolation, one base failed/fixed passed test with no error/skip/timeout and removed containers, six raw log/XML hashes, and unchanged complete prefix including qualified header. Full frozen source/test inventory audit remains in isolated export.",
+        "limitations": "Compilation only; no calculator input, cost/profit/tax computation, financial conclusion, music generation/playback, model or GPU execution. Original repair also introduces var_dict, repeated calculations and output formatting; no numerical/functionality claim. No historical CI/actor attribution/generator seed/model accuracy claim. No source rerun, partial-patch ablation, raw/input rewrite, gold/human/training approval or inferred model visibility. Report frozen raw causal pair presence separately.",
+        "label_source": "agent_original_source_diff_and_saved_compiler_evidence_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending",
+        "unparseable_definitions": [
+          {
+            "file": "programs/meow_record_calc.py",
+            "function": "run_record_calculator"
+          }
+        ]
+      }
+    }
+  ]
+}

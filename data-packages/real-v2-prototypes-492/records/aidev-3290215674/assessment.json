@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "terratunnel/client/app.py",
+      "function": "TunnelClient.listen"
+    }
+  ],
+  "mechanism": "In TunnelClient.listen the task assignment at base line548 has24leading spaces after a plain20space request_id assignment, without any preceding colon that opens a new suite. Python rejects this unexpected indentation before executing the module. The original repair removes four spaces from that one line, placing it beside request_id in the existing try block.",
+  "evidence_reason": "Original one-line Git repair, surrounding async listen header519 and try/while structure read as data. Saved owned compilation test fails exactly once with IndentationError unexpected indent at production line548 on base, and passes exactly once on fixed. Harness detector test_source_compiles.py:6 calls compile; it is not the production cause. Saved checker verifies original Git blobs, source inventories, pinned MPL license, source metadata, repair/empty test patch, immutable harness/image, network-none/read-only/cap-drop/no-new-privileges, no timeout and removed containers, plus all six log/JUnit hashes. Full unchanged qualified-header prefix519supports TunnelClient.listen despite the invalid buggy grammar.",
+  "limitations": "Local Python3.11 compilation smoke only: no application imports, networking, HTTP/WebSocket behavior, upstream regression or historical CI claim. This does not make the fixed tree a runtime passing generator seed. MPL family identification is not legal approval; retain full original license/notices/provenance for packaging. Old license-unsupported hold resolved by exact original Git blob without source-profile replay; all other holds remain. Semantic/fork/final selection and gold/human/training approval pending; retrieval visibility never used as exclusion.",
+  "label_source": "manual_original_indentation_diff_and_saved_compiler_log_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "unparseable_definitions": [
+    {
+      "file": "terratunnel/client/app.py",
+      "function": "TunnelClient.listen"
+    }
+  ],
+  "run_id": "reproduce-20261229T171559988780Z",
+  "evidence_hashes": {
+    "manifest.json": "f5aab765ac45586def944c19b5596efc5c7372abad3b35e8149a27a857e1cf22",
+    "license-evidence.json": "243fd8f467add2a22bc1e8212d731b66f7bda319b2361dcec33c8e626a7c128a",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "788c5fff00063b36bc3bcb4a1f2d3c1b0f5de341bf86ae98a314253e15c5cd11",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "fa9d9710b36e97a2496787aeef536fc41e59e9525cb813b91a00ac585c75feab",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "f7c00b25a65a1f0c47283aaccc1fcfca6ca43fc7a0a1f35967b401e902117ef5"
+  }
+}

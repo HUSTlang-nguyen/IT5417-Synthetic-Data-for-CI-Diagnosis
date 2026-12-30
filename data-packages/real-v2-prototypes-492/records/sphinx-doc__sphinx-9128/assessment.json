@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T074436192019Z",
+  "evidence_hashes": {
+    "manifest.json": "5b6a4f79f25b0428909836f463aa241de155b70934bc22a5f9f75c3e023b92f3",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "9da336251da414548e0228f561dead7753e94647533a24e62c10bba50d6ed055",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "1e1de72414d3c86595a3f58dbfa090305586343f55757cc2340335c092e52610",
+    "historical-fixed.stdout.txt": "d28d438fdec2f2f3a059a99d93468e4cfb6f4728abcf7ca25b948cf560641074",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9b4a28c90574b2b9bbf3e8af68ffa45673f7c0d65c23126f7a5bdb95fa7586cf"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/domains/python.py",
+      "function": "PythonDomain.note_object"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The domain registration path warns for any repeated name without considering whether one registration is an alias and the other is the real definition.",
+  "evidence_reason": "test_canonical_definition_overrides sees an unwanted duplicate-description warning. The fixed branch preserves or replaces an alias according to whether the real definition exists.",
+  "limitations": "The warning in the local generated docs is the observed symptom. The rule is limited to canonical-versus-alias registration.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

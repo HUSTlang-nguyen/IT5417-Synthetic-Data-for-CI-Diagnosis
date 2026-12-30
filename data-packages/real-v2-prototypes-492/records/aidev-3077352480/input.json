@@ -1,0 +1,54 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/epub_converter.py\", line 194\nE           epub.writestr(\nE                        ^\nE       SyntaxError: '(' was never closed\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "epub_converter.py",
+      "function": "create_epub",
+      "start_line": 127,
+      "end_line": 194,
+      "score": 1100.713326,
+      "text": "epub_converter.py::create_epub lines 127-194\ndef create_epub(title: str, author: str, chapters: List[Tuple[str, str]], out_path: str, lang: str = 'zh'):\n[... source lines omitted ...]\n            + '\\n'.join(nav_points)\n            + \"\\n  </navMap>\\n</ncx>\",\n        )\n\n        manifest.append(\"<item id='ncx' href='toc.ncx' media-type='application/x-dtbncx+xml'/>\")\n        manifest_str = '\\n    '.join(manifest)\n        spine_str = '\\n    '.join(spine)\n\n        epub.writestr(\n",
+      "truncated": true,
+      "scope_header_lines": [
+        127
+      ],
+      "span_kind": "lexical_header_to_observed_syntax_line"
+    },
+    {
+      "file": "excel_sales_summary_processor.py",
+      "function": "target_sheets",
+      "start_line": 45,
+      "end_line": 49,
+      "score": 0.654654,
+      "text": "excel_sales_summary_processor.py::target_sheets lines 45-49\ndef target_sheets(workbook, path: str) -> List[str]:\n    \"\"\"Return list of sheet names to process for *path*.\"\"\"\n    if os.path.normcase(path) == os.path.normcase(TARGET_FILE):\n        return [s for s in workbook.sheetnames if s.lower() == \"delivery details\"]\n    return [s for s in workbook.sheetnames if \"sales summary\" in s.lower()]",
+      "truncated": false
+    },
+    {
+      "file": "excel_sales_summary_processor.py",
+      "function": "list_target_files",
+      "start_line": 27,
+      "end_line": 42,
+      "score": 0.648886,
+      "text": "excel_sales_summary_processor.py::list_target_files lines 27-42\ndef list_target_files() -> List[str]:\n    \"\"\"Return all sales summary Excel files under ``ROOT_DIR``.\"\"\"\n    pattern = re.compile(r\"sales summary\", re.IGNORECASE)\n    files = []\n    try:\n        for name in os.listdir(ROOT_DIR):\n            if not name.lower().endswith(\".xlsx\"):\n                continue\n            if pattern.search(name):\n                files.append(os.path.join(ROOT_DIR, name))\n    except FileNotFoundError:\n        logging.error(f\"Directory not found: {ROOT_DIR}\")\n        return []\n    if os.path.exists(TARGET_FILE) and TARGET_FILE not in files:\n        files.append(TARGET_FILE)\n    return files",
+      "truncated": false
+    },
+    {
+      "file": "excel_sales_summary_processor.py",
+      "function": "<module>",
+      "start_line": 2,
+      "end_line": 99,
+      "score": 0.443678,
+      "text": "excel_sales_summary_processor.py::<module> lines 2-99\n\"\"\"Clean sales summary Excel files.\n\nThis script scans the directory ``C:\\\\Users\\\\User\\\\Dropbox\\\\DO & INV\\\\`` for\n``.xlsx`` files whose filenames contain ``sales summary`` (case-insensitive) and\ntrims whitespace from columns F and G in matching sheets. The special file\n``Savori Sales Summary (2022 - 2025) - As of 20 May'25.xlsx`` is processed only\non the sheet named ``delivery details`` (case-insensitive).\n\"\"\"\n\nimport logging\nimport os\nimport re\nfrom typing import List\n\nfrom openpyxl import load_workbook\n\nROOT_DIR = r\"C:\\Users\\User\\Dropbox\\DO & INV\"\nTARGET_FILE = os.path.join(\n    ROOT_DIR,\n    \"Savori Sales Summary (2022 - 2025) - As of 20 May'25.xlsx\",\n)\n\nlogging.basicConfig(level=logging.INFO, format=\"%(levelname)s: %(message)s\")\n\n\ndef list_target_files() -> List[str]:\n    \"\"\"Return all sales summary Excel files under ``ROOT_DIR``.\"\"\"\n    pattern = re.compile(r\"sales sum\n[... source lines omitted ...]\n = cell.value\n                if isinstance(val, str):\n                    trimmed = val.strip()\n                    if trimmed != val:\n                        cell.value = trimmed\n                        changed += 1\n                        logging.info(\n                            f\"{os.path.basename(path)} - {sheet_name}!{cell.coordinate} trimmed\"\n                        )\n\n    try:\n        wb.save(path)\n        logging.info(f\"Saved {path} ({changed} cells changed)\")\n    except Exception as exc:  # noqa: BLE001\n        logging.error(f\"Failed to save {path}: {exc}\")\n\n\ndef main() -> None:\n    \"\"\"Entry point.\"\"\"\n    files = list_target_files()\n    if not files:\n        logging.info(\"No matching Excel files found.\")\n        return\n    for file_path in files:\n        logging.info(f\"Processing {file_path}\")\n        trim_columns(file_path)\n\n\nif __name__ == \"__main__\":\n    main()",
+      "truncated": true
+    },
+    {
+      "file": "excel_sales_summary_processor.py",
+      "function": "trim_columns",
+      "start_line": 52,
+      "end_line": 84,
+      "score": 0.437595,
+      "text": "excel_sales_summary_processor.py::trim_columns lines 52-84\ndef trim_columns(path: str) -> None:\n    \"\"\"Open workbook at *path*, trim columns F and G, and save.\"\"\"\n    try:\n        wb = load_workbook(path)\n    except Exception as exc:  # noqa: BLE001\n        logging.warning(f\"Unable to open {path}: {exc}\")\n        return\n\n    sheets = target_sheets(wb, path)\n    if not sheets:\n        logging.warning(f\"No target sheets in {path}\")\n        return\n\n    changed = 0\n    for sheet_name in sheets:\n        ws = wb[sheet_name]\n        for row in ws.iter_rows(min_col=6, max_col=7):\n            for cell in row:\n                val = cell.value\n                if isinstance(val, str):\n                    trimmed = val.strip()\n                    if trimmed != val:\n                        cell.value = trimmed\n                        changed += 1\n                        logging.info(\n                            f\"{os.path.basename(path)} - {sheet_name}!{cell.coordinate} trimmed\"\n                        )\n\n    try:\n        wb.save(path)\n        logging.info(f\"Saved {path} ({changed} cells changed)\")\n    except Exception as exc:  # noqa: BLE001\n        logging.error(f\"Failed to save {path}: {exc}\")",
+      "truncated": false
+    }
+  ]
+}

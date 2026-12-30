@@ -1,0 +1,100 @@
+{
+  "recorded_at": "2026-12-21T07:43:11.8855774+07:00",
+  "scope": "Three strict Sphinx source cases from ready6 only",
+  "records": [
+    {
+      "source_case_id": "sphinx-doc__sphinx-8620",
+      "run_id": "reproduce-20261221T003300013210Z",
+      "role": "train",
+      "manifest_sha256": "0b0411be7e576b35c01bc1b255027e953f13a096f65dd5195ba269b487803cda",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/builders/html/transforms.py",
+            "function": "KeyboardTransform.run"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "The keyboard transform creates nested literal kbd nodes for a key combination but does not mark the containing node as compound. Parent and child HTML elements therefore receive the same CSS classes. The repair adds compound to the container before constructing its children.",
+        "evidence_reason": "The supplied Control+X and M-x M-s HTML assertions fail on base because compound is absent, and pass on fixed. All29original P2P references pass in both roles.",
+        "limitations": "Local structural HTML assertions, not browser/theme rendering or historical CI. Same KeyboardTransform family as8621/8719; keep as a prototype pending semantic deduplication and input visibility checks.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "sphinx-doc__sphinx-8719",
+      "run_id": "reproduce-20261221T003535993793Z",
+      "role": "train",
+      "manifest_sha256": "c2eac02f9930575be3b1845f67583deef1fda4c9ab1feeb8e3eee3700b92b865",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/builders/html/transforms.py",
+            "function": "KeyboardTransform.run"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "KeyboardTransform.run treats whitespace within Caps Lock as a separator between independent keystrokes, creating a compound container with Caps and Lock children. The repair recognizes known multiword key names and preserves them as one key.",
+        "evidence_reason": "The original Caps Lock HTML assertion fails on base with two child nodes and passes on fixed; all33P2P references satisfy the preserved source-parser groups in both roles.",
+        "limitations": "The evidence supports Caps Lock, not every listed multiword key. Static patch inspection shows adjacent string literals such as page/down without tuple commas; broader key support may remain incomplete and was not separately executed. Related KeyboardTransform family requires deduplication; no gold or training approval.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    },
+    {
+      "source_case_id": "sphinx-doc__sphinx-8731",
+      "run_id": "reproduce-20261221T003818790674Z",
+      "role": "train",
+      "manifest_sha256": "cc9a2821867b8d63d47f60526178703325702277617f79b7c02ec3b09b61051c",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "logic/value",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "sphinx/ext/napoleon/docstring.py",
+            "function": "GoogleDocstring._parse_yields_section"
+          },
+          {
+            "file": "sphinx/ext/napoleon/docstring.py",
+            "function": "GoogleDocstring._consume_returns_section"
+          }
+        ],
+        "missing_definitions": [],
+        "mechanism": "The Google Yields parser consumes return fields without the configured type preprocessing, leaving a type as raw text formatted with emphasis rather than a reST class reference. The repair enables preprocessing on that path and converts the type specification before field formatting.",
+        "evidence_reason": "The original test_preprocess_types fails on base: expected :Yields: :class:`str` but got :Yields: *str*. It passes on fixed, with all46original P2P references passing in both roles.",
+        "limitations": "Local Google-docstring conversion tests only; no live intersphinx resolution, generated site inspection or historical CI claim. The repair also changes shared field/custom-return paths, whose behavior is bounded by the saved references.",
+        "label_source": "agent_original_source_patch_and_saved_local_test_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ],
+  "semantic_family_hint": {
+    "members": [
+      "sphinx-doc__sphinx-8620",
+      "sphinx-doc__sphinx-8621",
+      "sphinx-doc__sphinx-8719"
+    ],
+    "basis": "Related KeyboardTransform file/function and keyboard markup behavior; source identities and repairs differ. Deduplication remains pending, all are in train."
+  },
+  "confirmation": "Technical recommendations only; gold, human confirmation and training eligibility pending."
+}

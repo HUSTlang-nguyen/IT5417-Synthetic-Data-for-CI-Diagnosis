@@ -1,0 +1,31 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "django/contrib/syndication/views.py",
+      "function": "Feed._get_dynamic_attr"
+    }
+  ],
+  "mechanism": "Feed._get_dynamic_attr counts the decorated wrapper's co_argcount rather than the underlying callable. A wrapper with *args/**kwargs has zero positional parameters, so the feed dispatcher calls attr() and omits the required item/obj. The repair unwraps the callable for arity inspection while still invoking the decorated attr, and explicitly diagnoses decorators without wraps.",
+  "evidence_reason": "Saved original decorated-feed regressions both fail with missing required positional argument at views.py:92 (return attr()), propagated into test wrapper feeds.py:13/21. Base2fail/28pass; fixed30pass. Complete2F2P/27originalP2P identities match. The one duplicated P2P description resolves to both original guid permalink methods and both pass on both revisions.",
+  "limitations": "Local supplied regression under pinned Python3.11/SQLite, not historical CI. TypeError is detection evidence; the production feed arity dispatcher is the cause. The second regression checks an informative configuration error for an improperly wrapped callable; both tests count as one source fault, not two samples. Original repair and review stay outside diagnosis input; tracebacks remain valid. Exact V5 visibility awaits export; human/gold/training pending.",
+  "label_source": "agent_original_feed_dispatch_patch_and_saved_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T111537879854Z",
+  "evidence_hashes": {
+    "manifest.json": "5d3c63bcd4f24f03d55f6bc3f992bb5721cc58f00f59d1047c0b373c1e9ee39b",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "d1d56bbb18b5f79bd29cf2d13139be3c5e3628dac6906399ff1b57509cadbe41",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "4fd00cc3a0960dd730c111a79f5ee315fbfdfcb65f74517c6b18efeba2af7dea",
+    "historical-fixed.stdout.txt": "c2a574bcdc5a9a28f494952aaa77067d0d5dc7d259df43ea81676b7b9eb9298a",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "1ddc38cef92041cd80751fb8f6373ac0e342a10ceb4f562ac75b3a7d3fc6d2f1"
+  }
+}

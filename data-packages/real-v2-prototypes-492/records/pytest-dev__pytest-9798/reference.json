@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-9798",
+  "cause_type": "dependency/configuration",
+  "locations": [
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxSequenceLike._repr_compare"
+    }
+  ],
+  "explanation": "When a native sequence comparison fails, its diagnostic formatting imports optional NumPy unconditionally just to obtain infinity. A NumPy-free installation cannot render that diff.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "<module>"
+    },
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxSequenceLike._repr_compare"
+    },
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxBase.__repr__"
+    },
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxNumpy.__repr__"
+    },
+    {
+      "file": "src/_pytest/python_api.py",
+      "function": "ApproxMapping.__repr__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

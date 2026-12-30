@@ -1,0 +1,60 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-22T15:12:28.9169047+07:00",
+  "repositories": [
+    "scikit-learn/scikit-learn"
+  ],
+  "candidate_ids": [
+    "scikit-learn__scikit-learn-25747",
+    "scikit-learn__scikit-learn-26323"
+  ],
+  "new_environment_recipes": [
+    {
+      "repository": "scikit-learn/scikit-learn",
+      "source_version": "1.3",
+      "license": "BSD-3-Clause",
+      "dataset": "princeton-nlp/SWE-bench",
+      "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "evidence": {
+        "path": ".cache/dataset-v2-harness-source/python-v4.1.0.py",
+        "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"
+      },
+      "environment": {
+        "runner_kind": "python-source-v2",
+        "python_image": "python:3.9-slim-bookworm",
+        "python_paths": [
+          "."
+        ],
+        "dependencies": [
+          "numpy==1.23.5",
+          "scipy==1.9.3",
+          "Cython==0.29.36",
+          "pandas==1.5.3",
+          "matplotlib==3.7.5",
+          "joblib==1.2.0",
+          "threadpoolctl==3.1.0"
+        ],
+        "pytest_plugins": [],
+        "install_project": true,
+        "system_tools": [
+          "build-essential"
+        ],
+        "stdlib_distutils": true,
+        "scm_build_version": "1.3.0",
+        "resources": {
+          "memory_mb": 4096,
+          "cpus": 1
+        },
+        "build_timeout": 1200,
+        "test_timeout": 300,
+        "test_workdir": "work"
+      },
+      "qualification": "Fresh declared local source-build environment, not a passing recipe. Original pinned SWE harness lines20-45 declares Python3.9/editable source/numpy/scipy/cython/pandas/matplotlib/joblib/threadpoolctl. Concrete compatible Python3.9 wheel versions are local choices, not historical CI pins. Cython0.29.36 and stdlib distutils are explicit conservative source-build choices; compiler package versions recorded by dpkg in the Docker build. Both source revisions built from their original bytes; no released sklearn wheel used as the subject. All original F2P/P2P and whole fixed command required, no passing or label transfer."
+    }
+  ],
+  "fault_hypotheses": {
+    "scikit-learn__scikit-learn-26323": "ColumnTransformer.set_output propagates to named transformers but omits an estimator remainder, producing inconsistent output types and losing boolean column dtype.",
+    "scikit-learn__scikit-learn-25747": "Output wrapping replaces the index of an already constructed transformer DataFrame with the original input index, violating the transformer result semantics and breaking aggregation."
+  },
+  "qualification": "Two fresh test-role sources; complete original repair/test patches and issue contract read. No external dataset downloads, GPU or service. Tiny upstream estimator.fit fixtures are source-regression tests, not diagnosis-model training. New build environment is unproven; full controls, per-stage limits, no implicit retries or approval. If two matching infrastructure failures occur hold the group."
+}

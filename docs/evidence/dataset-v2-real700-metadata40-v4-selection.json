@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-21T18:53:13.2562672+07:00",
+  "screen": {
+    "screened": 40,
+    "path": "data-manifests/dataset-v2-real700-syntax-metadata40-v4-results.json",
+    "sha256": "b2db393d1ed9ecdcfa68e681ee2026bce372004dc7f751154f6762cb918f859e"
+  },
+  "requested": 40,
+  "metadata_candidates": 12,
+  "selected_hypotheses": [
+    4047926236,
+    4077621007,
+    4089844584
+  ],
+  "pretrial_recipe_holds": [
+    {
+      "id": 3755944405,
+      "reason": "Original/fixed strings are syntactically valid URLs; repository spelling fix does not predict failure under owned metadata validator. Remote URL correctness not established offline."
+    },
+    {
+      "id": 3966753304,
+      "reason": "Conditional tomli requirement and dev duplication are valid TOML/PEP508, so no observed metadata syntax fault; not run under generic validation."
+    },
+    {
+      "id": 4106694121,
+      "reason": "URL capitalization/path correction retains valid URL syntax; existing metadata validator cannot prove linked endpoint availability."
+    }
+  ],
+  "remaining_candidates": "Six multi-file original patches remain outside the current one-modified-root-file recipe; do not narrow patch or treat them as execution failures.",
+  "labels": "pending actual source/causal evidence"
+}

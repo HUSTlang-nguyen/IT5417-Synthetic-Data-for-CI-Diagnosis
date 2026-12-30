@@ -1,0 +1,35 @@
+{
+  "sample_id": "pytest-dev__pytest-7324",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/mark/expression.py",
+      "function": "not_expr"
+    }
+  ],
+  "explanation": "The match-expression parser copies legal matcher names True/False/None directly into ast.Name identifiers. Python interprets these names as constants rather than ordinary names and rejects the generated Name nodes. The repair gives AST identifiers an internal prefix and removes it in MatcherAdapter.__getitem__, preserving matcher semantics.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/mark/expression.py",
+      "function": "Expression.compile"
+    },
+    {
+      "file": "src/_pytest/junitxml.py",
+      "function": "pytest_configure"
+    },
+    {
+      "file": "src/_pytest/mark/expression.py",
+      "function": "Expression.evaluate"
+    },
+    {
+      "file": "src/_pytest/mark/expression.py",
+      "function": "Expression.__init__"
+    },
+    {
+      "file": "src/_pytest/mark/expression.py",
+      "function": "expression"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

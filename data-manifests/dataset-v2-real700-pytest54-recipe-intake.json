@@ -1,0 +1,25 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "repositories": ["pytest-dev/pytest"],
+  "candidate_ids": ["pytest-dev__pytest-7168", "pytest-dev__pytest-7432"],
+  "new_environment_recipes": [
+    {
+      "repository": "pytest-dev/pytest", "source_version": "5.4", "license": "MIT",
+      "dataset": "princeton-nlp/SWE-bench", "dataset_revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "evidence": {"path": ".cache/dataset-v2-harness-source/python-v4.1.0.py", "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"},
+      "environment": {
+        "runner_kind": "python-source-v2", "python_image": "python:3.9-slim-bookworm",
+        "python_paths": ["src", "."], "pytest_plugins": ["pytester"], "install_project": true,
+        "scm_build_version": "5.4.0", "test_workdir": "work",
+        "dependencies": ["py==1.11.0", "packaging==23.1", "attrs==23.1.0", "more-itertools==10.1.0", "pluggy==0.13.1", "wcwidth==0.2.6", "iniconfig==2.0.0", "tomli==2.0.1", "setuptools-scm==7.1.0"],
+        "resources": {"memory_mb": 2048, "cpus": 1}, "build_timeout": 1200, "test_timeout": 300
+      },
+      "qualification": "New local environment trial, not a previously passing recipe. Pinned original SWE harness lines251-278/327-333 provide Python3.9 and five core dependency pins. Additional packaging/tooling pins and SCM build metadata5.4.0 are explicit local choices, not inferred original CI state. Bootstrap pytest is replaced by the editable subject project; actual runtime versions must be read from saved logs. Every fresh case requires complete original base/fixed F2P/P2P and whole fixed command pass. No historical verdict, passing gate, label or approval transfer."
+    }
+  ],
+  "fault_hypotheses": {
+    "pytest-dev__pytest-7168": "The error-formatting fallback asks an object for __class__, so a broken user __getattribute__ raises a second exception instead of producing a safe representation. type(obj) bypasses that instance lookup.",
+    "pytest-dev__pytest-7432": "The elif after xfail processing prevents skip-location correction when runxfail is enabled; the original regression checks the reported skip location."
+  },
+  "qualification": "Bounded two-profile first-trial pilot after saved original patch review. Not runnable until the declared-recipe intake support and checks are implemented. Preserve all source roles, references, holds and v1 exclusions; no retries of prior sources."
+}

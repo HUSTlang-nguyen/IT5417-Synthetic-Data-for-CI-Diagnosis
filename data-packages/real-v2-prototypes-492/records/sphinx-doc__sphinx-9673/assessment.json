@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T032114501525Z",
+  "evidence_hashes": {
+    "manifest.json": "cab2480aeedd1b8afda57fa47b535ef970ce6850c1eb9b25cfd2fa2251a39335",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "c4388e93548f1f6f4d987ccb6c22eddb9236d04c56cf2354587b3cc3d4b5e4a0",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "f3252edb51964f24431e6449725e2c94546790c393ffe03af26dfe539192e5bd",
+    "historical-fixed.stdout.txt": "9834c43b0fc754dff12b9aaf0b44eacda1c4eba4f82bdcf9ecd4f5e698a470ef",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "7ddff746023185c095667ef07836a413d8c139b432d6ae28d80baae1980c1013"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "augment_descriptions_with_types"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "With documented-only type hints, the code only records the singular return field, while Napoleon emits a Returns field. The gate then suppresses type information for an already documented return.",
+  "evidence_reason": "test_autodoc_typehints_description_no_undoc has a rendered return description with missing integer return type. The repair recognizes return and returns.",
+  "limitations": "Separate issue from starred-parameter duplication, even though the same function participates. Flag for same-file family/dedup audit.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

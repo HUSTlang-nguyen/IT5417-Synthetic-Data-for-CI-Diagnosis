@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-23191",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/printing/pretty/pretty.py",
+      "function": "PrettyPrinter._print_BasisDependent"
+    }
+  ],
+  "explanation": "Vector-name insertion selects the first matching right-parenthesis glyph inside a multiline scalar expression rather than the rightmost outer closing delimiter. The unit vector is inserted in the middle of nested trigonometric factors.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/vector/operators.py",
+      "function": "Laplacian.doit"
+    },
+    {
+      "file": "sympy/physics/secondquant.py",
+      "function": "AntiSymmetricTensor.doit"
+    },
+    {
+      "file": "sympy/vector/deloperator.py",
+      "function": "Del.cross"
+    },
+    {
+      "file": "sympy/functions/elementary/trigonometric.py",
+      "function": "sin.as_real_imag"
+    },
+    {
+      "file": "sympy/functions/elementary/trigonometric.py",
+      "function": "cos.as_real_imag"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/app.py\", line 4880\nE           f'</div>',\nE                    ^\nE       SyntaxError: f-string expression part cannot include a backslash\n\n/compilation-harness/test_source_compiles.py:6: SyntaxError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.04s ===============================\n",
+  "code": [
+    {
+      "file": "run_all_qa.py",
+      "function": "_ensure_repo_root_on_syspath",
+      "start_line": 22,
+      "end_line": 26,
+      "score": 1.1094,
+      "text": "run_all_qa.py::_ensure_repo_root_on_syspath lines 22-26\ndef _ensure_repo_root_on_syspath() -> Path:\n    repo_root = Path(__file__).resolve().parent\n    if str(repo_root) not in sys.path:\n        sys.path.insert(0, str(repo_root))\n    return repo_root",
+      "truncated": false
+    },
+    {
+      "file": "rbv/qa/qa_golden.py",
+      "function": "_hex_to_rgb",
+      "start_line": 141,
+      "end_line": 146,
+      "score": 0.801784,
+      "text": "rbv/qa/qa_golden.py::_hex_to_rgb lines 141-146\ndef _hex_to_rgb(h: str) -> Tuple[int, int, int]:\n    \"\"\"Convert a hex color string to an RGB tuple.\"\"\"\n    h = (h or \"\").lstrip(\"#\")\n    if len(h) != 6:\n        return (0, 0, 0)\n    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))",
+      "truncated": false
+    },
+    {
+      "file": "rbv/core/scenario_snapshots.py",
+      "function": "ScenarioSnapshot.scenario_hash",
+      "start_line": 173,
+      "end_line": 174,
+      "score": 0.755929,
+      "text": "rbv/core/scenario_snapshots.py::ScenarioSnapshot.scenario_hash lines 173-174\n    def scenario_hash(self) -> str:\n        return self.config.deterministic_hash()",
+      "truncated": false
+    },
+    {
+      "file": "rbv/ui/costs_tab.py",
+      "function": "build_costs_core.s",
+      "start_line": 12,
+      "end_line": 13,
+      "score": 0.755929,
+      "text": "rbv/ui/costs_tab.py::build_costs_core.s lines 12-13\n    def s(col: str) -> pd.Series:\n        return safe_numeric_series(df, col, cache)",
+      "truncated": false
+    },
+    {
+      "file": "rbv/core/scenario_snapshots.py",
+      "function": "ScenarioConfig.canonical_state",
+      "start_line": 116,
+      "end_line": 117,
+      "score": 0.666667,
+      "text": "rbv/core/scenario_snapshots.py::ScenarioConfig.canonical_state lines 116-117\n    def canonical_state(self) -> dict[str, Any]:\n        return canonicalize_jsonish(self.state)",
+      "truncated": false
+    }
+  ]
+}

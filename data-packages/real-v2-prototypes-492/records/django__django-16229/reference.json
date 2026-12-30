@@ -1,0 +1,35 @@
+{
+  "sample_id": "django__django-16229",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "django/forms/boundfield.py",
+      "function": "BoundField.as_widget"
+    }
+  ],
+  "explanation": "BoundField.as_widget always renders self.value(), even for only_initial when bound data contains the hidden original initial field. This uses the submitted current value for the hidden initial widget instead of retrieving the original hidden initial via _widget_data_value. The repair separates these values before rendering.",
+  "retrieved_locations": [
+    {
+      "file": "django/forms/boundfield.py",
+      "function": "BoundField.initial"
+    },
+    {
+      "file": "django/contrib/admin/helpers.py",
+      "function": "AdminForm.fields"
+    },
+    {
+      "file": "django/forms/boundfield.py",
+      "function": "BoundField.value"
+    },
+    {
+      "file": "django/forms/boundfield.py",
+      "function": "BoundField.data"
+    },
+    {
+      "file": "django/db/models/fields/reverse_related.py",
+      "function": "ForeignObjectRel.name"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

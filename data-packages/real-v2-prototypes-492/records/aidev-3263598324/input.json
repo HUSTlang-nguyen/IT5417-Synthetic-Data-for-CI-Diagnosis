@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /compilation-harness\ncollecting ... collected 1 item\n\n../compilation-harness/test_source_compiles.py::test_source_compiles FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_source_compiles _____________________________\n\n    def test_source_compiles():\n        path = Path(os.environ['CI_COMPILE_SOURCE'])\n>       compile(path.read_bytes(), str(path), 'exec')\nE         File \"/source/base/AutoML.py\", line 8958\nE           class SelectSafetyGoalsDialog(simpledialog.Dialog):\nE                                                              ^\nE       IndentationError: unindent does not match any outer indentation level\n\n/compilation-harness/test_source_compiles.py:6: IndentationError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../compilation-harness/test_source_compiles.py::test_source_compiles\n============================== 1 failed in 0.06s ===============================\n",
+  "code": [
+    {
+      "file": "sysml_repository.py",
+      "function": "SysMLRepository.delete_element",
+      "start_line": 99,
+      "end_line": 103,
+      "score": 0.970143,
+      "text": "sysml_repository.py::SysMLRepository.delete_element lines 99-103\n    def delete_element(self, elem_id: str) -> None:\n        \"\"\"Remove an element and any relationships referencing it.\"\"\"\n        if elem_id in self.elements:\n            del self.elements[elem_id]\n        self.relationships = [r for r in self.relationships if r.source != elem_id and r.target != elem_id]",
+      "truncated": false
+    },
+    {
+      "file": "sysml_repository.py",
+      "function": "SysMLRepository.save",
+      "start_line": 140,
+      "end_line": 142,
+      "score": 0.866025,
+      "text": "sysml_repository.py::SysMLRepository.save lines 140-142\n    def save(self, path: str) -> None:\n        with open(path, \"w\", encoding=\"utf-8\") as f:\n            f.write(self.serialize())",
+      "truncated": false
+    },
+    {
+      "file": "architecture.py",
+      "function": "SysMLObjectDialog.add_list_item",
+      "start_line": 1525,
+      "end_line": 1528,
+      "score": 0.83205,
+      "text": "architecture.py::SysMLObjectDialog.add_list_item lines 1525-1528\n    def add_list_item(self, prop: str):\n        val = simpledialog.askstring(prop, \"Value:\", parent=self)\n        if val:\n            self.listboxes[prop].insert(tk.END, val)",
+      "truncated": false
+    },
+    {
+      "file": "architecture.py",
+      "function": "ConnectionDialog.add_point",
+      "start_line": 1760,
+      "end_line": 1764,
+      "score": 0.83205,
+      "text": "architecture.py::ConnectionDialog.add_point lines 1760-1764\n    def add_point(self):\n        x = simpledialog.askfloat(\"Point\", \"X:\", parent=self)\n        y = simpledialog.askfloat(\"Point\", \"Y:\", parent=self)\n        if x is not None and y is not None:\n            self.point_list.insert(tk.END, f\"{x},{y}\")",
+      "truncated": false
+    },
+    {
+      "file": "risk_assessment.py",
+      "function": "boolify",
+      "start_line": 33,
+      "end_line": 36,
+      "score": 0.83205,
+      "text": "risk_assessment.py::boolify lines 33-36\ndef boolify(value, default):\n    if isinstance(value, str):\n        return value.lower() == \"true\"\n    return bool(value) if value is not None else default",
+      "truncated": false
+    }
+  ]
+}

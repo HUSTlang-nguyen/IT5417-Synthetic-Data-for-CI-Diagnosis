@@ -1,0 +1,39 @@
+{
+  "sample_id": "sphinx-doc__sphinx-10451",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "augment_descriptions_with_types"
+    },
+    {
+      "file": "sphinx/ext/autodoc/typehints.py",
+      "function": "modify_field_list"
+    }
+  ],
+  "explanation": "Annotations identify variadic arguments by bare name but documented fields can include * or **. The old field lookup treats those as distinct and can add an extra entry.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestAppWrapperForSkipBuilding.build"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.__init__"
+    },
+    {
+      "file": "sphinx/builders/__init__.py",
+      "function": "Builder.build"
+    },
+    {
+      "file": "sphinx/testing/path.py",
+      "function": "path.read_text"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-7.4.4, pluggy-1.7.0 -- /opt/venv/bin/python\nrootdir: /configuration-harness\ncollecting ... collected 1 item\n\n../configuration-harness/test_parser_imports.py::test_parser_imports FAILED [100%]\n\n=================================== FAILURES ===================================\n_____________________________ test_parser_imports ______________________________\n\n    def test_parser_imports():\n>       from tqdm import tqdm\nE       ModuleNotFoundError: No module named 'tqdm'\n\n/configuration-harness/test_parser_imports.py:2: ModuleNotFoundError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../configuration-harness/test_parser_imports.py::test_parser_imports\n============================== 1 failed in 0.02s ===============================\n",
+  "code": [
+    {
+      "file": "main.py",
+      "function": "load_prompt",
+      "start_line": 13,
+      "end_line": 20,
+      "score": 0.566947,
+      "text": "main.py::load_prompt lines 13-20\ndef load_prompt(prompt_name):\n    \"\"\"Load a prompt from the prompts directory.\"\"\"\n    prompts_dir = Path(__file__).parent / \"prompts\"\n    prompt_path = prompts_dir / f\"{prompt_name}.md\"\n    if not prompt_path.exists():\n        raise FileNotFoundError(f\"Prompt file {prompt_path} does not exist.\")\n    with open(prompt_path, \"r\", encoding=\"utf-8\") as f:\n        return f.read()",
+      "truncated": false
+    },
+    {
+      "file": "test.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 26,
+      "score": 0.468521,
+      "text": "test.py::<module> lines 1-26\nimport os\nimport re\nfrom pathlib import Path\n\ndef extract_dates_from_dir(directory):\n    date_pattern = re.compile(r\"^(\\d{4}-\\d{2}-\\d{2})\")\n    dates = set()\n    for fname in os.listdir(directory):\n        m = date_pattern.match(fname)\n        if m:\n            dates.add(m.group(1))\n    return dates\n\ndef main():\n    dir1 = \"./output/input/\"\n    dir2 = \"/mnt/c/Users/engti/Desktop/health - labs - cristina/\"\n    dates1 = extract_dates_from_dir(dir1)\n    dates2 = extract_dates_from_dir(dir2)\n    only_in_dir2 = sorted(dates2 - dates1)\n    print(f\"Dates in {dir2} but not in {dir1}:\")\n    for d in only_in_dir2:\n        print(d)\n\nif __name__ == \"__main__\":\n    import sys\n    main()",
+      "truncated": false
+    },
+    {
+      "file": "main.py",
+      "function": "main",
+      "start_line": 234,
+      "end_line": 239,
+      "score": 0.458831,
+      "text": "main.py::main lines 234-239\ndef main():\n    parser = argparse.ArgumentParser(description=\"Health log parser and validator\")\n    parser.add_argument(\"input_file\", help=\"Original input file\")\n    \n    args = parser.parse_args()\n    process(args.input_file)",
+      "truncated": false
+    },
+    {
+      "file": "main.py",
+      "function": "<module>",
+      "start_line": 1,
+      "end_line": 242,
+      "score": 0.362473,
+      "text": "main.py::<module> lines 1-242\nfrom dotenv import load_dotenv; load_dotenv(override=True)\nimport os, re, sys\nfrom pathlib import Path\nfrom openai import OpenAI\nfrom tqdm import tqdm\nfrom concurrent.futures import ThreadPoolExecutor, as_completed\nfrom dateutil.parser import parse as date_parse\nimport argparse\nimport hashlib\nimport io\nimport pandas as pd\n\ndef load_prompt(prompt_name):\n    \"\"\"Load a prompt from the prompts directory.\"\"\"\n    prompts_dir = Path(__file__).parent / \"prompts\"\n    prompt_path = prompts_dir / f\"{prompt_name}.md\"\n    if not prompt_path.exists():\n        raise FileNotFoundError(f\"Prompt file {prompt_path} does not exist.\")\n    with open(prompt_path, \"r\", encoding=\"utf-8\") as f:\n        return f.read()\n\nPROCESS_SYSTEM_PROMPT = load_prompt(\"process.system_prompt\")\nVALIDATE_SYSTEM_PROMPT = load_prompt(\"validate.system_prompt\")\nVALIDATE_USER_PROMPT = load_prompt(\"validate.user_prompt\")\nSUMMARY_SYSTEM_PROMPT = load_prompt(\"summary.system_prompt\")\nNEXT_STEPS_SYSTEM_PROMPT = load_prompt(\"next_steps.system_prompt\")\n\n# Initialize OpenAI client\nclient = OpenAI(\n    base_url=\"https://openrouter.ai/api/v1\",\n    api_key=os.getenv\n[... source lines omitted ...]\nd'}\")\n\n    # Write next steps using the LLM\n    next_steps_file_path = data_dir / \"next_steps.md\"\n    if not next_steps_file_path.exists():\n        print(\"Generating next steps...\")\n        completion = client.chat.completions.create(\n            model=model_id,\n            messages=[\n                {\n                    \"role\": \"system\", \n                    \"content\": NEXT_STEPS_SYSTEM_PROMPT\n                },\n                {\n                    \"role\": \"user\", \n                    \"content\": processed_text\n                }\n            ],\n            max_tokens=100000,\n            temperature=0.25\n        )\n        next_steps = completion.choices[0].message.content.strip()\n        with open(next_steps_file_path, \"w\", encoding=\"utf-8\") as f: f.write(next_steps)\n        print(f\"Saved processed health summary to {data_dir / 'next_steps.md'}\")\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Health log parser and validator\")\n    parser.add_argument(\"input_file\", help=\"Original input file\")\n    \n    args = parser.parse_args()\n    process(args.input_file)\n\nif __name__ == \"__main__\":\n    main()",
+      "truncated": true
+    },
+    {
+      "file": "main.py",
+      "function": "get_short_hash",
+      "start_line": 42,
+      "end_line": 43,
+      "score": 0.333333,
+      "text": "main.py::get_short_hash lines 42-43\ndef get_short_hash(text):\n    return hashlib.sha256(text.encode(\"utf-8\")).hexdigest()[:8]",
+      "truncated": false
+    }
+  ]
+}

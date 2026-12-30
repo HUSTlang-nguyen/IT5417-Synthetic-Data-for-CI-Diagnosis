@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3505673394",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "library/cli/commands/get_target_data.py",
+      "function": "fetch_chembl"
+    }
+  ],
+  "explanation": "fetch_chembl closes pd.read_csv normally, then contains a second standalone closing parenthesis at2833. Python rejects this unmatched delimiter. The original single-file repair removes exactly that extra line; the same owned compilation test then passes.",
+  "retrieved_locations": [
+    {
+      "file": "library/cli/commands/get_target_data.py",
+      "function": "fetch_chembl"
+    },
+    {
+      "file": "library/postprocessing/document.py",
+      "function": "_format_windows_path"
+    },
+    {
+      "file": "scripts/get_activities.py",
+      "function": "_load_module"
+    },
+    {
+      "file": "scripts/get_target_data.py",
+      "function": "_load_target_module"
+    },
+    {
+      "file": "library/cli/entrypoints/commands.py",
+      "function": "get_target_data_main"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T204833727547Z",
+  "evidence_hashes": {
+    "manifest.json": "943d0596b476e912cf7abf3dfac19e3f64907ce92d5c7bbca72517c8d3c3c424",
+    "license-evidence.json": "33c381e6fd544e86ee047b9063265bcdd4bacf287b0282bb2e0001e7a8afd21a",
+    "historical-base.stdout.txt": "82263f55e081880fd5ed938c0c6cbc16caae86920d74827d29eb6b8c1b317295",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "e3b904ad5ebb0d3d0f297fe70e2e8a8a961eabe29c414cf8c25d06711bda409d",
+    "historical-fixed.stdout.txt": "a64f1a19cabb66490a93b9e5fc44f69a086e9f3c4dbaa95373b95c09b1384d1f",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fa01e12d120da429036e86fac496960bd2849e080725667a136d64407ed31d8d"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "medium",
+  "locations": [
+    {
+      "file": "astroid/raw_building.py",
+      "function": "InspectBuilder.imported_member"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Introspection directly calls a module getattr hook without redirecting emitted stdout/stderr. Side effects escape the intended inspection/logging boundary; the repair captures and routes both streams through the logger.",
+  "evidence_reason": "Saved test_build_module_getattr_catch_output uses a mocked posix getattr emitting known strings. Base caplog lacks the expected INFO text; the fixed source passes the same test and all13tests.",
+  "limitations": "The source issue reports numpy FutureWarning, but the local test simulates output hooks rather than running that historical numpy example. Silver scope is stream handling during introspection, not proof that all warning categories are suppressed. Contract boundary has medium confidence.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log input only. Reference repair, source issue, assessment and causal label remain separate; natural comments and traceback are not automatically leakage."
+}

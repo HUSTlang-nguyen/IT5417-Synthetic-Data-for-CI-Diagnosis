@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261129T062132400576Z",
+  "evidence_hashes": {
+    "manifest.json": "6f478c4ed2be82dd5281b971f15344babcbcca136d1fbce5644ec5574402f357",
+    "license-evidence.json": "0e50870e8136c0537ef7ef31d3598470654646e053563bfdf5951f8b74322fc0",
+    "historical-base.stdout.txt": "2ffe5b084187f9fc6f9b0ab414a0df3cc5f37ef46e8c72f302193a19effa3d35",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "05601050575964a531a9f1584c1401e685fe9a186a0f6426d7778edcb9aba88d",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "971b101e083af96187a08a204b420e9857a01b17cc51262889b4e94f26f83414",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "services/gpt.py",
+      "function": "fetch_order_suggestions"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "services/gpt.py",
+      "function": "fetch_order_suggestions"
+    }
+  ],
+  "mechanism": "The unindented prompt and summary block closes the async function early, leaving await at module scope in the saved base log. The repair indents the block into fetch_order_suggestions and the full file compiles.",
+  "evidence_reason": "Saved base compilation fails and the fixed file compiles with the same owned harness.",
+  "limitations": "Local Python grammar check only. Application behavior, original CI and fault authorship are unconfirmed.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending"
+}

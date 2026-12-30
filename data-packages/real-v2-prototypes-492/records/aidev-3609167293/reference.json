@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3609167293",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "telegram_poker_bot/shared/config.py",
+      "function": "Settings.derive_service_urls"
+    }
+  ],
+  "explanation": "The next conditional unindents to ten spaces after a block at twelve spaces, but the enclosing body is at eight spaces. Python rejects this indentation level. The repair aligns both conditionals to the method body.",
+  "retrieved_locations": [
+    {
+      "file": "telegram_poker_bot/shared/config.py",
+      "function": "Settings.derive_service_urls"
+    },
+    {
+      "file": "pokerkit/state.py",
+      "function": "State._end_ante_posting"
+    },
+    {
+      "file": "pokerkit/state.py",
+      "function": "State._end_blind_or_straddle_posting"
+    },
+    {
+      "file": "pokerkit/state.py",
+      "function": "State._begin_bet_collection"
+    },
+    {
+      "file": "pokerkit/notation.py",
+      "function": "AbsolutePokerParser._get_completion_betting_or_raising_to_amount"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

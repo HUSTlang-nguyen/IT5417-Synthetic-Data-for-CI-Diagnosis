@@ -1,0 +1,39 @@
+{
+  "sample_id": "pytest-dev__pytest-10051",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureHandler.reset"
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureFixture.clear"
+    }
+  ],
+  "explanation": "LogCaptureFixture.clear calls reset, which replaces handler.records with a new list. The per-phase stash still references the old list, so get_records(call) retains a_call_log. The repair clears the list in place through a separate handler.clear, preserving shared-list identity.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureFixture.get_records"
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "caplog"
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Node.setup"
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Node.teardown"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "HookRecorder.clear"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

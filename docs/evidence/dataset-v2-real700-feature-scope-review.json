@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-12-21T08:11:49.9589078+07:00",
+  "scope": "Technical scope review of three strictly reproduced source tasks; no label inference from execution alone.",
+  "records": [
+    {
+      "source_case_id": "sphinx-doc__sphinx-8658",
+      "run_id": "reproduce-20261221T005032129996Z",
+      "role": "train",
+      "execution": "strict_reproduction",
+      "disposition": "exclude_feature_request",
+      "basis": "Source asks to customize new section styles and proposes new configuration sentinels. Patch adds params_style/returns_style dispatch and new parsing functions. Passing newly added tests supports the extension, not a demonstrated fault in the previous supported feature contract.",
+      "cause_type": null,
+      "manifest_sha256": "e8ae346ebe60e175537545b2e7ad0094b5ead06385895553d5c5db850e63016b",
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending"
+    },
+    {
+      "source_case_id": "django__django-15752",
+      "run_id": "reproduce-20261221T010341886723Z",
+      "role": "validation",
+      "execution": "strict_reproduction",
+      "disposition": "exclude_api_deprecation",
+      "basis": "Original source task explicitly says Deprecate make_random_password(). The patch adds a new deprecation warning; failure of the newly required warning is intentional API evolution rather than a broken computation or call in the prior contract.",
+      "cause_type": null,
+      "manifest_sha256": "3eee7de20787628c615fe13cf0834895b74190582556aa8df0864aaaf68ba7dd",
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending"
+    },
+    {
+      "source_case_id": "django__django-16208",
+      "run_id": "reproduce-20261221T010126651519Z",
+      "role": "validation",
+      "execution": "strict_reproduction",
+      "disposition": "defer_fault_scope_observability_extension",
+      "basis": "Original request adds COMMIT/ROLLBACK debug records to existing BEGIN logging. The tests fail on absent log entries and pass after new logging hooks. Keep outside the fault dataset pending a separately defined scope for observability enhancements; no incorrect transaction execution was observed.",
+      "cause_type": null,
+      "manifest_sha256": "3c018e22e4fc9b58c467d1830f21406554fb4754f0161662f2c01ae877785bbe",
+      "gold": "pending",
+      "human_confirmation": "pending",
+      "training_eligibility": "pending"
+    }
+  ],
+  "v5_exports": 0,
+  "qualification": "Recommendations only. Raw evidence and original profiles retained; no source rerun, gold approval or training eligibility decision."
+}

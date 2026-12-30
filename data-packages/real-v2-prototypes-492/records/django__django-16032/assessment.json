@@ -1,0 +1,36 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "function": "Query.has_select_fields",
+      "file": "django/db/models/sql/query.py"
+    },
+    {
+      "function": "Query.set_values",
+      "file": "django/db/models/sql/query.py"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The has_select_fields property infers explicit select intent from annotation_select_mask. Chaining annotate then alias leaves a nonempty mask and is incorrectly treated as a manually specified selection. IN-subquery preparation therefore keeps model columns plus the annotation instead of selecting only the required target key. Repair uses a default False state set True only by explicit set_values, and the related lookup branch uses set_values consistently.",
+  "evidence_reason": "Two original regressions at tests/annotations/tests.py:999 and1010 evaluate pk__in and book__in querysets. Base SQLite reports sub-select returns4columns-expected1 and10columns-expected1 respectively; these backend exceptions detect incorrect query projection. Base2failures/77passes; fixed79passes; all2F2P/77P2P references match. Both causal Query functions were read in original base; initial whole-patch hypothesis is now supported by concrete generated-query width errors.",
+  "limitations": "Local Python3.11 SQLite source tests, not historical CI. Query.has_select_fields is a base property removed by repair, not a missing base method. RelatedIn change is described but no third location is asserted beyond observed Query selection mechanism. Different operator/path from16037 Exists grouping despite similar SQL width symptoms; semantic relation pending, no automatic duplicate rejection. Original test/repair bytes immutable, input excludes reference repair/review; retrieval visibility pending export; human/gold/training pending.",
+  "label_source": "agent_original_query_selection_code_patch_and_saved_local_regression_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261221T042312432083Z",
+  "evidence_hashes": {
+    "manifest.json": "61a884bcd53c4ccb38852cdcb788afac6de141c9add58269d7655a0b3dd65121",
+    "license-evidence.json": "e5b70af7d932fb37d78d0bfc482f8861d21507601e63c467dbf6b12d8977fa28",
+    "historical-base.stdout.txt": "af6bde11a7af2a593c147c6e690a850e80701e1b1b241b31459cc45e130380b7",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "8d19986df9aedf81aa303bc7ae3f2c08d1e78e7e3fcb1bf8d605ebb2f735d9be",
+    "historical-fixed.stdout.txt": "e0d3b4be2d0c87ee0541c20f328dfd85f0ea99589cc76c9cc22df065e5dc1cc2",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "5a59c7d4b8408f044d9a35471e5b997ab3dc89d81be97b0a79875936f63f3a7e"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "sample_id": "sympy__sympy-21259",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Range.as_relational"
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Range.size"
+    }
+  ],
+  "explanation": "Range.as_relational constrains bounds and integrality but omits the step/start congruence, so a step2 symbolic range admits integers of the wrong parity. Range.size also rejects symbolic stop/step before simplifying their quotient to a concrete count.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Range.size"
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "<module>"
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Range.__iter__"
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Range.__new__"
+    },
+    {
+      "file": "sympy/sets/fancysets.py",
+      "function": "Range._contains"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

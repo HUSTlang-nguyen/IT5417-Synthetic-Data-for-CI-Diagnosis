@@ -1,0 +1,35 @@
+{
+  "sample_id": "kubernetes-client__python-2340",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "kubernetes/base/config/exec_provider.py",
+      "function": "ExecProvider.run"
+    }
+  ],
+  "explanation": "ExecProvider.run inserts a ConfigNode wrapper into the exec metadata dictionary and passes it to json.dumps, which rejects that type. The repair puts the underlying cluster data into the dictionary instead.",
+  "retrieved_locations": [
+    {
+      "file": "kubernetes/base/config/exec_provider.py",
+      "function": "ExecProvider.run"
+    },
+    {
+      "file": "kubernetes/base/config/exec_provider.py",
+      "function": "ExecProvider.__init__"
+    },
+    {
+      "file": "kubernetes/base/config/exec_provider.py",
+      "function": "<module>"
+    },
+    {
+      "file": "kubernetes/base/config/kube_config.py",
+      "function": "ConfigNode.get_with_name"
+    },
+    {
+      "file": "kubernetes/base/config/kube_config.py",
+      "function": "ConfigNode.__getitem__"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

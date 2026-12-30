@@ -1,0 +1,35 @@
+{
+  "sample_id": "aidev-3292667193",
+  "cause_type": "syntax",
+  "locations": [
+    {
+      "file": "gui.py",
+      "function": "MainWindow.create_document"
+    }
+  ],
+  "explanation": "MainWindow.create_document has a nine-space output_path assignment at137 following ordinary eight-space method statements and a completed if guard. That indentation matches no open block, so Python reports unindent does not match any outer indentation level. Original repair aligns it to eight spaces; same compiler harness passes.",
+  "retrieved_locations": [
+    {
+      "file": "gui.py",
+      "function": "MainWindow.create_document"
+    },
+    {
+      "file": "parsers.py",
+      "function": "read_data_from_pdf"
+    },
+    {
+      "file": "parsers.py",
+      "function": "read_data_from_file"
+    },
+    {
+      "file": "parsers.py",
+      "function": "parse_data_from_text.split_cols"
+    },
+    {
+      "file": "parsers.py",
+      "function": "parse_data_from_text.find"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

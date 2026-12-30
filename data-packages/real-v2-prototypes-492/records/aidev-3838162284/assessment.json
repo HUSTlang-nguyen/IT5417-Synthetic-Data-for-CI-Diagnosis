@@ -1,0 +1,32 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "backend/prediction_engine/ensemble/stacking.py",
+      "function": "<module>"
+    }
+  ],
+  "mechanism": "A dataclass decorator and StackingEnsemble class declaration begin with four spaces at module scope without an enclosing block. Python rejects the decorator at10 as unexpected indent. The original repair moves the class/decorator to module indentation and adjusts its classmethod body; the unchanged source-compilation harness then passes.",
+  "evidence_reason": "Actual original base/head source and one-file diff inspected. Base compiler fails at module decorator10, fixed same one test passes. This is class declaration placement outside every function, so module scope is causal rather than a substitute for a failing method or detector. Saved verification binds original Git blobs, PR/source/license/repair/test hashes, exact isolated image/harness/cleanup and six actual log/XML hashes; full inventory/frozen-V5 audit still required.",
+  "limitations": "Local Python3.11 compilation only. No numpy/sklearn imports, fitting, prediction, numerical checks, app/model calls, upstream regression or historical CI claim. Class-method behavior and runtime passing generator seed not demonstrated. All proposed silver references and final family/dedup/selection/approvals pending; retrieval coverage is diagnostic, not a heldout exclusion rule.",
+  "label_source": "agent_original_source_diff_compiler_log_and_saved_hash_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "run_id": "reproduce-20261229T121525203230Z",
+  "evidence_hashes": {
+    "manifest.json": "f6c4c99da76bcc174bb9c7c0923b53d9e001029a818c09a9d3fc9b2c7c127a7d",
+    "license-evidence.json": "d3385ace4e72bc8e333aec0f673ca095c28b1188e874e1e5ff5113941f587be6",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "4f8bcafbc1ceeb8af93553ef85ca16608ae44c9fa1638600f64e388f3198d12c",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "d0399efbcf380c97831b5c389418e500aaa77e2645c67ddbc7d924591148302c",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "1ddcddad3319609e71a5d80ff72efbf84335a9928e65d6d503cf5eb213e97094"
+  }
+}

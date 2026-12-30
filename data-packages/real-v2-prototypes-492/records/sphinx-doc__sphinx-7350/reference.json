@@ -1,0 +1,39 @@
+{
+  "sample_id": "sphinx-doc__sphinx-7350",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "GoogleDocstring._parse_attributes_section"
+    },
+    {
+      "file": "sphinx/ext/napoleon/docstring.py",
+      "function": "GoogleDocstring._parse_methods_section"
+    }
+  ],
+  "explanation": "Napoleon emits attribute and method directives without propagating the existing noindex option. The repair inserts the noindex option into the generated directive text when it is set.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/config.py",
+      "function": "Config.__delitem__"
+    },
+    {
+      "file": "sphinx/config.py",
+      "function": "Config.__setitem__"
+    },
+    {
+      "file": "sphinx/transforms/__init__.py",
+      "function": "SphinxTransform.config"
+    },
+    {
+      "file": "sphinx/util/docutils.py",
+      "function": "SphinxDirective.config"
+    },
+    {
+      "file": "sphinx/util/docutils.py",
+      "function": "SphinxRole.config"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

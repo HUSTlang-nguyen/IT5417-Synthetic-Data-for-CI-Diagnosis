@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydata__xarray-7393",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "xarray/core/indexing.py",
+      "function": "PandasMultiIndexingAdapter.__array__"
+    }
+  ],
+  "explanation": "The MultiIndex adapter returns level values in the pandas-provided dtype, ignoring the adapter dtype for individual coordinates. Stacking then returns int64 or float64 where the caller originally supplied int32 or float32. The repair chooses the recorded dtype and converts the level values through np.asarray.",
+  "retrieved_locations": [
+    {
+      "file": "xarray/core/indexes.py",
+      "function": "PandasMultiIndex.stack"
+    },
+    {
+      "file": "xarray/core/indexes.py",
+      "function": "Index.stack"
+    },
+    {
+      "file": "xarray/coding/strings.py",
+      "function": "StackedBytesArray.dtype"
+    },
+    {
+      "file": "xarray/conventions.py",
+      "function": "NativeEndiannessArray.dtype"
+    },
+    {
+      "file": "xarray/backends/pydap_.py",
+      "function": "PydapArrayWrapper.dtype"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

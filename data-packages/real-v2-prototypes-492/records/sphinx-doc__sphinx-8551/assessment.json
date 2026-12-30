@@ -1,0 +1,36 @@
+{
+  "run_id": "reproduce-20261129T052851237696Z",
+  "evidence_hashes": {
+    "manifest.json": "19e386b1473c67c21daa1b9fef5434e1b92a66e3ffd594f8c4c296ed7c6c2823",
+    "license-evidence.json": "f20239cbe9cb673d6b4591d05ee9959c631f365a6dcc5d322564395328b4f10e",
+    "historical-base.stdout.txt": "62f6b4dbee3d102dbc3bf578d3a55633127b2e8d4b781c70ddd91656b44aca4e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "15889f869d32ecdca826e22fcac48eca0ae74855da68aa66def85cf348102934",
+    "historical-fixed.stdout.txt": "a21a8ab49cb0602f807f75f8959eb33ea5e5436a9525f9b8e8af760cdc5af839",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "1bc0498ea2650acf1c5e17689e9f746c76c12d244589a7e7d9e9db99e5b854c2"
+  },
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "human_confirmation": "pending",
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/domains/python.py",
+      "function": "PyXrefMixin.make_xref"
+    },
+    {
+      "file": "sphinx/util/docfields.py",
+      "function": "DocFieldTransformer.transform"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "Python documentation field cross-references are built without the current environment and consequently omit the defining module and class. The base test reports a missing py:module attribute. Fixed forwards the environment and sets the Python context.",
+  "evidence_reason": "Matched saved fail-to-pass evidence and the pinned source/repair patch.",
+  "limitations": "Local Sphinx test only. Full base/fixed inventory and V5 audit pending.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown"
+}

@@ -1,0 +1,38 @@
+{
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/simpm/dashboard.py",
+      "function": "build_app._render_detail"
+    }
+  ],
+  "mechanism": "Within build_app._render_detail, logs is assigned at855 and log_table at856 has an extra indentation level without any preceding suite opener. Python reports unexpected indent. Original repair moves the DataTable assignment and its expression to the same existing branch level as logs; compilation passes.",
+  "evidence_reason": "Original full one-file repair, actual base compiler error/fixed1pass and production context manually reviewed. Common execution proof17de3f5237aba1018e041754cb63e39356fb659d4a9a30e6339c790a9ed4602e independently checks both original Git blobs/SHA inventories, pinned license/source/PR/patch bytes, unchanged owned compilation harness, same immutable image/isolation, one actual test perrole/base1failure/fixed1pass, no skips/errors/timeouts and removedcontainers, with all six log/XML hashes. Qualified function proposals have unchanged complete prefix including original repaired header; module proposals have explicit original module-level root reasons.",
+  "limitations": "Owned Python3.11 local compilation smoke only, not module import/application regression, historical CI, generator seed, actor attribution or model accuracy. No Dash server, callbacks, simulation dashboard, data table rendering or activity visualization was executed. The inner callback, rather than its outer build_app wrapper, is the fine causal location. No partial-patch ablation, source/model replay, raw/input rewrite or inferred gold/training approval. Report actual frozen retrieval presence after audit; do not replace causal roots with test detectors or claim postcrop coverage.",
+  "label_source": "agent_original_syntax_patch_context_compiler_log_and_saved_evidence_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending",
+  "unparseable_definitions": [
+    {
+      "file": "src/simpm/dashboard.py",
+      "function": "build_app._render_detail"
+    }
+  ],
+  "run_id": "reproduce-20261227T054614983078Z",
+  "evidence_hashes": {
+    "manifest.json": "716f56ddcb4faa44e5e98c0e189044876374a8cae12a732a84028feee1ac4d1d",
+    "license-evidence.json": "142a6d170e2f1b7b7c62d3747c1e03618bdf79b223c310557e507b6d7cbff20c",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "7075f49df4853a4dba059e2a6d42831559f333423ed891d1e5fdaf84ccbcf4b4",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "1a62eb87191786366ad521fe77b284e6f0968651968021572503a5c68a620272",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "12d8c66a7ad8ea764ca0204038b74fa85d27f4b00b94b577e637984778b7c644"
+  }
+}

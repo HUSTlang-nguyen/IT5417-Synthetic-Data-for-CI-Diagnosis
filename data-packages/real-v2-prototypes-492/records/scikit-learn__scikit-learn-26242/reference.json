@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-26242",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "sklearn/ensemble/_weight_boosting.py",
+      "function": "<module>"
+    }
+  ],
+  "explanation": "The BaseWeightBoosting._parameter_constraints class-level declaration allows a fit/predict estimator or the sentinel deprecated, but omits None for base_estimator. AdaBoost's existing parameter documentation explicitly says None selects the default DecisionTree estimator. fit therefore rejects the documented backward-compatible None value before boosting or the helper _validate_estimator is reached. The original repair adds None to this declaration. It also updates BaseEnsemble._validate_estimator so explicitly supplied None still selects the default while emitting the expected deprecation warning; this second obligation is supported by code and the fixed regression, not a separate ablation.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/utils/_param_validation.py",
+      "function": "validate_parameter_constraints"
+    },
+    {
+      "file": "sklearn/utils/_param_validation.py",
+      "function": "make_constraint"
+    },
+    {
+      "file": "sklearn/calibration.py",
+      "function": "CalibratedClassifierCV.fit"
+    },
+    {
+      "file": "sklearn/multioutput.py",
+      "function": "_BaseChain.fit"
+    },
+    {
+      "file": "sklearn/linear_model/_ransac.py",
+      "function": "RANSACRegressor.fit"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

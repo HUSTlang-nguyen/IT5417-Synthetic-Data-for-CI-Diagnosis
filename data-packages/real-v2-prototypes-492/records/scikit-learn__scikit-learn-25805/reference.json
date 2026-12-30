@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-25805",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "sklearn/calibration.py",
+      "function": "CalibratedClassifierCV.fit"
+    }
+  ],
+  "explanation": "CalibratedClassifierCV.fit unconditionally checks every forwarded fit parameter against the number of target samples. Some parameters accepted by an underlying estimator are not sample-aligned. An otherwise accepted parameter with length201 for200target samples is rejected before the estimator can receive it. The original repair removes this blanket length check; the existing _check_fit_params helper already preserves non-sample-aligned parameters rather than indexing them by the CV split.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/calibration.py",
+      "function": "CalibratedClassifierCV.fit"
+    },
+    {
+      "file": "sklearn/calibration.py",
+      "function": "_SigmoidCalibration.fit"
+    },
+    {
+      "file": "sklearn/calibration.py",
+      "function": "CalibratedClassifierCV.predict_proba"
+    },
+    {
+      "file": "sklearn/calibration.py",
+      "function": "CalibratedClassifierCV._more_tags"
+    },
+    {
+      "file": "sklearn/calibration.py",
+      "function": "CalibratedClassifierCV.predict"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

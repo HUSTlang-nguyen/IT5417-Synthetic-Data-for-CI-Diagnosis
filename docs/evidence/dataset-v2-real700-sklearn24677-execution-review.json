@@ -1,0 +1,106 @@
+{
+  "recorded_at": "2026-12-26T12:47:20.6261188+07:00",
+  "source_case_id": "scikit-learn__scikit-learn-24677",
+  "run_id": "reproduce-20261226T053905556875Z",
+  "image": "sha256:8fe2a040a9ef6e61d24c9bf3f6d97f3472e142198778740d85a5cc5f43a595e1",
+  "source_hashes": [
+    {
+      "role": "base",
+      "file": "sklearn/metrics/cluster/_unsupervised.py",
+      "sha256": "3204a2724773385615910f178416e7ffbc5ac43197e2d2e36a288bb4be429b6b"
+    },
+    {
+      "role": "base",
+      "file": "sklearn/metrics/cluster/tests/test_unsupervised.py",
+      "sha256": "c5ec9d0a61550864b70cb8735e065baeab67c2c439e94d2da5a194619f692629"
+    },
+    {
+      "role": "head",
+      "file": "sklearn/metrics/cluster/_unsupervised.py",
+      "sha256": "29c7ce40cadd8cd53fbc48e8dcda38472582c4d164231ea5093d76f56a82d354"
+    },
+    {
+      "role": "head",
+      "file": "sklearn/metrics/cluster/tests/test_unsupervised.py",
+      "sha256": "c5ec9d0a61550864b70cb8735e065baeab67c2c439e94d2da5a194619f692629"
+    }
+  ],
+  "raw_artifact_hashes": [
+    {
+      "path": "runs/reproduce-20261226T053905556875Z/historical-base.stdout.txt",
+      "sha256": "7287e81d2c77d5edda1edd3a03d4f6c165095287f2501baaef749f214ed0d1f2"
+    },
+    {
+      "path": "runs/reproduce-20261226T053905556875Z/historical-base.stderr.txt",
+      "sha256": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2"
+    },
+    {
+      "path": "runs/reproduce-20261226T053905556875Z/historical-base.junit.xml",
+      "sha256": "0b9329390b7278028be2f75cb163e003942c847c7dfed5e9dff9d6caab07ee67"
+    },
+    {
+      "path": "runs/reproduce-20261226T053905556875Z/historical-fixed.stdout.txt",
+      "sha256": "9f8403b98e7036bca48320c746cf497a28291aef4c289a00805edacff90efbdb"
+    },
+    {
+      "path": "runs/reproduce-20261226T053905556875Z/historical-fixed.stderr.txt",
+      "sha256": "98081f6b62fb2dafbf063ebeb6aa43ff6d3404d39ebc58e42b6ff30676f2e9d2"
+    },
+    {
+      "path": "runs/reproduce-20261226T053905556875Z/historical-fixed.junit.xml",
+      "sha256": "15f7a67ad46c637750d4c3cd7dee271deda74537458d32f23104daede3c47641"
+    }
+  ],
+  "supplied_controls": [
+    {
+      "role": "base",
+      "set": "FAIL_TO_PASS",
+      "count": 7,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "FAIL_TO_PASS",
+      "count": 7,
+      "all_matched": true
+    },
+    {
+      "role": "base",
+      "set": "PASS_TO_PASS",
+      "count": 15,
+      "all_matched": true
+    },
+    {
+      "role": "head",
+      "set": "PASS_TO_PASS",
+      "count": 15,
+      "all_matched": true
+    }
+  ],
+  "whole_command_outcomes": [
+    {
+      "role": "base",
+      "exit_code": 1,
+      "tests": 22,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0,
+      "execution_seconds": 2.234
+    },
+    {
+      "role": "head",
+      "exit_code": 0,
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "execution_seconds": 1.704
+    }
+  ],
+  "reference_test_bytes_identical": true,
+  "request": {
+    "path": "docs/evidence/dataset-v2-real700-sklearn24677-review-request.json",
+    "sha256": "e347ed6e81ab27751ffba8f5219f5830265ce48471fa4a671860456617804d40"
+  },
+  "qualification": "Read-only code/log/XML/hash review;4public sparse failures and3private guard-message expectations are7F2P within one source case. Sparse API roots differ from NumPy/test detection. No source/model replay or approvals."
+}

@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base\ncollecting ... collected 19 items\n\n../source/base/pydicom/tests/test_values.py::TestConvertTag::test_big_endian PASSED [  5%]\n../source/base/pydicom/tests/test_values.py::TestConvertTag::test_little_endian PASSED [ 10%]\n../source/base/pydicom/tests/test_values.py::TestConvertTag::test_offset PASSED [ 15%]\n../source/base/pydicom/tests/test_values.py::TestConvertTag::test_empty_bytestring SKIPPED [ 21%]\n../source/base/pydicom/tests/test_values.py::TestConvertTag::test_bad_bytestring SKIPPED [ 26%]\n../source/base/pydicom/tests/test_values.py::TestConvertAE::test_strip_blanks PASSED [ 31%]\n../source/base/pydicom/tests/test_values.py::TestConvertText::test_single_value PASSED [ 36%]\n../source/base/pydicom/tests/test_values.py::TestConvertText::test_multi_value PASSED [ 42%]\n../source/base/pydicom/tests/test_values.py::TestConvertText::test_single_value_with_backslash PASSED [ 47%]\n../source/base/pydicom/tests/test_values.py::TestConvertText::test_single_value_with_delimiters PASSED [ 52%]\n../source/base/pydicom/tests/test_values.py::TestConvertText::test_value_ending_with_padding FAILED [ 57%]\n../source/base/pydicom/tests/test_values.py::TestConvertAT::test_big_endian PASSED [ 63%]\n../source/base/pydicom/tests/test_values.py::TestConvertAT::test_little_endian PASSED [ 68%]\n../source/base/pydicom/tests/test_values.py::TestConvertAT::test_empty_bytestring PASSED [ 73%]\n../source/base/pydicom/tests/test_values.py::TestConvertAT::test_bad_length SKIPPED [ 78%]\n../source/base/pydicom/tests/test_values.py::TestConvertDA::test_big_endian PASSED [ 84%]\n../source/base/pydicom/tests/test_values.py::TestConvertDA::test_little_endian PASSED [ 89%]\n../source/base/pydicom/tests/test_values.py::TestConvertDA::test_empty_bytestring PASSED [ 94%]\n../source/base/pydicom/tests/test_values.py::TestConvertValue::test_convert_value_raises PASSED [100%]\n\n=================================== FAILURES ===================================\n________________ TestConvertText.test_value_ending_with_padding ________________\n\nself = <pydicom.tests.test_values.TestConvertText object at 0x775f502aec10>\n\n    def test_value_ending_with_padding(self):\n        bytestring = b'Value ending with spaces   '\n>       assert 'Value ending with spaces' == convert_single_string(bytestring)\nE       AssertionError: assert 'Value ending with spaces' == 'Value ending with spaces  '\nE         - Value ending with spaces  \nE         ?                         --\nE         + Value ending with spaces\n\n/source/base/pydicom/tests/test_values.py:91: AssertionError\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED ../source/base/pydicom/tests/test_values.py::TestConvertText::test_value_ending_with_padding\n=================== 1 failed, 15 passed, 3 skipped in 0.35s ====================\n",
+  "code": [
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_single_string",
+      "start_line": 391,
+      "end_line": 412,
+      "score": 50.348155,
+      "text": "pydicom/values.py::convert_single_string lines 391-412\ndef convert_single_string(byte_string, encodings=None):\n    \"\"\"Return decoded text, ignoring backslashes.\n\n    Parameters\n    ----------\n    byte_string : bytes or str\n        The encoded text.\n    encodings : list of str, optional\n        A list of the character encoding schemes used to encode the text.\n\n    Returns\n    -------\n    unicode or list of unicode\n        The decoded text if in Python 2.\n    str or list of str\n        The decoded text if in Python 3.\n    \"\"\"\n    encodings = encodings or [default_encoding]\n    value = decode_string(byte_string, encodings, TEXT_VR_DELIMS)\n    if value and value.endswith(' '):\n        value = value[:-1]\n    return value",
+      "truncated": false
+    },
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_AE_string",
+      "start_line": 54,
+      "end_line": 76,
+      "score": 20.46291,
+      "text": "pydicom/values.py::convert_AE_string lines 54-76\ndef convert_AE_string(byte_string, is_little_endian, struct_format=None):\n    \"\"\"Return a decoded 'AE' value.\n\n    Elements with VR of 'AE' have non-significant leading and trailing spaces.\n\n    Parameters\n    ----------\n    byte_string : bytes or str\n        The encoded 'AE' element value.\n    is_little_endian : bool\n        ``True`` if the value is encoded as little endian, ``False`` otherwise.\n    struct_format : str, optional\n        Not used.\n\n    Returns\n    -------\n    str\n        The decoded 'AE' value without non-significant spaces.\n    \"\"\"\n    if not in_py2:\n        byte_string = byte_string.decode(default_encoding)\n    byte_string = byte_string.strip()\n    return byte_string",
+      "truncated": false
+    },
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_UR_string",
+      "start_line": 516,
+      "end_line": 539,
+      "score": 20.452267,
+      "text": "pydicom/values.py::convert_UR_string lines 516-539\ndef convert_UR_string(byte_string, is_little_endian, struct_format=None):\n    \"\"\"Return encoded 'UR' value.\n\n    Elements with VR of 'UR' may not be multi-valued and trailing spaces are\n    non-significant.\n\n    Parameters\n    ----------\n    byte_string : bytes or str\n        The encoded 'UR' element value.\n    is_little_endian : bool\n        ``True`` if the value is encoded as little endian, ``False`` otherwise.\n    struct_format : str, optional\n        Not used.\n\n    Returns\n    -------\n    bytes or str\n        The encoded 'UR' element value without any trailing spaces.\n    \"\"\"\n    if not in_py2:\n        byte_string = byte_string.decode(default_encoding)\n    byte_string = byte_string.rstrip()\n    return byte_string",
+      "truncated": false
+    },
+    {
+      "file": "pydicom/values.py",
+      "function": "_DA_from_byte_string",
+      "start_line": 110,
+      "end_line": 111,
+      "score": 20.447214,
+      "text": "pydicom/values.py::_DA_from_byte_string lines 110-111\ndef _DA_from_byte_string(byte_string):\n    return DA(byte_string.rstrip())",
+      "truncated": false
+    },
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_UI",
+      "start_line": 484,
+      "end_line": 508,
+      "score": 20.400892,
+      "text": "pydicom/values.py::convert_UI lines 484-508\ndef convert_UI(byte_string, is_little_endian, struct_format=None):\n    \"\"\"Return a decoded 'UI' value.\n\n    Elements with VR of 'UI' may have a non-significant trailing null ``0x00``.\n\n    Parameters\n    ----------\n    byte_string : bytes or str\n        The encoded 'UI' element value.\n    is_little_endian : bool\n        ``True`` if the value is encoded as little endian, ``False`` otherwise.\n    struct_format : str, optional\n        Not used.\n\n    Returns\n    -------\n    uid.UID or list of uid.UID\n        The decoded 'UI' element value without a trailing null.\n    \"\"\"\n    # Strip off 0-byte padding for even length (if there)\n    if not in_py2:\n        byte_string = byte_string.decode(default_encoding)\n    if byte_string and byte_string.endswith('\\0'):\n        byte_string = byte_string[:-1]\n    return MultiString(byte_string, pydicom.uid.UID)",
+      "truncated": false
+    }
+  ]
+}

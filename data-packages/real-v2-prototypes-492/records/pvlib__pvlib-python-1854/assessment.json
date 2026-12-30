@@ -1,0 +1,38 @@
+{
+  "run_id": "reproduce-20261122T195403215786Z",
+  "evidence_hashes": {
+    "manifest.json": "5e3f60e7b038e34692081737e72ed5dadf45306d8988fb71db052afdbd024e24",
+    "license-evidence.json": "0ee51d42931dbc7a38ee94a188f2f18e50d1102cf301030d20ad4bf393973cbe",
+    "historical-base.stdout.txt": "118099697b38d3d3e2c39d3de1b5ef0c93cb25f0460d056d656096176370f0ef",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "2d870bbf1a7cd11a3d5ffbfde53193de4b558f9bb836cd6bec20838f68a6b49f",
+    "historical-fixed.stdout.txt": "2943588f3183c6bff5f8e4e0fec97ebaf413b44cf79596b85364d2a2655f5f4f",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "9cfe19d9f9eb830e29b772d5b3c8ef142bf76ede7d02ea627525c95fa879c0e1"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "API/type",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pvlib/pvsystem.py",
+      "function": "PVSystem.__init__"
+    }
+  ],
+  "mechanism": "PVSystem.__init__ treats every non-None arrays argument as a sized iterable. A single Array has no len(), so len(arrays) raises TypeError before normalization. The repair wraps an Array instance in a one-element tuple.",
+  "evidence_reason": "Saved base JUnit reports object of type Array has no len() at pvsystem.py:223; repaired harness passes.",
+  "limitations": "The repair also extends the documented accepted input. The observed compatibility case is a single Array, not all possible iterables.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "source_lines": {
+    "file": "pvlib/pvsystem.py",
+    "start": 223,
+    "end": 230,
+    "revision": "27a3a07ebc84b11014d3753e4923902adf9a38c0"
+  },
+  "leakage_review": "Diagnosis input contains execution log and reference-free retrieved failing code only; repair patch and this assessment are separate. Existing upstream comments are not rejected by keyword."
+}

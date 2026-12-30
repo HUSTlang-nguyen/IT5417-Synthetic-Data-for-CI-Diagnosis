@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-21T07:23:01.6244303+07:00",
+  "source_parser": {
+    "url": "https://github.com/SWE-bench/SWE-bench/blob/726c5461e2ef52d83cf1ea2107870a8bb3328d57/swebench/harness/log_parsers/python.py",
+    "sha256": "42f564edfee3c21751739bbf09d60cf3a3ecdc58ac5cf45717dc6b47a85d7459",
+    "basis": "parse_log_sphinx aliases parse_log_pytest_v2 at line267; parser uses whitespace tokens at lines162-169. Owned matcher requires every member of each canonical group to meet expected status.",
+    "cache": ".cache/dataset-v2-harness-source/python-log-parsers-726c5461.py"
+  },
+  "sphinx": {
+    "parent_run": "reproduce-20261221T001605210316Z",
+    "raw_sha256": "c97927cb99cb5c0f4a75b6851d8eeb126a8b867c965fe672191c07e54c124c54",
+    "correction": "Use pinned-source whitespace parser, preserve every original reference/source/test byte.",
+    "observation": "Base2failed/33passed, fixed35passed. Strict source reference resolution remains unconfirmed in parent exact matching mode; original source IDs truncate parameter names at whitespace."
+  },
+  "xarray": {
+    "wheel_sha256": "e9f5fc42cd098075a43f04cd1977769f98f6423c9bb2cae0a3203b93c67c2f35",
+    "raw_sha256": "b23d57dd8039caa5c1860a47a8a30904f003e2bb56992774d28e0aaef0568899",
+    "pypi_url": "https://pypi.org/pypi/numbagg/0.2.1/json",
+    "metadata_sha256": "290e5d83b55cfc0530dee73d3216c6ea73ff65a6b8b7d046a004750952e91cd2",
+    "requires_python": ">=3.7",
+    "metadata": ".cache/dataset-v2-harness-source/numbagg-0.2.1-pypi.json",
+    "requires": [
+      "numpy",
+      "numba"
+    ],
+    "parent_run": "reproduce-20261221T001734456026Z",
+    "correction": "Add numbagg==0.2.1 to both roles, retaining all existing pins and all references. NumPy1.23.0 and Numba0.57.1 already pinned.",
+    "observation": "F2P passes its required base-fail/fixed-pass checks. Two original P2P nodes skip in both roles with requires numbagg; both are decorated @requires_numbagg in original test source."
+  },
+  "qualification": "One evidence-based correction per case, outcome unmeasured until new execution. Parent manifests/JUnit/logs/source/tests unchanged. No labels, gold or training approval inferred."
+}

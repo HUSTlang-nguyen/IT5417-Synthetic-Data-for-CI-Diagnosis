@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261129T223336789362Z",
+  "evidence_hashes": {
+    "manifest.json": "c3ae146893238e15483a7e39248616db4caba2209373e829adde93ecbc4c0963",
+    "license-evidence.json": "42524059f36150db468d110d45a06272757d6d2da451b87386f3397e2993e43f",
+    "historical-base.stdout.txt": "858c779ecebed26eaf4a3951a92d76b0cd4284768e86726224730d8cfac5e42e",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "b51bcbf4648f36bbf2940f8b66cfb19a4e2eac5958b3a31aff877e200d03ea3c",
+    "historical-fixed.stdout.txt": "e82d077c82f65e9aa98df0b4864d43b9fb02985a18bd6e8790ad04326a56a6c6",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "c0a72966d47545305e8f7f3b9486906e229d3cbaf0435fcf71dd1be127db59a8"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "seaborn/_statistics.py",
+      "function": "EstimateAggregator.__call__"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "Delegating the callable estimator to Series.agg permits elementwise handling instead of a single scalar estimate over the whole Series. The repair calls a callable once with the full vector and retains agg for named estimators.",
+  "evidence_reason": "test_custom_func_estimator compares against a scalar minimum, but equality produces a Series and raises its ambiguous-truth ValueError. Base: 1 failed, 58 passed, 1 skipped. Fixed: 59 passed, 1 skipped.",
+  "limitations": "The saved local test exercises this estimator and dependency combination. It does not establish original CI history.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

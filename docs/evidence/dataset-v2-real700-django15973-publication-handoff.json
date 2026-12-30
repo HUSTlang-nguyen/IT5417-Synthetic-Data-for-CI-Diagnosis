@@ -1,0 +1,159 @@
+{
+  "recorded_at": "2026-12-22T05:57:15.1050372+07:00",
+  "source_case_id": "django__django-15973",
+  "run_id": "reproduce-20261221T224143577710Z",
+  "requested_sources": 2,
+  "prepared": 1,
+  "held_before_trial": {
+    "reason": "Short description did not identify one frozen test; no runtime/profile or retry",
+    "source_case_id": "django__django-16136"
+  },
+  "source_profiles": 1,
+  "strict": 1,
+  "source_seconds": 152,
+  "assessment": "docs/evidence/dataset-v2-real700-django15973-review-request.json",
+  "publication": {
+    "report": "D:\\it5417-v2\\audit-staging\\review-c2b2f2abc255433eaecab96da3f15f3e\\audit-results.json",
+    "existing423_unchanged": true,
+    "operation": "review-c2b2f2abc255433eaecab96da3f15f3e",
+    "json_hashes_verified": [
+      {
+        "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15973/manifest.json",
+        "sha256": "f1063db7380b4509289b7b6c72d1eec74eff38ea0a516958b8d54d868a9497ab"
+      },
+      {
+        "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15973/input.json",
+        "sha256": "33041dfa6986e460743b9d7ec8f529443ad96f83f661cadfb5e2d1d4af7d61ae"
+      },
+      {
+        "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15973/reference.json",
+        "sha256": "2ac708b466fe0dd96e7f4e472d6b3c95261e852329fa0ed58f03a8194d79f2f6"
+      },
+      {
+        "path": ".cache/dataset-v2/records-retrieval-v5/django__django-15973/assessment.json",
+        "sha256": "5fe1138ca10cc37e61a9c709b3ca37c0991416815c8bf476549632737767c8dd"
+      }
+    ],
+    "sha256": "54279b6cac953eb02075f8113ea102cbc22810f65be0985027db421b466574c3"
+  },
+  "pool": {
+    "prototypes": 424,
+    "by_role": {
+      "train": 313,
+      "validation": 65,
+      "test": 46
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 37,
+        "dependency/configuration": 5,
+        "API/type": 65,
+        "logic/value": 206
+      },
+      "validation": {
+        "dependency/configuration": 8,
+        "syntax": 12,
+        "API/type": 4,
+        "logic/value": 41
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 5,
+        "logic/value": 26,
+        "API/type": 10
+      }
+    },
+    "repos_per_role": {
+      "train": 52,
+      "validation": 21,
+      "test": 14
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          27
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 313,
+      "validation": 65,
+      "test": 46
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 177,
+      "validation": 40,
+      "test": 59
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 25,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 2,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 5,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "screened": {
+    "swebench": 2562,
+    "aidev": 973,
+    "total": 4854,
+    "limit": 10000,
+    "swebench_live": 1319
+  },
+  "execution": {
+    "study_terminal_profiles": 658,
+    "study_strict_profiles": 354,
+    "study_profiles_by_status": {
+      "finished": 657,
+      "unknown": 1
+    },
+    "charged_seconds": 103820.547407,
+    "execution_limit_seconds": 259200,
+    "unsettled_reservations": [],
+    "volumes": {
+      "C:\\": {
+        "free_bytes": 96470941696,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      },
+      "D:\\": {
+        "free_bytes": 41880477696,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      }
+    },
+    "blockers": []
+  },
+  "qualification": "Proposed silver logic/value based on wrong migration graph/count; local original regression did not reproduce the issue AttributeError. Gold/human/training pending. Source execution rate excludes preparation/review/audit/chat."
+}

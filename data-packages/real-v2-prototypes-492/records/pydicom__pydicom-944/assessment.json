@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T212315378379Z",
+  "evidence_hashes": {
+    "manifest.json": "52ba4463bdf122ecb61f32b90719c1927a2aba1aaf7cf7249e98fcedf6969941",
+    "license-evidence.json": "9e6ed4abc38b67c9592c928b4d2d20c8bb412586f450280b25a5eae6d647dfff",
+    "historical-base.stdout.txt": "67b4b751aafd35fd5e56bd41120c719f6d5f8d4e1cc2e8cd83a90479d97f9eb6",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "82e5941bc162eaca6d8427a4e38bd8a3ce18cb9418cd19768295635f645a6478",
+    "historical-fixed.stdout.txt": "7421fec64d2e46db8a36c4d1a560d6660dcb2b7504e8f4f557d040ed178f3770",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "a1b06b078344ae45db5e413b6eaa8c759d612499eca8d3606832c9bf59a52c2d"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "pydicom/values.py",
+      "function": "convert_single_string"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The string conversion removes at most one trailing space and does not strip trailing NULs. Repeated padding therefore remains in decoded text; the repair loops over both padding characters until no suffix remains.",
+  "evidence_reason": "Saved test_value_ending_with_padding first observes two spaces left after decoding three trailing spaces. Fixed passes the same complete test, including later NUL/multivalue checks;19tests with3unrelated skips.",
+  "limitations": "Primary local failure is repeated space padding, not the historical issue charset lookup exception. MultiString is also changed, but this base test stops at its first convert_single_string assertion; no independently observed MultiString failure claimed.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 failing source/log only; repair, source issue, test patch and causal review stay outside diagnosis input. Natural comments/tracebacks not automatically leakage."
+}

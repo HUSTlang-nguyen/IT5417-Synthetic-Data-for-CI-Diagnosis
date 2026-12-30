@@ -1,0 +1,13 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-22T18:04:00+07:00",
+  "repositories": ["pytest-dev/pytest"],
+  "candidate_ids": ["pytest-dev__pytest-7168", "pytest-dev__pytest-6283", "pytest-dev__pytest-7314"],
+  "fault_hypotheses": {
+    "pytest-dev__pytest-7168": "The safe-repr fallback itself accesses obj.__class__ through a broken user __getattribute__, causing another exception instead of a printable fallback. Original test uses a class with both repr and attribute access raising; repair uses type(obj).__name__.",
+    "pytest-dev__pytest-6283": "Collection without a root logging handler permits logging.warning to install basicConfig's stream handler, duplicating later captured logs to stderr. Original subprocess regression asserts one failing subject test with captured log but no captured stderr or collection message.",
+    "pytest-dev__pytest-7314": "Old F/S report-character aliases are not normalized before summary assembly, allowing duplicate failed/skipped entries. Original added tests check exactly one summary line; repair also changes status fallback and setup/teardown reporting. Do not claim the supplied oracle directly proves the unrelated unusual-plugin UnboundLocalError issue."
+  },
+  "selection_basis": "Original repair and immutable test patches read before source execution; candidates absent from terminal and locked-v1 source inventory. Same-repository/version strict recipes only. Candidate5404 retained outside this batch: its new test checks an added warning while the original exception remains, rather than proving recovery of the reported broken-object behavior. Existing5262 invalid-reference hold and5559 related-family hold remain unchanged.",
+  "qualification": "At most3fresh train profiles, not guaranteed faults or labels. Preserve all supplied F2P/P2P, whole fixed command, source provenance, one-correction limit, infrastructure breaker, budgets and frozen V5. No model calls, cleanup or automatic review/export/approval."
+}

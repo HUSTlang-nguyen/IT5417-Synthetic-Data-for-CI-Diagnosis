@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261124T034954492263Z",
+  "evidence_hashes": {
+    "manifest.json": "d3f6c9e67bb2a2e01ff147900873af6216fb267899a39cf2b78612bc6d510ff5",
+    "license-evidence.json": "9432ed5f29c6121da7c4d995ea065d5ecd43be061591aadfb563a92444f0a40a",
+    "historical-base.stdout.txt": "8615317873dbd898673af38dd4a11a7b5e6b8613a5b1015426cf7b1b1c55ecea",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "d9c936f46ed338ed714d5c5ebd60241e4f0056200f530495689dabc95e24638d",
+    "historical-fixed.stdout.txt": "18ba2029bcb2a3fba23498f16bd044992049ea74fd80f23afea59a9cf6f6003d",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "93532758131922003699f3c013af84d153d2df5dba68ef6e1ae9e741dab0ff62"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "sphinx/domains/python.py",
+      "function": "PyXrefMixin.make_xrefs"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The old type-description renderer treats Literal argument values as linkable type names instead of text after the Literal token.",
+  "evidence_reason": "test_info_field_list_Literal observes a pending_xref in the slot expected to be literal_emphasis. The patch switches rendering mode after the qualified or bare Literal marker.",
+  "limitations": "This covers the tested description-mode tokens; it does not prove every nested type is rendered correctly.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "V5 contract supplies failing source and execution log. Issue, patches and this assessment remain outside input. The actual bound export and final input audit are pending."
+}

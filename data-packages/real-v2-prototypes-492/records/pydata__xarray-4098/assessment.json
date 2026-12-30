@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T073639553007Z",
+  "evidence_hashes": {
+    "manifest.json": "abd138713649d2c546d7a1d87b5e5529560699fb89f47600a838ad0cde66562c",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "00b68f98211ca06940099ff3d14a5b1a69ddd1df2e889b9576b0212b1a9500d9",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "afa0a3b2010075970bbab77781fb9c8bf67a02d0448a416314bb87266c4c4e05",
+    "historical-fixed.stdout.txt": "58acc6564e4dac9f06f02a136132bdf7dcd752020b71146f671471322754371a",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "ffd108b1084c318c3dc009d09ff5c1b64492d181c5df34da9b585b473dec7221"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "medium",
+  "locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "GroupBy.__init__"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "GroupBy rejects a grouping DataArray whose name is None before constructing groups. The repair assigns the default group name so the saved unnamed-array use can proceed.",
+  "evidence_reason": "Saved F2P raises group must have a name; fixed passes after replacing the rejection with a fallback name.",
+  "limitations": "The source issue has only a short title. Treat whether this is an overstrict existing contract versus an API extension as a curation question; silver proposal, not expert gold.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair, issue, references and assessment excluded. Natural comments and traceback locations are not automatic leakage."
+}

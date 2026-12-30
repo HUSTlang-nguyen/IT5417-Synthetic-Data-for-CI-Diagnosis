@@ -1,0 +1,39 @@
+{
+  "run_id": "reproduce-20261130T072455792282Z",
+  "evidence_hashes": {
+    "manifest.json": "75561f13b9c99ca6b7443e6b8486ad93eff4078b9a66770b88ba09b9c3d262b9",
+    "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "41c44f39876152d51d245de484d65029575f9be69bbe6eb3f3fda7a797a04e51",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "929d20f97ad445a787ca07b396da4c9b8a10ea71708e67286df5a07af1fb688c",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "6a95df2a9044543349383f963edf4ebbd140947a960a081d34daa98767ed8124"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "backend/automated_stream_manager.py",
+      "function": "ChangelogManager._load_changelog"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "backend/automated_stream_manager.py",
+      "function": "ChangelogManager._load_changelog"
+    }
+  ],
+  "mechanism": "A normally quoted f-string crosses a source line within its replacement field. Python 3.11 rejects that form. The fix puts that f-string on one line and repairs similar sites.",
+  "evidence_reason": "The base compile smoke stops at the unterminated literal on line 69. The same compile smoke passes on the fixed file.",
+  "limitations": "Line 69 is the first observed parser stop. The log does not distinguish the other similar edits. The result is for the frozen Python 3.11 compile harness.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

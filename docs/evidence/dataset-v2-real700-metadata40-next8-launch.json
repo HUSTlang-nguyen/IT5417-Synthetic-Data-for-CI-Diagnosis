@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-12-21T18:55:16.3302402+07:00",
+  "goal_status": "active",
+  "goal_complete": false,
+  "pool": 410,
+  "by_role": {
+    "train": 308,
+    "validation": 58,
+    "test": 44
+  },
+  "metadata": {
+    "metadata_candidates": 12,
+    "source_executions": 0,
+    "operation": "screen-real700-syntax-metadata40-v4",
+    "attempted": 40,
+    "recipe_hypotheses_selected": 3,
+    "results": "data-manifests/dataset-v2-real700-syntax-metadata40-v4-results.json",
+    "requested": 40,
+    "sha256": "b2db393d1ed9ecdcfa68e681ee2026bce372004dc7f751154f6762cb918f859e",
+    "selection": "docs/evidence/dataset-v2-real700-metadata40-v4-selection.json"
+  },
+  "campaign": {
+    "maximum_by_role": {
+      "train": 2,
+      "validation": 4,
+      "test": 2
+    },
+    "maximum_profiles": 8,
+    "qualification": "Preparation and source outcomes still pending, not8reproduced/exported. Previous5/8unlaunchedcampaign manifests superseded. Only currentr1 may run.",
+    "sha256": "b746ac6ca09f5884af7cac30cc03801db3829339f7fb7e416823d61d8513293b",
+    "path": "data-manifests/dataset-v2-real700-rootmetadata3-django3-pylint2-campaign-r1.json",
+    "stage_observed": "preparing_intake",
+    "attempt": "39f9c50bcfec4d0b926a1c21e51c9cc0",
+    "pid": 16560
+  },
+  "preflight_error": {
+    "phase": "CLI validation before creating job/reservation",
+    "message": "Deferred intakes require prepared plans followed by pinned intakes",
+    "manifest": "data-manifests/dataset-v2-real700-rootmetadata3-django3-pylint2-campaign.json",
+    "correction": "Removed unnecessary defer_intakes in fresh r1; all independent pinned intakes prepare sequentially before source batches. No quality/prerequisite change.",
+    "source_executions": 0
+  },
+  "next_action": "Follow exact controller16560/current progress; obtain actual prepared counts/source PID; no duplicate launch or ci_demo edits while jobs live. Read summary then causal review and Docker-only publication audit.",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "final_selected": 0
+}

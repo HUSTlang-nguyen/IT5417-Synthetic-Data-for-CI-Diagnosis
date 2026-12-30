@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T195025627828Z",
+  "evidence_hashes": {
+    "manifest.json": "119c53d1df55795da6c77fc41fe5e007e62f9f9cc31d382cc262442d3158e229",
+    "license-evidence.json": "b4836c3c2fb885310498c4cb41443e8fa9980dd04a449528ec9827ba532f7add",
+    "historical-base.stdout.txt": "db000209319fb254dbb49cc570f284f4a7baeee4735c84c0ed7d6d62deece561",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "af305f848e03e3ea7980f0aa08267772dec4b21c1d51675bbe70366fb85bfe73",
+    "historical-fixed.stdout.txt": "062218bf49ae8644abd51873a7c0b502eb155ac91805027170b3119d4b994c89",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "fb03dd7c153fe1d0a97121675f60e49312ac6a7e71df26669907a7173fa5f7b5"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "src/pip/_internal/models/link.py",
+      "function": "links_equivalent"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "URL equivalence is implemented as raw Link equality, so a redundant egg fragment makes two references to the same package compare unequal. The original repair compares normalized URL components while retaining meaningful hashes/subdirectories.",
+  "evidence_reason": "Saved drop-egg unit returns false and fails the truth assertion; fixed passes. The different-hash control passes both. Product blobs match original source repair and upstream head.",
+  "limitations": "Offline utility tests only: no full package install, network resolver transaction or historical CI. Source F2P/P2P were absent and remain separate from explicit recovered local expectations. The original failed bootstrap recipe is retained; this is its only correction.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 observed source/log only. Repair, source issue and assessment remain outside input. Stacktrace and natural source comments are not automatic leakage."
+}

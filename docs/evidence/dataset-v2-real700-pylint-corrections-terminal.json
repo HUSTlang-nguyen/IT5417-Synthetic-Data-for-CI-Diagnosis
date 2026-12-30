@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-12-22T04:33:20.1278848+07:00",
+  "scope": "Terminal outcomes of the one allowed environment correction for each Pylint source; no new experiment or source/test change",
+  "summary": {
+    "sha256": "cde64243444d72c7e91784b60d5dba2cd9cd710b69b3adb5cafa4db3a0c9f9d3",
+    "path": "runs/dataset-v2-20261122T190232092876Z/collection/7aaa6aacd58a447181024c29a583dc52-summary.json",
+    "source_execution_seconds": 279,
+    "profiles_tried": 2,
+    "strict": 0
+  },
+  "correction_proof": "docs/evidence/dataset-v2-real700-pylint215-testpins-correction.json",
+  "records": [
+    {
+      "source_case_id": "pylint-dev__pylint-7080",
+      "run_id": "reproduce-20261221T205925033804Z",
+      "manifest": {
+        "sha256": "8128cf2b0fc36398a7ad222296b89e4094deffacefec4bd51b21abea53c223fc",
+        "path": "runs/reproduce-20261221T205925033804Z/manifest.json"
+      },
+      "fixed_log": {
+        "sha256": "8a29a9bfb07a7602594a5b5454c0aefa16a2d2c3e8b93e365765fd2b136d30e8",
+        "path": "runs/reproduce-20261221T205925033804Z/historical-fixed.stdout.txt"
+      },
+      "head_passed": false,
+      "historical_supported": false,
+      "head_exit": 1,
+      "head_timed_out": false,
+      "observed": "One unrelated whole-command failure remains: TestRunTC.test_parseable_file_path cleanup cannot remove /source/head/tests/source/head/test_target.py at tests/test_self.py:504. Saved fixed log:1failed/123passed/1xfailed.",
+      "disposition": "unconfirmed_no_export",
+      "environment_correction_exhausted": true,
+      "further_source_retry_allowed": false,
+      "human_confirmation": "pending",
+      "gold": "pending",
+      "training_eligibility": "pending"
+    },
+    {
+      "source_case_id": "pylint-dev__pylint-7114",
+      "run_id": "reproduce-20261221T210202441155Z",
+      "manifest": {
+        "sha256": "f2621613ba51dcdedf5d330079fa5219a1ebf04e6915fffe77256455c11d3a28",
+        "path": "runs/reproduce-20261221T210202441155Z/manifest.json"
+      },
+      "fixed_log": {
+        "sha256": "449502e010520304b2fdc59ece13b2c4f1afc6ce431ce6e94a49c77254f3a1cc",
+        "path": "runs/reproduce-20261221T210202441155Z/historical-fixed.stdout.txt"
+      },
+      "head_passed": false,
+      "historical_supported": false,
+      "head_exit": 1,
+      "head_timed_out": false,
+      "observed": "The same two import-checker tests still emit unexpected import-error for empty alongside wildcard-import. Saved fixed log:2failed/60passed/1xfailed. Restoring original Astroid pin did not resolve these failures.",
+      "disposition": "unconfirmed_no_export",
+      "environment_correction_exhausted": true,
+      "further_source_retry_allowed": false,
+      "human_confirmation": "pending",
+      "gold": "pending",
+      "training_eligibility": "pending"
+    }
+  ],
+  "qualification": "Reference improvements never override a failing whole fixed command. Keep all raw artifacts and failed costs. No proven new fault labels, no V5 publication and no third source profile. Do not infer coarse-version environment compatibility."
+}

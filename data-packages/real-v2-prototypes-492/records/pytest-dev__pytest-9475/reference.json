@@ -1,0 +1,39 @@
+{
+  "sample_id": "pytest-dev__pytest-9475",
+  "cause_type": "API/type",
+  "locations": [
+    {
+      "file": "src/_pytest/pytester_assertions.py",
+      "function": "assert_outcomes"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "RunResult.assert_outcomes"
+    }
+  ],
+  "explanation": "The assertion API defaults optional warnings and deselected counts to zero. Omitting those arguments still forces a zero check and breaks existing calls that only assert the requested outcomes.",
+  "retrieved_locations": [
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "RunResult.assert_outcomes"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.getitems"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.getitem"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.runpytest_inprocess"
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "Pytester.inline_runsource"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

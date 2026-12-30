@@ -1,0 +1,50 @@
+{
+  "execution_log": "Test session starts (platform: linux, Python 3.9.25, pytest 6.2.5, pytest-sugar 0.9.7)\nrootdir: /source/base, configfile: pyproject.toml\ncollecting ... collected 2 items\n\n\n――――――――――――――― TestUtils.test_actor_get_uid_laziness_not_called ―――――――――――――――\n\nself = <test.test_util.TestUtils testMethod=test_actor_get_uid_laziness_not_called>\nrwrepo = <git.repo.base.Repo '/tmp/non_bare_test_actor_get_uid_laziness_not_calledlla7bbtt/.git'>\nmock_get_uid = <MagicMock name='getuser' id='129858634043504'>\n\n    @with_rw_repo('HEAD')\n    @mock.patch(\"getpass.getuser\")\n    def test_actor_get_uid_laziness_not_called(self, rwrepo, mock_get_uid):\n        with rwrepo.config_writer() as cw:\n            cw.set_value(\"user\", \"name\", \"John Config Doe\")\n            cw.set_value(\"user\", \"email\", \"jcdoe@example.com\")\n    \n        cr = rwrepo.config_reader()\n        committer = Actor.committer(cr)\n        author = Actor.author(cr)\n    \n        self.assertEqual(committer.name, 'John Config Doe')\n        self.assertEqual(committer.email, 'jcdoe@example.com')\n        self.assertEqual(author.name, 'John Config Doe')\n        self.assertEqual(author.email, 'jcdoe@example.com')\n>       self.assertFalse(mock_get_uid.called)\nE       AssertionError: True is not false\n\n/source/base/test/test_util.py:238: AssertionError\n\n\n test/test_util.py::TestUtils.test_actor_get_uid_laziness_not_called ⨯50% █████     \n\n test/test_util.py::TestUtils.test_it_should_dashify ✓           100% ██████████\n------------------- generated xml file: /results/results.xml -------------------\n\n---------- coverage: platform linux, python 3.9.25-final-0 -----------\nName                                             Stmts   Miss  Cover\n--------------------------------------------------------------------\n/source/base/git/__init__.py                        42      8    81%\n/source/base/git/cmd.py                            518    237    54%\n/source/base/git/compat.py                          46     18    61%\n/source/base/git/config.py                         444    160    64%\n/source/base/git/db.py                              27      8    70%\n/source/base/git/diff.py                           268    213    21%\n/source/base/git/exc.py                             63     34    46%\n/source/base/git/index/__init__.py                   2      0   100%\n/source/base/git/index/base.py                     498    417    16%\n/source/base/git/index/fun.py                      179    149    17%\n/source/base/git/index/typ.py                       68     20    71%\n/source/base/git/index/util.py                      50     22    56%\n/source/base/git/objects/__init__.py                13      0   100%\n/source/base/git/objects/base.py                    91     38    58%\n/source/base/git/objects/blob.py                    17      4    76%\n/source/base/git/objects/commit.py                 271    204    25%\n/source/base/git/objects/fun.py                    101     84    17%\n/source/base/git/objects/submodule/__init__.py       0      0   100%\n/source/base/git/objects/submodule/base.py         583    484    17%\n/source/base/git/objects/submodule/root.py         137    109    20%\n/source/base/git/objects/submodule/util.py          51     33    35%\n/source/base/git/objects/tag.py                     47     33    30%\n/source/base/git/objects/tree.py                   181    124    31%\n/source/base/git/objects/util.py                   228    151    34%\n/source/base/git/refs/__init__.py                    6      0   100%\n/source/base/git/refs/head.py                       98     58    41%\n/source/base/git/refs/log.py                       149    100    33%\n/source/base/git/refs/reference.py                  55     15    73%\n/source/base/git/refs/remote.py                     32     17    47%\n/source/base/git/refs/symbolic.py                  337    188    44%\n/source/base/git/refs/tag.py                        47     27    43%\n/source/base/git/remote.py                         427    293    31%\n/source/base/git/repo/__init__.py                    1      0   100%\n/source/base/git/repo/base.py                      562    333    41%\n/source/base/git/repo/fun.py                       200    116    42%\n/source/base/git/types.py                           44      9    80%\n/source/base/git/util.py                           533    282    47%\n--------------------------------------------------------------------\nTOTAL                                             6416   3988    38%\n\n=========================== short test summary info ============================\nFAILED ../source/base/test/test_util.py::TestUtils::test_actor_get_uid_laziness_not_called\n\nResults (0.53s):\n       1 passed\n       1 failed\n         - test/test_util.py:223 TestUtils.test_actor_get_uid_laziness_not_called\n",
+  "code": [
+    {
+      "file": "git/util.py",
+      "function": "Actor.__repr__",
+      "start_line": 662,
+      "end_line": 663,
+      "score": 52.0,
+      "text": "git/util.py::Actor.__repr__ lines 662-663\n    def __repr__(self) -> str:\n        return '<git.Actor \"%s <%s>\">' % (self.name, self.email)",
+      "truncated": false
+    },
+    {
+      "file": "git/util.py",
+      "function": "Actor.__init__",
+      "start_line": 646,
+      "end_line": 648,
+      "score": 51.767767,
+      "text": "git/util.py::Actor.__init__ lines 646-648\n    def __init__(self, name: Optional[str], email: Optional[str]) -> None:\n        self.name = name\n        self.email = email",
+      "truncated": false
+    },
+    {
+      "file": "git/util.py",
+      "function": "Actor._from_string",
+      "start_line": 666,
+      "end_line": 682,
+      "score": 51.521278,
+      "text": "git/util.py::Actor._from_string lines 666-682\n    def _from_string(cls, string: str) -> 'Actor':\n        \"\"\"Create an Actor from a string.\n        :param string: is the string, which is expected to be in regular git format\n\n                John Doe <jdoe@example.com>\n\n        :return: Actor \"\"\"\n        m = cls.name_email_regex.search(string)\n        if m:\n            name, email = m.groups()\n            return Actor(name, email)\n        else:\n            m = cls.name_only_regex.search(string)\n            if m:\n                return Actor(m.group(1), None)\n            # assume best and use the whole string as name\n            return Actor(string, None)",
+      "truncated": false
+    },
+    {
+      "file": "git/util.py",
+      "function": "Actor.__hash__",
+      "start_line": 656,
+      "end_line": 657,
+      "score": 51.414214,
+      "text": "git/util.py::Actor.__hash__ lines 656-657\n    def __hash__(self) -> int:\n        return hash((self.name, self.email))",
+      "truncated": false
+    },
+    {
+      "file": "git/util.py",
+      "function": "Actor._main_actor",
+      "start_line": 687,
+      "end_line": 714,
+      "score": 51.360828,
+      "text": "git/util.py::Actor._main_actor lines 687-714\n    def _main_actor(cls, env_name: str, env_email: str,\n                    config_reader: Union[None, 'GitConfigParser', 'SectionConstraint'] = None) -> 'Actor':\n        actor = Actor('', '')\n        user_id = None  # We use this to avoid multiple calls to getpass.getuser()\n\n        def default_email() -> str:\n            nonlocal user_id\n            if not user_id:\n                user_id = get_user_id()\n            return user_id\n\n        def default_name() -> str:\n            return default_email().split('@')[0]\n\n        for attr, evar, cvar, default in (('name', env_name, cls.conf_name, default_name),\n                                          ('email', env_email, cls.conf_email, default_email)):\n            try:\n                val = os.environ[evar]\n                setattr(actor, attr, val)\n            except KeyError:\n                if config_reader is not None:\n                    setattr(actor, attr, config_reader.get_value('user', cvar, default()))\n                # END config-reader handling\n                if not getattr(actor, attr):\n                    setattr(actor, attr, default())\n            # END handle name\n        # END for each item to retrieve\n        return actor",
+      "truncated": false
+    }
+  ]
+}

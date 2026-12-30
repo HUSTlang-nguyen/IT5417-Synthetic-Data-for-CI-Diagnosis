@@ -1,0 +1,35 @@
+{
+  "sample_id": "scikit-learn__scikit-learn-25747",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sklearn/utils/_set_output.py",
+      "function": "_wrap_in_pandas_container"
+    }
+  ],
+  "explanation": "When a transformer already returns a pandas DataFrame with its own result index, the container wrapper overwrites that index with the original input index. The existing pandas-output adapter thus changes output row labels chosen by the transformer. The original repair removes index reassignment only for already-DataFrame output, while retaining index assignment when constructing a DataFrame from a raw array.",
+  "retrieved_locations": [
+    {
+      "file": "sklearn/utils/_mocking.py",
+      "function": "NoSampleWeightWrapper.fit"
+    },
+    {
+      "file": "sklearn/compose/_column_transformer.py",
+      "function": "ColumnTransformer.set_output"
+    },
+    {
+      "file": "sklearn/utils/_set_output.py",
+      "function": "_SetOutputMixin.set_output"
+    },
+    {
+      "file": "sklearn/pipeline.py",
+      "function": "Pipeline.set_output"
+    },
+    {
+      "file": "sklearn/pipeline.py",
+      "function": "FeatureUnion.set_output"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

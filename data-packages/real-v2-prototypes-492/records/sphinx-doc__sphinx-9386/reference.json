@@ -1,0 +1,43 @@
+{
+  "sample_id": "sphinx-doc__sphinx-9386",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "DataDocumenter.add_directive_header"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "AttributeDocumenter.add_directive_header"
+    },
+    {
+      "file": "sphinx/ext/autodoc/__init__.py",
+      "function": "PropertyDocumenter.add_directive_header"
+    }
+  ],
+  "explanation": "The data, attribute and property documenters independently emit annotation headers without consulting the type-hint suppression option.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/fixtures.py",
+      "function": "app"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_js_file"
+    },
+    {
+      "file": "sphinx/application.py",
+      "function": "Sphinx.add_css_file"
+    },
+    {
+      "file": "sphinx/transforms/__init__.py",
+      "function": "SphinxTransform.app"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

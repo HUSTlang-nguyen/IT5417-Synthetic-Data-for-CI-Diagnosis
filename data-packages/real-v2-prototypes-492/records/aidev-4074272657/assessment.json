@@ -1,0 +1,34 @@
+{
+  "run_id": "reproduce-20261130T125012731121Z",
+  "evidence_hashes": {
+    "manifest.json": "f2c8838c19474b6a74956b09332a65cf210cbc428cb2958d8575ea4822b48f84",
+    "license-evidence.json": "bba82ce4676019383a10bc079d168ef0a9a414db31079a738f87eccfc9f7348e",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "dac5b60c35ae41502ca2bfca6fc6f10beaad1a5fa7f9fb96adfc0247bff9f792",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "8c95d6489ffa48235b93edeb08a8a12c1af17f840dc350d98b783088dd14e26e",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "b715ba9e12d32ac85e21ed542efbe6210318416fa0aba29b8d29226087f7b23c"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "agent/parser.py",
+      "function": "<module>"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [],
+  "mechanism": "Class-level dataclass field uses the token pair || in a Python expression. Parsing stops before imports or class initialization. The repair uses a valid empty-string default.",
+  "evidence_reason": "Base compile smoke reports invalid syntax at the double bar on line 18 and fixed passes the same smoke.",
+  "limitations": "The diff also removes fakeimport, which the compile smoke does not execute or verify. The causal statement is in the Intent class body outside a method.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "gold": "pending",
+  "human_confirmation": "pending",
+  "training_eligibility": "pending"
+}

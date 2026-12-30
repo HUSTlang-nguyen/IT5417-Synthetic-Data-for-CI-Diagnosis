@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-12-30T16:07:12+07:00",
+  "result": {
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--network=none",
+      "--read-only",
+      "--user=65534:65534",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--pids-limit=128",
+      "--memory=1024m",
+      "--cpus=2",
+      "--tmpfs=/tmp:rw,noexec,nosuid,size=256m",
+      "--mount=type=bind,src=C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis,dst=/src,readonly",
+      "--workdir=/src",
+      "--env=PYTHONDONTWRITEBYTECODE=1",
+      "--env=PYTHONPATH=/src",
+      "--env=HOME=/tmp",
+      "sha256:76709e89f6602685e85dd32b20e0fdb34bf2709f030841ae585b43dcd2d1700d",
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "tests.test_pip_test_assets",
+      "tests.test_multicase",
+      "tests.test_source_inspection",
+      "-v"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "duration_seconds": 6.89,
+    "recorded_at": "2026-12-30T16:07:12+07:00",
+    "stdout": "checks.stdout.txt",
+    "stderr": "checks.stderr.txt"
+  },
+  "logs": {
+    "stdout": {
+      "path": ".cache/real700-tests/pip-offline-assets-software-v1/checks.stdout.txt",
+      "sha256": "8411e16fff8651e2c3003d3bba19b32aa27b1f8b3597f8429d11ce4725727eef"
+    },
+    "stderr": {
+      "path": ".cache/real700-tests/pip-offline-assets-software-v1/checks.stderr.txt",
+      "sha256": "a281366ea542123636ed0ad0bc570958c9d4aacdd347549ed965144c7e2639f5"
+    }
+  },
+  "implementation": {
+    "ci_demo/pip_test_assets.py": "623aff7dbc23f0e546bdb78fc67d3f756026941feca9bba39503c369b26d1716",
+    "ci_demo/multicase.py": "e2c896ebdbf09a7c402558235dbd53eccca6febc41be42b7645569ff2b4fb6c8",
+    "tests/test_pip_test_assets.py": "2163cc7a47c9295df014aebb546ef2d15215a27d40d3d01148fdb175c9eb0901"
+  },
+  "qualification": "Owned isolated offline software fixtures only; no upstream source, model or actual reproduction profile executed."
+}

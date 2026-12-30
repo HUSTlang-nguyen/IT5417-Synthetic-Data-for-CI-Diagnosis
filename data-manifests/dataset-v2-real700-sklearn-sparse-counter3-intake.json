@@ -1,0 +1,19 @@
+{
+  "schema": "swe-reference-intake-v1",
+  "created_at": "2026-12-25T22:12:31.0788838+07:00",
+  "repositories": [
+    "scikit-learn/scikit-learn"
+  ],
+  "candidate_ids": [
+    "scikit-learn__scikit-learn-19664",
+    "scikit-learn__scikit-learn-24677",
+    "scikit-learn__scikit-learn-25443"
+  ],
+  "fault_hypotheses": {
+    "scikit-learn__scikit-learn-19664": "Original sparse classification contract: base fit validation rejects CSR/CSC even though sparse prediction path/public prior support is expected. Repair passes explicit accept_sparse to validation. Preserve entire upstream regression/control identities, not one test per sample. Confirm prior source doc/implementation and actual failure before any fault export.",
+    "scikit-learn__scikit-learn-24677": "Original silhouette_samples already accepts sparse CSR/CSC, but dense-only diagonal/reducer operations break precomputed sparse inputs. Repair introduces CSR-specific reduction. Keep original full repair, including potentially problematic nonzero-diagonal raise behavior, and every source F2P/P2P. Do not fix the upstream repair or hide failing controls.",
+    "scikit-learn__scikit-learn-25443": "Stochastic MLP fit retains n_iter_ across warm starts instead of reporting per-call max_iter; original repair resets the per-fit counter. Old test expectation changes from 2*max_iter to max_iter: review original public max_iter/n_iter_ semantics before treating this as a prior fault rather than a policy change. Tiny bundled CPU unit fixtures only, no project model training."
+  },
+  "selection_basis": "Read complete original repair/test patches and problem statements. First-trial source identities independently excluded from all old profiles including unknown and v1.1. Same repo/source version1.3 strict-proven environment metadata only; no transfer of verdict. Explicitly defer single-document NDCG error-message change, export-array API extension and earlier warning/deprecation holds.",
+  "qualification": "At most3fresh test-role profiles, one Docker worker, immutable source/test patches and full F2P/P2P. Results are unreviewed packets only; no automatic causal labels/V5/selection/gold/train approval. Preserve72h/resource/growth/role/family/V5/no-cleanup/no-project-model/no-Git gates."
+}

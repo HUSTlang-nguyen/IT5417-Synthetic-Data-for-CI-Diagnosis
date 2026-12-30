@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-22T05:57:15.1208926+07:00",
+  "operation": "software-source-inspection-holds-20261222",
+  "test_log": {
+    "path": ".cache/real700-tests/source-inspection-holds-checks.log",
+    "sha256": "510b96a03d95ca47e61c9f87997f25ebd8c949eea4a180b13ff90d8aa3357b18"
+  },
+  "tests": 23,
+  "status": "passed",
+  "modules": [
+    "tests.test_source_inspection",
+    "tests.test_github_metadata",
+    "tests.test_compilation_intake",
+    "tests.test_source_roles"
+  ],
+  "implementation": {
+    "path": "ci_demo/source_inspection.py",
+    "sha256": "a79f237291fcdabd89fe3c19938a3eb072b254e020d22d9c0b9f6820a4d6dee5"
+  },
+  "owned_tests": {
+    "path": "tests/test_source_inspection.py",
+    "sha256": "53d14cbb20b32aab745b62c47471a9d1c22f847517e141c4b045fa3f3925cc58"
+  },
+  "container_image": "sha256:b2e12567352c6e87974aa1f4d40e1b9cb5d759ee9ffe03d16d70dc5d0eb70437",
+  "qualification": "Owned fixtures executed in offline read-only nonroot Docker; actual Git transport replaced with a local fixture, no network, application/source imports or research source execution. Inspector only records pinned Git metadata and does not admit cases or label/export data.",
+  "verified_boundaries": [
+    "original projection/worklist/source metadata hashes and roles",
+    "canonical repository/base/head/merge identity",
+    "exact original changed-file and head blob agreement",
+    "case admission absent, only Git commands executed",
+    "retained failure and no implicit retry",
+    "existing source dispositions/roles remain authoritative",
+    "escaping/duplicate Git tree paths rejected",
+    "active guarded stages rejected",
+    "Existing intake, compilation and infrastructure holds rejected before reserve/fetch",
+    "Implementation hash retained in metadata inspection receipt/pointer"
+  ],
+  "next": "Choose a genuine functional regression only after original caller/test/dependency contract proof; an inspection is not source admission or a fault label.",
+  "approval_review": "Initial copied-driver launch rejected before execution. Exact trusted driver was then read: host only budget orchestration and Docker subprocess, all23tests inside offline nonroot read-only Docker. Same action approved on evidence-based re-evaluation; completed owned_checks_passed. No host source imports or AST audit."
+}

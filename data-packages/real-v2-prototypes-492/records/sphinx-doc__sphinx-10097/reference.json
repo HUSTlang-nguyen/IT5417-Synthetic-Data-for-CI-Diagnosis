@@ -1,0 +1,35 @@
+{
+  "sample_id": "sphinx-doc__sphinx-10097",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sphinx/domains/std.py",
+      "function": "Cmdoption.add_target_and_index"
+    }
+  ],
+  "explanation": "handle_signature has already separated option names from their argument text and stored the names in signode.allnames. add_target_and_index uses those names for IDs/domain registration but reconstructs index entries from sig.split(', '), reintroducing optional argument text or values. The original repair uses the same parsed allnames for indexing, so -j[=N] indexes as -j and -o/--output entries omit their directory arguments.",
+  "retrieved_locations": [
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "assert_node"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "<module>"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__init__"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.__repr__"
+    },
+    {
+      "file": "sphinx/testing/util.py",
+      "function": "SphinxTestApp.cleanup"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

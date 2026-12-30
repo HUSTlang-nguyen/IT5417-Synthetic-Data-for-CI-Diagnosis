@@ -1,0 +1,35 @@
+{
+  "sample_id": "sympy__sympy-15304",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "sympy/physics/continuum_mechanics/beam.py",
+      "function": "Beam.apply_load"
+    }
+  ],
+  "explanation": "The positive-order branch corrects a load after its end using only the highest and constant powers. Translating a quadratic to the endpoint also requires the linear term, so the old representation leaves residual load. The repair uses every coefficient in the shifted polynomial.",
+  "retrieved_locations": [
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "power_representation"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "<module>"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "length"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "diophantine"
+    },
+    {
+      "file": "sympy/solvers/diophantine.py",
+      "function": "diop_bf_DN"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

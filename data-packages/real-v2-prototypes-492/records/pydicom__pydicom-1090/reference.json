@@ -1,0 +1,35 @@
+{
+  "sample_id": "pydicom__pydicom-1090",
+  "cause_type": "logic/value",
+  "locations": [
+    {
+      "file": "pydicom/filewriter.py",
+      "function": "dcmwrite"
+    }
+  ],
+  "explanation": "The writer writes the dataset body uncompressed even when the metadata advertises Deflated Explicit VR Little Endian. The reader then tries to inflate the uncompressed bytes.",
+  "retrieved_locations": [
+    {
+      "file": "pydicom/filereader.py",
+      "function": "read_partial"
+    },
+    {
+      "file": "pydicom/filereader.py",
+      "function": "dcmread"
+    },
+    {
+      "file": "pydicom/filereader.py",
+      "function": "<module>"
+    },
+    {
+      "file": "pydicom/filereader.py",
+      "function": "read_dataset"
+    },
+    {
+      "file": "pydicom/filereader.py",
+      "function": "_read_file_meta_info"
+    }
+  ],
+  "quality": "silver",
+  "human_gold": "pending"
+}

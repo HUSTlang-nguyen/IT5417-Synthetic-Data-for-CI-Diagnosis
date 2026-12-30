@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-30T15:16:59+07:00",
+  "execution_proof": {
+    "path": "docs/evidence/dataset-v2-real700-piphawk3116918579-execution-review.json",
+    "sha256": "e39cb86a95b87bd38405e174354565709d4c7a99ecbd03543ceb8f3838e0b388"
+  },
+  "records": [
+    {
+      "source_case_id": "aidev-3116918579",
+      "run_id": "reproduce-20261230T081301533551Z",
+      "role": "test",
+      "manifest_sha256": "3c34bb38ec9bc4295d15bd651080d7ee32dc24ec71781b79586c4610e55fff92",
+      "assessment": {
+        "quality": "silver",
+        "disposition": "include",
+        "cause_type": "syntax",
+        "confidence": "high",
+        "locations": [
+          {
+            "file": "backend/scheduler/job_runner.py",
+            "function": "<module>"
+          }
+        ],
+        "mechanism": "At module level the try statement36 has no indented suite because the next from-import37 starts atcolumn0. Python rejects the whole file before any imports or scheduling/trading logic executes. The original repair adds exactly four leading spaces to that single import line; its continuation and except block already exist, and the whole fixed file compiles.",
+        "evidence_reason": "Original base/fixed source around the module-level try/import/except and complete one-line repair manually read. Base exactly1failed with IndentationError at production37, referring to try36; fixed exactly1passed. The owned harness compile call at test_source_compiles.py:6 is detection, not production cause. Saved checker verifies original source Git blobs/inventory, exact metadata/MIT license/repair/empty test patch/harness/image/isolation, no error/skip/timeout, removed containers and six log/JUnit hashes. Original three-dot API comparison showed one fix commit/parent and one original file/blob; fetched Git ancestry verified the explicit original PR merge-base before this first source profile.",
+        "limitations": "Local Python3.11 compilation smoke only, not historical CI, strategy/module import, trading behavior, upstream regression or a runtime-passing generator seed. The observed failure is grammar, not a missing dependency inferred from an import title. Scope is truly module-level after completed helper definitions, not a substitute for a missing function. Original independently advanced API base d7bdf456bfeb6ef8b3e2dcdf90b84dd662e591d2 is preserved as provenance, while the tested original PR base is f2a74a7cef039f7d0dd19ef0cc9d6e4c4a578b75. No existing profile baseline replaced. Final semantic/fork selection and all human/gold/training approval pending; raw retrieval visibility diagnostic only.",
+        "label_source": "manual_original_module_try_suite_and_saved_compiler_log_review",
+        "actor": "unknown",
+        "gold": "pending",
+        "human_confirmation": "pending",
+        "training_eligibility": "pending"
+      }
+    }
+  ]
+}

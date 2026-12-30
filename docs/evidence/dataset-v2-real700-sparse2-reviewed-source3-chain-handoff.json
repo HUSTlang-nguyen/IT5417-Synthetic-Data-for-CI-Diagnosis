@@ -1,0 +1,224 @@
+{
+  "recorded_at": "2026-12-26T12:51:56.2132065+07:00",
+  "goal_state": "active_incomplete",
+  "previous_turn_classification": "progress",
+  "pool": {
+    "prototypes": 456,
+    "by_role": {
+      "train": 328,
+      "validation": 70,
+      "test": 58
+    },
+    "by_role_class": {
+      "train": {
+        "syntax": 37,
+        "dependency/configuration": 6,
+        "API/type": 66,
+        "logic/value": 219
+      },
+      "validation": {
+        "dependency/configuration": 8,
+        "syntax": 13,
+        "API/type": 4,
+        "logic/value": 45
+      },
+      "test": {
+        "dependency/configuration": 7,
+        "syntax": 5,
+        "logic/value": 31,
+        "API/type": 15
+      }
+    },
+    "repos_per_role": {
+      "train": 54,
+      "validation": 22,
+      "test": 16
+    },
+    "largest_repo_by_role": {
+      "train": [
+        [
+          "https://github.com/sympy/sympy",
+          145
+        ]
+      ],
+      "validation": [
+        [
+          "https://github.com/django/django",
+          31
+        ]
+      ],
+      "test": [
+        [
+          "https://github.com/pydata/xarray",
+          28
+        ]
+      ]
+    },
+    "repo_cap_upper_bound": {
+      "train": 328,
+      "validation": 70,
+      "test": 58
+    },
+    "minimum_missing_before_further_curation": {
+      "train": 162,
+      "validation": 35,
+      "test": 47
+    },
+    "class_shortfalls": {
+      "train": {
+        "syntax": 0,
+        "dependency/configuration": 24,
+        "API/type": 0,
+        "logic/value": 0
+      },
+      "validation": {
+        "syntax": 0,
+        "dependency/configuration": 2,
+        "API/type": 6,
+        "logic/value": 0
+      },
+      "test": {
+        "syntax": 5,
+        "dependency/configuration": 3,
+        "API/type": 0,
+        "logic/value": 0
+      }
+    },
+    "artifact_errors": [],
+    "training_eligibility": "pending",
+    "gold": "pending",
+    "qualification": "Counts of exported prototypes and proposed silver labels; before final deduplication/selection"
+  },
+  "final_selected": 0,
+  "screened": {
+    "swebench": 2562,
+    "aidev": 1321,
+    "total": 5202,
+    "limit": 10000,
+    "swebench_live": 1319
+  },
+  "source_profiles_terminal": 702,
+  "source_profiles_strict": 389,
+  "latest_source_batch": {
+    "summary": null,
+    "summary_sha256": null,
+    "attempted": null,
+    "strict": null,
+    "execution_seconds": null,
+    "strict_per_execution_hour": null,
+    "v5_at_execution_checkpoint": null,
+    "qualification": "Execution denominator excludes source preparation, review and chat idle time"
+  },
+  "execution": {
+    "study_terminal_profiles": 702,
+    "study_strict_profiles": 389,
+    "study_profiles_by_status": {
+      "finished": 701,
+      "unknown": 1
+    },
+    "charged_seconds": 121018.547407,
+    "execution_limit_seconds": 259200,
+    "unsettled_reservations": [],
+    "volumes": {
+      "C:\\": {
+        "free_bytes": 98650230784,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      },
+      "D:\\": {
+        "free_bytes": 38510456832,
+        "required_bytes": 21474836480,
+        "shortfall_bytes": 0
+      }
+    },
+    "blockers": []
+  },
+  "new_reviewed_request": {
+    "path": "docs/evidence/dataset-v2-real700-sklearn-sparse2-review-request.json",
+    "sha256": "a612bdb93df71c27d4e74ea16ecaa3c026cb73ab453b85454570a8d3ab1395d5",
+    "source_ids": [
+      "scikit-learn__scikit-learn-19664",
+      "scikit-learn__scikit-learn-24677"
+    ],
+    "qualification": "Two strict original reference reconstructions, proposals only;19664medium prior-contract intent with58identical unreferenced upstream skips;24677fourpublic sparse regressions+3private guard-message F2P within one case. Human/gold/training pending. Not yet published at handoff."
+  },
+  "source_chain": {
+    "recorded_at": "2026-12-26T12:51:49.3361476+07:00",
+    "queue_pid": 27260,
+    "phase": "following_exact_successor",
+    "status": "waiting",
+    "child_pid": 26192,
+    "detail": "Attempt=c74055c53d194a5ea5b73899cb1adc8f;stage=batch_launched",
+    "elapsed_seconds": 1008.295,
+    "qualification": "Serialized first trials only after exact source2/evidence-packet campaign has completed. No retries or automatic labels, V5 export, gold/training approval, cleanup, models or Git. Observation timeout never restarts actual jobs."
+  },
+  "audit_chain": {
+    "recorded_at": "2026-12-26T12:51:51.7834892+07:00",
+    "queue_pid": 18384,
+    "phase": "waiting_exact_source_chain",
+    "status": "running",
+    "child_pid": 26192,
+    "detail": "following_exact_successor",
+    "elapsed_seconds": 210.321,
+    "qualification": "Audit only two already reviewed original sparse-interface SWE proposals after exact source3/packet chain/free boundary.19664 prior intent remains medium confidence. No source or model calls/retries/cleanup/Git/automatic gold or training approval."
+  },
+  "current_campaign": {
+    "attempt": "c74055c53d194a5ea5b73899cb1adc8f",
+    "manifest": "data-manifests/dataset-v2-real700-django2-sphinx1-campaign.json",
+    "sha256": "0818c3a050d4afec04c85917af6873f6819362dfccefdde324eb7a332b205833"
+  },
+  "exact_owners": [
+    {
+      "ProcessId": 27260,
+      "CommandLine": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe\" -NoProfile -File \"C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\.cache\\real700-after-sparse2-django2-sphinx1-20261226.ps1\""
+    },
+    {
+      "ProcessId": 18384,
+      "CommandLine": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe\" -NoProfile -File \"C:\\Users\\neikh\\.codex\\worktrees\\a4f5\\IT5417-Synthetic-Data-for-CI-Diagnosis\\.cache\\real700-reviewed-sparse2-after-django2-sphinx1-20261226.ps1\""
+    },
+    {
+      "ProcessId": 26192,
+      "CommandLine": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_campaign worker --attempt c74055c53d194a5ea5b73899cb1adc8f"
+    },
+    {
+      "ProcessId": 24372,
+      "CommandLine": "C:\\Users\\neikh\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -u -m ci_demo.collection_worker worker --attempt 0337b7e1d18e4af2b227b0e038c9e8bc"
+    }
+  ],
+  "frozen_v5": [
+    {
+      "path": "ci_demo/dataset.py",
+      "sha256": "d371e22a8ef72ca247026f851035816f711367a1167354576f9eac928c627014"
+    },
+    {
+      "path": "ci_demo/input_protocol_v5.py",
+      "sha256": "8fb79eeaa09221d2832fd982e01a45822a8591a02cb30fcb98947560c3eb0923"
+    },
+    {
+      "path": "ci_demo/portable_dataset.py",
+      "sha256": "9efc7db9dad49627c4711c3f816d1bec8b198e1566fe5fee9b14a9cf73e61b03"
+    },
+    {
+      "path": "ci_demo/retrieval_v5.py",
+      "sha256": "0bc0450a45b869aaeee6fe7525c0a44b07aa3dfb7126764e3f93040fa3726f40"
+    }
+  ],
+  "metadata_work": {
+    "first20": {
+      "path": "docs/evidence/dataset-v2-real700-fresh20-prior-hold-dispositions.json",
+      "sha256": "544a5ffad217bc78c6db5b8306db055a70035e6df3cf67b0ca671401793b0e94",
+      "scope": "20metadata proposals→1fresh trial hypothesis/19held or reserve. Structured hold exclusion missed old narrative-only holds; corrected before allocating any of those held sources. Do not run the original full20-ID intake."
+    },
+    "sphinx_future": {
+      "path": "data-manifests/dataset-v2-real700-sphinx-unattempted-recovery-discovery.json",
+      "sha256": "69242a64463bad582e2a8dd195244e06f2a41e9960f3d8188ddd7412881b5ce4",
+      "scope": "Two4.2hypotheses only.9602needs declared runtime/causal review;9547GNUextension scope not established as prior fault. No new source execution. No claims of large hidden fresh backlog or measured speedup."
+    },
+    "rare_class_followup": {
+      "operation": "inspect-aidev-3210342211",
+      "pid": 27256,
+      "scope": "Original Git/license/tree bytes only. SciPy declaration delta requires original consumer and full core closure proof; baseline absence not inferred from title/diff. No source/app/model execution or V5."
+    }
+  },
+  "next_action": "Read audit observer18384 first, then source observer27260/current exact campaign. Do not start queued audit or source stages separately or edit pinned ci_demo code. Actual source3 outcomes remain unreviewed; review original contract/code/log/XML/hash and only then propose labels/V5. Verify future sparse2 publication proof/8actualJSONhashes before updating pool. Keep700sample objective, all72h/resource/role/repo/class/family/input/raw/no-cleanup/no-model/no-Git gates. End only at full gates or authorized limits, never equate702profiles with700dataset cases."
+}

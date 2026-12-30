@@ -1,0 +1,40 @@
+{
+  "run_id": "reproduce-20261123T184251279896Z",
+  "evidence_hashes": {
+    "manifest.json": "8e2dc3e5109bdfa742025645c7160dd5c13e30f05984d0449f9d749502b7bc10",
+    "license-evidence.json": "2220d56324398c27cb475f42039984cf70d343861ceadd21ff3bfa2999f1954e",
+    "compilation-harness.json": "9b7fab2c5eb3d956d6bf29c6a94f3f237ea7864606756dffc1a651f389a2fa47",
+    "historical-base.stdout.txt": "6368af6663d6dc4679d3340999bf842b6b7a708ed5dd5d3c82b7f67cc0b2c839",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "093b0f4d4f136b2b9a520616298b3824881e2cdc9f8f09155445fa042f62edb0",
+    "historical-fixed.stdout.txt": "ea4b8f6d516026d1458d31100e376403c53ab26f726a6a6a8378208c1b207607",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "877196de48419abf38fa673f790a4d5da4489111cb174ea5135bdd64b9d46dfe"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "syntax",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "payroll_indonesia/config/gl_account_mapper.py",
+      "function": "_determine_bpjs_field_name"
+    }
+  ],
+  "missing_definitions": [],
+  "unparseable_definitions": [
+    {
+      "file": "payroll_indonesia/config/gl_account_mapper.py",
+      "function": "_determine_bpjs_field_name"
+    }
+  ],
+  "mechanism": "The function docstring ends at160 at the normal function body indentation, but component at161 is indented an extra level without a preceding block opener. Other if/return indentation is also repaired; only the first parser failure is directly observed.",
+  "evidence_reason": "Base reports unexpected indent at161; fixed compiles. The function header152 is unchanged. Do not claim individual downstream errors were separately executed.",
+  "limitations": "Only owned local Python3.11 compilation is evidenced, not application import/runtime behavior or historical CI. Lexical retrieval may miss causal scope; keep measured misses, do not inject reference. PR authorship does not identify fault author.",
+  "label_source": "agent_code_patch_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log input only. No repair, issue, proposed label or assessment enters retrieval; natural comments are not automatically excluded."
+}

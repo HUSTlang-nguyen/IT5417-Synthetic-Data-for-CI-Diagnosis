@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-22T06:40:46.9634177+07:00",
+  "operation": "software-live-snapshot-syntax-r1-20261222",
+  "status": "passed",
+  "tests": 20,
+  "modules": [
+    "tests.test_collection_checkpoint",
+    "tests.test_aidev_projection",
+    "tests.test_github_metadata"
+  ],
+  "log": {
+    "path": ".cache/real700-tests/live-snapshot-syntax-r1-checks.log",
+    "sha256": "c383703866f0be814111038634a5d2be371cfa8d44a830fdaff9643afe9ac84b"
+  },
+  "implementation": [
+    {
+      "path": "ci_demo/collection_checkpoint.py",
+      "sha256": "724e0f63bacfcc573b668b2a70c221643e93793d792f183447b389a6bb84c3b2"
+    },
+    {
+      "path": "ci_demo/aidev_projection.py",
+      "sha256": "9a475b077211d8e160de5179169df057ea14ec3ab4f00fecc3ca8a7764bc7f79"
+    },
+    {
+      "path": "tests/test_collection_checkpoint.py",
+      "sha256": "89fb930ee8690e65d0203863838007f82e74913dc5c1bde74080b448836469a5"
+    },
+    {
+      "path": "tests/test_aidev_projection.py",
+      "sha256": "7d9b7d3d9475af5dda16e0f7d232b7f9f21cd4560e2e36fee9358269f31b27bb"
+    }
+  ],
+  "runtime_metadata_integration": {
+    "nested_screened_total": 4894,
+    "live_pool": 428,
+    "checkpoint_sha256": "d9b51f9156ec5789fe650bf2ebf3aa765249b1c12bfc50604791542967b65ee9",
+    "compact_pointer_type": "string_preserved"
+  },
+  "qualification": "Owned fixtures execute only in offline nonroot read-only Docker. Trusted host checkpoint CLI only reads/writes collection metadata, no source execution/AST/model. New rolling live_collection preserves legacy fields/counters/approvals; refuses int counters and does not overwrite a newer screening count. Default API/dependency signals unchanged, syntax title is only a hypothesis. Initial20checks also passed; finalr1 adds explicit old pointer-type preservation, not40distinct tests."
+}

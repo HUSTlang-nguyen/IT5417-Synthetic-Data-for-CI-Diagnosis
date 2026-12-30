@@ -1,0 +1,50 @@
+{
+  "execution_log": "============================= test session starts ==============================\nplatform linux -- Python 3.9.25, pytest-7.2.0.dev157+gaa55975c7, pluggy-1.6.0 -- /opt/venv/bin/python\nrootdir: /source/base, configfile: pyproject.toml\ncollecting ... collected 16 items\n\ntesting/logging/test_fixture.py::test_change_level PASSED                [  6%]\ntesting/logging/test_fixture.py::test_with_statement PASSED              [ 12%]\ntesting/logging/test_fixture.py::test_log_access PASSED                  [ 18%]\ntesting/logging/test_fixture.py::test_messages PASSED                    [ 25%]\ntesting/logging/test_fixture.py::test_record_tuples PASSED               [ 31%]\ntesting/logging/test_fixture.py::test_unicode PASSED                     [ 37%]\ntesting/logging/test_fixture.py::test_clear PASSED                       [ 43%]\ntesting/logging/test_fixture.py::test_caplog_captures_for_all_stages PASSED [ 50%]\ntesting/logging/test_fixture.py::test_clear_for_call_stage FAILED        [ 56%]\ntesting/logging/test_fixture.py::test_fixture_help PASSED                [ 62%]\ntesting/logging/test_fixture.py::test_change_level_undo PASSED           [ 68%]\ntesting/logging/test_fixture.py::test_change_level_undos_handler_level PASSED [ 75%]\ntesting/logging/test_fixture.py::test_ini_controls_global_log_level PASSED [ 81%]\ntesting/logging/test_fixture.py::test_caplog_can_override_global_log_level PASSED [ 87%]\ntesting/logging/test_fixture.py::test_caplog_captures_despite_exception PASSED [ 93%]\ntesting/logging/test_fixture.py::test_log_report_captures_according_to_config_option_upon_failure PASSED [100%]\n\n=================================== FAILURES ===================================\n__________________________ test_clear_for_call_stage ___________________________\n\ncaplog = <_pytest.logging.LogCaptureFixture object at 0x7ef8ab3db640>\nlogging_during_setup_and_teardown = None\n\n    def test_clear_for_call_stage(caplog, logging_during_setup_and_teardown):\n        logger.info(\"a_call_log\")\n        assert [x.message for x in caplog.get_records(\"call\")] == [\"a_call_log\"]\n        assert [x.message for x in caplog.get_records(\"setup\")] == [\"a_setup_log\"]\n        assert set(caplog._item.stash[caplog_records_key]) == {\"setup\", \"call\"}\n    \n        caplog.clear()\n    \n>       assert caplog.get_records(\"call\") == []\nE       assert [<LogRecord: ...\"a_call_log\">] == []\nE         Left contains one more item: <LogRecord: test_fixture, 20, /source/base/testing/logging/test_fixture.py, 176, \"a_call_log\">\nE         Full diff:\nE         - []\nE         + [<LogRecord: test_fixture, 20, /source/base/testing/logging/test_fixture.py, 176, \"a_call_log\">]\n\ntesting/logging/test_fixture.py:183: AssertionError\n------------------------------ Captured log setup ------------------------------\nINFO     test_fixture:test_fixture.py:157 a_setup_log\n------------------------------ Captured log call -------------------------------\nINFO     test_fixture:test_fixture.py:176 a_call_log\n---------------------------- Captured log teardown -----------------------------\nINFO     test_fixture:test_fixture.py:159 a_teardown_log\n------------------- generated xml file: /results/results.xml -------------------\n=========================== short test summary info ============================\nFAILED testing/logging/test_fixture.py::test_clear_for_call_stage - assert [<...\n========================= 1 failed, 15 passed in 0.19s =========================\n",
+  "code": [
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "LogCaptureFixture.get_records",
+      "start_line": 388,
+      "end_line": 399,
+      "score": 31.874085,
+      "text": "src/_pytest/logging.py::LogCaptureFixture.get_records lines 388-399\n    def get_records(self, when: str) -> List[logging.LogRecord]:\n        \"\"\"Get the logging records for one of the possible test phases.\n\n        :param str when:\n            Which test phase to obtain the records from. Valid values are: \"setup\", \"call\" and \"teardown\".\n\n        :returns: The list of captured records at the given stage.\n        :rtype: List[logging.LogRecord]\n\n        .. versionadded:: 3.4\n        \"\"\"\n        return self._item.stash[caplog_records_key].get(when, [])",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/logging.py",
+      "function": "caplog",
+      "start_line": 487,
+      "end_line": 500,
+      "score": 31.45865,
+      "text": "src/_pytest/logging.py::caplog lines 487-500\ndef caplog(request: FixtureRequest) -> Generator[LogCaptureFixture, None, None]:\n    \"\"\"Access and control log capturing.\n\n    Captured logs are available through the following properties/methods::\n\n    * caplog.messages        -> list of format-interpolated log messages\n    * caplog.text            -> string containing formatted log output\n    * caplog.records         -> list of logging.LogRecord instances\n    * caplog.record_tuples   -> list of (logger_name, level, message) tuples\n    * caplog.clear()         -> clear captured records and formatted log output string\n    \"\"\"\n    result = LogCaptureFixture(request.node, _ispytest=True)\n    yield result\n    result._finalize()",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Node.setup",
+      "start_line": 321,
+      "end_line": 322,
+      "score": 31.341641,
+      "text": "src/_pytest/nodes.py::Node.setup lines 321-322\n    def setup(self) -> None:\n        pass",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/nodes.py",
+      "function": "Node.teardown",
+      "start_line": 324,
+      "end_line": 325,
+      "score": 31.341641,
+      "text": "src/_pytest/nodes.py::Node.teardown lines 324-325\n    def teardown(self) -> None:\n        pass",
+      "truncated": false
+    },
+    {
+      "file": "src/_pytest/pytester.py",
+      "function": "HookRecorder.clear",
+      "start_line": 458,
+      "end_line": 459,
+      "score": 31.341641,
+      "text": "src/_pytest/pytester.py::HookRecorder.clear lines 458-459\n    def clear(self) -> None:\n        self.calls[:] = []",
+      "truncated": false
+    }
+  ]
+}

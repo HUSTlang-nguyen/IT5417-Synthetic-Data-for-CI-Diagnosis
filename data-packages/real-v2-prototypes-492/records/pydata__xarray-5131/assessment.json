@@ -1,0 +1,33 @@
+{
+  "run_id": "reproduce-20261123T115022390475Z",
+  "evidence_hashes": {
+    "manifest.json": "bde073320cf9bcad4077582399276f760bf99244558a109c1ea27bbc131fdfde",
+    "license-evidence.json": "6b121abe0fc77022e1128cecf98a2b6f2341f4d4988e8d04c5514f0a8be6ec38",
+    "historical-base.stdout.txt": "b701188c4cef5d3f7d611071403bf615f59cdf501622e5fa79462bcb505795dd",
+    "historical-base.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-base.junit.xml": "d3043379395e6ce36bf3292931c8f458cf2904e25f9dc33ce91c3cd88da8945a",
+    "historical-fixed.stdout.txt": "af23ced00721e4b6b569d3fbe4925ecb6ef2abf01a1585cb7f260e9b6a2c9edc",
+    "historical-fixed.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical-fixed.junit.xml": "cfd388d99af560e07e1e8ee76297438e4d1d1cc2dd043e0b28dae996c0802bd7"
+  },
+  "quality": "silver",
+  "disposition": "include",
+  "cause_type": "logic/value",
+  "confidence": "high",
+  "locations": [
+    {
+      "file": "xarray/core/groupby.py",
+      "function": "GroupBy.__repr__"
+    }
+  ],
+  "missing_definitions": [],
+  "mechanism": "The repr template includes a literal space immediately before newline. Exact expected representations omit it, causing assertions for multiple group labels to fail.",
+  "evidence_reason": "Saved assertions show the added space after the grouping name; fixed passes with that one space removed.",
+  "limitations": "This is a representation defect. The issue describes a flake8/doctest conflict, but no historical CI or additional lint execution is claimed.",
+  "label_source": "agent_code_patch_issue_and_saved_execution_review",
+  "actor": "unknown",
+  "human_confirmation": "pending",
+  "gold": "pending",
+  "training_eligibility": "pending",
+  "input_leakage_review": "Frozen v4 source/log only; repair, issue, references and assessment excluded. Natural comments and traceback locations are not automatic leakage."
+}
